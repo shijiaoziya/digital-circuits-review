@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 07 讲：Verilog HDL 基础(1) · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root=".." data-page="lec07" data-chapter="lec07">
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="sidebar-toggle-btn" class="sidebar-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="../index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · 复习站</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="global-search-input" class="search-input" type="search" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle-btn" class="theme-toggle" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <!-- 左侧固定全课程导航栏（14 讲直达 + 独立打卡） -->
+    <aside id="site-sidebar" class="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="../index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="../exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="../exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="lec01" data-chapter="lec01" href="lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec02" data-chapter="lec02" href="lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec03" data-chapter="lec03" href="lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec04" data-chapter="lec04" href="lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec05" data-chapter="lec05" href="lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec06" data-chapter="lec06" href="lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec07" data-chapter="lec07" href="lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec08" data-chapter="lec08" href="lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec09" data-chapter="lec09" href="lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec10" data-chapter="lec10" href="lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec11" data-chapter="lec11" href="lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec12" data-chapter="lec12" href="lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec13" data-chapter="lec13" href="lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec14" data-chapter="lec14" href="lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">第 07 讲 · 核心讲义</div>
+          <h1>Verilog HDL 基础(1)：硬件并发思维与组合逻辑建模</h1>
+          <div class="chapter-meta">
+            <span class="meta-pill">考频：大题必考（组合建模 + 防 Latch）</span>
+            <span class="meta-pill">对应软件：ModelSim / Vivado</span>
+            <span class="meta-pill">核心红线：并发连线、位宽匹配、case 并行 vs if-else 优先</span>
+          </div>
+        </header>
+
+        <div class="pitfall-box">
+          <div class="box-title">🎯 考前直击：老师对 Verilog 到底考什么？</div>
+          <p>在考前复习课上，老师非常明确地敲黑板划了两条硬线：<strong>第一，期末手写代码没有电脑、没有 Vivado 报错，更没有 AI 帮你补全，平时靠 AI 复制粘贴的同学考场手写一定会露馅；第二，Verilog 必考两道大方向——一道组合逻辑，一道时序逻辑（三段式状态机）。</strong>在组合逻辑这一讲（第 7 讲）中，最核心的评分点与扣分陷阱集中在三个地方：<code>always @(*)</code> 块内分支不完整意外综合出 <strong>Latch（锁存器）</strong>、<code>case</code>（并行无优先级）与 <code>if-else</code>（串行有优先级）的电路本质混淆，以及字面量位宽、<code>wire</code> 与 <code>reg</code> 的基础概念。这一讲我们把你当成从未写过一行硬件代码的新生，从“电路是怎么画出来的”开始，逐行手把手打通。</p>
+        </div>
+
+        <!-- 小节 1 -->
+        <h2 id="sec-1">1. 硬件描述语言（HDL）与硬件并发思维 <span class="exam-tag badge-high">高频</span></h2>
+
+        <h3>1.1 为什么不能一直用 74 系列小芯片搭电路？</h3>
+        <p>在第 5 讲和第 6 讲中，我们学会了用与非门、74LS283 加法器、74LS138 译码器、74LS151 数据选择器去搭出各种组合逻辑电路。如果电路只需要十几个门、两三片中规模芯片，画一张电路原理图连线当然清清楚楚。可一旦我们要设计一块手机处理器、显卡芯片或者一套复杂的通信控制器，里面动辄包含上百万甚至上亿个逻辑门——这时候如果还靠人手去画原理图、摆芯片、连导线，不仅画到天荒地老，而且只要改一个功能就得整张图纸推倒重来。</p>
+        <p>于是，工程师发明了<strong>硬件描述语言（HDL，Hardware Description Language）</strong>。顾名思义，它不是用来“让电脑按步骤算数学题”的软件语言，而是<strong>用纯文本代码去描述硬件电路的连接关系与输入输出逻辑</strong>。目前工业界和教学中最主流的两种硬件描述语言是 <strong>Verilog HDL</strong>（语法风格接近 C 语言，简洁灵活，国内芯片公司与本课程主力使用）和 <strong>VHDL</strong>（语法严谨繁琐，偏 Ada 风格）。</p>
+        <p>使用 Verilog 设计现代数字系统的标准流程分为六步（对应 PPT 第 3 页）：第一步是<strong>功能定义</strong>，弄清电路要输入什么、输出什么；第二步是<strong>电路描述</strong>，用 Verilog 文本把功能写出来；第三步是<strong>电路仿真（Simulation）</strong>，在理论课上用 <strong>ModelSim</strong> 等仿真器给输入施加高低电平波形，观察输出波形对不对；第四步是<strong>综合（Synthesis）</strong>，通过 <strong>Vivado</strong> 等 EDA 工具把抽象的 Verilog 代码自动“翻译”并优化成具体的门级电路网表；第五步与第六步是硬件落地——要么下载到可编程逻辑器件（<strong>PLD / FPGA</strong>，实验室开发板常用）里直接运行，要么送去晶圆厂流片做成专用集成电路（<strong>ASIC</strong>，成本极高但大批量单价极低）。</p>
+
+        <h3>1.2 行为建模、结构建模与 RTL 综合</h3>
+        <p>在阅读后续代码前，必须先分清三个高频专业术语（对应 PPT 第 4 至第 7 页）：</p>
+        <p>第一是<strong>行为建模（Behavior Modeling）</strong>。它只描述电路“应该完成什么功能”（即输出与输入之间的逻辑对应关系），完全不规定里面具体用几个与门、几个非门来实现。你只需要写一句“如果选择端为 0，输出就等于 A，否则等于 B”，剩下的工作全权交给综合软件去自动挑选门电路并化简优化。行为建模就像跟装修队说“我要一间恒温 26 度的卧室”，而不规定空调怎么走管线。</p>
+        <p>第二是<strong>结构建模（Structural Modeling）</strong>。它既体现电路功能，又把电路的物理结构、元件调用和导线连接清清楚楚地写出来。比如我们要造一个全加器，可以明确写出“调用两个半加器元件 <code>u1</code> 和 <code>u2</code>，再调用一个或门 <code>u3</code>，把它们的引脚一根根接起来”。当然，底层被调用的元件内部本身也可以是用行为建模写出来的，这就构成了从顶层到底层搭积木式的层次化设计。</p>
+        <p>第三是<strong>寄存器传输级（RTL，Register Transfer Level）</strong>与<strong>综合（Synthesis）</strong>。RTL 级模型是一种专门为了“能够变成真实硬件电路”而提出的行为模型，它隐含了真实的硬件结构——核心就是由<strong>组合逻辑电路</strong>和<strong>触发器</strong>共同组成的数据通路。把 RTL 代码翻译并优化成目标芯片（比如某款 FPGA）底层的门级电路网表的过程，就叫做 <strong>RTL 综合</strong>。请注意：并不是所有合法的 Verilog 语法都能综合成电路！有些语句（例如延时等待 <code>#5</code>、浮点数 <code>real</code>）只能在仿真器里用来测试波形，综合器根本造不出一个“精准延时 5 纳秒的物理元件”，这类语句称为<strong>不可综合语句</strong>。</p>
+
+        <h3>1.3 最重要的思维切换：硬件并发 vs 软件顺序</h3>
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：电路板通电的那一刻，所有零件同时醒来</div>
+          <p>很多刚学过 C 语言或 Python 的同学，写 Verilog 时最容易犯的思维错误，就是把硬件代码当成“CPU 一行接一行往下执行的程序”。在 C 语言里，写两行 <code>a = b + 1; c = d + 2;</code>，CPU 必须先算出 <code>a</code>，再在下一条指令去算 <code>c</code>；如果后面没写循环，程序跑到最后一行 <code>return 0;</code> 就彻底结束了。</p>
+          <p><strong>但在真实的数字电路里，没有“程序计数器”，也没有“运行到最后一行就结束”这回事！</strong>你写的每一段独立的 Verilog 描述（比如多个 <code>assign</code> 连线语句、多个 <code>always</code> 模块、多个例化门电路），在综合之后都会变成电路板上实实在在焊死的铜线和硅片。只要电源一接通，客厅的灯、卧室的空调、厨房的冰箱就在同一微秒同时通电、同时工作，谁也不用等谁！只要输入信号发生变化，所有受它影响的导线和逻辑门就会在极短的门延迟后<strong>同时（并发）</strong>做出反应。</p>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="软件顺序执行与硬件并发执行对比图">
+            <rect x="0" y="0" width="680" height="230" fill="none" />
+            <!-- 左侧：软件顺序执行 -->
+            <rect x="14" y="16" width="305" height="198" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" />
+            <text x="166" y="40" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">C / Python 软件：单核时间轴顺序执行</text>
+            <rect x="42" y="58" width="248" height="34" rx="6" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="1.5" />
+            <text x="166" y="80" text-anchor="middle" fill="currentColor" font-size="13" font-family="monospace">t1: y1 = a + b;</text>
+            <line x1="166" y1="92" x2="166" y2="112" stroke="#2563eb" stroke-width="2" />
+            <polygon points="161,108 171,108 166,115" fill="#2563eb" />
+            <rect x="42" y="116" width="248" height="34" rx="6" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="1.5" />
+            <text x="166" y="138" text-anchor="middle" fill="currentColor" font-size="13" font-family="monospace">t2: y2 = c &amp; d;</text>
+            <line x1="166" y1="150" x2="166" y2="170" stroke="#2563eb" stroke-width="2" />
+            <polygon points="161,166 171,166 166,173" fill="#2563eb" />
+            <text x="166" y="194" text-anchor="middle" fill="currentColor" font-size="12" opacity="0.8">逐行排队执行，跑完即止</text>
+
+            <!-- 右侧：硬件并发执行 -->
+            <rect x="355" y="16" width="310" height="198" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" />
+            <text x="510" y="40" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">Verilog 硬件：多条电路并行通电运行</text>
+            <!-- 支路1 -->
+            <text x="372" y="79" fill="currentColor" font-size="12" font-family="monospace">a, b</text>
+            <line x1="406" y1="75" x2="442" y2="75" stroke="#059669" stroke-width="2" />
+            <rect x="442" y="58" width="110" height="34" rx="6" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.5" />
+            <text x="497" y="79" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">加法器 (+)</text>
+            <line x1="552" y1="75" x2="600" y2="75" stroke="#059669" stroke-width="2" />
+            <text x="608" y="79" fill="currentColor" font-size="12" font-family="monospace">y1</text>
+            <!-- 支路2 -->
+            <text x="372" y="139" fill="currentColor" font-size="12" font-family="monospace">c, d</text>
+            <line x1="406" y1="135" x2="442" y2="135" stroke="#d97706" stroke-width="2" />
+            <rect x="442" y="118" width="110" height="34" rx="6" fill="#d97706" fill-opacity="0.16" stroke="#d97706" stroke-width="1.5" />
+            <text x="497" y="139" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">与门 (&amp;)</text>
+            <line x1="552" y1="135" x2="600" y2="135" stroke="#d97706" stroke-width="2" />
+            <text x="608" y="139" fill="currentColor" font-size="12" font-family="monospace">y2</text>
+            <text x="510" y="194" text-anchor="middle" fill="currentColor" font-size="12" opacity="0.8">同时通电、永不停止，输入变则输出变</text>
+          </svg>
+          <figcaption>图 7-1：软件单核时间轴顺序执行 vs Verilog 硬件多电路并行并发执行对比</figcaption>
+        </figure>
+
+        <!-- 小节 2 -->
+        <h2 id="sec-2">2. `module` 骨架、端口列表与标识符规范 <span class="exam-tag badge-high">高频</span></h2>
+
+        <h3>2.1 模块（module）是数字世界的“黑盒积木”</h3>
+        <p>在 Verilog 中，无论是一个小小的二输入与门，还是庞大的 CPU 核心，最小的设计和编译基本单元都叫做<strong>模块（<code>module</code>）</strong>。你可以把一个 <code>module</code> 想象成一块带有一排金属引脚的黑盒芯片：外部世界看不到里面是怎么连线的，只能通过盒子边缘的引脚（端口）给它送入电信号，或者从引脚读取计算结果。一个 <code>.v</code> 文件里可以写多个模块，但工程上强烈建议<strong>一个文件只放一个模块，且文件名与模块名保持一致</strong>（例如模块名叫 <code>mux21</code>，文件就存为 <code>mux21.v</code>），这样仿真器和综合器就能顺畅地搜索并调用它。</p>
+        <p>书写模块时有几条必须牢记的语法铁律（对应 PPT 第 10、12 页）：</p>
+        <ul>
+          <li><strong>起止关键字</strong>：每个模块必须以小写的 <code>module</code> 开头，以小写的 <code>endmodule</code> 结束。注意 <code>endmodule</code> 后面<strong>千万不要加分号</strong>！</li>
+          <li><strong>大小写敏感</strong>：Verilog 严格区分大小写！<code>data</code> 和 <code>Data</code> 是两个完全不同的信号；所有系统关键字（如 <code>module</code>、<code>input</code>、<code>output</code>、<code>wire</code>、<code>reg</code>、<code>always</code>、<code>begin</code>、<code>end</code>）<strong>全部必须小写</strong>。</li>
+          <li><strong>注释方式</strong>：单行注释用 <code>//</code>，多行块注释用 <code>/* ... */</code>，这与 C 语言完全一致。</li>
+          <li><strong>标识符（名字）规则</strong>：你给模块、信号起的名字叫做标识符。它只能以<strong>英文字母或下划线 <code>_</code> 开头</strong>，后面可以跟字母、数字、下划线或 <code>$</code>，但<strong>不能以数字开头</strong>（如 <code>1_bit</code> 非法），更<strong>不能与关键字重名</strong>（如把信号命名为 <code>output</code> 或 <code>reg</code> 会直接报错）。以 <code>$</code> 开头的标识符（如 <code>$display</code>、<code>$monitor</code>）专门用来调用系统内嵌的仿真任务。</li>
+        </ul>
+
+        <h3>2.2 解剖一个完整模块：从端口声明到功能描述</h3>
+        <p>按照 PPT 第 10 至第 11 页的展示，一个标准模块的内部从上到下通常包含四部分：<strong>模块头与端口声明（Port Declarations）</strong>、<strong>内部信号数据类型声明（Data Type Declarations）</strong>、<strong>模块核心功能（Circuit Functionality）</strong>，以及可选的<strong>时序说明（Timing Specifications）</strong>。</p>
+        <p>我们来看 PPT 第 11 页给出的乘累加器模块 <code>multi_acc</code>。虽然它里面用到了下一讲才详讲的触发器，但它是看清“模块五大块怎么拼在一起”的绝佳标本。注意，原 PPT 幻灯片中存在两处手打笔误（<code>acir</code> 漏拼了 <code>l</code>、例化端口间漏了逗号），下面的参考代码已帮你标注并修正为可编译版本：</p>
+
+        <div class="verilog-box">
+          <div class="verilog-header">
+            <span>multi_acc_non_ansi.v（PPT 第 11 页完整结构拆解 · 非 ANSI 风格）</span>
+            <button type="button" class="verilog-copy-btn">复制代码</button>
+          </div>
+          <pre><code>module multi_acc (out, ina, inb, clk, aclr);  // 1. 模块名与括号内的端口列表
+    // 2. 端口方向与位宽声明（非 ANSI 风格写在括号外面）
+    input  [7:0]  ina, inb;    // 两个 8 位输入端口
+    input         clk, aclr;   // 1 位时钟与异步清零输入
+    output [15:0] out;         // 16 位输出端口
+
+    // 3. 内部数据类型声明
+    wire [15:0] mult_out, adder_out;  // 内部连线（网点）
+    reg  [15:0] out;                  // out 在 always 块里被赋值，故声明为 reg
+
+    // 4. 模块功能：三种描述手段同场协作、并发运行！
+    // (a) 元件例化：调用底层乘法器 multa，命名为 u1
+    multa u1 (
+        .in_a  (ina),
+        .in_b  (inb),          // 原 PPT 此处漏了逗号，语法上必须补上
+        .m_out (mult_out)
+    );
+
+    // (b) 连续赋值：搭建加法器，把乘法结果和当前输出相加
+    assign adder_out = mult_out + out;
+
+    // (c) 过程块：受时钟和清零信号控制的寄存器更新（原 PPT 误拼为 acir）
+    always @(posedge clk or posedge aclr) begin
+        if (aclr)
+            out &lt;= 16'h0000;
+        else
+            out &lt;= adder_out;
+    end
+endmodule</code></pre>
+          <div class="verilog-note">
+            观察重点：在这个模块里，例化乘法器 <code>u1</code>、连续赋值加法器 <code>assign</code> 和过程块 <code>always</code> 是<strong>同时存在、并发工作</strong>的，它们在代码里的书写先后顺序完全不影响综合出来的电路连接！
+          </div>
+        </div>
+
+        <h3>2.3 端口列表两种写法：非 ANSI（1995）vs ANSI（2001，强烈推荐）</h3>
+        <p>细心的同学会发现，上面这种“先在 <code>module</code> 括号里把端口名字写一遍，紧接着在下一行再写一遍 <code>input/output</code>，如果需要 <code>reg</code> 还得再写一遍 <code>reg</code>”的写法非常啰嗦。这种老式写法叫做<strong>Verilog-1995 风格（非 ANSI 风格）</strong>。</p>
+        <p>从 <strong>Verilog-2001</strong> 标准开始，语言引入了更简洁的 <strong>ANSI 风格端口声明</strong>（对应 PPT 第 13 页）：直接把端口的方向（<code>input</code> / <code>output</code> / <code>inout</code>）、数据类型（<code>wire</code> / <code>reg</code>）、位宽（<code>[7:0]</code>）全塞进 <code>module</code> 后面的圆括号里，一行一个端口，还能顺手在每行末尾加注释！下面把同一份接口用两种风格摆在一起对比（同时顺手纠正 PPT 第 13 页中端口列表误用分号的小瑕疵——记住：<strong>ANSI 端口括号内各端口之间必须用逗号 <code>,</code> 分隔，最后一个端口后面不加逗号！</strong>）：</p>
+
+        <div class="verilog-box">
+          <div class="verilog-header">
+            <span>ansi_vs_nonansi.v（考场强烈推荐 ANSI-2001 风格）</span>
+            <button type="button" class="verilog-copy-btn">复制代码</button>
+          </div>
+          <pre><code>// 【写法一：Verilog-1995 非 ANSI 风格】（端口名要写两到三遍，易漏易错）
+module mux21_old (out, a, b, sel);
+    input  a, b, sel;
+    output out;
+    reg    out;
+    // ...
+endmodule
+
+// 【写法二：Verilog-2001 ANSI 风格】（考场首选：干净、少打字、不容易漏声明）
+module mux21_new (
+    input  wire a,      // 输入通道 0
+    input  wire b,      // 输入通道 1
+    input  wire sel,    // 选择控制端
+    output reg  out     // 若在 always 中赋值，直接写 output reg（注意最后一行无逗号！）
+);
+    // ...
+endmodule</code></pre>
+          <div class="verilog-note">
+            端口方向三种关键字：<code>input</code>（单向输入，外部往里灌信号）、<code>output</code>（单向输出，内部往外送信号）、<code>inout</code>（双向端口，比如 I2C 总线或三态数据总线，既能输入也能输出）。注意：<code>input</code> 和 <code>inout</code> 端口在模块内部<strong>只能是 <code>wire</code> 类型</strong>，绝不能写成 <code>input reg</code>！因为输入引脚是外部驱动的导线，不能由本模块内部来存储赋值。
+          </div>
+        </div>
+
+        <!-- 小节 3 -->
+        <h2 id="sec-3">3. 4 值逻辑、`wire` vs `reg` 物理本质、向量大小端与参数 <span class="exam-tag badge-high">高频</span></h2>
+
+        <h3>3.1 为什么数字电路需要“4 值逻辑”？</h3>
+        <p>在数学逻辑代数里，信号只有 <code>0</code> 和 <code>1</code> 两种状态；但在真实的电路板和仿真世界里，光靠 <code>0</code> 和 <code>1</code> 根本不够用！Verilog 规定每个信号位都有 <strong>4 种逻辑值（4-Value Logic）</strong>：</p>
+        <ul>
+          <li><strong><code>0</code>（逻辑低电平）</strong>：接地或低电压，代表假（False）。</li>
+          <li><strong><code>1</code>（逻辑高电平）</strong>：接电源 $V_{DD}$ 或高电压，代表真（True）。</li>
+          <li><strong><code>x</code> 或 <code>X</code>（未知态 / 不定态）</strong>：可能是 <code>0</code> 也可能是 <code>1</code>，仿真器无法确定它的电平。最常见的两个来源：一是<strong>未初始化的 <code>reg</code> 变量</strong>在上电瞬间的初始状态就是 <code>x</code>；二是<strong>多驱动冲突</strong>（同一根导线一头被强制拉成 <code>1</code>，另一头被强制拉成 <code>0</code>，短路打架了，波形图上会显示刺眼的红色 <code>X</code>）。</li>
+          <li><strong><code>z</code> 或 <code>Z</code>（高阻态 / 浮空态）</strong>：相当于这根导线被物理开关完全断开，既不连高电平也不连低电平，呈现极高的电阻状态。主要出现在<strong>三态门输出关闭</strong>或悬空的输入端上，波形图上通常显示为中间高度的蓝色线。</li>
+        </ul>
+
+        <h3>3.2 破除最大误区：`wire` 与 `reg` 的真实物理含义</h3>
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 防坑警示：看到 <code>reg</code> 千万别条件反射以为它是“触发器/寄存器”！</div>
+          <p>这是初学者 100% 会踩的超级大坑！因为 <code>reg</code> 是 <em>register</em>（寄存器）的缩写，很多人就以为“只要声明成 <code>reg</code>，综合出来就是触发器；声明成 <code>wire</code> 就是导线”。<strong>完全错误！</strong></p>
+          <p>在 Verilog 语言里，<code>wire</code> 和 <code>reg</code> 区分的仅仅是<strong>“你在代码里怎么给它赋值”</strong>，而不是它最终一定变成什么硬件：</p>
+          <ul>
+            <li><strong><code>wire</code>（网点型 / 连线型）</strong>：代表硬件模块之间的<strong>物理导线</strong>。它自己没有任何记忆能力，必须时刻有人在另一端驱动它（比如用 <code>assign</code> 连续赋值，或者接到某个子模块/逻辑门的输出端口上）。如果你只写 <code>wire y;</code> 却不给它接任何驱动源，它就会处于高阻态 <code>z</code>。</li>
+            <li><strong><code>reg</code>（变量型 / 过程赋值目标）</strong>：在语法层面，它仅仅表示<strong>“这个信号必须在过程块（<code>always</code> 或 <code>initial</code>）里面被赋值”</strong>。至于它综合出来到底是纯导线、锁存器还是触发器，<strong>完全取决于 <code>always</code> 块的敏感列表和写法</strong>！如果你写的是 <code>always @(*)</code> 且分支写全，综合器照样把它变成纯组合逻辑导线和门电路，里面<strong>半个触发器都没有</strong>！只有当你写 <code>always @(posedge clk)</code> 时，它才会真正综合出边沿触发器。</li>
+          </ul>
+        </div>
+        <p>除了最核心的 <code>wire</code> 和 <code>reg</code>，PPT 第 15 至第 16 页还列出了几种辅助数据类型：网点家族里还有三态节点 <code>tri</code>（多驱动或三态总线连线，电气行为与 <code>wire</code> 几乎相同）、固定接地的 <code>supply0</code> 和固定接电源的 <code>supply1</code>；变量家族里还有 32 位有符号整数 <code>integer</code>（常用于 <code>for</code> 循环计数，如 Slide 005 中的循环变量 <code>j</code>），以及 <code>real</code>（双精度浮点数）、<code>time</code>（64 位仿真时间）、<code>realtime</code>——请记住，<code>real</code>、<code>time</code>、<code>realtime</code> <strong>不能综合成硬件电路，只能用于测试仿真</strong>。</p>
+
+        <h3>3.3 向量（Bus）与大小端位序 `[MSB:LSB]` vs `[LSB:MSB]`</h3>
+        <p>如果一根总线由 8 根导线捆在一起，当然不能起 8 个名字 <code>d0, d1, ..., d7</code>。Verilog 允许我们用方括号声明<strong>多位宽向量（Bus）</strong>，格式是 <code>数据类型 [左边位标 : 右边位标] 信号名;</code>。其中 <strong>MSB（Most Significant Bit）</strong> 是最高有效位（权重最大），<strong>LSB（Least Significant Bit）</strong> 是最低有效位（权重最小）。</p>
+        <p>注意 PPT 第 15 页给出了两种相反的下标顺序：</p>
+        <ul>
+          <li><strong>降序写法 <code>wire [7:0] out;</code>（工程绝对主流）</strong>：左边的索引 <code>7</code> 是 MSB（<code>out[7]</code>），右边的索引 <code>0</code> 是 LSB（<code>out[0]</code>）。如果把 <code>8'b1011_0001</code> 赋给 <code>out</code>，那么 <code>out[7] = 1</code>，<code>out[0] = 1</code>，取其中低 4 位切片写成 <code>out[3:0]</code>（结果是 <code>4'b0001</code>）。这完全符合我们平时写二进制数“高位在左、低位在右”的直觉。</li>
+          <li><strong>升序写法 <code>wire [0:7] a;</code>（小索引在左）</strong>：左边的索引 <code>0</code> 反而是最高位 MSB（<code>a[0]</code>），右边的索引 <code>7</code> 反而是最低位 LSB（<code>a[7]</code>）。如果把 <code>8'b1011_0001</code> 赋给 <code>a</code>，那么 <code>a[0] = 1</code>，<code>a[7] = 1</code>，且取切片时必须顺着声明方向写成 <code>a[0:3]</code>（不能写成 <code>a[3:0]</code>，否则编译器直接报错位序方向冲突！）。</li>
+        </ul>
+
+        <h3>3.4 常量助记符：`parameter` 与 `localparam`</h3>
+        <p>假设你写了一个 8 位加法器，过两天老板要求改成 16 位、下周又要改成 32 位。如果代码里到处硬编码写了十几个 <code>[7:0]</code>，改起来极易漏掉一两处。用 <code>parameter</code> 给位宽起个符号名字（对应 PPT 第 20 页），就能做到“改一处而动全身”：</p>
+        <ul>
+          <li><strong><code>parameter</code>（可重载参数）</strong>：必须在编译阶段就能解析成确定常量。它的强大之处在于<strong>外部模块例化本模块时，可以通过 <code>#(.SIZE(16))</code> 把它覆盖（重载）成新值</strong>，实现一个模板通吃多种位宽。</li>
+          <li><strong><code>localparam</code>（局部不可重载参数）</strong>：和 <code>parameter</code> 一样代表常量，但<strong>不允许外部例化时修改</strong>，专门用于定义模块内部推导出来的固定常量（比如根据输入位宽算出输出位宽 <code>localparam OUTSIZE = SIZE * 2;</code>，或者下一讲状态机里的状态编码 <code>IDLE = 2'b00</code>），防止被别人不小心改乱。</li>
+        </ul>
+        <p>顺便提醒一句：PPT 第 20 页中有两处排版笔误——第一处是 <code>reg [outsize-1,0] out;</code> 里面的逗号必须改成冒号 <code>[outsize-1:0]</code>；第二处是 ANSI 参数列表的写法 <code>module mult_acc (#parameter size = 8 ...</code> 井号位置写反了，正确语法应该是 <code>module mult_acc #(parameter SIZE = 8) ( ... );</code>，井号 <code>#</code> 必须放在参数括号的外面！</p>
+
+        <!-- 小节 4 -->
+        <h2 id="sec-4">4. 数字字面量与位宽补齐/截断手算规则 <span class="exam-tag badge-high">高频</span></h2>
+
+        <h3>4.1 数字的标准书写格式</h3>
+        <p>在硬件世界里，写一个数字“<code>5</code>”是不够严谨的，因为综合器需要知道：你到底要用<strong>几根导线（位宽）</strong>来装这个 <code>5</code>？Verilog 整数常量的完整格式为（对应 PPT 第 21 页）：</p>
+        <div class="formula-block">
+          $$\text{&lt;位宽 size&gt; ' [s] &lt;进制格式 base&gt; &lt;数值 number&gt;}$$
+        </div>
+        <p>其中，<strong>位宽（size）</strong>用十进制正整数表示二进制比特数；<strong>单引号 <code>'</code></strong> 是分隔符（注意必须用英文半角单引号，绝不能写成中文全角引号）；可选的 <strong><code>s</code> 或 <code>S</code></strong> 表示有符号数（如 <code>16'shFA</code>）；<strong>进制格式（base）</strong>有四种：二进制 <code>b/B</code>、八进制 <code>o/O</code>、十进制 <code>d/D</code>、十六进制 <code>h/H</code>。如果数字太长，可以在数值中间插入下划线 <code>_</code> 增加可读性（如 <code>32'h21_65_bc_fe</code>，下划线会被编译器自动忽略，但不能放在数值最前面）。</p>
+        <p>如果你偷懒<strong>不写位宽</strong>（比如直接写 <code>123</code> 或 <code>'b1010</code> 或 <code>'o21</code>），Verilog 默认把它当成 <strong>32 位宽度的数</strong>处理！而在书写负数时，<strong>负号 <code>-</code> 必须写在最前面（位宽的前面）</strong>，例如 <code>-8'd3</code> 表示一个 8 位的负数 $-3$（二进制补码为 <code>8'b1111_1101</code>）；如果写成 <code>4'd-2</code> 则是严重的语法错误，直接编译报错（PPT 第 22 页）。</p>
+
+        <h3>4.2 位宽不匹配铁律：左补 `0 / x / z` 与高位截断</h3>
+        <p>考试和写代码时最常遇到的陷阱就是：<strong>左边写了 8 位位宽，右边给的数值却只有 3 位，或者右边超出了 4 位，Verilog 到底怎么处理？</strong>记住两条铁律（务必逐字背熟）：</p>
+        <ol>
+          <li><strong>位数不足时，向左侧（高位）自动补齐</strong>：如果数值本身是普通 <code>0/1</code>，左侧全部<strong>补 <code>0</code></strong>；但如果数值的<strong>最左边第一位（最高位）是 <code>x</code></strong>，左侧就全部<strong>补 <code>x</code></strong>；如果最左边第一位是 <strong><code>z</code></strong>，左侧就全部<strong>补 <code>z</code></strong>！（这是 Verilog 4 值逻辑特有的规则，非常容易考小题！）</li>
+          <li><strong>位数超出时，直接截断（丢弃）多余的高位，只保留低位</strong>：无论你写的是二进制还是十六进制，只要数值展开后的实际比特数大于前面指定的 <code>size</code>，多余的左端高位会被无情砍掉，且编译器通常只给警告不报错，极其隐蔽！</li>
+        </ol>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 1：数字字面量位宽展开、补齐与截断手算实测</div>
+          <p><strong>题目：</strong>请写出下列 6 个 Verilog 常量的实际二进制存储位串（逐位写出）：<br />
+          (1) <code>8'h9a</code> &nbsp;&nbsp; (2) <code>8'b101</code> &nbsp;&nbsp; (3) <code>8'bx1</code> &nbsp;&nbsp; (4) <code>12'hz2</code> &nbsp;&nbsp; (5) <code>4'h2f</code> &nbsp;&nbsp; (6) <code>-8'd3</code></p>
+          <p><strong>手算解析：</strong></p>
+          <ol>
+            <li><code>8'h9a</code>：十六进制每位对应 4 位二进制。<code>9</code> 是 <code>1001</code>，<code>a</code>（即 10）是 <code>1010</code>，恰好 8 位，结果为 <strong><code>1001_1010</code></strong>。</li>
+            <li><code>8'b101</code>：要求 8 位，数值只有 3 位（<code>101</code>），最高位是 <code>1</code>（普通逻辑值），因此左侧补 5 个 <code>0</code>，结果为 <strong><code>0000_0101</code></strong>。</li>
+            <li><code>8'bx1</code>：要求 8 位，数值只有 2 位（<code>x1</code>），由于最高位是未知态 <code>x</code>，左侧必须全部补 <code>x</code>（补 6 个 <code>x</code>），结果为 <strong><code>xxxx_xxx1</code></strong>。</li>
+            <li><code>12'hz2</code>：十六进制 1 位占 4 个比特。<code>z</code> 展开为 4 位高阻态 <code>zzzz</code>，<code>2</code> 展开为 <code>0010</code>，合起来共 8 位 <code>zzzz_0010</code>。要求 12 位，还差 4 位，因最高位是 <code>z</code>，左侧继续补 4 个 <code>z</code>，结果为 <strong><code>zzzz_zzzz_0010</code></strong>。</li>
+            <li><code>4'h2f</code>：十六进制 <code>2f</code> 展开为 8 位二进制 <code>0010_1111</code>。但前面只给了 4 位宽，超出部分直接砍掉高 4 位（<code>0010</code>），只保留低 4 位，结果为 <strong><code>1111</code></strong>！（如果没注意位宽，以为结果是 <code>2</code> 就大错特错了！）</li>
+            <li><code>-8'd3</code>：先写出 $+3$ 的 8 位原码 <code>0000_0011</code>，按第 1 讲学过的补码规则“逐位取反再加 1”：取反得 <code>1111_1100</code>，加 1 得 <strong><code>1111_1101</code></strong>（即十六进制 <code>8'hFD</code>）。</li>
+          </ol>
+        </div>
+
+        <!-- 小节 5 -->
+        <h2 id="sec-5">5. Verilog 全部运算符与逐位二进制手算 <span class="exam-tag badge-high">高频</span></h2>
+
+        <p>在写组合逻辑表达式时，运算符（Operator）是最常用的工具。PPT 第 23 页列出了 8 大类常用运算符。很多同学在 C 语言里用惯了 <code>&amp;&amp;</code> 和 <code>&amp;</code>，到了 Verilog 里却经常把“逻辑运算符”和“按位运算符”混为一谈，或者搞不懂“归约运算符”和“复制拼接运算符”怎么算。下面我们把这 8 类运算符<strong>全部配上具体的 4 位二进制输入</strong>，一位一位手算给你看！</p>
+
+        <h3>5.1 八大类运算符逐一拆解与二进制手算</h3>
+        <p>设我们有两个 4 位无符号向量：<code>A = 4'b1010</code>（十进制 10），<code>B = 4'b0110</code>（十进制 6），以及一个含未知态的向量 <code>C = 4'b10x0</code>。请对照下面每一类的手算结果：</p>
+
+        <ol>
+          <li><strong>算术运算符（<code>+</code>、<code>-</code>、<code>*</code>、<code>/</code>、<code>%</code>）</strong>：<br />
+            用于加减乘除和取模求余（注意：综合器对 <code>+</code>、<code>-</code> 支持极好，乘法 <code>*</code> 占用较多硬件资源，而除法 <code>/</code> 和取模 <code>%</code> 仅当除数是 $2^n$ 时才容易综合成移位或截断，任意整数除法一般不可直接综合）。<br />
+            <strong>手算实测</strong>：<code>A + B = 4'b1010 + 4'b0110 = 5'b1_0000</code>（十进制 $10 + 6 = 16$）。<br />
+            <strong>防坑提示</strong>：如果接收结果的变量只有 4 位（如 <code>wire [3:0] sum = A + B;</code>），最高位进位 <code>1</code> 会被截断丢弃，<code>sum</code> 变成 <code>4'b0000</code>！要想接住进位，必须像 PPT 第 27 页那样用拼接符把进位和结果一起接住：<code>assign {carry, s} = a + b + cin;</code>。</li>
+
+          <li><strong>关系运算符（<code>&gt;</code>、<code>&lt;</code>、<code>&gt;=</code>、<code>&lt;=</code>、<code>==</code>、<code>!=</code>）</strong>：<br />
+            用来比较两个数的大小或是否相等，返回值永远是 <strong>1 位标量</strong>（真为 <code>1'b1</code>，假为 <code>1'b0</code>，若操作数含 <code>x</code> 或 <code>z</code> 导致无法判断，则返回 <code>1'bx</code>）。<br />
+            <strong>手算实测</strong>：<code>A &gt; B</code>（$10 &gt; 6$）结果为 <code>1'b1</code>；<code>A == B</code> 结果为 <code>1'b0</code>；<code>A == C</code>（含 <code>x</code>）结果为 <code>1'bx</code>（注意：在仿真测试中如果需要严格比对 <code>x</code> 和 <code>z</code> 是否一模一样，需用全等运算符 <code>===</code> 和 <code>!==</code>，它们只返回确定的 <code>0</code> 或 <code>1</code>，不会返回 <code>x</code>）。</li>
+
+          <li><strong>逻辑运算符（<code>&amp;&amp;</code>、<code>||</code>、<code>!</code>）——“整体看真假，结果永远 1 位”</strong>：<br />
+            逻辑与 <code>&amp;&amp;</code>、逻辑或 <code>||</code>、逻辑非 <code>!</code> 把整个操作数当成一个布尔整体来看待：只要整个向量<strong>不全为 0</strong>（哪怕只有一位是 1），它就代表“真”；全为 0 才代表“假”。最终结果<strong>永远只有 1 位（<code>1'b0</code>、<code>1'b1</code> 或 <code>1'bx</code>）</strong>！<br />
+            <strong>手算实测</strong>：<code>A = 4'b1010</code>（非零，真），<code>B = 4'b0110</code>（非零，真）。因此 <code>A &amp;&amp; B = 1'b1</code>；<code>A || B = 1'b1</code>；<code>!A = 1'b0</code>。</li>
+
+          <li><strong>按位运算符（<code>~</code>、<code>&amp;</code>、<code>|</code>、<code>^</code>、<code>~^</code>）——“位对位单挑，位宽保持不变”</strong>：<br />
+            按位取反 <code>~</code>、按位与 <code>&amp;</code>、按位或 <code>|</code>、按位异或 <code>^</code>（相同为 0、不同为 1）、按位同或 <code>~^</code>（也写作 <code>^~</code>，相同为 1、不同为 0）。它们是把两个操作数的第 0 位对第 0 位、第 1 位对第 1 位……逐位独立做门电路运算，结果位宽与较长操作数相同！<br />
+            <strong>手算实测</strong>（<code>A = 4'b1010</code>，<code>B = 4'b0110</code>）：<br />
+            • <code>~A</code>：逐位取反 $\rightarrow$ <code>4'b0101</code>（对比 <code>!A = 1'b0</code>，天壤之别！）。<br />
+            • <code>A &amp; B</code>：<code>1010 &amp; 0110</code>，仅第 1 位同为 1 $\rightarrow$ <code>4'b0010</code>（对比 <code>A &amp;&amp; B = 1'b1</code>！）。<br />
+            • <code>A | B</code>：<code>1010 | 0110</code> $\rightarrow$ <code>4'b1110</code>。<br />
+            • <code>A ^ B</code>：<code>1010 ^ 0110</code> $\rightarrow$ <code>4'b1100</code>。<br />
+            • <code>A ~^ B</code>：<code>1010 ~^ 0110</code> $\rightarrow$ <code>4'b0011</code>。</li>
+
+          <li><strong>归约（缩位）运算符（<code>&amp;</code>、<code>~&amp;</code>、<code>|</code>、<code>~|</code>、<code>^</code>、<code>~^</code>）——“单目压缩，所有位揉成 1 位”</strong>：<br />
+            这是 Verilog 非常独特且极好用的运算符！它在写法上<strong>只有一个操作数</strong>（放在变量前面，如 <code>&amp;A</code>），作用是把该向量的第 3 位、第 2 位、第 1 位、第 0 位依次两两做对应逻辑运算，最终缩减成 <strong>1 位结果</strong>！<br />
+            <strong>手算实测</strong>（<code>A = 4'b1010</code>，<code>D = 4'b1111</code>）：<br />
+            • 归约与 <code>&amp;A = 1 &amp; 0 &amp; 1 &amp; 0 = 1'b0</code>；而 <code>&amp;D = 1 &amp; 1 &amp; 1 &amp; 1 = 1'b1</code>（用途：判断总线是否全为 1！）。<br />
+            • 归约或 <code>|A = 1 | 0 | 1 | 0 = 1'b1</code>（用途：判断总线是否非零！）。<br />
+            • 归约异或 <code>^A = 1 ^ 0 ^ 1 ^ 0 = 1'b0</code>；若 <code>E = 4'b1011</code>，则 <code>^E = 1 ^ 0 ^ 1 ^ 1 = 1'b1</code>（用途：<strong>一行代码生成奇偶校验位</strong>！偶数个 1 异或为 0，奇数个 1 异或为 1）。<br />
+            • 归约与非 <code>~&amp;A = ~(1'b0) = 1'b1</code>；归约或非 <code>~|A = ~(1'b1) = 1'b0</code>；归约同或 <code>~^A = ~(1'b0) = 1'b1</code>。</li>
+
+          <li><strong>移位运算符（<code>&lt;&lt;</code>、<code>&gt;&gt;</code>）</strong>：<br />
+            逻辑左移 <code>&lt;&lt;</code> 和逻辑右移 <code>&gt;&gt;</code>，移出的位直接丢弃，空出来的位<strong>一律补 0</strong>（在硬件上几乎不消耗逻辑门，只是把导线错位连接！）。若需要保留符号位的算术移位，可用 <code>&lt;&lt;&lt;</code> 和 <code>&gt;&gt;&gt;</code>。<br />
+            <strong>手算实测</strong>：<code>A &lt;&lt; 2</code>，把 <code>4'b1010</code> 整体左移 2 位，高两位 <code>10</code> 丢弃，低两位补 <code>00</code>，结果为 <code>4'b1000</code>；<code>A &gt;&gt; 1</code> 把 <code>4'b1010</code> 右移 1 位，最低位 <code>0</code> 丢弃，最高位补 <code>0</code>，结果为 <code>4'b0101</code>（相当于无符号除以 2）。</li>
+
+          <li><strong>条件运算符（<code>?:</code>）</strong>：<br />
+            三目运算符：<code>条件 ? 表达式1 : 表达式2</code>。当条件为真（<code>1</code>）时选表达式 1，为假（<code>0</code>）时选表达式 2。在硬件上它天然对应一个 <strong>2 选 1 多路选择器（MUX）</strong>！例如 PPT 第 26 页：<code>assign out = sel ? i1 : i2;</code>（注意看清逻辑：<code>sel = 1</code> 时选冒号前面的 <code>i1</code>，<code>sel = 0</code> 时选冒号后面的 <code>i2</code>；而 PPT 第 32 页写的是 <code>assign out = (sel==0) ? a : b;</code>，因为条件是 <code>sel==0</code>，所以 <code>sel = 0</code> 时条件为真，选 <code>a</code>）。</li>
+
+          <li><strong>位拼接 <code>{a, b}</code> 与复制 <code>{n{a}}</code> 运算符</strong>：<br />
+            大括号 <code>{}</code> 用来把几组零散的导线按顺序捆成一条更宽的总线，<strong>写在最左边的放在高位，写在最右边的放在低位</strong>。如果某个信号要重复拼接 $n$ 次，就用双层大括号的复制语法 <code>{n{a}}</code>。<br />
+            <strong>手算实测</strong>（重点掌握 PPT 第 27 页和第 33 页的两个官方例子）：<br />
+            • <strong>例 A（全零填充）</strong>：<code>{8{1'b0}}</code> 把 1 位的 <code>1'b0</code> 重复复制 8 次并拼起来，结果就是 <code>8'b0000_0000</code>。<br />
+            • <strong>例 B（符号位扩展，PPT 第 27 页重点！）</strong>：<code>assign out = { {2{byte[7]}}, byte };</code>。假设 <code>byte</code> 是 8 位有符号数 <code>8'b1001_0110</code>（最高位符号位 <code>byte[7] = 1</code>，代表负数）。<code>{2{byte[7]}}</code> 把符号位 <code>1</code> 复制成 2 位 <code>2'b11</code>，再和原来的 8 位 <code>byte</code> 拼在一起，得到 10 位有符号数 <code>10'b11_1001_0110</code>，数值大小保持完全不变！如果 <code>byte = 8'b0010_0001</code>（<code>byte[7] = 0</code>），则扩展为 <code>10'b00_0010_0001</code>。</li>
+        </ol>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 2：易混淆运算符综合手算大比拼</div>
+          <p><strong>题目：</strong>已知 <code>wire [3:0] X = 4'b1100;</code>，<code>wire [3:0] Y = 4'b0011;</code>，<code>wire [1:0] Z = 2'b10;</code>。求下列各表达式的二进制结果及结果位宽：</p>
+          <p>(1) <code>X &amp;&amp; Y</code> &nbsp;&nbsp; (2) <code>X &amp; Y</code> &nbsp;&nbsp; (3) <code>!X</code> &nbsp;&nbsp; (4) <code>~X</code> &nbsp;&nbsp; (5) <code>^X</code> &nbsp;&nbsp; (6) <code>{Z, {2{Y[0]}}}</code></p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><code>X &amp;&amp; Y</code>：<code>X</code> 非零（真），<code>Y</code> 非零（真），逻辑与结果为 1 位 <strong><code>1'b1</code></strong>。</li>
+            <li><code>X &amp; Y</code>：逐位与 <code>1100 &amp; 0011</code>，每一位都是 1 与 0 相与，结果为 4 位 <strong><code>4'b0000</code></strong>。（即使两数都非零，按位与照样可以是全 0！）</li>
+            <li><code>!X</code>：<code>X</code> 非零（真），逻辑非取反结果为 1 位 <strong><code>1'b0</code></strong>。</li>
+            <li><code>~X</code>：<code>1100</code> 逐位取反，结果为 4 位 <strong><code>4'b0011</code></strong>。</li>
+            <li><code>^X</code>：单目归约异或，计算 <code>1 ^ 1 ^ 0 ^ 0 = 0</code>，结果为 1 位 <strong><code>1'b0</code></strong>。</li>
+            <li><code>{Z, {2{Y[0]}}}</code>：<code>Z</code> 是 2 位 <code>2'b10</code>，<code>Y[0]</code> 是 <code>Y</code> 的最低位 <code>1'b1</code>，<code>{2{Y[0]}}</code> 复制成 <code>2'b11</code>，两者从高到低拼接，结果为 4 位 <strong><code>4'b1011</code></strong>。</li>
+          </ol>
+        </div>
+
+        <!-- 小节 6 -->
+        <h2 id="sec-6">6. 组合逻辑的三种建模方式：门级例化、`assign` 与 `always @(*)` <span class="exam-tag badge-high">高频</span></h2>
+
+        <p>理解了数据类型和运算符，我们就可以正式用 Verilog 搭组合逻辑电路了。PPT 第 25 页总结了描述电路内部逻辑的三种核心手段：<strong>元件的例化（结构级）</strong>、<strong>连续赋值语句 <code>assign</code>（数据流级）</strong>和<strong>过程块 <code>always</code>（行为级）</strong>。这三种写法在同一个模块里可以混用，而且彼此之间都是<strong>并行运行</strong>的。</p>
+
+        <h3>6.1 方式一：结构级/门级例化（半加器 $\rightarrow$ 全加器层次化设计）</h3>
+        <p>就像在面包板上插芯片并连线一样，如果我们已经写好了一个底层模块（比如半加器 <code>half_adder</code>），就可以在顶层模块（比如全加器 <code>full_adder</code>）里把半加器“请”出来用——这个过程叫做<strong>实例化（Instantiation，简称例化）</strong>。</p>
+        <p>例化的标准格式为（PPT 第 17 页）：<code>&lt;底层模块名&gt; #(&lt;可选参数或延时&gt;) &lt;本实例的唯一名字&gt; (端口连接列表);</code>。注意，同一个模块被例化两次时，<strong>必须起不同的实例名</strong>（比如 <code>u1</code> 和 <code>u2</code>），就像教室里两个同名同姓的同学也得有各自不同的学号一样。</p>
+        <p>连接端口有两种方法（PPT 第 18 页）：</p>
+        <ul>
+          <li><strong>按位置顺序连接</strong>：如 <code>half_adder u1 (c1, s1, a, b);</code>。你必须死记硬背底层模块端口列表的顺序，一旦顺序写错（把和与进位接反），编译器不会报错但电路功能全毁！</li>
+          <li><strong>按名称关联连接（强烈推荐！）</strong>：格式为 <code>.底层端口名(本层信号名)</code>，如 <code>.a(s1), .b(cin), .sum(fsum), .co(c2)</code>。括号外面带点的是底层模块里的引脚名，括号里面是当前模块里用来接它的导线名。顺序可以随便写，一目了然，绝不接错！</li>
+        </ul>
+        <p>关于<strong>端口连接规则</strong>（PPT 第 19 页）：在顶层模块调用底层模块时，底层模块的 <code>input</code> 引脚，外部既可以接 <code>wire</code> 也可以接 <code>reg</code>；但底层模块的 <code>output</code> 和 <code>inout</code> 引脚，在外部<strong>只能接 <code>wire</code> 类型导线</strong>（因为输出是由底层模块持续驱动的）。</p>
+        <p>下面我们把 PPT 第 18 页的“用两个半加器 + 一个或门搭建 1 位全加器”完整写出来（顺手修正原 PPT 中 <code>wire c1, a1, c2;</code> 把 <code>s1</code> 误拼为 <code>a1</code> 的小笔误）：</p>
+
+        <div class="verilog-box">
+          <div class="verilog-header">
+            <span>full_adder_hier.v（PPT 第 18 页：半加器例化构成全加器 · 修正可编译版）</span>
+            <button type="button" class="verilog-copy-btn">复制代码</button>
+          </div>
+          <pre><code>// 底层模块：1 位半加器（先定义，供上层调用）
+module half_adder (
+    output wire co,
+    output wire sum,
+    input  wire a,
+    input  wire b
+);
+    assign sum = a ^ b;  // 本位和 = a 异或 b
+    assign co  = a &amp; b;  // 进位   = a 与 b
+endmodule
+
+// 顶层模块：1 位全加器（结构级例化建模）
+module full_adder (
+    output wire fco,
+    output wire fsum,
+    input  wire cin,
+    input  wire a,
+    input  wire b
+);
+    wire c1, s1, c2;     // 内部连接导线（原 PPT 误写为 a1，此处修正为 s1）
+
+    // 例化 1：按位置顺序连接（要求严格对应 co, sum, a, b）
+    half_adder u1 (c1, s1, a, b);
+
+    // 例化 2：按名称关联连接（强烈推荐，顺序无关，清晰防错）
+    half_adder u2 (
+        .a   (s1),
+        .b   (cin),
+        .sum (fsum),
+        .co  (c2)
+    );
+
+    // 例化 3：直接调用 Verilog 内置原语或门 or（第一个端口永远是输出）
+    or u3 (fco, c1, c2);
+endmodule</code></pre>
+          <div class="verilog-note">
+            注意内置门原语（<code>and</code>、<code>or</code>、<code>not</code>、<code>nand</code>、<code>nor</code>、<code>xor</code>、<code>xnor</code>）的端口顺序永远是<strong>输出写在第一位，后面全都是输入</strong>，例如 <code>or u3 (fco, c1, c2);</code> 等价于 <code>fco = c1 | c2</code>。
+          </div>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两个半加器例化构建全加器结构图">
+            <rect x="0" y="0" width="660" height="220" fill="none" />
+            <!-- 输入端口 -->
+            <text x="20" y="65" fill="currentColor" font-size="13" font-family="monospace">a</text>
+            <line x1="42" y1="60" x2="110" y2="60" stroke="#2563eb" stroke-width="2" />
+            <text x="20" y="105" fill="currentColor" font-size="13" font-family="monospace">b</text>
+            <line x1="42" y1="100" x2="110" y2="100" stroke="#2563eb" stroke-width="2" />
+            <text x="20" y="155" fill="currentColor" font-size="13" font-family="monospace">cin</text>
+            <line x1="48" y1="150" x2="300" y2="150" stroke="#059669" stroke-width="2" />
+
+            <!-- u1 半加器 -->
+            <rect x="110" y="42" width="120" height="76" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2" />
+            <text x="170" y="74" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">half_adder</text>
+            <text x="170" y="96" text-anchor="middle" fill="#2563eb" font-size="12" font-family="monospace">u1</text>
+
+            <!-- u1 输出连线 -->
+            <line x1="230" y1="65" x2="300" y2="65" stroke="#2563eb" stroke-width="2" />
+            <text x="262" y="57" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">s1</text>
+            <line x1="230" y1="100" x2="465" y2="100" stroke="#d97706" stroke-width="2" />
+            <line x1="465" y1="100" x2="465" y2="145" stroke="#d97706" stroke-width="2" />
+            <line x1="465" y1="145" x2="495" y2="145" stroke="#d97706" stroke-width="2" />
+            <text x="345" y="93" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">c1</text>
+
+            <!-- u2 半加器 -->
+            <rect x="300" y="48" width="120" height="118" rx="8" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="2" />
+            <text x="360" y="100" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">half_adder</text>
+            <text x="360" y="122" text-anchor="middle" fill="#059669" font-size="12" font-family="monospace">u2</text>
+            <line x1="300" y1="150" x2="300" y2="150" stroke="#059669" stroke-width="2" />
+
+            <!-- u2 输出连线 -->
+            <line x1="420" y1="68" x2="600" y2="68" stroke="#059669" stroke-width="2" />
+            <text x="610" y="72" fill="currentColor" font-size="13" font-family="monospace" font-weight="bold">fsum</text>
+            <line x1="420" y1="160" x2="495" y2="160" stroke="#d97706" stroke-width="2" />
+            <text x="448" y="176" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">c2</text>
+
+            <!-- u3 或门 -->
+            <rect x="495" y="128" width="76" height="48" rx="16" fill="#d97706" fill-opacity="0.14" stroke="#d97706" stroke-width="2" />
+            <text x="533" y="150" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">OR (u3)</text>
+            <text x="533" y="166" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">&gt;=1</text>
+            <line x1="571" y1="152" x2="605" y2="152" stroke="#d97706" stroke-width="2" />
+            <text x="613" y="156" fill="currentColor" font-size="13" font-family="monospace" font-weight="bold">fco</text>
+          </svg>
+          <figcaption>图 7-2：层次化结构建模——例化两个半加器 <code>u1</code>、<code>u2</code> 与一个或门 <code>u3</code> 构成 1 位全加器</figcaption>
+        </figure>
+
+        <h3>6.2 方式二：数据流建模（`assign` 连续赋值语句）</h3>
+        <p>对于像逻辑表达式、加法器、比较器、2 选 1 多路器这类<strong>纯组合逻辑电路</strong>，直接用 <code>assign</code> 语句是最干净利落的（PPT 第 26 至第 28 页）：</p>
+        <p><code>assign 目标导线 = 逻辑表达式;</code></p>
+        <p>使用 <code>assign</code> 必须死守三条规则：第一，<strong>等号左边必须是 <code>wire</code>（net）类型</strong>，绝不能是 <code>reg</code>；第二，<strong>它是“持续有效”的</strong>——只要等号右边任何一个信号发生哪怕 1 毫伏的跳变，左边的结果就会立刻重新计算并更新输出，就像一根焊死在门电路输出端的铜线；第三，<strong>多条 <code>assign</code> 语句彼此完全并联运行</strong>。例如 PPT 第 28 页的例子：</p>
+        <pre><code>assign c      = a + b;
+assign bigger = (a &gt; b);
+assign eq     = (a == b);</code></pre>
+        <p>这三行代码在硬件上会同时生成三个独立的子电路（一个加法器、一个大于比较器、一个相等比较器），输入 <code>a</code> 和 <code>b</code> 同时送进这三个子电路，三个输出 <code>c</code>、<code>bigger</code>、<code>eq</code> 同时产生结果，没有任何先后次序之分！至于 PPT 第 26 页提到的 <code>assign #5 out = in;</code> 延时写法，仅用于仿真测试观察波形延迟，实际综合硬件时会忽略 <code>#5</code>。</p>
+
+        <h3>6.3 方式三：行为级建模（`always @(*)` 与阻塞赋值 `=`）</h3>
+        <p>当组合逻辑有五六个分支条件、需要用到 <code>if-else</code> 或 <code>case</code> 真值表查表时，把所有条件硬塞进一行 <code>assign ... ? ... : ...</code> 会变得像天书一样难读。此时我们请出功能更强大的<strong>过程块（<code>always</code>）</strong>（PPT 第 29 页）：</p>
+        <div class="verilog-box">
+          <div class="verilog-header">
+            <span>always_comb_rule.v（组合逻辑 always 块标准写法）</span>
+            <button type="button" class="verilog-copy-btn">复制代码</button>
+          </div>
+          <pre><code>always @(*) begin          // 1. 敏感列表用 @(*) 自动包含块内所有右侧输入信号
+    if (sel == 1'b0)       // 2. 内部支持 if-else / case 等多条顺序语句
+        out = a;           // 3. 组合逻辑块内必须使用阻塞赋值 "="
+    else
+        out = b;
+end</code></pre>
+          <div class="verilog-note">
+            注意三要素：<strong>(1) 敏感列表写成 <code>@(*)</code></strong>（Verilog-2001 起支持，意思是“对块内用到的所有输入信号自动敏感”，千万别手写 <code>@(a or b)</code> 而漏掉 <code>sel</code>，一旦漏写敏感信号，仿真就会出错！）；<strong>(2) 块内被赋值的目标（如 <code>out</code>）必须声明为 <code>reg</code> 类型</strong>（再次重申：这里的 <code>reg</code> 只是语法要求，综合出来依然是纯组合逻辑！）；<strong>(3) 多条语句必须用 <code>begin ... end</code> 包裹</strong>（相当于 C 语言的 <code>{ ... }</code>）。
+          </div>
+        </div>
+        <p>这里顺便厘清 PPT 第 25 页和第 29 页提到的<strong>阻塞赋值（<code>=</code>）与非阻塞赋值（<code>&lt;=</code>）</strong>的区别：在组合逻辑的 <code>always @(*)</code> 块里，<strong>必须使用阻塞赋值 <code>=</code></strong>（它的含义是“这一行算完、更新好变量后，下一行才能读到新值”，符合组合逻辑从前级门一步步推到后级门的直觉）；而到了第 12 讲学时序逻辑 <code>always @(posedge clk)</code> 时，为了保证所有触发器在时钟上升沿同时采样旧值、同时更新新值，才必须使用非阻塞赋值 <code>&lt;=</code>。记住口诀：<strong>“组合用阻塞 <code>=</code>，时序用非阻塞 <code>&lt;=</code>，同一个 <code>always</code> 块内绝不混用！”</strong></p>
+
+        <!-- 小节 7 -->
+        <h2 id="sec-7">7. 组合逻辑防 Latch（锁存器）深度原理与 4 种修复范式 <span class="exam-tag badge-trap">考前必考</span></h2>
+
+        <p>老师在考前复习课上专门点名警告：<strong>手写组合逻辑 Verilog 时，如果在 <code>always @(*)</code> 块里没有把所有分支写全、或者某些分支漏了赋值，就会意外综合出锁存器（Latch）——这是期末手写代码最高频的扣分大坑！</strong></p>
+
+        <h3>7.1 为什么漏写一个 <code>else</code> 或 <code>default</code> 就会凭空变出 Latch？</h3>
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：既然你没告诉我这时候输出什么，硬件就只能“死记着刚才的值”</div>
+          <p>纯组合逻辑电路（与门、或门、多路选择器）是没有记忆功能的：在任何时刻，只要你给一组确定的输入，输出就必须唯一确定。现在来看一段看似无害的错误代码：</p>
+          <pre><code>always @(*) begin
+    if (en == 1'b1)
+        q = d;
+    // 坏了！如果 en == 1'b0 怎么办？代码里没写 else！
+end</code></pre>
+          <p>Verilog 语言标准规定：在 <code>always</code> 过程块里，如果某条执行路径没有给变量 <code>q</code> 赋新值，那么 <code>q</code> 必须<strong>保持上一次的值不变</strong>！综合器拿到这段代码时犯了难：纯组合逻辑导线根本记不住“上一次的值”呀！为了忠实满足“当 <code>en == 1</code> 时 <code>q = d</code>，当 <code>en == 0</code> 时 <code>q</code> 保持原值”的要求，综合器别无选择，只能在电路里硬塞进一个<strong>电平敏感的 D 锁存器（D Latch）</strong>——把 <code>en</code> 接到锁存器的使能端 <code>G</code> 上，把 <code>d</code> 接到数据端 <code>D</code> 上！</p>
+        </div>
+
+        <p><strong>为什么工程和考试中极力禁止组合逻辑里意外产生 Latch？</strong>原因有三点：第一，<strong>浪费硬件资源</strong>（PPT 第 34 页明确指出“这样电路中就会增加存储单元，浪费资源”），明明想画一个几毛钱的组合逻辑门，结果平白无故塞了一堆锁存器进去；第二，<strong>电平敏感导致毛刺透传</strong>，只要使能端 <code>en</code> 处于高电平期间，输入端 <code>d</code> 上的任何竞争-冒险毛刺都会毫无阻拦地穿过锁存器传到下一级，并在 <code>en</code> 下降沿把错误毛刺锁死；第三，<strong>破坏静态时序分析</strong>，现代 FPGA 芯片内部几乎全是边沿触发器（Flip-Flop），没有现成的硬核 Latch，综合器只能用通用逻辑单元绕出反馈环路，极易引发时序违例。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="漏写else综合出Latch与补全else综合出纯组合MUX对比图">
+            <rect x="0" y="0" width="680" height="220" fill="none" />
+            <!-- 左侧：意外生成 Latch -->
+            <rect x="14" y="14" width="312" height="192" rx="10" fill="none" stroke="#dc2626" stroke-opacity="0.45" stroke-width="1.5" />
+            <text x="170" y="38" text-anchor="middle" fill="#dc2626" font-size="13.5" font-weight="bold">错误：缺 else / default → 生成 D Latch</text>
+            <text x="34" y="72" fill="currentColor" font-size="12" font-family="monospace">if (en) q = d;</text>
+            <text x="34" y="90" fill="#dc2626" font-size="11.5" font-family="monospace">// 缺 else：en=0 时 q 保持旧值！</text>
+            <!-- Latch 方框 -->
+            <rect x="115" y="108" width="110" height="68" rx="6" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="2" />
+            <text x="170" y="138" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">D Latch</text>
+            <text x="170" y="158" text-anchor="middle" fill="#dc2626" font-size="11">含反馈记忆环路</text>
+            <line x1="65" y1="126" x2="115" y2="126" stroke="currentColor" stroke-width="2" />
+            <text x="50" y="130" fill="currentColor" font-size="12" font-family="monospace">d</text>
+            <line x1="65" y1="158" x2="115" y2="158" stroke="#dc2626" stroke-width="2" />
+            <text x="45" y="162" fill="#dc2626" font-size="12" font-family="monospace">en</text>
+            <line x1="225" y1="142" x2="275" y2="142" stroke="currentColor" stroke-width="2" />
+            <text x="285" y="146" fill="currentColor" font-size="12" font-family="monospace">q</text>
+            <text x="170" y="195" text-anchor="middle" fill="currentColor" font-size="11.5" opacity="0.85">en=0 时锁死旧值，毛刺易透传</text>
+
+            <!-- 右侧：纯组合 MUX -->
+            <rect x="354" y="14" width="312" height="192" rx="10" fill="none" stroke="#059669" stroke-opacity="0.45" stroke-width="1.5" />
+            <text x="510" y="38" text-anchor="middle" fill="#059669" font-size="13.5" font-weight="bold">正确：分支写全 → 纯组合 2选1 MUX</text>
+            <text x="374" y="72" fill="currentColor" font-size="12" font-family="monospace">if (en) q = d;</text>
+            <text x="374" y="90" fill="#059669" font-size="12" font-family="monospace">else    q = 1'b0;</text>
+            <!-- MUX 梯形 -->
+            <polygon points="465,104 545,118 545,166 465,180" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-width="2" />
+            <text x="505" y="146" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="bold">MUX</text>
+            <line x1="415" y1="122" x2="465" y2="122" stroke="currentColor" stroke-width="2" />
+            <text x="398" y="126" fill="currentColor" font-size="12" font-family="monospace">d</text>
+            <line x1="415" y1="162" x2="465" y2="162" stroke="currentColor" stroke-width="2" />
+            <text x="380" y="166" fill="currentColor" font-size="12" font-family="monospace">1'b0</text>
+            <line x1="505" y1="190" x2="505" y2="173" stroke="#059669" stroke-width="2" />
+            <text x="520" y="194" fill="#059669" font-size="12" font-family="monospace">en</text>
+            <line x1="545" y1="142" x2="600" y2="142" stroke="currentColor" stroke-width="2" />
+            <text x="610" y="146" fill="currentColor" font-size="12" font-family="monospace">q</text>
+          </svg>
+          <figcaption>图 7-3：组合逻辑 <code>always @(*)</code> 中缺 <code>else</code> 意外生成 D Latch vs 补全分支生成纯组合 MUX</figcaption>
+        </figure>
+
+        <h3>7.2 彻底消灭 Latch 的 4 种工程修复范式</h3>
+        <p>只要在写组合逻辑 <code>always @(*)</code> 时养成以下 4 种习惯中的任意一种（最好叠加使用），就能保证 100% 不出 Latch：</p>
+        <ol>
+          <li><strong>范式一：<code>if</code> 必须配齐 <code>else</code>，嵌套分支尤其要注意“就近匹配”</strong>。<br />
+            PPT 第 30 页特别提醒：在多重 <code>if</code> 嵌套中，<code>else</code> 永远与前面<strong>最近</strong>的那个尚未配对的 <code>if</code> 组成一对。如果外层有 <code>if</code>，内层也有 <code>if</code>，却只写了一个 <code>else</code>，那外层的 <code>if</code> 其实还是没有 <code>else</code>，照样出 Latch！更隐蔽的是多输出变量场景：如果 <code>if</code> 分支里给 <code>res</code> 和 <code>out</code> 两个变量都赋了值，而 <code>else</code> 分支里只给 <code>res</code> 赋了值、忘了给 <code>out</code> 赋值，那么 <code>out</code> 依然会生成 Latch！</li>
+          <li><strong>范式二：<code>case</code> 必须覆盖所有取值并加上 <code>default</code> 分支</strong>。<br />
+            哪怕你的 2 位信号 <code>sel</code> 已经把 <code>2'b00, 2'b01, 2'b10, 2'b11</code> 四个值全写齐了，工程和考试规范依然要求在最后加上 <code>default: ...</code>（因为仿真中还存在 <code>x</code> 和 <code>z</code> 状态，不加 <code>default</code> 综合器仍可能报警告甚至生成锁存）。</li>
+          <li><strong>范式三：在 <code>always @(*)</code> 块最开头赋“默认初值”（考场最稳防呆铁律！）</strong>。<br />
+            这是资深芯片工程师最爱用的绝招：一进入 <code>always @(*) begin</code>，第一行就先把本块里要赋值的所有输出变量全部赋上安全默认值（如 <code>out = 8'd0; valid = 1'b0;</code>），然后再在下面写各种 <code>if</code> 或 <code>case</code> 去覆盖特定情况。因为组合逻辑块里用阻塞赋值 <code>=</code>，只要后续某个条件没命中，输出就稳稳保持开头给的默认值，<strong>从根源上杜绝了任何路径漏赋值的可能！</strong></li>
+          <li><strong>范式四：禁止输出变量在组合块里“自己引用自己”</strong>。<br />
+            例如在 <code>always @(*)</code> 里写 <code>cnt = cnt + 1'b1;</code>。在没有时钟的组合逻辑里，把输出直接绕回输入形成闭环，不仅会产生 Latch，还会形成<strong>组合逻辑振荡环路</strong>，电路上电后会疯狂高频自激振荡直到烧毁或输出全 <code>X</code>！</li>
+        </ol>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 3：考场“抓虫”实战——找出隐蔽的 Latch 并修复</div>
+          <p><strong>题目：</strong>下面这段组合逻辑代码希望实现“当 <code>en=1</code> 且 <code>sel=1</code> 时输出 <code>a</code>；当 <code>en=1</code> 且 <code>sel=0</code> 时输出 <code>b</code>，并置有效标志 <code>vld=1</code>；当 <code>en=0</code> 时输出全 0 且 <code>vld=0</code>”。请指出这段代码中有几处会综合出 Latch 的漏洞，并给出完全无 Latch 的标准写法。</p>
+          <pre><code>always @(*) begin
+    if (en) begin
+        if (sel)
+            y = a;
+        else
+            y = b;
+        vld = 1'b1;
+    end
+    else
+        y = 1'b0;   // 漏洞在这里！
+end</code></pre>
+          <p><strong>分析与修复：</strong></p>
+          <ol>
+            <li><strong>抓虫定位</strong>：表面上看 <code>if (en)</code> 有 <code>else</code>，内层 <code>if (sel)</code> 也有 <code>else</code>，信号 <code>y</code> 在所有分支都被赋值了，不会生成 Latch。<strong>但是！</strong>请看第二个输出信号 <code>vld</code>：当 <code>en == 1</code> 时 <code>vld = 1'b1</code>；当 <code>en == 0</code> 进入 <code>else</code> 分支时，代码只写了 <code>y = 1'b0;</code>，<strong>漏掉了对 <code>vld</code> 的赋值</strong>！因此，综合器会为 <code>vld</code> 单独生成一个 Latch！</li>
+            <li><strong>标准修复（采用范式三 + 范式一双重保险）</strong>：
+              <pre><code>always @(*) begin
+    y   = 1'b0;       // 开头统一赋默认值，彻底防呆
+    vld = 1'b0;
+    if (en) begin
+        vld = 1'b1;
+        if (sel)
+            y = a;
+        else
+            y = b;
+    end
+end</code></pre>
+            </li>
+          </ol>
+        </div>
+
+        <!-- 小节 8 -->
+        <h2 id="sec-8">8. `case` 并行无优先级 vs `if-else` 串行优先级（译码器 vs 优先编码器） <span class="exam-tag badge-high">考前必考</span></h2>
+
+        <p>在考前复习课上，老师紧接着防 Latch 之后又强调了第二个必考大坑：<strong><code>case</code> 语句和 <code>if-else</code> 语句到底有什么本质区别？什么时候必须用 <code>case</code>，什么时候必须用 <code>if-else</code>？</strong></p>
+
+        <h3>8.1 综合出来的电路拓扑天差地别！</h3>
+        <ul>
+          <li><strong><code>case</code> 语句 $\rightarrow$ 并行无优先级电路（多路选择器 / 译码器结构）</strong>：<br />
+            在 <code>case (sel)</code> 中，所有分支条件（比如 <code>2'b00</code>、<code>2'b01</code>、<code>2'b10</code>、<code>2'b11</code>）是<strong>互斥且平等</strong>的，不存在谁先判断、谁后判断的问题。综合器直接把所有分支并行接入一个<strong>多路选择器（Parallel MUX）</strong>或并行的比较译码网络中，<strong>每条路径的门级延迟几乎完全相等</strong>，电路面积紧凑、运行速度极快！</li>
+          <li><strong><code>if - else if - else</code> 语句 $\rightarrow$ 串行级联的优先级选择链（Priority Encoder 结构）</strong>：<br />
+            千万注意！<code>if - else if</code> 并不是平等的！第二条 <code>else if (cond2)</code> 真正表达的逻辑是“<strong><code>cond1</code> 不成立，且 <code>cond2</code> 成立</strong>”；第三条 <code>else if (cond3)</code> 表达的是“<strong><code>cond1</code> 和 <code>cond2</code> 都不成立，且 <code>cond3</code> 成立</strong>”。因此，综合器会生成一串<strong>首尾级联的 2 选 1 多路器链（Priority Chain）</strong>：写在最前面的 <code>if</code> 离输出最近、优先级最高、延迟最小；写在越后面的 <code>else if</code> 离输出越远、必须层层过关才能到达输出，优先级最低、延迟最大！</li>
+        </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 235" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="case并行多路器与if-else串行优先级链硬件对比图">
+            <rect x="0" y="0" width="680" height="235" fill="none" />
+            <!-- 左侧：case 并行 MUX -->
+            <rect x="14" y="14" width="308" height="206" rx="10" fill="none" stroke="#2563eb" stroke-opacity="0.4" stroke-width="1.5" />
+            <text x="168" y="38" text-anchor="middle" fill="#2563eb" font-size="13.5" font-weight="bold">case：并行无优先级（Equal Delay）</text>
+            <text x="36" y="72" fill="currentColor" font-size="12" font-family="monospace">IN0</text>
+            <text x="36" y="102" fill="currentColor" font-size="12" font-family="monospace">IN1</text>
+            <text x="36" y="132" fill="currentColor" font-size="12" font-family="monospace">IN2</text>
+            <text x="36" y="162" fill="currentColor" font-size="12" font-family="monospace">IN3</text>
+            <line x1="65" y1="68" x2="140" y2="68" stroke="currentColor" stroke-width="1.8" />
+            <line x1="65" y1="98" x2="140" y2="98" stroke="currentColor" stroke-width="1.8" />
+            <line x1="65" y1="128" x2="140" y2="128" stroke="currentColor" stroke-width="1.8" />
+            <line x1="65" y1="158" x2="140" y2="158" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="140,52 215,74 215,152 140,174" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="2" />
+            <text x="177" y="110" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">4选1</text>
+            <text x="177" y="128" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">MUX</text>
+            <line x1="177" y1="190" x2="177" y2="164" stroke="#2563eb" stroke-width="2" />
+            <text x="198" y="190" fill="#2563eb" font-size="12" font-family="monospace">SEL[1:0]</text>
+            <line x1="215" y1="113" x2="275" y2="113" stroke="currentColor" stroke-width="2" />
+            <text x="282" y="117" fill="currentColor" font-size="12.5" font-family="monospace" font-weight="bold">OUT</text>
+            <text x="168" y="210" text-anchor="middle" fill="currentColor" font-size="11.5" opacity="0.85">所有输入地位平等，一步直达输出</text>
+
+            <!-- 右侧：if-else 串行级联 -->
+            <rect x="354" y="14" width="312" height="206" rx="10" fill="none" stroke="#d97706" stroke-opacity="0.4" stroke-width="1.5" />
+            <text x="510" y="38" text-anchor="middle" fill="#d97706" font-size="13.5" font-weight="bold">if-else：串行级联优先级链</text>
+            <!-- 级联 MUX 1 (最左，优先级最低) -->
+            <polygon points="390,118 430,126 430,158 390,166" fill="#d97706" fill-opacity="0.14" stroke="#d97706" stroke-width="1.8" />
+            <text x="364" y="132" fill="currentColor" font-size="11" font-family="monospace">D0</text>
+            <line x1="380" y1="128" x2="390" y2="128" stroke="currentColor" stroke-width="1.6" />
+            <text x="364" y="160" fill="currentColor" font-size="11" font-family="monospace">默认</text>
+            <line x1="384" y1="156" x2="390" y2="156" stroke="currentColor" stroke-width="1.6" />
+            <line x1="410" y1="176" x2="410" y2="162" stroke="#d97706" stroke-width="1.6" />
+            <text x="410" y="188" text-anchor="middle" fill="#d97706" font-size="10.5" font-family="monospace">c3</text>
+
+            <!-- 级联 MUX 2 -->
+            <line x1="430" y1="142" x2="465" y2="142" stroke="currentColor" stroke-width="1.6" />
+            <polygon points="465,104 505,112 505,144 465,152" fill="#d97706" fill-opacity="0.14" stroke="#d97706" stroke-width="1.8" />
+            <text x="440" y="116" fill="currentColor" font-size="11" font-family="monospace">D1</text>
+            <line x1="454" y1="112" x2="465" y2="112" stroke="currentColor" stroke-width="1.6" />
+            <line x1="485" y1="164" x2="485" y2="148" stroke="#d97706" stroke-width="1.6" />
+            <text x="485" y="176" text-anchor="middle" fill="#d97706" font-size="10.5" font-family="monospace">c2</text>
+
+            <!-- 级联 MUX 3 (最右，优先级最高) -->
+            <line x1="505" y1="128" x2="540" y2="128" stroke="currentColor" stroke-width="1.6" />
+            <polygon points="540,90 580,98 580,130 540,138" fill="#d97706" fill-opacity="0.22" stroke="#d97706" stroke-width="2" />
+            <text x="515" y="102" fill="currentColor" font-size="11" font-family="monospace">D2</text>
+            <line x1="529" y1="98" x2="540" y2="98" stroke="currentColor" stroke-width="1.6" />
+            <line x1="560" y1="150" x2="560" y2="134" stroke="#d97706" stroke-width="1.6" />
+            <text x="560" y="162" text-anchor="middle" fill="#d97706" font-size="10.5" font-family="monospace">c1(最高)</text>
+
+            <line x1="580" y1="114" x2="620" y2="114" stroke="currentColor" stroke-width="2" />
+            <text x="626" y="118" fill="currentColor" font-size="12.5" font-family="monospace" font-weight="bold">OUT</text>
+            <text x="510" y="210" text-anchor="middle" fill="currentColor" font-size="11.5" opacity="0.85">c1 拥有最高一票否决权，适合优先编码器</text>
+          </svg>
+          <figcaption>图 7-4：<code>case</code> 并行多路选择器（无优先级） vs <code>if-else</code> 串行级联选择器（有优先级）综合电路对比</figcaption>
+        </figure>
+
+        <h3>8.2 PPT 第 32~34 页全部组合电路例题手把手精讲</h3>
+        <p>PPT 第 32 至第 34 页给出了三个最经典的组合逻辑设计实例（课后作业还要求你在 ModelSim 里亲手敲一遍编译仿真！），我们逐个拆解它们的每一行细节：</p>
+
+        <div class="verilog-box">
+          <div class="verilog-header">
+            <span>ppt_examples_1_2_3.v（PPT 第 32~34 页：2选1 MUX、带使能8位4选1 MUX、3-8 译码器）</span>
+            <button type="button" class="verilog-copy-btn">复制代码</button>
+          </div>
+          <pre><code>// 【PPT 例 1】2 选 1 数据选择器（两种等效写法，数据流 assign 更简洁）
+module MUX21_assign (
+    input  wire a, b, sel,
+    output wire out
+);
+    assign out = (sel == 1'b0) ? a : b;  // sel=0 选 a，sel=1 选 b
+endmodule
+
+module MUX21_always (
+    input  wire a, b, sel,
+    output reg  out                      // 在 always 块中赋值，必须声明为 reg
+);
+    always @(*) begin
+        if (sel == 1'b0)
+            out = a;
+        else
+            out = b;
+    end
+endmodule
+
+// 【PPT 例 2】带低电平禁用使能 EN 的 8 位宽 4 选 1 数据选择器
+module mux4_1_8bit (
+    input  wire       EN,                // 使能端：EN=0 时输出全 0，EN=1 时正常工作
+    input  wire [7:0] IN0, IN1, IN2, IN3,
+    input  wire [1:0] SEL,
+    output reg  [7:0] OUT
+);
+    always @(*) begin
+        if (EN == 1'b0)                  // 使能优先！EN=0 直接一票否决，输出全 0
+            OUT = {8{1'b0}};             // 复制运算符：把 1'b0 扩展成 8 位 0
+        else begin
+            case (SEL)                   // 4 路输入平等并行选择，用 case 最标准
+                2'd0:    OUT = IN0;
+                2'd1:    OUT = IN1;
+                2'd2:    OUT = IN2;
+                2'd3:    OUT = IN3;
+                default: OUT = {8{1'b0}}; // 防 Latch 必备 default
+            endcase
+        end
+    end
+endmodule
+
+// 【PPT 例 3】3-8 译码器（低电平有效输出，类似 74LS138 的译码核心）
+module decoder_38 (
+    input  wire [2:0] in,
+    output reg  [7:0] out
+);
+    always @(*) begin
+        case (in)                        // 8 个输入组合互斥并行，使用 case
+            3'd0:    out = 8'b1111_1110; // out[0] 为 0（低有效）
+            3'd1:    out = 8'b1111_1101; // out[1] 为 0
+            3'd2:    out = 8'b1111_1011; // out[2] 为 0
+            3'd3:    out = 8'b1111_0111; // out[3] 为 0
+            3'd4:    out = 8'b1110_1111; // out[4] 为 0
+            3'd5:    out = 8'b1101_1111; // out[5] 为 0
+            3'd6:    out = 8'b1011_1111; // out[6] 为 0
+            3'd7:    out = 8'b0111_1111; // out[7] 为 0
+            default: out = {8{1'b0}};    // 兜底防 Latch
+        endcase
+    end
+endmodule</code></pre>
+          <div class="verilog-note">
+            仔细看例 2 的巧妙结合：外层先用 <code>if (EN == 1'b0) ... else ...</code> 体现<strong>使能端 <code>EN</code> 拥有最高优先级</strong>；内层再用 <code>case (SEL)</code> 实现 <strong>4 路数据平等并行选择</strong>！这就是根据硬件逻辑需求精准选用 <code>if-else</code> 和 <code>case</code> 的典范。
+          </div>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 4（高频压轴对比）：4-2 优先编码器——为什么不能直接用普通 <code>case</code> 写？</div>
+          <p><strong>题目：</strong>设计一个 4-2 线高电平有效优先编码器：输入为 <code>in[3:0]</code>，输出编码为 <code>code[1:0]</code> 和有效指示 <code>valid</code>。规定 <strong><code>in[3]</code> 优先级最高，<code>in[0]</code> 优先级最低</strong>。例如当 <code>in = 4'b1010</code>（即 <code>in[3]=1</code> 且 <code>in[1]=1</code> 同时为高）时，输出必须只响应优先级更高的 <code>in[3]</code>，即 <code>code = 2'b11, valid = 1'b1</code>。请写出正确的 Verilog 代码，并说明为什么直接写 <code>case(in)</code> 很容易出错或极其冗长。</p>
+          <p><strong>解析与手算过程：</strong></p>
+          <ol>
+            <li><strong>为什么 <code>case(in)</code> 不合适？</strong>因为普通 <code>case(in)</code> 是严格精确匹配！如果你在 <code>case(in)</code> 里只写 <code>4'b1000</code>、<code>4'b0100</code>、<code>4'b0010</code>、<code>4'b0001</code> 四个分支，那么一旦输入同时出现两个 <code>1</code>（例如 <code>4'b1010</code>），四个分支全都不匹配，电路直接掉进 <code>default</code> 输出全 0，彻底失效！要想用 <code>case</code> 写全 16 种输入，你得把 <code>4'b1000, 4'b1001, ..., 4'b1111</code> 八种情况全部列出来，既啰嗦又容易漏。</li>
+            <li><strong>为什么 <code>if - else if - else</code> 天生完美契合优先编码器？</strong>因为 <code>if</code> 的串行级联结构天生自带“老大先说话，老大没说话老二才能说话”的优先级机制！当输入 <code>in = 4'b1010</code> 时，第一句 <code>if (in[3])</code> 发现 <code>in[3] == 1</code> 为真，立刻执行 <code>code = 2'b11; valid = 1'b1;</code> 并跳过后面所有 <code>else if</code>，完美忽略掉较低优先级的 <code>in[1]</code>！</li>
+          </ol>
+          <pre><code>module priority_encoder_4to2 (
+    input  wire [3:0] in,
+    output reg  [1:0] code,
+    output reg        valid
+);
+    always @(*) begin
+        code  = 2'b00;          // 默认值防 Latch
+        valid = 1'b0;
+        if (in[3]) begin        // 最高优先级：in[3]
+            code  = 2'b11;
+            valid = 1'b1;
+        end
+        else if (in[2]) begin   // 次高优先级：仅当 in[3]=0 且 in[2]=1 时生效
+            code  = 2'b10;
+            valid = 1'b1;
+        end
+        else if (in[1]) begin   // 第三优先级：in[3]=0, in[2]=0, in[1]=1
+            code  = 2'b01;
+            valid = 1'b1;
+        end
+        else if (in[0]) begin   // 最低优先级：前三位全 0 且 in[0]=1
+            code  = 2'b00;
+            valid = 1'b1;
+        end
+        else begin              // 全 0 输入：valid=0，区分“in[0]=1 输出 00”与“无输入”
+            code  = 2'b00;
+            valid = 1'b0;
+        end
+    end
+endmodule</code></pre>
+        </div>
+
+        <!-- 小节 9 -->
+        <h2 id="sec-9">9. ModelSim 仿真编译入门与 HDLBits 实战指引 <span class="exam-tag badge-mid">实操</span></h2>
+
+        <p>写完 Verilog 代码之后，怎么知道自己写得对不对、有没有语法错误？理论课阶段主要使用 <strong>ModelSim</strong> 进行编译和波形仿真（对应 PPT 第 35 至第 41 页）。操作流程可以概括为四步：</p>
+        <ol>
+          <li><strong>新建项目（New Project）</strong>：打开 ModelSim 后点击 <code>File &rarr; New &rarr; Project</code>，填好项目名称并注意选择不含中文和空格的存放路径，点击 OK 确认。</li>
+          <li><strong>新建并编写 <code>.v</code> 源文件</strong>：在弹出的窗口选择 <code>Create New File</code>（或添加已有文件），输入文件名，文件类型（Add file as type）务必选择 <strong>Verilog</strong>。在右侧编辑窗口输入代码（如前面的例 1、例 2、例 3）后，<strong>一定要先按 Ctrl+S 保存文件</strong>再点编译！</li>
+          <li><strong>编译与排错（Compile）</strong>：点击工具栏上的编译按钮（Compile Selected 或 Compile All）。如果下方脚本窗口（Transcript）出现红色报错信息，<strong>双击红色错误行</strong>就会弹出具体行号与错误原因提示（最常见的是漏分号 <code>;</code>、中文全角符号、端口方向写错、或模块名与 <code>endmodule</code> 不匹配）。修改并保存后再次编译，直到出现绿色 <code>Compile of xxx.v was successful</code>。</li>
+          <li><strong>手写巩固与 HDLBits 刷题</strong>：PPT 第 40 至第 41 页布置了两项实战任务——第一是在 ModelSim 里<strong>亲手敲一遍例 1、例 2、例 3（绝对不要复制粘贴！）</strong>并编译通过；第二是去经典刷题网站 <code>hdlbits.01xz.net</code> 注册账号，重点刷通 <em>Getting Started</em>、<em>Verilog Language &rarr; Basics / Vectors / Modules: Hierarchy / Procedures</em> 这几大板块（每块至少做 5 题以上），把手写代码肌肉记忆练出来，考场才能稳稳拿满分。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec07/s038_img1.png" alt="ModelSim 主界面与四大功能窗口布局" />
+          <figcaption>图 7-5：ModelSim 主界面布局——左侧项目窗口、右侧编辑窗口、下方脚本窗口与顶部编译仿真工具栏（来源：第 7 讲 PPT 第 38 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec07/s039_img1.png" alt="ModelSim 编译报错双击定位与编译成功界面" />
+          <figcaption>图 7-6：ModelSim 编译与排错流程——双击红色错误行定位问题，修改保存后重编译直至成功（来源：第 7 讲 PPT 第 39 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec07/s041_img1.png" alt="HDLBits 推荐刷题目录（基础与组合逻辑部分）" />
+          <figcaption>图 7-7：HDLBits 推荐刷题路线——重点攻克 Basics、Vectors、Modules 与 Procedures（来源：第 7 讲 PPT 第 41 页）</figcaption>
+        </figure>
+
+        <!-- 小节 10 -->
+        <h2 id="sec-10">10. 互动小实验室：位宽计算与防 Latch 诊断训练器</h2>
+
+        <div class="interactive-widget" id="lec07-lab-widget">
+          <div class="box-title">🧪 互动小实验：Verilog 位宽展开与防 Latch 考场诊断台</div>
+          <p style="margin-bottom: 0.75rem;">点击下方按钮切换训练模式，亲手核对字面量/运算符的逐位结果，或挑战 5 道考场高危组合逻辑代码诊断！</p>
+          <div class="widget-controls" id="lec07-mode-tabs">
+            <button type="button" class="widget-btn active" data-mode="width">模式 A：位宽与运算符手算器</button>
+            <button type="button" class="widget-btn" data-mode="latch">模式 B：防 Latch 与优先级诊断（5 题）</button>
+          </div>
+
+          <!-- 模式 A 面板 -->
+          <div id="lec07-panel-width" class="widget-output" style="margin-top: 0.85rem;">
+            <div style="margin-bottom: 0.65rem; font-weight: 600;">选择一个经典字面量或表达式，查看逐位展开与硬件解析：</div>
+            <div class="widget-controls" id="lec07-expr-btns" style="margin-bottom: 0.75rem;">
+              <button type="button" class="widget-btn active" data-idx="0">8'b101</button>
+              <button type="button" class="widget-btn" data-idx="1">8'bx1</button>
+              <button type="button" class="widget-btn" data-idx="2">4'h2f</button>
+              <button type="button" class="widget-btn" data-idx="3">-8'd3</button>
+              <button type="button" class="widget-btn" data-idx="4">4'b1010 &amp;&amp; 4'b0110</button>
+              <button type="button" class="widget-btn" data-idx="5">4'b1010 &amp; 4'b0110</button>
+              <button type="button" class="widget-btn" data-idx="6">^4'b1011</button>
+              <button type="button" class="widget-btn" data-idx="7">{ {2{1'b1}}, 4'b0101 }</button>
+            </div>
+            <div id="lec07-expr-result" style="padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(128,128,128,0.25);"></div>
+          </div>
+
+          <!-- 模式 B 面板 -->
+          <div id="lec07-panel-latch" class="widget-output" style="margin-top: 0.85rem; display: none;">
+            <div class="widget-controls" id="lec07-quiz-nav" style="margin-bottom: 0.75rem;">
+              <button type="button" class="widget-btn active" data-q="0">第 1 题</button>
+              <button type="button" class="widget-btn" data-q="1">第 2 题</button>
+              <button type="button" class="widget-btn" data-q="2">第 3 题</button>
+              <button type="button" class="widget-btn" data-q="3">第 4 题</button>
+              <button type="button" class="widget-btn" data-q="4">第 5 题</button>
+            </div>
+            <pre id="lec07-quiz-code" style="margin-bottom: 0.75rem; padding: 0.75rem; border-radius: 8px; overflow-x: auto;"></pre>
+            <div style="margin-bottom: 0.65rem; font-weight: 600;">请判断这段代码综合后的硬件结果：</div>
+            <div class="widget-controls" id="lec07-quiz-choices">
+              <button type="button" class="widget-btn" data-ans="latch">⚠️ 会意外生成 Latch</button>
+              <button type="button" class="widget-btn" data-ans="parallel">✅ 纯组合：并行无优先级 (MUX/译码)</button>
+              <button type="button" class="widget-btn" data-ans="priority">✅ 纯组合：串行优先级链 (优先编码)</button>
+            </div>
+            <div id="lec07-quiz-feedback" style="margin-top: 0.75rem; padding: 0.75rem; border-radius: 8px; border: 1px solid rgba(128,128,128,0.25);">请点击上方选项进行诊断。</div>
+          </div>
+        </div>
+
+        <!-- 章节页脚：打卡与上下讲导航 -->
+        <footer class="chapter-footer">
+          <div class="complete-bar">
+            <span>学完本讲并核对完所有代码范式？</span>
+            <button id="chapter-complete-btn" class="complete-btn" type="button">标记本讲已学完</button>
+          </div>
+          <div class="prev-next-grid">
+            <a class="prev-next-card prev-card" href="lec06.html">
+              <div class="prev-next-label">← 上一讲</div>
+              <div class="prev-next-title">第 06 讲：组合逻辑部件(2)与冒险</div>
+            </a>
+            <a class="prev-next-card next-card" href="lec08.html">
+              <div class="prev-next-label">下一讲 →</div>
+              <div class="prev-next-title">第 08 讲：锁存器与触发器</div>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <!-- 右侧页内 TOC（自动生成） -->
+      <aside class="toc-aside">
+        <div class="toc-sticky">
+          <div class="toc-title">本讲目录</div>
+          <ul id="toc-list" class="toc-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 脚本顺序不可更改，严禁使用 type="module" 或外网异步请求 -->
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/search_index.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      var exprData = [
+        {
+          expr: "8'b101",
+          width: "8 位",
+          binary: "0000_0101",
+          rule: "位宽不足，最高位为普通 1 → 左侧补 5 个 0",
+          note: "十进制值为 5。注意：不会补 1，无符号字面量左侧一律补 0。"
+        },
+        {
+          expr: "8'bx1",
+          width: "8 位",
+          binary: "xxxx_xxx1",
+          rule: "位宽不足，最高位为未知态 x → 左侧全部补 x",
+          note: "4 值逻辑特有规则：最高位是 x/z 时，向高位扩展对应的 x/z。"
+        },
+        {
+          expr: "4'h2f",
+          width: "4 位",
+          binary: "1111",
+          rule: "hex 2f 展开为 8 位 0010_1111，超出 4 位 → 截断高 4 位！",
+          note: "最终值等于 4'hf (十进制 15)，高位的 2 被无情砍掉。"
+        },
+        {
+          expr: "-8'd3",
+          width: "8 位",
+          binary: "1111_1101",
+          rule: "负数补码：+3 (0000_0011) 逐位取反再加 1",
+          note: "等价于 8'hFD。注意负号必须写在位宽前面，不能写成 8'd-3。"
+        },
+        {
+          expr: "4'b1010 && 4'b0110",
+          width: "1 位",
+          binary: "1'b1",
+          rule: "逻辑与 &&：两操作数均非零（均为真）→ 输出 1 位真值 1",
+          note: "对比按位与 &：逻辑运算符结果永远只有 1 位！"
+        },
+        {
+          expr: "4'b1010 & 4'b0110",
+          width: "4 位",
+          binary: "4'b0010",
+          rule: "按位与 &：逐位对齐相与，仅 bit[1] 同为 1",
+          note: "bit[3..0] 逐位计算：1&0=0, 0&1=0, 1&1=1, 0&0=0。"
+        },
+        {
+          expr: "^4'b1011",
+          width: "1 位",
+          binary: "1'b1",
+          rule: "单目归约异或：1 ^ 0 ^ 1 ^ 1 = 1",
+          note: "包含奇数个 1 时归约异或结果为 1，常用于一行生成奇偶校验位。"
+        },
+        {
+          expr: "{ {2{1'b1}}, 4'b0101 }",
+          width: "6 位",
+          binary: "6'b11_0101",
+          rule: "先将 1'b1 复制 2 次得 2'b11，再与 4'b0101 拼接",
+          note: "等价于 6 位有符号数符号位扩展或高位填充，高拼接位在左、低位在右。"
+        }
+      ];
+
+      var quizData = [
+        {
+          code: "always @(*) begin\n    if (sel == 1'b1)\n        y = a;\nend",
+          answer: "latch",
+          explain: "⚠️ 诊断正确：if 分支缺少对应的 else，当 sel==0 时 y 保持原值，综合器必然插入 D Latch！"
+        },
+        {
+          code: "always @(*) begin\n    case (sel)\n        2'b00: y = d0;\n        2'b01: y = d1;\n        2'b10: y = d2;\n        default: y = d3;\n    endcase\nend",
+          answer: "parallel",
+          explain: "✅ 诊断正确：case 覆盖全部分支且带 default，无 Latch；各分支互斥平等，综合为并行 4 选 1 MUX。"
+        },
+        {
+          code: "always @(*) begin\n    if (req[3])      code = 2'd3;\n    else if (req[2]) code = 2'd2;\n    else if (req[1]) code = 2'd1;\n    else             code = 2'd0;\nend",
+          answer: "priority",
+          explain: "✅ 诊断正确：分支完整有兜底 else（无 Latch）；if-else if 综合为串行级联优先级链，req[3] 优先级最高。"
+        },
+        {
+          code: "always @(*) begin\n    y = 1'b0;\n    if (en) begin\n        if (sel) y = a;\n        else     y = b;\n    end\nend",
+          answer: "priority",
+          explain: "✅ 诊断正确：块开头已给 y 赋默认值 1'b0，彻底消灭 Latch；外层 if(en) 对内层有使能优先控制。"
+        },
+        {
+          code: "always @(*) begin\n    if (en) begin\n        y = a;\n        vld = 1'b1;\n    end else begin\n        y = 1'b0;\n    end\nend",
+          answer: "latch",
+          explain: "⚠️ 诊断正确：y 在两个分支都赋值了，但 else 分支漏掉了对 vld 的赋值！综合器会为 vld 单独生成 Latch。"
+        }
+      ];
+
+      var modeTabs = document.getElementById("lec07-mode-tabs");
+      var panelWidth = document.getElementById("lec07-panel-width");
+      var panelLatch = document.getElementById("lec07-panel-latch");
+      var exprBtns = document.getElementById("lec07-expr-btns");
+      var exprResult = document.getElementById("lec07-expr-result");
+      var quizNav = document.getElementById("lec07-quiz-nav");
+      var quizCode = document.getElementById("lec07-quiz-code");
+      var quizChoices = document.getElementById("lec07-quiz-choices");
+      var quizFeedback = document.getElementById("lec07-quiz-feedback");
+      var currentQ = 0;
+
+      function renderExpr(idx) {
+        var item = exprData[idx];
+        if (!item || !exprResult) return;
+        exprResult.innerHTML =
+          "<div><strong>表达式：</strong><code>" + item.expr + "</code> &nbsp;|&nbsp; <strong>结果位宽：</strong>" + item.width + "</div>" +
+          "<div style='margin-top:0.4rem;'><strong>二进制展开：</strong><code style='font-size:1.05em;'>" + item.binary + "</code></div>" +
+          "<div style='margin-top:0.4rem;'><strong>手算规则：</strong>" + item.rule + "</div>" +
+          "<div style='margin-top:0.35rem;opacity:0.85;'>" + item.note + "</div>";
+      }
+
+      function renderQuiz(qIdx) {
+        currentQ = qIdx;
+        var q = quizData[qIdx];
+        if (!q || !quizCode) return;
+        quizCode.textContent = q.code;
+        quizFeedback.textContent = "请点击上方选项进行诊断。";
+      }
+
+      if (modeTabs) {
+        modeTabs.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-mode]");
+          if (!btn) return;
+          Array.prototype.forEach.call(modeTabs.querySelectorAll("button"), function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          var mode = btn.getAttribute("data-mode");
+          panelWidth.style.display = mode === "width" ? "block" : "none";
+          panelLatch.style.display = mode === "latch" ? "block" : "none";
+        });
+      }
+
+      if (exprBtns) {
+        exprBtns.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-idx]");
+          if (!btn) return;
+          Array.prototype.forEach.call(exprBtns.querySelectorAll("button"), function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          renderExpr(parseInt(btn.getAttribute("data-idx"), 10));
+        });
+      }
+
+      if (quizNav) {
+        quizNav.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-q]");
+          if (!btn) return;
+          Array.prototype.forEach.call(quizNav.querySelectorAll("button"), function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          renderQuiz(parseInt(btn.getAttribute("data-q"), 10));
+        });
+      }
+
+      if (quizChoices) {
+        quizChoices.addEventListener("click", function (e) {
+          var btn = e.target.closest("button[data-ans]");
+          if (!btn) return;
+          var ans = btn.getAttribute("data-ans");
+          var q = quizData[currentQ];
+          if (ans === q.answer) {
+            quizFeedback.innerHTML = "<strong style='color:#059669;'>" + q.explain + "</strong>";
+          } else {
+            quizFeedback.innerHTML = "<strong style='color:#dc2626;'>❌ 判断有误，再仔细检查一下分支完整性与语句结构！</strong><div style='margin-top:0.35rem;'>提示：" + q.explain + "</div>";
+          }
+        });
+      }
+
+      renderExpr(0);
+      renderQuiz(0);
+    })();
+  </script>
+</body>
+</html>

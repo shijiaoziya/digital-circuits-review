@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 02 讲：逻辑代数与运算规则 · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root=".." data-page="lec02" data-chapter="lec02">
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="sidebar-toggle-btn" class="sidebar-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="../index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · 复习站</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="global-search-input" class="search-input" type="search" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle-btn" class="theme-toggle" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <!-- 左侧固定全课程导航栏（14 讲直达 + 独立打卡） -->
+    <aside id="site-sidebar" class="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="../index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="../exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="../exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="lec01" data-chapter="lec01" href="lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec02" data-chapter="lec02" href="lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec03" data-chapter="lec03" href="lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec04" data-chapter="lec04" href="lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec05" data-chapter="lec05" href="lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec06" data-chapter="lec06" href="lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec07" data-chapter="lec07" href="lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec08" data-chapter="lec08" href="lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec09" data-chapter="lec09" href="lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec10" data-chapter="lec10" href="lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec11" data-chapter="lec11" href="lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec12" data-chapter="lec12" href="lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec13" data-chapter="lec13" href="lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec14" data-chapter="lec14" href="lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">第 02 讲 · 核心讲义</div>
+          <h1>逻辑代数与运算规则</h1>
+          <div class="chapter-meta">
+            <span class="meta-pill">考频：底层基石（选择填空高频 + 大题工具）</span>
+            <span class="meta-pill">对应作业：hw02（5 题）</span>
+            <span class="meta-pill">核心主线：编码 → 8 大逻辑 → 18 条定律 → 3 大规则 → 5 种表示法</span>
+          </div>
+        </header>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 本讲导学：为什么数字电路需要“逻辑代数”？</div>
+          <p>在上一讲中，我们把真实世界里连续变化的电压信号“离散化”成了非 0 即 1 的二进制世界。但光有 0 和 1 还不够，我们还要让电路“学会思考和判断”——比如“只有钥匙插进锁孔 <strong>并且</strong> 密码输入正确，门才打开”。</p>
+          <p>1847 年，英国数学家乔治·布尔（George Boole）出版了《逻辑的数学分析》，第一次用代数符号来研究“真与假”的推理；1937 年，年仅 21 岁的克劳德·香农（Claude Shannon）在麻省理工学院的硕士论文中敏锐地发现：继电器开关的“断开与闭合”，恰好可以和布尔代数里的“0 与 1”、开关的“串联与并联”和布尔代数里的“逻辑乘与逻辑加”一一对应！从此，人类不再需要凭感觉去瞎拼电路，而是像解一元一次方程一样，先用数学公式把复杂的控制需求化简到最省元件的形式，再直接按公式搭出硬件电路。</p>
+        </div>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s013_img2.png" alt="香农将布尔代数与开关电路结合开启数字电子学" />
+          <figcaption>图 2-1：逻辑门符号与电子器件结合，诞生了现代数字电子学（来源：第 2 讲 PPT 第 13 页）</figcaption>
+        </figure>
+
+        <div class="pitfall-box">
+          <div class="box-title">🎯 考前复习情报：本讲怎么考？</div>
+          <p>根据老师考前最后一讲的明确划重点：</p>
+          <ul>
+            <li><strong>明确不考的题型</strong>：期末<strong>不会单独出</strong>“纯用逻辑代数公式一步步化简”的 10 分大题（公式化简大题由第 3 讲的卡诺图接管）。</li>
+            <li><strong>高频必考的小题与隐性考点</strong>：40 分的选择/填空客观题中，<strong>BCD 码（8421、5421、2421、余 3 码）</strong>、<strong>格雷码的单位距离性与构造</strong>、<strong>摩根定律</strong>、<strong>反演与对偶规则</strong>、<strong>最小项与最大项编号</strong>几乎年年必考；同时，做组合逻辑与门/或非门变换、写卡诺图约束项时，本讲的规则是绕不开的底层工具！</li>
+          </ul>
+        </div>
+
+        <!-- 第 1 节：常用编码 -->
+        <h2 id="sec-1">1. 常用的二进制编码：BCD 码、格雷码与校验码 <span class="exam-tag badge-high">高频</span></h2>
+
+        <p>在开始学逻辑运算之前，我们先要把第 2 讲开头的“常用编码”彻底吃透。很多同学容易把“数制”和“码制”混为一谈。其实很简单：<strong>数制</strong>关心的是“这个数有多大”（比如二进制 $(1010)_2$ 数值上等于十进制 $10$）；而<strong>码制</strong>关心的是“我用哪几个 0/1 符号组合去代表某个特定对象”（形式变化，数值本身未必按二进制权重算）。只要有 $n$ 位二进制数，最多就能编出 $2^n$ 种不同的代码。</p>
+
+        <h3 id="sec-1-1">1.1 二—十进制码（BCD 码）：有权码与无权码</h3>
+        <p>人类习惯用十进制（$0 \sim 9$），但电路只认识二进制（$0$ 和 $1$）。为了让电路既能按人的习惯表示十进制的每一位，又能用二进制电路存储，工程师发明了 <strong>BCD 码（Binary-Coded Decimal）</strong>：<strong>用 4 位二进制数去代表 1 位十进制数码（$0 \sim 9$）</strong>。因为 4 位二进制一共有 $2^4 = 16$ 种组合，而十进制只有 10 个数字，所以每种 BCD 码都会多出 $16 - 10 = 6$ 个用不到的“冗余/禁用组合”。</p>
+
+        <p>根据每位二进制有没有固定的“位权”，BCD 码分为两大阵营：</p>
+        <ul>
+          <li><strong>有权码</strong>：设 4 位二进制编码为 $K_3 K_2 K_1 K_0$，各位对应的固定权重为 $W_3, W_2, W_1, W_0$，那么它表示的十进制数就是：$(N)_D = W_3 K_3 + W_2 K_2 + W_1 K_1 + W_0 K_0$。
+            <ul>
+              <li><strong>8421 码</strong>：最自然、最常用，权重分别是 $8, 4, 2, 1$。比如 $1001$ 代表 $8\times 1 + 4\times 0 + 2\times 0 + 1\times 1 = 9$。注意：$1010 \sim 1111$ 这 6 个组合在 8421 码中是非法（无效）的！</li>
+              <li><strong>5421 码</strong>：权重分别是 $5, 4, 2, 1$。当十进制数在 $0 \sim 4$ 时，最高位 $K_3=0$；当十进制数在 $5 \sim 9$ 时，最高位 $K_3=1$。比如 $5$ 写成 $1000$（$5\times 1 = 5$）。</li>
+              <li><strong>2421 码</strong>：权重分别是 $2, 4, 2, 1$。它的特点是具有“自补性”（表示 $0$ 和 $9$、$1$ 和 $8$ 的代码按位取反）。但要注意一个超级大坑：<strong>2421 码的编码方案不唯一</strong>！比如十进制数 $5$，用 $2421$ 权重既可以凑成 $0101$（$4+1=5$），也可以凑成 $1011$（$2+2+1=5$）。因此教材通常规定 $0 \sim 4$ 用首位为 $0$ 的组合，$5 \sim 9$ 用首位为 $1$ 的组合以保持自补性，但从定义上讲它<strong>不是明码</strong>（编码方案不唯一）。</li>
+            </ul>
+          </li>
+          <li><strong>无权码</strong>：每位没有固定不变的权重，不能靠“位权乘积相加”直接算出十进制数值。
+            <ul>
+              <li><strong>余 3 码（Excess-3 Code）</strong>：顾名思义，就是把 <strong>8421 码的每组编码在二进制数值上直接加 $3$（即 $+0011$）</strong>。比如十进制 $0$ 的 8421 码是 $0000$，加 $0011$ 后余 3 码就是 $0011$；十进制 $9$ 的 8421 码是 $1001$，加 $0011$ 后余 3 码就是 $1100$。余 3 码虽然没有位权，但编码方案完全固定唯一（是明码），而且同样具有极其优美的“自补性”——$0$（$0011$）和 $9$（$1100$）按位取反，$1$（$0100$）和 $8$（$1011$）按位取反，这让早期计算机做十进制减法非常方便。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <table>
+          <thead>
+            <tr>
+              <th>十进制数</th>
+              <th>8421 码（有权）</th>
+              <th>5421 码（有权）</th>
+              <th>2421 码（有权，自补）</th>
+              <th>余 3 码（无权，自补）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>0000</td><td>0000</td><td>0000</td><td>0011</td></tr>
+            <tr><td>1</td><td>0001</td><td>0001</td><td>0001</td><td>0100</td></tr>
+            <tr><td>2</td><td>0010</td><td>0010</td><td>0010</td><td>0101</td></tr>
+            <tr><td>3</td><td>0011</td><td>0011</td><td>0011</td><td>0110</td></tr>
+            <tr><td>4</td><td>0100</td><td>0100</td><td>0100</td><td>0111</td></tr>
+            <tr><td>5</td><td>0101</td><td>1000</td><td>1011</td><td>1000</td></tr>
+            <tr><td>6</td><td>0110</td><td>1001</td><td>1100</td><td>1001</td></tr>
+            <tr><td>7</td><td>0111</td><td>1010</td><td>1101</td><td>1010</td></tr>
+            <tr><td>8</td><td>1000</td><td>1011</td><td>1110</td><td>1011</td></tr>
+            <tr><td>9</td><td>1001</td><td>1100</td><td>1111</td><td>1100</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="sec-1-2">1.2 格雷码（Gray Code）：抗干扰与卡诺图的灵魂</h3>
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：为什么“从 3 变成 4”会把硬件搞崩溃？</div>
+          <p>想象一个装着光电传感器的大转盘，上面刻着 3 位二进制编码用来测角度。当转盘从 $3$（<code>011</code>）转到 $4$（<code>100</code>）的瞬间，<strong>3 个二进制位需要同时发生翻转</strong>。但在真实的物理世界里，三个传感器的机械位置不可能做到绝对微米级对齐，电信号翻转也有纳秒级的先后差异。如果最高位先翻了，后两位还没来得及翻，电路就会在极短的瞬间读到一个假状态 <code>111</code>（十进制 7）！如果第一位慢了一拍，则会读到 <code>000</code>（十进制 0）！这种跳变产生的假状态叫做<strong>竞争冒险毛刺</strong>。</p>
+          <p>为了彻底消灭这种瞬态错误，工程师设计了<strong>格雷码（反射二进制格雷码，BRGC）</strong>：它强行规定<strong>任意两个相邻码字之间，有且仅有一位二进制数不同</strong>（单位距离性），而且最后一个码字回到第一个码字也只差一位（循环性）。既然每次只跳变 1 位，哪怕传感器有快有慢，最多也就是“还在旧状态”或“已经到新状态”，绝不可能跳出第三个虚假状态！</p>
+        </div>
+
+        <p>格雷码属于<strong>无权码</strong>，它不代表固定大小，而是一种安全的状态遍历顺序。期末考常考如何写出 3 位、4 位格雷码，最稳妥的方法是 PPT 第 9 页介绍的<strong>反射构造法（镜像法）</strong>：</p>
+        <ol>
+          <li>写出 1 位格雷码：<code>0</code>、<code>1</code>。</li>
+          <li><strong>正序复制加 0，倒序镜像加 1</strong>：把 1 位格雷码正着抄一遍（<code>0, 1</code>），前面全添 <code>0</code> 得 <code>00, 01</code>；再把 1 位格雷码倒着照镜子抄一遍（<code>1, 0</code>），前面全添 <code>1</code> 得 <code>11, 10</code>。拼起来就是 2 位格雷码：<code>00 → 01 → 11 → 10</code>（注意这个顺序！下一讲的卡诺图行/列坐标就全靠它！）。</li>
+          <li>同样的方法再照一次镜子：把 <code>00, 01, 11, 10</code> 正抄前面加 <code>0</code>，倒抄（<code>10, 11, 01, 00</code>）前面加 <code>1</code>，就得到 3 位格雷码：<code>000 → 001 → 011 → 010 → 110 → 111 → 101 → 100</code>。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 640 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="格雷码镜像构造法与循环单位距离图">
+            <rect x="0" y="0" width="640" height="230" fill="none" />
+            <!-- 1-bit -->
+            <text x="55" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">1 位格雷码</text>
+            <rect x="30" y="40" width="50" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <text x="55" y="59" fill="currentColor" font-size="14" font-family="monospace" text-anchor="middle">0</text>
+            <rect x="30" y="72" width="50" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <text x="55" y="91" fill="currentColor" font-size="14" font-family="monospace" text-anchor="middle">1</text>
+
+            <!-- arrow 1->2 -->
+            <path d="M 92 70 L 132 70" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrow-blue)" />
+            <text x="112" y="62" fill="#2563eb" font-size="11" text-anchor="middle">镜像</text>
+
+            <!-- 2-bit -->
+            <text x="190" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">2 位格雷码</text>
+            <rect x="150" y="40" width="80" height="26" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.5" />
+            <text x="190" y="58" fill="currentColor" font-size="14" font-family="monospace" text-anchor="middle"><tspan fill="#2563eb" font-weight="bold">0</tspan>0</text>
+            <rect x="150" y="70" width="80" height="26" rx="4" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.5" />
+            <text x="190" y="88" fill="currentColor" font-size="14" font-family="monospace" text-anchor="middle"><tspan fill="#2563eb" font-weight="bold">0</tspan>1</text>
+            <line x1="140" y1="103" x2="240" y2="103" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="246" y="107" fill="#dc2626" font-size="11">对称轴</text>
+            <rect x="150" y="110" width="80" height="26" rx="4" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.5" />
+            <text x="190" y="128" fill="currentColor" font-size="14" font-family="monospace" text-anchor="middle"><tspan fill="#dc2626" font-weight="bold">1</tspan>1</text>
+            <rect x="150" y="140" width="80" height="26" rx="4" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.5" />
+            <text x="190" y="158" fill="currentColor" font-size="14" font-family="monospace" text-anchor="middle"><tspan fill="#dc2626" font-weight="bold">1</tspan>0</text>
+
+            <!-- arrow 2->3 -->
+            <path d="M 285 103 L 325 103" stroke="#2563eb" stroke-width="2" fill="none" />
+            <text x="305" y="95" fill="#2563eb" font-size="11" text-anchor="middle">再镜像</text>
+
+            <!-- 3-bit -->
+            <text x="410" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">3 位格雷码（常考！）</text>
+            <g font-family="monospace" font-size="13" text-anchor="middle">
+              <rect x="350" y="34" width="120" height="20" rx="3" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.2" />
+              <text x="410" y="48" fill="currentColor"><tspan fill="#2563eb" font-weight="bold">0</tspan>00 (十进制0)</text>
+              <rect x="350" y="57" width="120" height="20" rx="3" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.2" />
+              <text x="410" y="71" fill="currentColor"><tspan fill="#2563eb" font-weight="bold">0</tspan>01 (十进制1)</text>
+              <rect x="350" y="80" width="120" height="20" rx="3" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.2" />
+              <text x="410" y="94" fill="currentColor"><tspan fill="#2563eb" font-weight="bold">0</tspan>11 (十进制2)</text>
+              <rect x="350" y="103" width="120" height="20" rx="3" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.2" />
+              <text x="410" y="117" fill="currentColor"><tspan fill="#2563eb" font-weight="bold">0</tspan>10 (十进制3)</text>
+
+              <line x1="340" y1="127" x2="480" y2="127" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" />
+
+              <rect x="350" y="132" width="120" height="20" rx="3" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.2" />
+              <text x="410" y="146" fill="currentColor"><tspan fill="#dc2626" font-weight="bold">1</tspan>10 (十进制4)</text>
+              <rect x="350" y="155" width="120" height="20" rx="3" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.2" />
+              <text x="410" y="169" fill="currentColor"><tspan fill="#dc2626" font-weight="bold">1</tspan>11 (十进制5)</text>
+              <rect x="350" y="178" width="120" height="20" rx="3" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.2" />
+              <text x="410" y="192" fill="currentColor"><tspan fill="#dc2626" font-weight="bold">1</tspan>01 (十进制6)</text>
+              <rect x="350" y="201" width="120" height="20" rx="3" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.2" />
+              <text x="410" y="215" fill="currentColor"><tspan fill="#dc2626" font-weight="bold">1</tspan>00 (十进制7)</text>
+            </g>
+
+            <!-- Cyclic indicator -->
+            <path d="M 476 211 C 520 211, 520 44, 476 44" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 2" />
+            <text x="530" y="118" fill="#059669" font-size="12" font-weight="bold">首尾仅差 1 位</text>
+            <text x="530" y="136" fill="#059669" font-size="11">100 ↔ 000</text>
+            <text x="530" y="156" fill="#059669" font-size="11">(循环单位距离性)</text>
+          </svg>
+          <figcaption>图 2-2：格雷码的反射（镜像）构造法：前半正序加 0，后半倒序加 1，首尾闭合仅差 1 位</figcaption>
+        </figure>
+
+        <h3 id="sec-1-3">1.3 可靠性编码：奇偶校验码与汉明码</h3>
+        <p>信号在导线或无线信道中传输时，可能会因为电磁干扰把一个 <code>0</code> 翻成 <code>1</code>。为了发现甚至纠正错误，我们在原始信息位旁边额外加 1 位或几位冗余校验位：</p>
+        <ul>
+          <li><strong>奇偶校验码（检错码）</strong>：在 4 位（或 $n$ 位）信息位之前或之后加 1 位校验位 $P$。
+            <ul>
+              <li><strong>奇校验码</strong>：要求“信息位 + 校验位”中 <code>1</code> 的总个数必须是<strong>奇数</strong>。例如 8421 码 <code>0000</code> 里有 0 个 1，为了凑成奇数个 1，校验位必须填 <code>1</code>（合起来 <code>00001</code> 或 <code>10000</code>）；而 <code>0001</code> 已经有 1 个 1（已是奇数），所以校验位填 <code>0</code>。</li>
+              <li><strong>偶校验码</strong>：要求“信息位 + 校验位”中 <code>1</code> 的总个数必须是<strong>偶数</strong>。例如 <code>0001</code> 有 1 个 1，校验位必须填 <code>1</code>，凑成 2 个 1。</li>
+              <li><strong>局限性</strong>：奇偶校验只能检测出<strong>奇数个位</strong>发生的错误（如果同时错 2 位，1 的奇偶性不变就查不出来了），而且只能“发现有错”，不知道错在哪一位，所以不能自动纠错。校验位放在最前或最后都可以，因此奇偶校验码的编码方案<strong>不唯一</strong>（不是明码）。</li>
+            </ul>
+          </li>
+          <li><strong>汉明码（纠错码）</strong>：在数据中穿插多个校验位（放在 $2^0, 2^1, 2^2 \dots$ 的位置上），不仅能发现错误，还能通过校验方程精准定位出是哪一位出错并自动翻转纠正（本课程只需了解其属于纠错码即可）。</li>
+        </ul>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 0：奇偶校验码的生成与硬件电路直觉</div>
+          <p><strong>题目：</strong>已知某系统用 4 位 8421 BCD 码 $D_3 D_2 D_1 D_0$ 传输十进制数 $0 \sim 9$，要求在信息位后面附加 1 位偶校验位 $P_{\text{even}}$（或奇校验位 $P_{\text{odd}}$）。请说明十进制数 $5$ 和 $6$ 的偶校验码、奇校验码分别是什么，并思考：如果将来要用逻辑门自动生成 $P_{\text{even}}$，该用什么门？</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>十进制数 $5$</strong>：8421 码为 <code>0101</code>，其中包含 <code>2</code> 个 1（已是偶数个 1）。
+              <ul>
+                <li>若采用<strong>偶校验</strong>：要求“4 位信息位 + 1 位校验位”里 1 的总数为偶数，因此 $P_{\text{even}} = 0$，完整编码为 <code>0101 0</code>（共 2 个 1）。</li>
+                <li>若采用<strong>奇校验</strong>：要求 1 的总数为奇数，因此 $P_{\text{odd}} = 1$，完整编码为 <code>0101 1</code>（共 3 个 1）。</li>
+              </ul>
+            </li>
+            <li><strong>十进制数 $6$</strong>：8421 码为 <code>0110</code>，其中包含 <code>2</code> 个 1（偶数个 1）。同理，偶校验位 $P_{\text{even}} = 0$（编码 <code>0110 0</code>），奇校验位 $P_{\text{odd}} = 1$（编码 <code>0110 1</code>）。</li>
+            <li><strong>硬件生成直觉</strong>：还记得第 2 节和第 3 节即将提到的“异或门奇偶性”吗？多个变量连续做异或运算时，只要输入中 <code>1</code> 的个数是奇数，输出就为 <code>1</code>；只要输入中 <code>1</code> 的个数是偶数，输出就为 <code>0</code>！因此，把 4 位信息位全部异或起来：$P_{\text{even}} = D_3 \oplus D_2 \oplus D_1 \oplus D_0$——如果信息位已经有奇数个 1，这个表达式正好输出 <code>1</code> 补成偶数；如果已经有偶数个 1，它正好输出 <code>0</code> 维持偶数！而奇校验位只需在它后面再加一个非门取反即可：$P_{\text{odd}} = \overline{D_3 \oplus D_2 \oplus D_1 \oplus D_0}$。</li>
+          </ol>
+        </div>
+
+        <!-- 第 2 节：基本与复合逻辑运算 -->
+        <h2 id="sec-2">2. 逻辑变量与 8 种逻辑运算（国标 + 美标 + 真值表） <span class="exam-tag badge-high">高频</span></h2>
+
+        <p>在逻辑代数里，<strong>逻辑变量</strong>（通常用大写字母 $A, B, C, \dots$ 表示）和数学里的 $x, y$ 完全不同：它<strong>只能取两个值：<code>0</code> 和 <code>1</code></strong>，中间值没有任何意义。注意，这里的 <code>0</code> 和 <code>1</code> <strong>不表示数量大小</strong>，而只表示两种对立的物理状态，比如：低电位（0V）对高电位（5V/3.3V）、开关断开对开关闭合、条件不具备对条件具备、灯灭对灯亮。</p>
+
+        <p>所有的数字系统，无论它里面有几十亿个晶体管，最底层都只由 <strong>3 种基本逻辑运算</strong>（与、或、非）以及由它们组合衍生的 <strong>5 种常用复合逻辑运算</strong>（与非、或非、与或非、异或、同或）搭成。下面我们把这 8 个“积木块”一次性认清，特别注意<strong>国标（IEC 矩形框）</strong>和<strong>美标（ANSI 特征形状）</strong>两种画法——考试两种都可能出现！</p>
+
+        <h3 id="sec-2-1">2.1 三种最基本的逻辑运算：与、或、非</h3>
+        <ol>
+          <li><strong>与逻辑（AND，逻辑乘）</strong>：
+            <ul>
+              <li><strong>生活类比</strong>：串联电路的两个开关 $A$ 和 $B$ 控制一盏灯 $F$。只有开关 $A$ 闭合（1）<strong>并且</strong>开关 $B$ 也闭合（1），电流才能通过，灯才亮（1）；只要有任何一个开关断开（0），灯就灭（0）。</li>
+              <li><strong>表达式</strong>：$F = A \cdot B = AB$（读作“$A$ 与 $B$”，乘号可省略）。基本运算规则：$0\cdot 0=0$，$0\cdot 1=0$，$1\cdot 0=0$，$1\cdot 1=1$。一句话口诀：<strong>“有 0 出 0，全 1 出 1”</strong>。</li>
+              <li><strong>符号识别</strong>：国标矩形框内写 <strong><code>&amp;</code></strong>；美标是一个左平右圆的“D”字形。</li>
+            </ul>
+          </li>
+          <li><strong>或逻辑（OR，逻辑加）</strong>：
+            <ul>
+              <li><strong>生活类比</strong>：并联电路的两个开关 $A$ 和 $B$ 控制一盏灯 $F$。只要开关 $A$ 闭合（1）<strong>或者</strong>开关 $B$ 闭合（1），电流就能绕过断开的那一路把灯点亮（1）；只有两个开关全都断开（0），灯才灭（0）。</li>
+              <li><strong>表达式</strong>：$F = A + B$（读作“$A$ 或 $B$”）。基本运算规则：$0+0=0$，$0+1=1$，$1+0=1$，$1+1=1$（注意！在逻辑代数里 $1+1=1$，不是 $2$！因为两个条件都满足时事件还是“发生”，不会发生两次）。一句话口诀：<strong>“有 1 出 1，全 0 出 0”</strong>。</li>
+              <li><strong>符号识别</strong>：国标矩形框内写 <strong><code>≥1</code></strong>（表示至少有 1 个输入为 1）；美标是一个左凹右尖的“月牙火箭头”。</li>
+            </ul>
+          </li>
+          <li><strong>非逻辑（NOT，逻辑反）</strong>：
+            <ul>
+              <li><strong>生活类比</strong>：把开关 $A$ 和灯泡 $F$ 并联起来再串一个限流电阻接电源。当你按下开关 $A$（1）把灯泡短路时，灯反而不亮（0）；当你松开开关 $A$（0）时，电流乖乖流过灯泡，灯亮（1）。</li>
+              <li><strong>表达式</strong>：$F = \overline{A}$（读作“$A$ 非”或“$A$ 反”）。基本运算规则：$\overline{0}=1$，$\overline{1}=0$。一句话口诀：<strong>“0 变 1，1 变 0”</strong>。</li>
+              <li><strong>符号识别</strong>：国标矩形框内写 <strong><code>1</code></strong>，并且在输出端画一个<strong>小圆圈 <code>○</code></strong>；美标是一个三角形输出端带一个小圆圈。<strong>重要约定</strong>：以后在任何数字电路图里，只要看到输入端或输出端带一个小圆圈 <code>○</code>，就代表那里发生了一次“取反（低电平有效）”！</li>
+            </ul>
+          </li>
+        </ol>
+
+        <h3 id="sec-2-2">2.2 五种常用复合逻辑运算：与非、或非、与或非、异或、同或</h3>
+        <ol start="4">
+          <li><strong>与非逻辑（NAND）</strong>：先做“与”，再把结果“取非”。表达式为 $F = \overline{AB}$。口诀：<strong>“有 0 出 1，全 1 出 0”</strong>。国标符号就是与门框（<code>&amp;</code>）输出端加小圆圈；美标就是 D 形与门加小圆圈。芯片世界里 CMOS 与非门最常见（因为构造最省晶体管）。</li>
+          <li><strong>或非逻辑（NOR）</strong>：先做“或”，再把结果“取非”。表达式为 $F = \overline{A+B}$。口诀：<strong>“有 1 出 0，全 0 出 1”</strong>。国标符号是或门框（<code>≥1</code>）输出端加小圆圈；美标是月牙形或门加小圆圈。</li>
+          <li><strong>与或非逻辑（AND-OR-INVERT，AOI）</strong>：先分组做“与”，再把各组结果做“或”，最后整体“取非”。表达式例如 $F = \overline{AB + CD}$。它把两级门合成一个复合符号（两个 <code>&amp;</code> 框直接连进一个带小圆圈的 <code>≥1</code> 框），在硬件中速度更快、延迟更小。</li>
+          <li><strong>异或逻辑（XOR）</strong>：只有两个输入 $A$ 和 $B$ <strong>取值不同</strong>（一个为 0、一个为 1）时，输出才为 1；两个输入相同时输出为 0。表达式记作 $F = A \oplus B$。用基本逻辑展开就是：
+            <div class="formula-block">$$A \oplus B = \overline{A}B + A\overline{B}$$</div>
+            <p>国标框内写 <strong><code>=1</code></strong>（注意：表示“恰好有 1 个输入为 1”）；美标是在或门左侧多加一条平行弧线。异或门有一个极其重要的实用技巧：<strong>“控反器”</strong>——如果把 $B$ 固定接 $1$，那么 $A \oplus 1 = \overline{A}$（变成非门）；如果把 $B$ 固定接 $0$，那么 $A \oplus 0 = A$（变成直通线）！</p>
+          </li>
+          <li><strong>同或逻辑（XNOR，又称异或非）</strong>：与异或正好相反，两个输入 $A$ 和 $B$ <strong>取值相同</strong>（全为 0 或全为 1）时，输出才为 1；相异时输出为 0。表达式记作 $F = A \odot B$。用基本逻辑展开就是：
+            <div class="formula-block">$$A \odot B = AB + \overline{A}\overline{B} = \overline{A \oplus B}$$</div>
+            <p>国标框内写 <strong><code>=</code></strong>（或者在 <code>=1</code> 框输出端加小圆圈）；美标是在异或门输出端加一个小圆圈。同或门天生就是一个<strong>“1 位数字相等比较器”</strong>。</p>
+          </li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 420" width="100%" height="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8种逻辑门国标IEC与美标ANSI双符号全景图">
+            <rect x="0" y="0" width="700" height="420" fill="none" />
+            <!-- Header -->
+            <text x="80" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">逻辑名称</text>
+            <text x="235" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">国标符号 (IEC)</text>
+            <text x="415" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">美标符号 (ANSI)</text>
+            <text x="585" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">表达式与口诀</text>
+            <line x1="15" y1="34" x2="685" y2="34" stroke="currentColor" stroke-opacity="0.3" stroke-width="1" />
+
+            <!-- Row 1: AND -->
+            <g transform="translate(0,42)">
+              <text x="80" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">1. 与 (AND)</text>
+              <!-- IEC -->
+              <line x1="190" y1="12" x2="215" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="190" y1="28" x2="215" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="215" y="4" width="38" height="32" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+              <text x="234" y="25" fill="#2563eb" font-size="15" font-weight="bold" text-anchor="middle">&amp;</text>
+              <line x1="253" y1="20" x2="278" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <!-- ANSI -->
+              <line x1="370" y1="12" x2="395" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="370" y1="28" x2="395" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M 395 4 L 418 4 A 16 16 0 0 1 418 36 L 395 36 Z" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+              <line x1="434" y1="20" x2="458" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <text x="585" y="24" fill="currentColor" font-size="12" text-anchor="middle">F = AB (有0出0，全1出1)</text>
+            </g>
+
+            <!-- Row 2: OR -->
+            <g transform="translate(0,88)">
+              <text x="80" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">2. 或 (OR)</text>
+              <line x1="190" y1="12" x2="215" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="190" y1="28" x2="215" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="215" y="4" width="38" height="32" fill="none" stroke="#059669" stroke-width="1.8"/>
+              <text x="234" y="25" fill="#059669" font-size="13" font-weight="bold" text-anchor="middle">≥1</text>
+              <line x1="253" y1="20" x2="278" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <!-- ANSI -->
+              <line x1="370" y1="12" x2="398" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="370" y1="28" x2="398" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M 392 4 Q 405 20 392 36 Q 422 36 436 20 Q 422 4 392 4 Z" fill="none" stroke="#059669" stroke-width="1.8"/>
+              <line x1="436" y1="20" x2="458" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <text x="585" y="24" fill="currentColor" font-size="12" text-anchor="middle">F = A+B (有1出1，全0出0)</text>
+            </g>
+
+            <!-- Row 3: NOT -->
+            <g transform="translate(0,134)">
+              <text x="80" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">3. 非 (NOT)</text>
+              <line x1="190" y1="20" x2="215" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="215" y="6" width="34" height="28" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+              <text x="232" y="25" fill="#dc2626" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+              <circle cx="253" cy="20" r="4" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+              <line x1="257" y1="20" x2="278" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <!-- ANSI -->
+              <line x1="370" y1="20" x2="396" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <polygon points="396,6 396,34 426,20" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+              <circle cx="430" cy="20" r="4" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+              <line x1="434" y1="20" x2="458" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <text x="585" y="24" fill="currentColor" font-size="12" text-anchor="middle">F = A̅ (0变1，1变0)</text>
+            </g>
+
+            <!-- Row 4: NAND -->
+            <g transform="translate(0,180)">
+              <text x="80" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">4. 与非 (NAND)</text>
+              <line x1="190" y1="12" x2="215" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="190" y1="28" x2="215" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="215" y="4" width="34" height="32" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+              <text x="232" y="25" fill="#7c3aed" font-size="15" font-weight="bold" text-anchor="middle">&amp;</text>
+              <circle cx="253" cy="20" r="4" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+              <line x1="257" y1="20" x2="278" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <!-- ANSI -->
+              <line x1="370" y1="12" x2="395" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="370" y1="28" x2="395" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M 395 4 L 414 4 A 16 16 0 0 1 414 36 L 395 36 Z" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+              <circle cx="434" cy="20" r="4" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+              <line x1="438" y1="20" x2="458" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <text x="585" y="24" fill="currentColor" font-size="12" text-anchor="middle">F = (AB)̅ (有0出1，全1出0)</text>
+            </g>
+
+            <!-- Row 5: NOR -->
+            <g transform="translate(0,226)">
+              <text x="80" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">5. 或非 (NOR)</text>
+              <line x1="190" y1="12" x2="215" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="190" y1="28" x2="215" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="215" y="4" width="34" height="32" fill="none" stroke="#d97706" stroke-width="1.8"/>
+              <text x="232" y="25" fill="#d97706" font-size="13" font-weight="bold" text-anchor="middle">≥1</text>
+              <circle cx="253" cy="20" r="4" fill="none" stroke="#d97706" stroke-width="1.8"/>
+              <line x1="257" y1="20" x2="278" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <!-- ANSI -->
+              <line x1="370" y1="12" x2="398" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="370" y1="28" x2="398" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M 392 4 Q 405 20 392 36 Q 418 36 432 20 Q 418 4 392 4 Z" fill="none" stroke="#d97706" stroke-width="1.8"/>
+              <circle cx="436" cy="20" r="4" fill="none" stroke="#d97706" stroke-width="1.8"/>
+              <line x1="440" y1="20" x2="458" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <text x="585" y="24" fill="currentColor" font-size="12" text-anchor="middle">F = (A+B)̅ (有1出0，全0出1)</text>
+            </g>
+
+            <!-- Row 6: AOI -->
+            <g transform="translate(0,272)">
+              <text x="80" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">6. 与或非 (AOI)</text>
+              <!-- IEC compact -->
+              <rect x="205" y="2" width="22" height="16" fill="none" stroke="#0891b2" stroke-width="1.5"/>
+              <text x="216" y="14" fill="#0891b2" font-size="11" font-weight="bold" text-anchor="middle">&amp;</text>
+              <rect x="205" y="22" width="22" height="16" fill="none" stroke="#0891b2" stroke-width="1.5"/>
+              <text x="216" y="34" fill="#0891b2" font-size="11" font-weight="bold" text-anchor="middle">&amp;</text>
+              <rect x="227" y="2" width="24" height="36" fill="none" stroke="#0891b2" stroke-width="1.5"/>
+              <text x="239" y="24" fill="#0891b2" font-size="11" font-weight="bold" text-anchor="middle">≥1</text>
+              <circle cx="255" cy="20" r="4" fill="none" stroke="#0891b2" stroke-width="1.5"/>
+              <line x1="259" y1="20" x2="278" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <!-- ANSI -->
+              <path d="M 382 3 L 395 3 A 7 7 0 0 1 395 17 L 382 17 Z" fill="none" stroke="#0891b2" stroke-width="1.4"/>
+              <path d="M 382 23 L 395 23 A 7 7 0 0 1 395 37 L 382 37 Z" fill="none" stroke="#0891b2" stroke-width="1.4"/>
+              <path d="M 402 10 L 410 10 L 410 30 L 402 30" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M 410 6 Q 418 20 410 34 Q 430 34 440 20 Q 430 6 410 6 Z" fill="none" stroke="#0891b2" stroke-width="1.5"/>
+              <circle cx="444" cy="20" r="4" fill="none" stroke="#0891b2" stroke-width="1.5"/>
+              <line x1="448" y1="20" x2="462" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <text x="585" y="24" fill="currentColor" font-size="12" text-anchor="middle">F = (AB+CD)̅ (复合级联)</text>
+            </g>
+
+            <!-- Row 7: XOR -->
+            <g transform="translate(0,318)">
+              <text x="80" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">7. 异或 (XOR)</text>
+              <line x1="190" y1="12" x2="215" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="190" y1="28" x2="215" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="215" y="4" width="38" height="32" fill="none" stroke="#db2777" stroke-width="1.8"/>
+              <text x="234" y="25" fill="#db2777" font-size="13" font-weight="bold" text-anchor="middle">=1</text>
+              <line x1="253" y1="20" x2="278" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <!-- ANSI -->
+              <line x1="370" y1="12" x2="394" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="370" y1="28" x2="394" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M 389 4 Q 402 20 389 36" fill="none" stroke="#db2777" stroke-width="1.8"/>
+              <path d="M 396 4 Q 409 20 396 36 Q 424 36 438 20 Q 424 4 396 4 Z" fill="none" stroke="#db2777" stroke-width="1.8"/>
+              <line x1="438" y1="20" x2="458" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <text x="585" y="24" fill="currentColor" font-size="12" text-anchor="middle">F = A⊕B (相异为1，相同为0)</text>
+            </g>
+
+            <!-- Row 8: XNOR -->
+            <g transform="translate(0,364)">
+              <text x="80" y="24" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">8. 同或 (XNOR)</text>
+              <line x1="190" y1="12" x2="215" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="190" y1="28" x2="215" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="215" y="4" width="38" height="32" fill="none" stroke="#4f46e5" stroke-width="1.8"/>
+              <text x="234" y="25" fill="#4f46e5" font-size="14" font-weight="bold" text-anchor="middle">=</text>
+              <line x1="253" y1="20" x2="278" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <!-- ANSI -->
+              <line x1="370" y1="12" x2="394" y2="12" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="370" y1="28" x2="394" y2="28" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M 389 4 Q 402 20 389 36" fill="none" stroke="#4f46e5" stroke-width="1.8"/>
+              <path d="M 396 4 Q 409 20 396 36 Q 422 36 434 20 Q 422 4 396 4 Z" fill="none" stroke="#4f46e5" stroke-width="1.8"/>
+              <circle cx="438" cy="20" r="4" fill="none" stroke="#4f46e5" stroke-width="1.8"/>
+              <line x1="442" y1="20" x2="458" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <text x="585" y="24" fill="currentColor" font-size="12" text-anchor="middle">F = A⊙B (相同为1，相异为0)</text>
+            </g>
+          </svg>
+          <figcaption>图 2-3：8 种常见逻辑门国标（IEC）与美标（ANSI）双标准符号及口诀全景速查图</figcaption>
+        </figure>
+
+        <p>把上面 8 种运算两两汇总成一张<strong>逐行真值表</strong>，方便你在一秒钟内横向对比所有输出：</p>
+        <table>
+          <thead>
+            <tr>
+              <th>输入 $A$</th>
+              <th>输入 $B$</th>
+              <th>与 $AB$</th>
+              <th>或 $A+B$</th>
+              <th>非 $\overline{A}$</th>
+              <th>与非 $\overline{AB}$</th>
+              <th>或非 $\overline{A+B}$</th>
+              <th>异或 $A \oplus B$</th>
+              <th>同或 $A \odot B$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+            <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+          </tbody>
+        </table>
+
+        <!-- 第 3 节：基本公理、18 条定律与逐行证明 -->
+        <h2 id="sec-3">3. 逻辑代数的基本公理、18 条定律与逐行证明 <span class="exam-tag badge-high">高频</span></h2>
+
+        <p>刚学数字电路的同学，最容易被一个式子吓一跳：在逻辑代数里，<strong>$A + BC = (A+B)(A+C)$</strong> 竟然是成立的！而在普通初中代数里，$x + yz$ 绝对不等于 $(x+y)(x+z)$。为什么会这样？因为在普通代数里 $x+x=2x$、$x\cdot x=x^2$；而在只有 <code>0</code> 和 <code>1</code> 的逻辑世界里，有两条极其霸道的规律：<strong>重叠律 $A+A=A$、$A\cdot A=A$</strong> 以及 <strong>0-1 律 $A+1=1$</strong>！正是这两条规律，让逻辑代数拥有一套超强“化简消元”的独门武功。</p>
+
+        <h3 id="sec-3-1">3.1 基本公理与 18 条核心定律全景表</h3>
+        <p>下面把逻辑代数最核心的 18 条基本公式与定律分成 5 组，建议你先理解物理直觉，再记住它们的名字和变形方向：</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>分组</th>
+              <th>编号</th>
+              <th>“与/或”原式（与形式）</th>
+              <th>对偶式（或形式）</th>
+              <th>记忆口诀 / 直觉说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="4"><strong>一、常量与单变量律</strong></td>
+              <td>1</td>
+              <td>$A \cdot 0 = 0$</td>
+              <td>$A + 1 = 1$</td>
+              <td><strong>0-1 律</strong>：与 0 必灭，或 1 必通</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>$A \cdot 1 = A$</td>
+              <td>$A + 0 = A$</td>
+              <td><strong>恒等律</strong>：与 1、或 0 都不改变原值</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>$A \cdot A = A$</td>
+              <td>$A + A = A$</td>
+              <td><strong>重叠律</strong>：同一个条件重复两遍等于一遍</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>$A \cdot \overline{A} = 0$</td>
+              <td>$A + \overline{A} = 1$</td>
+              <td><strong>互补律</strong>：不可能同时为真；必有一个为真</td>
+            </tr>
+            <tr>
+              <td><strong>二、还原律</strong></td>
+              <td>5</td>
+              <td colspan="2">$\overline{\overline{A}} = A$（双重否定等于肯定）</td>
+              <td>两次取反回到原点</td>
+            </tr>
+            <tr>
+              <td rowspan="3"><strong>三、普通代数共性律</strong></td>
+              <td>6</td>
+              <td>$A \cdot B = B \cdot A$</td>
+              <td>$A + B = B + A$</td>
+              <td><strong>交换律</strong>：输入引脚先后顺序可互换</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>$(AB)C = A(BC)$</td>
+              <td>$(A+B)+C = A+(B+C)$</td>
+              <td><strong>结合律</strong>：多个同类型门可以任意分组级联</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>$A(B+C) = AB + AC$</td>
+              <td>$A + BC = (A+B)(A+C)$</td>
+              <td><strong>分配律</strong>：第二条“或对与分配”是数电神技！</td>
+            </tr>
+            <tr>
+              <td><strong>四、摩根定律（反演律）</strong></td>
+              <td>9</td>
+              <td>$\overline{AB} = \overline{A} + \overline{B}$</td>
+              <td>$\overline{A+B} = \overline{A} \cdot \overline{B}$</td>
+              <td><strong>拆长非号，变乘为加 / 变加为乘</strong>（必背！）</td>
+            </tr>
+            <tr>
+              <td rowspan="4"><strong>五、吸收律与冗余律</strong></td>
+              <td>10</td>
+              <td>$A + AB = A$</td>
+              <td>$A(A+B) = A$</td>
+              <td><strong>原变量吸收律</strong>：大项直接吃掉包含它的子项</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td>$A + \overline{A}B = A + B$</td>
+              <td>$A(\overline{A}+B) = AB$</td>
+              <td><strong>反变量吸收律</strong>：反变量 $\overline{A}$ 被前面的 $A$ 消掉</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td>$AB + A\overline{B} = A$</td>
+              <td>$(A+B)(A+\overline{B}) = A$</td>
+              <td><strong>并项律（邻项合并）</strong>：卡诺图画圈的代数本质！</td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>$AB + \overline{A}C + BC = AB + \overline{A}C$</td>
+              <td>$(A+B)(\overline{A}+C)(B+C) = (A+B)(\overline{A}+C)$</td>
+              <td><strong>冗余律（多余项吸收）</strong>：由 $A$ 和 $\overline{A}$ 牵线搭桥消掉 $BC$</td>
+            </tr>
+            <tr>
+              <td rowspan="5"><strong>六、异或与同或定律</strong></td>
+              <td>14</td>
+              <td>$A \oplus 0 = A,\; A \oplus 1 = \overline{A}$</td>
+              <td>$A \odot 1 = A,\; A \odot 0 = \overline{A}$</td>
+              <td><strong>控反特性</strong>：异或接 1 取反，同或接 0 取反</td>
+            </tr>
+            <tr>
+              <td>15</td>
+              <td>$A \oplus A = 0,\; A \oplus \overline{A} = 1$</td>
+              <td>$A \odot A = 1,\; A \odot \overline{A} = 0$</td>
+              <td>相同为 0/1，互补为 1/0</td>
+            </tr>
+            <tr>
+              <td>16</td>
+              <td>$A \oplus B = B \oplus A$</td>
+              <td>$A \odot B = B \odot A$</td>
+              <td><strong>异或/同或交换律</strong></td>
+            </tr>
+            <tr>
+              <td>17</td>
+              <td>$(A \oplus B) \oplus C = A \oplus (B \oplus C)$</td>
+              <td>$(A \odot B) \odot C = A \odot (B \odot C)$</td>
+              <td><strong>结合律</strong>（多个异或结果：奇数个 1 则输出 1）</td>
+            </tr>
+            <tr>
+              <td>18</td>
+              <td>$A(B \oplus C) = AB \oplus AC$</td>
+              <td>$A + (B \odot C) = (A+B) \odot (A+C)$</td>
+              <td><strong>与对异或分配律</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 id="sec-3-2">3.2 四大核心难点定律的“零跳步”严格证明</h3>
+        <p>光背结论容易忘，考场一旦卡壳自己推一遍只需 10 秒钟。我们把最容易迷糊的 4 条核心定律，分别用<strong>代数推导</strong>和<strong>真值表验证</strong>两条路走通：</p>
+
+        <p><strong>（1）第二分配律：$A + BC = (A+B)(A+C)$</strong></p>
+        <p>证明思路：从右边出发，按普通乘法展开，再利用逻辑代数独有的 $AA=A$ 和 $A(1+B+C)=A$。</p>
+        <div class="formula-block">
+          $$\begin{aligned}
+          \text{右边} &= (A+B)(A+C) \\
+          &= AA + AC + AB + BC \quad \text{（第一分配律展开）} \\
+          &= A + AC + AB + BC \quad \text{（重叠律：} AA = A\text{）} \\
+          &= A(1 + C + B) + BC \quad \text{（提取公因式 } A\text{）} \\
+          &= A \cdot 1 + BC \quad \text{（0-1 律：} 1 + C + B = 1\text{）} \\
+          &= A + BC = \text{左边}
+          \end{aligned}$$
+        </div>
+
+        <p><strong>（2）摩根定律（反演律）：$\overline{AB} = \overline{A} + \overline{B}$ 与 $\overline{A+B} = \overline{A} \cdot \overline{B}$</strong></p>
+        <p>用真值表逐行穷举验证（因为变量只有 0 和 1，只要真值表每一行完全相等，两个逻辑式就绝对恒等！）：</p>
+        <table>
+          <thead>
+            <tr>
+              <th>$A$</th><th>$B$</th>
+              <th>$\overline{A}$</th><th>$\overline{B}$</th>
+              <th>$AB$</th><th>$\overline{AB}$</th><th>$\overline{A}+\overline{B}$</th>
+              <th>$A+B$</th><th>$\overline{A+B}$</th><th>$\overline{A}\cdot\overline{B}$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td><strong>1</strong></td><td><strong>1</strong></td><td>0</td><td><strong>1</strong></td><td><strong>1</strong></td></tr>
+            <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td><strong>1</strong></td><td><strong>1</strong></td><td>1</td><td><strong>0</strong></td><td><strong>0</strong></td></tr>
+            <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td><strong>1</strong></td><td><strong>1</strong></td><td>1</td><td><strong>0</strong></td><td><strong>0</strong></td></tr>
+            <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td><strong>0</strong></td><td><strong>0</strong></td><td>1</td><td><strong>0</strong></td><td><strong>0</strong></td></tr>
+          </tbody>
+        </table>
+        <p>观察表格可见：$\overline{AB}$ 与 $\overline{A}+\overline{B}$ 的四行输出完全一致（均为 1, 1, 1, 0）；$\overline{A+B}$ 与 $\overline{A}\cdot\overline{B}$ 的四行输出也完全一致（均为 1, 0, 0, 0）。推广到 $n$ 个变量同样成立：$\overline{A_1 A_2 \cdots A_n} = \overline{A_1} + \overline{A_2} + \cdots + \overline{A_n}$。</p>
+
+        <p><strong>（3）反变量吸收律与冗余律（PPT 第 23~24 页重点！）</strong></p>
+        <ul>
+          <li><strong>反变量吸收律 $A + \overline{A}B = A + B$ 证明</strong>：利用第二分配律直接拆开即可：$A + \overline{A}B = (A+\overline{A})(A+B) = 1 \cdot (A+B) = A+B$。或者把 $A$ 写成 $A(1+B) = A + AB$，于是 $A + \overline{A}B = A + AB + \overline{A}B = A + (A+\overline{A})B = A + B$。</li>
+          <li><strong>冗余律（多余项吸收）$AB + \overline{A}C + BC = AB + \overline{A}C$ 证明</strong>：
+            <div class="formula-block">
+              $$\begin{aligned}
+              AB + \overline{A}C + BC &= AB + \overline{A}C + BC(A + \overline{A}) \quad \text{（利用互补律 } A+\overline{A}=1 \text{ 乘在 } BC \text{ 上）} \\
+              &= AB + \overline{A}C + ABC + \overline{A}BC \quad \text{（分配律展开）} \\
+              &= (AB + ABC) + (\overline{A}C + \overline{A}BC) \quad \text{（交换律与结合律重新分组）} \\
+              &= AB(1+C) + \overline{A}C(1+B) \quad \text{（提取公因式）} \\
+              &= AB + \overline{A}C \quad \text{（0-1 律：} 1+C=1, 1+B=1\text{）}
+              \end{aligned}$$
+            </div>
+            <strong>实战推论（PPT 第 24 页原题）</strong>：如果题目里出现的是 $AB + \overline{A}C + BCD$ 呢？因为 $BC$ 本身就能把 $BCD$ 吸收掉（$BC = BC + BCD$），或者你直接给 $BCD$ 配上 $(A+\overline{A})$，拆成 $ABCD + \overline{A}BCD$，它们分别被前面的 $AB$ 和 $\overline{A}C$ 吃掉，最终一样只剩 $AB + \overline{A}C$！记住一个口诀：<strong>“只要前两项出现一对互补变量 $A$ 与 $\overline{A}$，它们各自带着的因子 $B$ 与 $C$ 乘在一起（$BC$ 或包含 $BC$ 的任何更长乘积项 $BCD\dots$），统统都是多余项，可以直接删掉！”</strong>
+          </li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s024_img1.png" alt="混合变量吸收律例题推导" />
+          <figcaption>图 2-4：PPT 第 24 页混合变量吸收律（冗余律推论）推导过程原图</figcaption>
+        </figure>
+
+        <p><strong>（4）异或与同或的核心定律证明</strong></p>
+        <ul>
+          <li><strong>与对异或分配律 $A(B \oplus C) = AB \oplus AC$</strong>：
+            <div class="formula-block">
+              $$\begin{aligned}
+              \text{右边} &= AB \oplus AC = (AB)\overline{(AC)} + \overline{(AB)}(AC) \\
+              &= AB(\overline{A}+\overline{C}) + (\overline{A}+\overline{B})AC \quad \text{（摩根定律）} \\
+              &= AB\overline{A} + AB\overline{C} + \overline{A}AC + A\overline{B}C \\
+              &= 0 + AB\overline{C} + 0 + A\overline{B}C \quad \text{（互补律：} A\overline{A}=0\text{）} \\
+              &= A(B\overline{C} + \overline{B}C) = A(B \oplus C) = \text{左边}
+              \end{aligned}$$
+            </div>
+          </li>
+          <li><strong>多变量异或结合律与奇偶性</strong>：$(A \oplus B) \oplus C$ 的真值表中，当 $A, B, C$ 中 <code>1</code> 的个数为奇数（1 个或 3 个）时输出为 <code>1</code>，为偶数（0 个或 2 个）时输出为 <code>0</code>；而 $A \oplus (B \oplus C)$ 同样只在奇数个 <code>1</code> 时输出 <code>1</code>，因此满足结合律。注意：<strong>同或运算虽然也满足结合律，但三变量同或 $A \odot B \odot C$ 并不表示“全相同才为 1”</strong>，而是等价于 $A \oplus B \oplus C$ 当变量数为奇数时恰好相等（因为 $(A\odot B)\odot C = \overline{\overline{A\oplus B}\oplus C} = A\oplus B\oplus C$！这是一个非常容易踩坑的冷门结论）。</li>
+        </ul>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 1：逐行注明定律名称的逻辑代数化简</div>
+          <p><strong>题目：</strong>用逻辑代数基本定律化简函数 $Y = \overline{A}BC + A + \overline{B} + \overline{C}$（要求每一步注明所用定律名称）。</p>
+          <p><strong>解：</strong></p>
+          <div class="formula-block">
+            $$\begin{aligned}
+            Y &= (A + \overline{A}BC) + \overline{B} + \overline{C} & &\text{（加法交换律与结合律）} \\
+            &= (A + BC) + \overline{B} + \overline{C} & &\text{（反变量吸收律：} A + \overline{A}X = A + X\text{，此处 } X=BC\text{）} \\
+            &= A + (\overline{B} + BC) + \overline{C} & &\text{（加法交换律与结合律）} \\
+            &= A + (\overline{B} + C) + \overline{C} & &\text{（反变量吸收律：} \overline{B} + BC = \overline{B} + C\text{）} \\
+            &= A + \overline{B} + (C + \overline{C}) & &\text{（加法结合律）} \\
+            &= A + \overline{B} + 1 & &\text{（互补律：} C + \overline{C} = 1\text{）} \\
+            &= 1 & &\text{（0-1 律：任何项或 } 1 \text{ 恒等于 } 1\text{）}
+            \end{aligned}$$
+          </div>
+          <p><strong>心得：</strong>遇到“单个变量”和“长乘积项”相加时，第一时间找它们的互补关系（比如 $A$ 配 $\overline{A}BC$），用反变量吸收律一层一层剥皮，速度最快！</p>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 2：摩根定律与冗余律联合化简</div>
+          <p><strong>题目：</strong>化简函数 $F = \overline{\overline{A} + B} + A\overline{C} + BC$。</p>
+          <p><strong>解：</strong></p>
+          <div class="formula-block">
+            $$\begin{aligned}
+            F &= (\overline{\overline{A}} \cdot \overline{B}) + A\overline{C} + BC & &\text{（摩根定律：拆长非号，加号变乘号）} \\
+            &= A\overline{B} + A\overline{C} + BC & &\text{（还原律：} \overline{\overline{A}} = A\text{）} \\
+            &= A(\overline{B} + \overline{C}) + BC & &\text{（第一分配律提取公因式 } A\text{）} \\
+            &= A\,\overline{BC} + BC & &\text{（逆用摩根定律：} \overline{B} + \overline{C} = \overline{BC}\text{）} \\
+            &= A + BC & &\text{（反变量吸收律：把 } BC \text{ 看作整体 } X\text{，则 } A\overline{X} + X = A + X\text{）}
+            \end{aligned}$$
+          </div>
+          <p><strong>防坑提示：</strong>第 4 步“逆用摩根定律”把 $\overline{B}+\overline{C}$ 打包成 $\overline{BC}$，是代数化简里最漂亮的技巧之一，能让原本复杂的表达式瞬间触发反变量吸收律！</p>
+        </div>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 工程直觉：为什么老师总是要求“全用与非门”或“全用或非门”画电路？</div>
+          <p>在后续第 4 讲和第 5 讲中，你会频繁遇到一类经典考题：“请将化简后的最简与或式，全部改造成<strong>与非门（NAND）</strong>实现”。很多同学不理解：直接用与门加或门不好吗，干嘛多此一举？</p>
+          <p>原因在于真实的芯片制造工艺：在 CMOS 集成电路里，<strong>与门</strong>其实是在“与非门”后面再多串一个反相器拼出来的（要多花 2 个晶体管，而且信号延迟更长）；反而是<strong>与非门</strong>和<strong>或非门</strong>结构最简单、速度最快、成本最低！而把任意“与-或”表达式变成“全与非门”表达式，靠的正是本讲的<strong>还原律（双重否定 $\overline{\overline{F}}=F$）</strong>和<strong>摩根定律</strong>，只需固定两步：</p>
+          <ol>
+            <li><strong>第一步（头顶加两道杠）</strong>：例如 $F = AB + CD$，直接写成 $F = \overline{\overline{AB + CD}}$（双重否定，值不变）。</li>
+            <li><strong>第二步（只拆下面那道杠）</strong>：保留最上面那道长非号不动，用摩根定律把下面那道非号拆开，加号变成乘号：
+              <div class="formula-block">$$F = \overline{\overline{AB + CD}} = \overline{(\overline{AB}) \cdot (\overline{CD})}$$</div>
+            </li>
+          </ol>
+          <p>仔细看最后这个式子：$\overline{AB}$ 是一个与非门，$\overline{CD}$ 是第二个与非门，再把两者的输出送进第三个与非门（做“与”后再取最外层长非号），<strong>整张电路图只用一种芯片（与非门）就搞定了</strong>！同理，如果你有一个最简“或-与”表达式 $F = (A+B)(C+D)$，也是先加两道杠再拆下面那道杠，就会变成全“或非门”电路：$F = \overline{\overline{(A+B)(C+D)}} = \overline{\overline{A+B} + \overline{C+D}}$。这套“双非号变换法”将在第 5 讲组合逻辑设计大题中反复拿满分！</p>
+        </div>
+
+        <!-- 第 4 节：三个重要运算规则 -->
+        <h2 id="sec-4">4. 三个重要运算规则：代入、反演与对偶 <span class="exam-tag badge-trap">易错</span></h2>
+
+        <p>除了上面 18 条定律，逻辑代数还有 3 个“元规则”（关于规则的规则），尤其是<strong>反演规则</strong>和<strong>对偶规则</strong>，它们在把电路改造成全与非门/全或非门、或者求逻辑函数的反函数时非常好用——但也因为<strong>运算优先级（括号）问题</strong>，成了期末选择题和填空题里最爱挖坑的“重灾区”。</p>
+
+        <h3 id="sec-4-1">4.1 代入规则</h3>
+        <p><strong>内容</strong>：在任何一个逻辑等式中，如果把等式两边出现的某一个变量（例如 $A$），全部替换成同一个逻辑函数式 $F$，等式依然成立。这就是为什么我们能把两变量的摩根定律 $\overline{AB}=\overline{A}+\overline{B}$ 直接套用到复杂表达式上，比如把 $A$ 换成 $(X+Y)$，得到 $\overline{(X+Y)B} = \overline{X+Y} + \overline{B}$。</p>
+
+        <h3 id="sec-4-2">4.2 反演规则（求反函数 $\overline{F}$）</h3>
+        <p><strong>用途</strong>：已知逻辑函数 $F$ 的表达式，不经过一步步拆摩根定律，直接一口气写出它的反函数 $\overline{F}$。</p>
+        <p><strong>变换口诀</strong>：把原式中的 <strong><code>·</code> 换成 <code>+</code>，<code>+</code> 换成 <code>·</code>，<code>0</code> 换成 <code>1</code>，<code>1</code> 换成 <code>0</code>，原变量换成反变量，反变量换成原变量</strong>。</p>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 致命大坑：反演规则的两条保命铁律</div>
+          <p>如果你直接按从左到右机械替换，十有八九会算错！动手替换前，必须死守以下两条铁律：</p>
+          <ol>
+            <li><strong>保持原有的运算顺序（先与后或，先括号内后括号外）！</strong>在逻辑代数里，“与（乘）”的优先级高于“或（加）”。当你把原来的“与”变成“或”、把原来的“或”变成“与”时，如果不事先给原来的“与”项加上括号，变换后新出现的“与”运算就会抢走优先级！<br />
+            <em>反例演示</em>：求 $F = AB + C$ 的反演。原式含义是 $(AB) + C$。如果不加括号直接替换得 $\overline{A}+\overline{B}\cdot\overline{C}$，计算机会先算 $\overline{B}\cdot\overline{C}$ 再加 $\overline{A}$，完全错了！正确做法是先添隐含括号：$F = (AB) + C$，再替换：$\overline{F} = (\overline{A}+\overline{B}) \cdot \overline{C}$！</li>
+            <li><strong>不属于单个变量上的长非号（公共非号）保持不变！</strong>比如 $\overline{A+B}$ 顶上的那条横跨多个变量的“长非号”，在反演规则里<strong>不能拿掉</strong>，只需把它底下的表达式按上述规则反演，或者先用括号把它包成一个整体。</li>
+          </ol>
+        </div>
+
+        <h3 id="sec-4-3">4.3 对偶规则（求对偶式 $F^*$）</h3>
+        <p><strong>定义</strong>：对于任何逻辑函数 $F$，只把其中的 <strong><code>·</code> 换成 <code>+</code>，<code>+</code> 换成 <code>·</code>，<code>0</code> 换成 <code>1</code>，<code>1</code> 换成 <code>0</code></strong>，而<strong>保持所有变量的原反状态不变</strong>（千万注意：对偶不变原反！），同时同样必须<strong>保持原来的运算优先顺序（先给乘积项和长非号内部加括号）</strong>，得到的式子称为 $F$ 的<strong>对偶式</strong>，记作 $F^*$。</p>
+        <p><strong>对偶定理</strong>：如果两个逻辑函数相等（$F = G$），那么它们的对偶式也必然相等（$F^* = G^*$）。这就是为什么第 3 节的 18 条定律表格里，每一行左边写“与/或原式”，右边总能白捡一条“对偶式”——比如已知 $A+AB=A$，立刻两边取对偶，不用证明就知道 $A(A+B)=A$ 也一定成立！</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="反演规则与对偶规则括号优先级防错对比流程图">
+            <rect x="0" y="0" width="680" height="230" fill="none" />
+            <!-- Top source -->
+            <rect x="200" y="10" width="280" height="36" rx="6" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.8" />
+            <text x="340" y="33" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle">原式：F = AB + C̅D + 0</text>
+
+            <!-- Step 1: Parentheses -->
+            <line x1="340" y1="46" x2="340" y2="68" stroke="currentColor" stroke-width="1.5" />
+            <rect x="165" y="68" width="350" height="38" rx="6" fill="rgba(217,119,6,0.1)" stroke="#d97706" stroke-width="1.8" />
+            <text x="340" y="92" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">第 1 步（保命添括号）：F = (A · B) + (C̅ · D) + 0</text>
+
+            <!-- Branch lines -->
+            <line x1="250" y1="106" x2="170" y2="132" stroke="#dc2626" stroke-width="1.8" />
+            <line x1="430" y1="106" x2="510" y2="132" stroke="#059669" stroke-width="1.8" />
+
+            <!-- Left: Inversion -->
+            <rect x="20" y="132" width="300" height="84" rx="8" fill="rgba(220,38,38,0.06)" stroke="#dc2626" stroke-width="1.6" />
+            <text x="170" y="154" fill="#dc2626" font-size="13" font-weight="bold" text-anchor="middle">反演式 F̅（符号+常量+变量全反）</text>
+            <text x="170" y="178" fill="currentColor" font-size="13" text-anchor="middle">· ↔ +，0 ↔ 1，A ↔ A̅，括号保留</text>
+            <text x="170" y="202" fill="#dc2626" font-size="14" font-weight="bold" text-anchor="middle">F̅ = (A̅ + B̅) · (C + D̅) · 1</text>
+
+            <!-- Right: Dual -->
+            <rect x="360" y="132" width="300" height="84" rx="8" fill="rgba(5,150,105,0.06)" stroke="#059669" stroke-width="1.6" />
+            <text x="510" y="154" fill="#059669" font-size="13" font-weight="bold" text-anchor="middle">对偶式 F*（只变符号与常量，不变变量）</text>
+            <text x="510" y="178" fill="currentColor" font-size="13" text-anchor="middle">· ↔ +，0 ↔ 1，原反不动，括号保留</text>
+            <text x="510" y="202" fill="#059669" font-size="14" font-weight="bold" text-anchor="middle">F* = (A + B) · (C̅ + D) · 1</text>
+          </svg>
+          <figcaption>图 2-5：反演规则与对偶规则“先添括号防优先级错乱”标准三步法</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 3：带长非号的复杂函数求反演式与对偶式</div>
+          <p><strong>题目：</strong>已知逻辑函数 $F = \overline{AB + C} + \overline{A}D$，分别求它的反函数 $\overline{F}$ 和对偶式 $F^*$。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>第 1 步（先给隐含优先级添括号，保护运算顺序）</strong>：<br />
+              $F = \Bigl[\overline{(A\cdot B) + C}\Bigr] + (\overline{A}\cdot D)$。注意最外层是“或（+）”，里面包含一个带长非号的整体项和一个乘积项 $(\overline{A}D)$。</li>
+            <li><strong>第 2 步（求反函数 $\overline{F}$）</strong>：<br />
+              长非号保持不动，里面的符号、常量、变量全反：
+              <div class="formula-block">$$\overline{F} = \Bigl[\overline{(\overline{A} + \overline{B}) \cdot \overline{C}}\Bigr] \cdot (A + \overline{D})$$</div>
+              还可以继续用摩根定律把长非号拆开做化简验证：$\overline{F} = \bigl[(A+B) \cdot \overline{C}\bigr] \text{的否定？}$ 等等！让我们用普通摩根定律直接对原式取反来验算一下：
+              <div class="formula-block">$$\overline{F} = \overline{\overline{AB+C} + \overline{A}D} = \overline{\overline{AB+C}} \cdot \overline{\overline{A}D} = (AB+C) \cdot (A + \overline{D})$$</div>
+              对照一下上面的反演结果：$\overline{(\overline{A}+\overline{B})\cdot \overline{C}} = \overline{\overline{A}+\overline{B}} + \overline{\overline{C}} = AB + C$！完全一致！说明长非号保留不动是 100% 正确的！</li>
+            <li><strong>第 3 步（求对偶式 $F^*$）</strong>：<br />
+              只把“乘/加”互换，<strong>所有变量原反（以及长非号）保持不变</strong>：
+              <div class="formula-block">$$F^* = \Bigl[\overline{(A+B) \cdot C}\Bigr] \cdot (\overline{A} + D)$$</div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- 第 5 节：逻辑函数的 5 种表示法与手把手互转 -->
+        <h2 id="sec-5">5. 逻辑函数的 5 种表示法与手把手互转 <span class="exam-tag badge-high">高频</span></h2>
+
+        <p>描述同一个数字电路的逻辑功能，在工程和考试中一共有 <strong>5 种常见表示法</strong>：<strong>真值表、逻辑函数式、逻辑图、卡诺图、波形图</strong>。它们就像同一个人在不同场合穿的 5 件衣服——本质逻辑完全一模一样，但各自适合不同的场景：真值表最直观无歧义，逻辑式最方便代数化简，逻辑图直接对应硬件焊接，卡诺图专治图形化简，而波形图则是示波器上真正看到的电信号时间轨迹。考试最喜欢让你在它们之间来回互转！</p>
+
+        <h3 id="sec-5-1">5.1 从零开始：如何把“文字需求”翻译成“真值表”和“逻辑式”？</h3>
+        <p>很多零基础同学做设计大题第一步就卡死：“题目给了我一段中文描述，我该怎么写出真值表？”记住这个标准四步流水线：</p>
+        <ol>
+          <li><strong>确定输入与输出变量</strong>：看有几个控制条件（设为输入 $A, B, C \dots$）和几个被控制的结果（设为输出 $F$）。</li>
+          <li><strong>人为规定 0 和 1 的物理含义（正逻辑约定）</strong>：比如“同意=1，反对=0”、“门开=1，门关=0”。</li>
+          <li><strong>按自然二进制顺序列出全部 $2^n$ 行输入组合</strong>：比如 3 个输入就有 $2^3 = 8$ 行，从 <code>000</code> 一直写到 <code>111</code>，绝对不能漏行！然后逐行读题意，把输出 $F$ 填成 <code>0</code> 或 <code>1</code>。</li>
+          <li><strong>从真值表“挑 1 写与或式”</strong>：把所有输出 $F=1$ 的行找出来。每一行对应一个乘积项（规定：该行里变量取 <code>1</code> 就写原变量，取 <code>0</code> 就写反变量），最后把这些乘积项全用 <code>+</code> 连起来！</li>
+        </ol>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 4：三人表决器的“文字 → 真值表 → 逻辑式 → 逻辑图 → 波形图”全贯通</div>
+          <p><strong>题目：</strong>设计一个三人表决电路（主裁判 $A$，副裁判 $B, C$）。规则是：只有获得 <strong>2 票及 2 票以上赞成</strong>时，表决才通过（$F=1$），否则不通过（$F=0$）。请列出真值表、写出逻辑表达式、画出逻辑图，并画出当 $A, B, C$ 按固定脉冲输入时的输出波形 $F$。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>定义变量</strong>：设 $A, B, C$ 为三人投票（<code>1</code>=赞成，<code>0</code>=反对），输出 $F$ 为表决结果（<code>1</code>=通过，<code>0</code>=不通过）。</li>
+            <li><strong>列真值表</strong>（3 变量共 $2^3=8$ 行，只要 $A+B+C \ge 2$，输出就填 1）：
+              <table>
+                <thead>
+                  <tr><th>行号</th><th>$A$</th><th>$B$</th><th>$C$</th><th>赞成票数</th><th>输出 $F$</th><th>对应最小项（$F=1$ 时）</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0 票</td><td>0</td><td>—</td></tr>
+                  <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1 票</td><td>0</td><td>—</td></tr>
+                  <tr><td>2</td><td>0</td><td>1</td><td>0</td><td>1 票</td><td>0</td><td>—</td></tr>
+                  <tr><td>3</td><td>0</td><td>1</td><td>1</td><td>2 票</td><td><strong>1</strong></td><td>$\overline{A}BC$</td></tr>
+                  <tr><td>4</td><td>1</td><td>0</td><td>0</td><td>1 票</td><td>0</td><td>—</td></tr>
+                  <tr><td>5</td><td>1</td><td>0</td><td>1</td><td>2 票</td><td><strong>1</strong></td><td>$A\overline{B}C$</td></tr>
+                  <tr><td>6</td><td>1</td><td>1</td><td>0</td><td>2 票</td><td><strong>1</strong></td><td>$AB\overline{C}$</td></tr>
+                  <tr><td>7</td><td>1</td><td>1</td><td>1</td><td>3 票</td><td><strong>1</strong></td><td>$ABC$</td></tr>
+                </tbody>
+              </table>
+            </li>
+            <li><strong>写逻辑式并化简</strong>：把 4 个使 $F=1$ 的行相加，再把 $ABC$ 复制三份（重叠律 $ABC = ABC+ABC+ABC$）分别和前三项合并：
+              <div class="formula-block">$$\begin{aligned}
+              F &= \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC \\
+              &= (\overline{A}BC + ABC) + (A\overline{B}C + ABC) + (AB\overline{C} + ABC) \\
+              &= BC(\overline{A}+A) + AC(\overline{B}+B) + AB(\overline{C}+C) \\
+              &= AB + BC + AC
+              \end{aligned}$$</div>
+              看，这个化简结果简直太有生活直觉了——“三人中任意两人赞成（$AB$ 或 $BC$ 或 $AC$），表决就通过”！</li>
+            <li><strong>画逻辑图与逐段画波形图</strong>：由 $F = AB + BC + AC$ 可知，需要 3 个两输入与门分别算 $AB, BC, AC$，再把它们的输出送入 1 个三输入或门即可。画波形图时，<strong>拿一把直尺沿时间轴垂直切开</strong>，在每一个时钟区间里读出 $(A, B, C)$ 的高/低电平，查真值表看有几个 1（$\ge 2$ 个 1 则 $F$ 拉高，否则拉低），如下图所示。</li>
+          </ol>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三人表决器多级逻辑图与对应时序波形图">
+            <rect x="0" y="0" width="680" height="230" fill="none" />
+            <!-- Left: Logic Diagram (IEC) -->
+            <text x="130" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">逻辑图：F = AB + BC + AC</text>
+            <!-- Inputs -->
+            <text x="18" y="55" fill="currentColor" font-size="13" font-family="monospace">A</text>
+            <text x="18" y="105" fill="currentColor" font-size="13" font-family="monospace">B</text>
+            <text x="18" y="155" fill="currentColor" font-size="13" font-family="monospace">C</text>
+            <!-- Bus lines -->
+            <line x1="35" y1="50" x2="80" y2="50" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="35" y1="100" x2="80" y2="100" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="35" y1="150" x2="80" y2="150" stroke="currentColor" stroke-width="1.5"/>
+            <!-- AND 1: AB -->
+            <line x1="60" y1="50" x2="60" y2="45" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="60" y1="45" x2="100" y2="45" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="70" y1="100" x2="70" y2="61" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="70" y1="61" x2="100" y2="61" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="100" y="38" width="32" height="30" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="116" y="58" fill="#2563eb" font-size="13" font-weight="bold" text-anchor="middle">&amp;</text>
+            <!-- AND 2: BC -->
+            <line x1="70" y1="100" x2="100" y2="100" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="80" y1="150" x2="80" y2="115" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="80" y1="115" x2="100" y2="115" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="100" y="92" width="32" height="30" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="116" y="112" fill="#2563eb" font-size="13" font-weight="bold" text-anchor="middle">&amp;</text>
+            <!-- AND 3: AC -->
+            <line x1="50" y1="50" x2="50" y2="152" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="50" y1="152" x2="100" y2="152" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="80" y1="150" x2="80" y2="168" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="80" y1="168" x2="100" y2="168" stroke="currentColor" stroke-width="1.2"/>
+            <rect x="100" y="145" width="32" height="30" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="116" y="165" fill="#2563eb" font-size="13" font-weight="bold" text-anchor="middle">&amp;</text>
+            <!-- OR Gate -->
+            <polyline points="132,53 160,53 160,92 180,92" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="132" y1="107" x2="180" y2="107" stroke="currentColor" stroke-width="1.4"/>
+            <polyline points="132,160 160,160 160,122 180,122" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <rect x="180" y="82" width="36" height="50" fill="none" stroke="#059669" stroke-width="1.8"/>
+            <text x="198" y="112" fill="#059669" font-size="14" font-weight="bold" text-anchor="middle">≥1</text>
+            <line x1="216" y1="107" x2="245" y2="107" stroke="currentColor" stroke-width="1.6"/>
+            <text x="252" y="112" fill="#dc2626" font-size="14" font-weight="bold" font-family="monospace">F</text>
+
+            <!-- Divider -->
+            <line x1="280" y1="15" x2="280" y2="215" stroke="currentColor" stroke-opacity="0.25" stroke-width="1" />
+
+            <!-- Right: Waveform Diagram -->
+            <text x="480" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">切片波形图（8 个状态周期 t0~t7）</text>
+            <!-- Vertical slice grid lines (8 intervals, width 40 each, start x=330) -->
+            <g stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="3 3" stroke-width="1">
+              <line x1="330" y1="35" x2="330" y2="205"/><line x1="370" y1="35" x2="370" y2="205"/>
+              <line x1="410" y1="35" x2="410" y2="205"/><line x1="450" y1="35" x2="450" y2="205"/>
+              <line x1="490" y1="35" x2="490" y2="205"/><line x1="530" y1="35" x2="530" y2="205"/>
+              <line x1="570" y1="35" x2="570" y2="205"/><line x1="610" y1="35" x2="610" y2="205"/>
+              <line x1="650" y1="35" x2="650" y2="205"/>
+            </g>
+            <!-- A: 0 0 0 0 1 1 1 1 -->
+            <text x="308" y="56" fill="currentColor" font-size="13" font-family="monospace">A</text>
+            <polyline points="330,60 490,60 490,38 650,38" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+            <!-- B: 0 0 1 1 0 0 1 1 -->
+            <text x="308" y="96" fill="currentColor" font-size="13" font-family="monospace">B</text>
+            <polyline points="330,100 410,100 410,78 490,78 490,100 570,100 570,78 650,78" fill="none" stroke="#0891b2" stroke-width="2.2"/>
+            <!-- C: 0 1 0 1 0 1 0 1 -->
+            <text x="308" y="136" fill="currentColor" font-size="13" font-family="monospace">C</text>
+            <polyline points="330,140 370,140 370,118 410,118 410,140 450,140 450,118 490,118 490,140 530,140 530,118 570,118 570,140 610,140 610,118 650,118" fill="none" stroke="#059669" stroke-width="2.2"/>
+            <!-- F: 0 0 0 1 0 1 1 1 -->
+            <text x="308" y="182" fill="#dc2626" font-size="13" font-weight="bold" font-family="monospace">F</text>
+            <polyline points="330,188 450,188 450,164 490,164 490,188 530,188 530,164 650,164" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+            <!-- Labels -->
+            <g font-size="10" fill="currentColor" text-anchor="middle" font-family="monospace">
+              <text x="350" y="212">000→0</text><text x="390" y="212">001→0</text>
+              <text x="430" y="212">010→0</text><text x="470" y="212" fill="#dc2626" font-weight="bold">011→1</text>
+              <text x="510" y="212">100→0</text><text x="550" y="212" fill="#dc2626" font-weight="bold">101→1</text>
+              <text x="590" y="212" fill="#dc2626" font-weight="bold">110→1</text><text x="630" y="212" fill="#dc2626" font-weight="bold">111→1</text>
+            </g>
+          </svg>
+          <figcaption>图 2-6：三人表决器逻辑图（左）与垂直时间切片波形图（右）</figcaption>
+        </figure>
+
+        <h3 id="sec-5-2">5.2 由“逻辑图”反推“逻辑式”的逐级剥洋葱法</h3>
+        <p>PPT 第 35 页特别提醒：“<strong>给出逻辑图应该能写出逻辑式</strong>”。遇到多层门电路嵌套时，千万不要试图一眼看穿最终结果，而应该<strong>从左到右给每一个中间门的脚标写上临时表达式</strong>（就像剥洋葱一样逐级推进）：</p>
+        <p>例如 PPT 第 27 页的小电路图：输入 $A, B$ 先各经过一个非门（框内写 <code>1</code>、输出带圈），分别得到 $\overline{A}$ 和 $\overline{B}$；然后上路 $A$ 和 $\overline{B}$ 进第一个与门得 $A\overline{B}$，下路 $\overline{A}$ 和 $B$ 进第二个与门得 $\overline{A}B$；最后两路一起进或门（<code>≥1</code>），直接写出 $Y = A\overline{B} + \overline{A}B = A \oplus B$！只要逐级标出中间线的值，再复杂的图也绝对不会写错。</p>
+
+        <!-- 第 6 节：最小项、最大项与卡诺图初步 -->
+        <h2 id="sec-6">6. 最小项 $m_i$、最大项 $M_i$ 与卡诺图初步 <span class="exam-tag badge-high">高频</span></h2>
+
+        <p>这一节是连接第 2 讲与第 3 讲（卡诺图化简）的桥梁。同一个逻辑函数可以写出无数种等价的表达式（比如 $AB+\overline{A}C$ 和 $AB+\overline{A}C+BC$），为了方便比较两个函数到底相不相等，数学家制定了全球统一的“标准格式”——<strong>标准与或式（最小项之和）</strong>和<strong>标准或与式（最大项之积）</strong>。</p>
+
+        <h3 id="sec-6-1">6.1 最小项 $m_i$（Minterm）的定义与 5 大性质</h3>
+        <p><strong>定义</strong>：对于 $n$ 个变量的逻辑函数，如果一个<strong>乘积项（与项）</strong>中<strong>不多不少正好包含了全部 $n$ 个变量</strong>，且每个变量只以原变量或反变量的形式出现一次，那么这个乘积项就叫做 $n$ 变量的一个<strong>最小项</strong>。$n$ 个变量共有 $2^n$ 个最小项。</p>
+        <p><strong>编号规则（极其重要！）</strong>：记作 $m_i$。把最小项里的<strong>原变量看作 <code>1</code>，反变量看作 <code>0</code></strong>，按变量规定顺序拼成一个 $n$ 位二进制数，它对应的十进制整数就是下标 $i$。</p>
+        <p>以 3 变量 $F(A, B, C)$ 为例（$A$ 在最高位，$C$ 在最低位）：$\overline{A}\overline{B}\overline{C}$ 对应二进制 <code>000</code> $= 0$，所以记作 $m_0$；$\overline{A}BC$ 对应 <code>011</code> $= 3$，记作 $m_3$；$ABC$ 对应 <code>111</code> $= 7$，记作 $m_7$。</p>
+
+        <p><strong>最小项的 5 条核心性质</strong>：</p>
+        <ol>
+          <li><strong>唯一性</strong>：在输入变量的任何一组取值下，<strong>有且仅有一个</strong>最小项的值为 <code>1</code>，其余 $2^n - 1$ 个最小项全为 <code>0</code>。（比如当 $ABC=011$ 时，只有 $m_3=\overline{A}BC=1$，其他全为 0）。</li>
+          <li><strong>完备性</strong>：全部 $2^n$ 个最小项之和恒等于 <code>1</code>，即 $\sum_{i=0}^{2^n-1} m_i = 1$。</li>
+          <li><strong>互斥性</strong>：任意两个不同最小项之积恒等于 <code>0</code>，即 $m_i \cdot m_j = 0$（$i \neq j$）。</li>
+          <li><strong>逻辑相邻性</strong>：如果两个最小项中<strong>只有 1 个变量以原/反状态相区别</strong>，其余变量完全相同，就称它们“逻辑相邻”（例如 $m_2 = \overline{A}B\overline{C}$ 与 $m_6 = AB\overline{C}$ 只有 $A$ 不同）。逻辑相邻的两项相加可以合并消去那个差异变量：$\overline{A}B\overline{C} + AB\overline{C} = B\overline{C}$。</li>
+          <li><strong>与真值表一一对应</strong>：真值表中输出 $F=1$ 的每一行，都精确对应一个最小项。把所有 $F=1$ 的最小项相加，就得到唯一的<strong>标准与或式</strong>，简记为 $F = \sum m(\dots)$。</li>
+        </ol>
+
+        <h3 id="sec-6-2">6.2 最大项 $M_i$（Maxterm）与黄金互补关系</h3>
+        <p><strong>定义</strong>：对于 $n$ 个变量的逻辑函数，如果一个<strong>和项（或项）</strong>中包含了全部 $n$ 个变量（每个变量以原或反出现一次），就叫做一个<strong>最大项</strong>，记作 $M_i$。</p>
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 超级大坑：最大项的编号规则与最小项正好相反！</div>
+          <p>在最大项 $M_i$ 中，我们规定：<strong>原变量对应 <code>0</code>，反变量对应 <code>1</code></strong>！为什么要反着来？因为最大项关注的是“什么时候这一项等于 0”——只有当所有加数都为 0 时和才为 0（比如 $A+\overline{B}+C$ 只有在 $A=0, B=1, C=0$ 即 <code>010</code> $= 2$ 时才等于 0，所以它叫 $M_2$！）。</p>
+        </div>
+
+        <p><strong>最大项与最小项的黄金公式</strong>：</p>
+        <div class="formula-block">$$M_i = \overline{m_i}, \qquad m_i = \overline{M_i}$$</div>
+        <p>验证一下：$m_2 = \overline{A}B\overline{C}$，两边取反用摩根定律得 $\overline{m_2} = A + \overline{B} + C = M_2$！严丝合缝！因此最大项也有对偶的性质：任意输入下只有一个最大项为 <code>0</code>；所有最大项之积恒为 <code>0</code>；任意两个不同最大项之和恒为 <code>1</code>；把真值表中输出 $F=0$ 的行对应的最大项全乘起来，就得到唯一的<strong>标准或与式</strong>，简记为 $F = \prod M(\dots)$。更妙的是：<strong>$\sum m$ 里没出现的编号，全都在 $\prod M$ 里！</strong>（例如 3 变量函数若 $F = \sum m(3, 5, 6, 7)$，那么不用算就知道它的标准或与式一定是 $F = \prod M(0, 1, 2, 4)$！）</p>
+
+        <h3 id="sec-6-3">6.3 手把手把非标准式展开成 $\sum m$ 和 $\prod M$</h3>
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 5：非标准式 → 标准与或式 $\sum m$ → 标准或与式 $\prod M$ → 卡诺图</div>
+          <p><strong>题目：</strong>已知三变量逻辑函数 $F(A, B, C) = A\overline{B} + C$，求它的标准与或式（最小项之和）和标准或与式（最大项之积），并画出它的卡诺图。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>配齐缺项展开为 $\sum m$（利用互补律 $X + \overline{X} = 1$）</strong>：
+              <ul>
+                <li>第一项 $A\overline{B}$ 缺变量 $C$，给它乘上 $(C+\overline{C})$：$A\overline{B}(C+\overline{C}) = A\overline{B}C + A\overline{B}\overline{C}$，对应 <code>101</code>($m_5$) 和 <code>100</code>($m_4$)。</li>
+                <li>第二项 $C$ 缺变量 $A$ 和 $B$，先乘 $(A+\overline{A})$，再分别乘 $(B+\overline{B})$：
+                  <div class="formula-block">$$\begin{aligned}
+                  C &= C(A+\overline{A})(B+\overline{B}) \\
+                  &= ABC + A\overline{B}C + \overline{A}BC + \overline{A}\overline{B}C \\
+                  &= m_7 + m_5 + m_3 + m_1
+                  \end{aligned}$$</div>
+                </li>
+                <li>把两部分合起来并用重叠律去重（$m_5 + m_5 = m_5$），按编号从小到大排列：
+                  <div class="formula-block">$$F(A, B, C) = \sum m(1, 3, 4, 5, 7)$$</div>
+                </li>
+              </ul>
+            </li>
+            <li><strong>直接互补写出 $\prod M$</strong>：3 变量共有 $0 \sim 7$ 这 8 个编号。既然 $F=1$ 占了 $\{1, 3, 4, 5, 7\}$，那么剩下的 $\{0, 2, 6\}$ 就是 $F=0$ 的行！因此标准或与式为：
+              <div class="formula-block">$$F(A, B, C) = \prod M(0, 2, 6) = (A+B+C)(A+\overline{B}+C)(\overline{A}+\overline{B}+C)$$</div>
+            </li>
+            <li><strong>填入三变量卡诺图</strong>：在编号为 <code>1, 3, 4, 5, 7</code> 的格子里填 <code>1</code>，在编号为 <code>0, 2, 6</code> 的格子里填 <code>0</code>（见图 2-7 的三变量网格映射）。</li>
+          </ol>
+        </div>
+
+        <h3 id="sec-6-4">6.4 卡诺图初步：格雷码排列、高低位顺序与约束项 `×`</h3>
+        <p>PPT 第 36~43 页为我们引出了下一讲的主角——<strong>卡诺图（Karnaugh Map，简称 K-map）</strong>。它本质上就是把真值表重新折叠成一张 $2\times 2$、$2\times 4$ 或 $4\times 4$ 的二维方格阵，并且强迫<strong>几何位置相邻的格子（包括最左列与最右列、最上行与最下行“卷绕”相邻），在逻辑上也必须是相邻最小项</strong>！</p>
+        <p>要做到“几何相邻 = 逻辑相邻”，坐标轴绝不能按 <code>00, 01, 10, 11</code> 排，而<strong>必须按 2 位格雷码 <code>00, 01, 11, 10</code> 排列</strong>（注意 <code>11</code> 在 <code>10</code> 前面，所以编号 3 在 2 前面，编号 7 在 6 前面，12~15 行在 8~11 行前面！）。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二三四变量卡诺图最小项编号映射图">
+            <rect x="0" y="0" width="680" height="230" fill="none" />
+            <!-- 2-var K-map -->
+            <text x="80" y="22" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">二变量 (2×2)</text>
+            <g transform="translate(30,38)" font-family="monospace" font-size="13" text-anchor="middle">
+              <line x1="0" y1="0" x2="32" y2="28" stroke="currentColor" stroke-width="1.2"/>
+              <text x="8" y="24" fill="currentColor" font-size="11">A</text>
+              <text x="24" y="12" fill="currentColor" font-size="11">B</text>
+              <text x="52" y="20" fill="currentColor" font-weight="bold">0</text>
+              <text x="92" y="20" fill="currentColor" font-weight="bold">1</text>
+              <text x="16" y="52" fill="currentColor" font-weight="bold">0</text>
+              <text x="16" y="92" fill="currentColor" font-weight="bold">1</text>
+              <rect x="32" y="28" width="80" height="80" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="72" y1="28" x2="72" y2="108" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="32" y1="68" x2="112" y2="68" stroke="currentColor" stroke-width="1.2"/>
+              <text x="52" y="53" fill="#2563eb" font-weight="bold">m0</text>
+              <text x="92" y="53" fill="#2563eb" font-weight="bold">m1</text>
+              <text x="52" y="93" fill="#2563eb" font-weight="bold">m2</text>
+              <text x="92" y="93" fill="#2563eb" font-weight="bold">m3</text>
+            </g>
+
+            <!-- 3-var K-map -->
+            <text x="270" y="22" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">三变量 (2×4)</text>
+            <g transform="translate(165,38)" font-family="monospace" font-size="13" text-anchor="middle">
+              <line x1="0" y1="0" x2="36" y2="28" stroke="currentColor" stroke-width="1.2"/>
+              <text x="9" y="24" fill="currentColor" font-size="11">A</text>
+              <text x="27" y="12" fill="currentColor" font-size="11">BC</text>
+              <text x="56" y="20" fill="currentColor" font-weight="bold">00</text>
+              <text x="96" y="20" fill="currentColor" font-weight="bold">01</text>
+              <text x="136" y="20" fill="#dc2626" font-weight="bold">11</text>
+              <text x="176" y="20" fill="#dc2626" font-weight="bold">10</text>
+              <text x="18" y="52" fill="currentColor" font-weight="bold">0</text>
+              <text x="18" y="92" fill="currentColor" font-weight="bold">1</text>
+              <rect x="36" y="28" width="160" height="80" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="76" y1="28" x2="76" y2="108" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="116" y1="28" x2="116" y2="108" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="156" y1="28" x2="156" y2="108" stroke="currentColor" stroke-width="1.2"/>
+              <line x1="36" y1="68" x2="196" y2="68" stroke="currentColor" stroke-width="1.2"/>
+              <text x="56" y="53" fill="#2563eb" font-weight="bold">m0</text>
+              <text x="96" y="53" fill="#2563eb" font-weight="bold">m1</text>
+              <text x="136" y="53" fill="#dc2626" font-weight="bold">m3</text>
+              <text x="176" y="53" fill="#dc2626" font-weight="bold">m2</text>
+              <text x="56" y="93" fill="#2563eb" font-weight="bold">m4</text>
+              <text x="96" y="93" fill="#2563eb" font-weight="bold">m5</text>
+              <text x="136" y="93" fill="#dc2626" font-weight="bold">m7</text>
+              <text x="176" y="93" fill="#dc2626" font-weight="bold">m6</text>
+            </g>
+            <text x="270" y="166" fill="#dc2626" font-size="11" text-anchor="middle">注意第3、4列是 11, 10（3在2前）！</text>
+
+            <!-- 4-var K-map -->
+            <text x="530" y="22" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">四变量 (4×4)</text>
+            <g transform="translate(420,38)" font-family="monospace" font-size="12" text-anchor="middle">
+              <line x1="0" y1="0" x2="40" y2="26" stroke="currentColor" stroke-width="1.2"/>
+              <text x="10" y="22" fill="currentColor" font-size="10">AB</text>
+              <text x="30" y="11" fill="currentColor" font-size="10">CD</text>
+              <text x="60" y="19" fill="currentColor" font-weight="bold">00</text>
+              <text x="100" y="19" fill="currentColor" font-weight="bold">01</text>
+              <text x="140" y="19" fill="#dc2626" font-weight="bold">11</text>
+              <text x="180" y="19" fill="#dc2626" font-weight="bold">10</text>
+              <text x="20" y="48" fill="currentColor" font-weight="bold">00</text>
+              <text x="20" y="84" fill="currentColor" font-weight="bold">01</text>
+              <text x="20" y="120" fill="#dc2626" font-weight="bold">11</text>
+              <text x="20" y="156" fill="#dc2626" font-weight="bold">10</text>
+              <rect x="40" y="26" width="160" height="144" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="80" y1="26" x2="80" y2="170" stroke="currentColor" stroke-width="1"/>
+              <line x1="120" y1="26" x2="120" y2="170" stroke="currentColor" stroke-width="1"/>
+              <line x1="160" y1="26" x2="160" y2="170" stroke="currentColor" stroke-width="1"/>
+              <line x1="40" y1="62" x2="200" y2="62" stroke="currentColor" stroke-width="1"/>
+              <line x1="40" y1="98" x2="200" y2="98" stroke="currentColor" stroke-width="1"/>
+              <line x1="40" y1="134" x2="200" y2="134" stroke="currentColor" stroke-width="1"/>
+              <!-- Row 00 -->
+              <text x="60" y="49" fill="#2563eb">0</text><text x="100" y="49" fill="#2563eb">1</text><text x="140" y="49" fill="#dc2626">3</text><text x="180" y="49" fill="#dc2626">2</text>
+              <!-- Row 01 -->
+              <text x="60" y="85" fill="#2563eb">4</text><text x="100" y="85" fill="#2563eb">5</text><text x="140" y="85" fill="#dc2626">7</text><text x="180" y="85" fill="#dc2626">6</text>
+              <!-- Row 11 -->
+              <text x="60" y="121" fill="#dc2626">12</text><text x="100" y="121" fill="#dc2626">13</text><text x="140" y="121" fill="#dc2626">15</text><text x="180" y="121" fill="#dc2626">14</text>
+              <!-- Row 10 -->
+              <text x="60" y="157" fill="#dc2626">8</text><text x="100" y="157" fill="#dc2626">9</text><text x="140" y="157" fill="#dc2626">11</text><text x="180" y="157" fill="#dc2626">10</text>
+            </g>
+          </svg>
+          <figcaption>图 2-7：二、三、四变量卡诺图网格与最小项编号 $m_i$ 映射（左侧高位，上方/右侧低位）</figcaption>
+        </figure>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 老师考前反复警告的 2 个卡诺图致命陷阱</div>
+          <ul>
+            <li><strong>高低位顺序陷阱</strong>：看清函数括号里的变量顺序！标准写法 $F(A,B,C,D)$ 默认左边 $A$ 是最高位、右边 $D$ 是最低位（放在卡诺图左侧的是高位 $AB$，放在上方的是低位 $CD$）。如果题干故意写成 $F(D,C,B,A)$，那么高位和低位就反过来了，编号 $m_i$ 会全盘洗牌！</li>
+            <li><strong>约束项 / 无所谓项（Don't Care，`×`）</strong>：当输入受到物理限制不可能出现某些组合时（比如 PPT 第 41 页：输入 $ABCD$ 是 <strong>8421 BCD 码</strong>，判断其是否为偶数），那么 $1010 \sim 1111$（$m_{10} \sim m_{15}$）这 6 个组合永远不会出现！它们的输出填 <code>0</code> 还是填 <code>1</code> 根本无所谓，在卡诺图里记作 <code>×</code>（或 <code>d</code>）。下一讲你会学到，画圈时把 <code>×</code> 当成“万能替身”去凑大圈，能让电路瞬间瘦身！</li>
+          </ul>
+        </div>
+
+        <h3 id="sec-6-5">6.5 实战演练：PPT 第 41 页“8421 BCD 码偶数判别器”填图全过程</h3>
+        <p>为了让你彻底把真值表、最小项编号和约束项 `×` 串起来，我们把 PPT 第 41 页的经典案例从头到尾手推一遍：设四位输入 $A, B, C, D$ 是一组合法的 <strong>8421 BCD 码</strong>（$A$ 为最高位，$D$ 为最低位），当输入的十进制数为偶数时输出 $F=1$，为奇数时输出 $F=0$。</p>
+        <ol>
+          <li><strong>确定有效输入（$0 \sim 9$）</strong>：当输入为 $0(0000), 2(0010), 4(0100), 6(0110), 8(1000)$ 时是偶数，因此最小项 $m_0, m_2, m_4, m_6, m_8$ 的输出全部填 <code>1</code>；当输入为 $1(0001), 3(0011), 5(0101), 7(0111), 9(1001)$ 时是奇数，因此 $m_1, m_3, m_5, m_7, m_9$ 的输出全部填 <code>0</code>。</li>
+          <li><strong>确定约束项（无关项 `×`）</strong>：因为题目已经承诺输入一定是 8421 BCD 码，所以大于 9 的六种二进制组合 $1010(10), 1011(11), 1100(12), 1101(13), 1110(14), 1111(15)$ 在现实中永远不会送进这个电路。因此我们可以写出约束方程：$\sum d(10, 11, 12, 13, 14, 15)$（或者等价的逻辑约束条件：$AB + AC = 0$，因为只要 $A=1$ 且 $B$ 或 $C$ 为 1，数值就一定 $\ge 10$！）。</li>
+          <li><strong>填入 $4\times 4$ 卡诺图</strong>：对照图 2-7 的编号位置，把第 3 行（$AB=11$，对应 $m_{12}, m_{13}, m_{15}, m_{14}$）全部填上 <code>×</code>，再把第 4 行（$AB=10$）右半边的 $m_{11}, m_{10}$ 填上 <code>×</code>。你会惊奇地发现：左半边第 1 列（$CD=00$）和最右边第 4 列（$CD=10$）上所有的格子里要么是 <code>1</code>，要么是 <code>×</code>！如果我们把这些 <code>×</code> 全部当成 <code>1</code>，这两列共 8 个格子正好合并成一个超大圈，对应的唯一不变变量就是 $\overline{D}=1$（即 $F = \overline{D}$）！仔细一想，8421 码的最低位 $D$ 本来就决定奇偶性，$D=0$ 就是偶数，直接把 $D$ 接一个非门就能搞定整个电路，这就是约束项的惊人威力！</li>
+        </ol>
+
+        <h3 id="sec-6-6">6.6 本讲考前速记清单与知识脉络总结</h3>
+        <p>在进入互动实验和课后作业之前，我们把第 2 讲最核心的考点浓缩成五条考场可直接调用的肌肉记忆，建议结合半开卷 A4 纸一起梳理：</p>
+        <ul>
+          <li><strong>编码辨析一条线</strong>：有权码（8421、5421、2421）必然用 <code>0000</code> 表示 0；无权码（余 3 码、格雷码）没有固定位权。编码方案唯一的才是“明码”（8421 码和余 3 码是明码；2421 码、格雷码、奇偶校验码都不是明码）。格雷码核心价值在于“相邻仅差 1 位”，彻底消除多比特同时翻转造成的竞争毛刺。</li>
+          <li><strong>八大逻辑门双符号</strong>：国标矩形框看内部符号（<code>&amp;</code> 与、<code>≥1</code> 或、<code>1</code> 缓冲/非、<code>=1</code> 异或、<code>=</code> 同或），美标看外形特征；无论国标还是美标，输入或输出端只要带小圆圈就代表“低电平有效 / 取反”。</li>
+          <li><strong>三大化简利器</strong>：摩根定律（拆长非号、乘变加、加变乘）、反变量吸收律（$A + \overline{A}B = A + B$）以及冗余律（$AB + \overline{A}C + BC = AB + \overline{A}C$）。遇到“全用与非门/或非门”变换，记住“头顶加两道杠、只拆下面那道杠”。</li>
+          <li><strong>反演与对偶防错铁律</strong>：动手替换符号之前，必须先给所有的“与”乘积项和长非号整体加上保护括号，严防优先级错乱；反演全变（变量原反也要变，长非号不动），对偶只变运算符与常量（变量原反绝对不能变）。</li>
+          <li><strong>标准式与卡诺图编号</strong>：最小项 $m_i$ 中原变量为 <code>1</code>、反变量为 <code>0</code>；最大项 $M_i$ 中原变量为 <code>0</code>、反变量为 <code>1</code>；两者满足 $M_i = \overline{m_i}$ 且编号集合互补。卡诺图按格雷码 <code>00, 01, 11, 10</code> 排列，永远牢记“左高位、右低位”，约束项填 <code>×</code>。</li>
+        </ul>
+
+        <!-- 第 7 节：互动小实验室 -->
+        <h2 id="sec-7">7. 互动小实验室：逻辑门真值表与反演/对偶演练器</h2>
+        <div class="interactive-widget" id="lec02-logic-lab">
+          <div class="box-title">🧪 互动实验：8 种逻辑门切换 &amp; 反演/对偶括号防错演练</div>
+          <div class="widget-controls" id="lec02-gate-tabs">
+            <button type="button" class="widget-btn active" data-gate="AND">与 (AND)</button>
+            <button type="button" class="widget-btn" data-gate="OR">或 (OR)</button>
+            <button type="button" class="widget-btn" data-gate="NOT">非 (NOT)</button>
+            <button type="button" class="widget-btn" data-gate="NAND">与非 (NAND)</button>
+            <button type="button" class="widget-btn" data-gate="NOR">或非 (NOR)</button>
+            <button type="button" class="widget-btn" data-gate="XOR">异或 (XOR)</button>
+            <button type="button" class="widget-btn" data-gate="XNOR">同或 (XNOR)</button>
+          </div>
+          <div class="widget-controls" style="margin-top:0.5rem;">
+            <button type="button" class="widget-btn" id="lec02-toggle-a">输入 A = 0</button>
+            <button type="button" class="widget-btn" id="lec02-toggle-b">输入 B = 0</button>
+            <span id="lec02-gate-summary" style="margin-left:0.6rem;font-weight:600;"></span>
+          </div>
+          <div class="widget-output" id="lec02-gate-output"></div>
+
+          <hr style="margin:1rem 0;border:none;border-top:1px dashed rgba(128,128,128,0.35);" />
+
+          <div class="widget-controls" id="lec02-rule-presets">
+            <button type="button" class="widget-btn active" data-preset="0">例题 A：F = AB + C</button>
+            <button type="button" class="widget-btn" data-preset="1">例题 B：F = (AB + C)̅ + A̅D</button>
+            <button type="button" class="widget-btn" data-preset="2">例题 C：F = A(B + C̅) + 0</button>
+          </div>
+          <div class="widget-output" id="lec02-rule-output"></div>
+        </div>
+
+        <!-- 第 8 节：hw02 全部 5 道作业精讲 -->
+        <h2 id="sec-8">8. 课后作业精讲（hw02 全部 5 题） <span class="exam-tag badge-high">必做</span></h2>
+        <p>第 2 讲对应的课后作业（<code>hw02</code>）涵盖数制进制转换、BCD 码与格雷码概念辨析以及有符号二进制补码表示，共有 <strong>5 道习题</strong>（1.1、1.2、1.3、1.7、1.13）。下面逐题附上原题图、零基础解题思路以及标准解答，建议自己先在草稿纸上算一遍再点开折叠答案核对！</p>
+
+        <!-- hw02 第 1 题：习题 1.1 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw02 第 1 题 · 习题 1.1）</div>
+          <p><strong>原题：</strong>将下列二进制数转换为十进制数：(1) $(10011010)_2$；(2) $(11010001)_2$；(3) $(10011.011)_2$；(4) $(110.101)_2$。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw02/q1_1_text.png" alt="hw02 习题 1.1 原题图" />
+            <figcaption>图 2-8：hw02 习题 1.1 原题截图</figcaption>
+          </figure>
+          <p><strong>新手思路引导：</strong>二进制转十进制最稳的方法就是<strong>按权展开相加</strong>。以小数点为分界线，往左各位的权重依次是 $2^0=1, 2^1=2, 2^2=4, 2^3=8, 2^4=16, 2^5=32, 2^6=64, 2^7=128$；往右各位的权重依次是 $2^{-1}=0.5, 2^{-2}=0.25, 2^{-3}=0.125$。只把数字为 <code>1</code> 的那些位对应的权重加起来即可。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <ol>
+              <li>$(10011010)_2 = 1\times 2^7 + 1\times 2^4 + 1\times 2^3 + 1\times 2^1 = 128 + 16 + 8 + 2 = \mathbf{(154)_{10}}$</li>
+              <li>$(11010001)_2 = 1\times 2^7 + 1\times 2^6 + 1\times 2^4 + 1\times 2^0 = 128 + 64 + 16 + 1 = \mathbf{(209)_{10}}$</li>
+              <li>$(10011.011)_2 = 1\times 2^4 + 1\times 2^1 + 1\times 2^0 + 1\times 2^{-2} + 1\times 2^{-3} = 16 + 2 + 1 + 0.25 + 0.125 = \mathbf{(19.375)_{10}}$</li>
+              <li>$(110.101)_2 = 1\times 2^2 + 1\times 2^1 + 1\times 2^{-1} + 1\times 2^{-3} = 4 + 2 + 0.5 + 0.125 = \mathbf{(6.625)_{10}}$</li>
+            </ol>
+            <p><strong>防坑要点：</strong>数清小数点左边的位数，最靠近小数点左边那一位的权重是 $2^0=1$，不是 $2^1$！</p>
+          </details>
+        </div>
+
+        <!-- hw02 第 2 题：习题 1.2 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw02 第 2 题 · 习题 1.2）</div>
+          <p><strong>原题：</strong>将下列八进制数和十六进制数转换为十进制数：(1) $(3710)_8$；(2) $(41.36)_8$；(3) $(2\mathrm{CA}9)_{16}$；(4) $(8\mathrm{D}.7\mathrm{E})_{16}$。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw02/q1_2_text.png" alt="hw02 习题 1.2 原题图" />
+            <figcaption>图 2-9：hw02 习题 1.2 原题截图</figcaption>
+          </figure>
+          <p><strong>新手思路引导：</strong>同样使用按权展开法，只是把底数 $2$ 换成 $8$（八进制）或 $16$（十六进制）。遇到十六进制字母别慌，记住对应表：$\mathrm{A}=10,\; \mathrm{B}=11,\; \mathrm{C}=12,\; \mathrm{D}=13,\; \mathrm{E}=14,\; \mathrm{F}=15$。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <ol>
+              <li>$(3710)_8 = 3\times 8^3 + 7\times 8^2 + 1\times 8^1 + 0\times 8^0 = 3\times 512 + 7\times 64 + 8 = 1536 + 448 + 8 = \mathbf{(1992)_{10}}$</li>
+              <li>$(41.36)_8 = 4\times 8^1 + 1\times 8^0 + 3\times 8^{-1} + 6\times 8^{-2} = 32 + 1 + 0.375 + 0.09375 = \mathbf{(33.46875)_{10}}$</li>
+              <li>$(2\mathrm{CA}9)_{16} = 2\times 16^3 + 12\times 16^2 + 10\times 16^1 + 9\times 16^0 = 8192 + 3072 + 160 + 9 = \mathbf{(11433)_{10}}$</li>
+              <li>$(8\mathrm{D}.7\mathrm{E})_{16} = 8\times 16^1 + 13\times 16^0 + 7\times 16^{-1} + 14\times 16^{-2} = 128 + 13 + 0.4375 + 0.0546875 = \mathbf{(141.4921875)_{10}}$</li>
+            </ol>
+            <p><strong>防坑要点：</strong>记住常用幂次：$8^3=512$、$16^2=256$、$16^3=4096$、$16^{-2}=1/256=0.00390625$，计算小数时注意保留完整精度。</p>
+          </details>
+        </div>
+
+        <!-- hw02 第 3 题：习题 1.3 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw02 第 3 题 · 习题 1.3）</div>
+          <p><strong>原题：</strong>将下列十进制数转换为二进制、八进制和十六进制数（小数部分二进制保留小数点后 8 位）：(1) $(2578)_{10}$；(2) $(184.273)_{10}$；(3) $(16.3125)_{10}$；(4) $(493.16)_{10}$。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw02/q1_3_text.png" alt="hw02 习题 1.3 原题图" />
+            <figcaption>图 2-10：hw02 习题 1.3 原题截图</figcaption>
+          </figure>
+          <p><strong>新手思路引导：</strong>记住<strong>“整数除 2 取余（自下而上），小数乘 2 取整（自上而下）”</strong>！算完二进制后，千万别傻傻再对十进制除 8 和除 16，直接以小数点为中心，<strong>每 3 位二进制合 1 位八进制，每 4 位二进制合 1 位十六进制</strong>（不够的向两端补 0），一秒出答案！</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <ol>
+              <li><strong>$(2578)_{10}$</strong>：$2578 = 2^{11} + 2^9 + 2^4 + 2^1 = \mathbf{(101000010010)_2}$。<br />
+                三位分组：<code>101 000 010 010</code> $= \mathbf{(5022)_8}$；四位分组：<code>1010 0001 0010</code> $= \mathbf{(\mathrm{A}12)_{16}}$。</li>
+              <li><strong>$(184.273)_{10}$</strong>：整数 $184 = 128+32+16+8 = (10111000)_2 = (270)_8 = (\mathrm{B}8)_{16}$。<br />
+                小数 $0.273$ 连续乘 $2$ 取整得 $0,1,0,0,0,1,0,1,1,1\cdots$（第 9 位为 1）。截断 8 位为 $(10111000.01000101)_2$（四舍五入为 $(10111000.01000110)_2$）；分组得 $\approx \mathbf{(270.214)_8} \approx \mathbf{(\mathrm{B}8.46)_{16}}$。</li>
+              <li><strong>$(16.3125)_{10}$</strong>：整数 $16 = (10000)_2 = (20)_8 = (10)_{16}$；小数 $0.3125 = 5/16 = 1/4 + 1/16 = (0.0101)_2$（精确有限小数）。<br />
+                小数分组补 0：<code>.010 100</code> $= (0.24)_8$，<code>.0101</code> $= (0.5)_{16}$。故为 $\mathbf{(10000.0101)_2 = (20.24)_8 = (10.5)_{16}}$。</li>
+              <li><strong>$(493.16)_{10}$</strong>：整数 $493 = 256+128+64+32+8+4+1 = (111101101)_2 = (755)_8 = (1\mathrm{ED})_{16}$。<br />
+                小数 $0.16$ 乘 $2$ 取整得 $0,0,1,0,1,0,0,0,1,1\cdots$（第 9 位为 1）。截断 8 位为 $(111101101.00101000)_2$（四舍五入为 $(111101101.00101001)_2$）；分组得 $\approx \mathbf{(755.122)_8} \approx \mathbf{(1\mathrm{ED}.29)_{16}}$。</li>
+            </ol>
+            <p><strong>防坑要点：</strong>小数部分分组转向八/十六进制时，必须从小数点出发<strong>向右分组</strong>，末尾缺位在<strong>最右边补 0</strong>，千万不能往小数点那边补 0！</p>
+          </details>
+        </div>
+
+        <!-- hw02 第 4 题：习题 1.7 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw02 第 4 题 · 习题 1.7）</div>
+          <p><strong>原题：</strong>判断下列关于编码与码制的说法是否正确，并说明理由：(1) 二-十进制码（BCD 码）是用 4 位二进制码元表示 1 位十进制数的代码；(2) 有权值码都是明码，无权值码都不是明码；(3) 凡是有权值码，十进制数 0 都用“0000”表示；(4) 格雷码是单位距离码、无权值码，且是明码；(5) 8421 奇校验码和 8421 偶校验码都不是明码。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw02/q1_7_text.png" alt="hw02 习题 1.7 原题图" />
+            <figcaption>图 2-11：hw02 习题 1.7 原题截图</figcaption>
+          </figure>
+          <p><strong>新手思路引导：</strong>本题专考一个容易被忽视的概念——<strong>“明码”</strong>（即编码方案唯一确定、没有歧义的代码）。判断时拿 <strong>2421 码</strong>（有权但 5 有两种表示）、<strong>余 3 码</strong>（无权但方案唯一）、<strong>格雷码</strong>（多种构造方式）和<strong>奇偶校验码</strong>（校验位放前放后都行）做反例测试即可。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <ol>
+              <li><strong>(1) 正确。</strong>BCD 码就是用 4 位二进制码元代表 $0 \sim 9$ 一位十进制数、遵循逢十进一的编码（包括 8421、余 3、5421、2421 等）。</li>
+              <li><strong>(2) 错误。</strong>2421 码是有权值码，但表示十进制数 5 时有 <code>1011</code> 和 <code>0101</code> 两种合法组合，编码方案不唯一，不是明码；反过来，余 3 码虽然是无权值码，但编码方案固定唯一，属于明码。</li>
+              <li><strong>(3) 正确。</strong>对任意权值 $w_3, w_2, w_1, w_0$，码组 <code>0000</code> 对应的数值恒为 $0\cdot w_3 + 0\cdot w_2 + 0\cdot w_1 + 0\cdot w_0 = 0$，因此有权值码必用 <code>0000</code> 表示 0。</li>
+              <li><strong>(4) 错误。</strong>格雷码确实是单位距离码、无权值码，但格雷码有多种构造形式（编码方案不唯一），因此<strong>不是明码</strong>。</li>
+              <li><strong>(5) 正确。</strong>奇/偶校验位可以放在 4 位 8421 信息位的最前面，也可以放在最后面，编码方案不唯一，故都不是明码。</li>
+            </ol>
+          </details>
+        </div>
+
+        <!-- hw02 第 5 题：习题 1.13 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw02 第 5 题 · 习题 1.13）</div>
+          <p><strong>原题：</strong>写出下列十进制数的 6 位二进制补码表示：(1) $(+28)_{10}$；(2) $(+13)_{10}$；(3) $(-28)_{10}$；(4) $(-13)_{10}$。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw02/q1_13_text.png" alt="hw02 习题 1.13 原题图" />
+            <figcaption>图 2-12：hw02 习题 1.13 原题截图</figcaption>
+          </figure>
+          <p><strong>新手思路引导：</strong>老师考前复习特别强调“原码、反码、补码互转一定会考”。6 位补码由 <strong>1 位符号位（0 正 1 负）+ 5 位数值位</strong>组成。正数补码 = 原码；负数补码 = <strong>“符号位 1 保持不变，后面 5 位数值位逐位取反，再在末位加 1”</strong>。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <ol>
+              <li><strong>$(+28)_{10}$</strong>：$28 = 16+8+4 = (11100)_2$，正数符号位填 0，故补码为 <strong><code>011100</code></strong>。</li>
+              <li><strong>$(+13)_{10}$</strong>：$13 = 8+4+1 = (01101)_2$，补足 5 位数值位并在最前加符号位 0，故补码为 <strong><code>001101</code></strong>。</li>
+              <li><strong>$(-28)_{10}$</strong>：6 位原码为 <code>111100</code> → 符号位不变，后 5 位取反得反码 <code>100011</code> → 末位加 1 得补码 <strong><code>100100</code></strong>。</li>
+              <li><strong>$(-13)_{10}$</strong>：6 位原码为 <code>101101</code> → 符号位不变，后 5 位取反得反码 <code>110010</code> → 末位加 1 得补码 <strong><code>110011</code></strong>。</li>
+            </ol>
+            <p><strong>考场快速验算技巧：</strong>把最高位权重当成 $-32$，后面各位当成正权重 $+16, +8, +4, +2, +1$。检查 <code>100100</code>：$-32 + 4 = -28$；检查 <code>110011</code>：$-32 + 16 + 2 + 1 = -13$，100% 准确！</p>
+          </details>
+        </div>
+
+        <!-- 章节页脚：打卡与上下讲导航 -->
+        <footer class="chapter-footer">
+          <div class="complete-bar">
+            <span>学完本讲并核对完对应作业题？</span>
+            <button id="chapter-complete-btn" class="complete-btn" type="button">标记本讲已学完</button>
+          </div>
+          <div class="prev-next-grid">
+            <a class="prev-next-card prev-card" href="lec01.html">
+              <div class="prev-next-label">← 上一讲</div>
+              <div class="prev-next-title">第 01 讲：绪论与数制码制</div>
+            </a>
+            <a class="prev-next-card next-card" href="lec03.html">
+              <div class="prev-next-label">下一讲 →</div>
+              <div class="prev-next-title">第 03 讲：逻辑函数化简与卡诺图</div>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <!-- 右侧页内 TOC（自动生成） -->
+      <aside class="toc-aside">
+        <div class="toc-sticky">
+          <div class="toc-title">本讲目录</div>
+          <ul id="toc-list" class="toc-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 脚本顺序不可更改，严禁使用 type="module" 或异步请求 -->
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/search_index.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      const GATES = {
+        AND:  { name: "与门 (AND)",  expr: "F = A · B",      fn: (a, b) => a & b,       single: false, tip: "全 1 出 1，有 0 出 0" },
+        OR:   { name: "或门 (OR)",   expr: "F = A + B",      fn: (a, b) => a | b,       single: false, tip: "有 1 出 1，全 0 出 0" },
+        NOT:  { name: "非门 (NOT)",  expr: "F = A̅",          fn: (a) => a ^ 1,          single: true,  tip: "0 变 1，1 变 0（仅看 A）" },
+        NAND: { name: "与非门 (NAND)", expr: "F = (A · B)̅",  fn: (a, b) => (a & b) ^ 1, single: false, tip: "有 0 出 1，全 1 出 0" },
+        NOR:  { name: "或非门 (NOR)",  expr: "F = (A + B)̅",  fn: (a, b) => (a | b) ^ 1, single: false, tip: "有 1 出 0，全 0 出 1" },
+        XOR:  { name: "异或门 (XOR)",  expr: "F = A ⊕ B",     fn: (a, b) => a ^ b,       single: false, tip: "相异为 1，相同为 0" },
+        XNOR: { name: "同或门 (XNOR)", expr: "F = A ⊙ B",     fn: (a, b) => (a ^ b) ^ 1, single: false, tip: "相同为 1，相异为 0" }
+      };
+      const PRESETS = [
+        {
+          title: "F = AB + C",
+          step1: "① 添隐含括号（先与后或）：F = (A · B) + C",
+          inv:   "② 反演式 F̅（全换：·↔+，A↔A̅）：F̅ = (A̅ + B̅) · C̅",
+          dual:  "③ 对偶式 F*（只换运算符，变量不动）：F* = (A + B) · C"
+        },
+        {
+          title: "F = (AB + C)̅ + A̅D",
+          step1: "① 添括号并锁住长非号：F = [(A · B) + C]̅ + (A̅ · D)",
+          inv:   "② 反演式 F̅（长非号保留，内部与外层全换）：F̅ = [(A̅ + B̅) · C̅]̅ · (A + D̅) = (AB + C)(A + D̅)",
+          dual:  "③ 对偶式 F*（只换运算符，长非号与变量原反不动）：F* = [(A + B) · C]̅ · (A̅ + D)"
+        },
+        {
+          title: "F = A(B + C̅) + 0",
+          step1: "① 添括号明确层级：F = [A · (B + C̅)] + 0",
+          inv:   "② 反演式 F̅（0 变 1，符号与变量全反）：F̅ = [A̅ + (B̅ · C)] · 1 = A̅ + B̅C",
+          dual:  "③ 对偶式 F*（0 变 1，只换运算符）：F* = [A + (B · C̅)] · 1 = A + BC̅"
+        }
+      ];
+
+      let curGate = "AND", valA = 0, valB = 0;
+      const tabs = document.getElementById("lec02-gate-tabs");
+      const btnA = document.getElementById("lec02-toggle-a");
+      const btnB = document.getElementById("lec02-toggle-b");
+      const summary = document.getElementById("lec02-gate-summary");
+      const outGate = document.getElementById("lec02-gate-output");
+      const presets = document.getElementById("lec02-rule-presets");
+      const outRule = document.getElementById("lec02-rule-output");
+      if (!tabs || !outGate || !presets || !outRule) return;
+
+      function renderGate() {
+        const g = GATES[curGate];
+        const f = g.fn(valA, valB);
+        btnA.textContent = "输入 A = " + valA;
+        btnB.textContent = g.single ? "输入 B (未使用)" : ("输入 B = " + valB);
+        btnB.disabled = g.single;
+        summary.textContent = g.name + " | " + g.expr + " → 当前输出 F = " + f;
+
+        let rows = "";
+        if (g.single) {
+          [0, 1].forEach(a => {
+            const active = a === valA ? " style='background:rgba(37,99,235,0.16);font-weight:bold;'" : "";
+            rows += "<tr" + active + "><td>" + a + "</td><td>—</td><td>" + g.fn(a, 0) + "</td></tr>";
+          });
+        } else {
+          [[0,0],[0,1],[1,0],[1,1]].forEach(([a, b]) => {
+            const active = (a === valA && b === valB) ? " style='background:rgba(37,99,235,0.16);font-weight:bold;'" : "";
+            rows += "<tr" + active + "><td>" + a + "</td><td>" + b + "</td><td>" + g.fn(a, b) + "</td></tr>";
+          });
+        }
+        outGate.innerHTML = "<p style='margin:0 0 0.4rem 0;'><strong>口诀：</strong>" + g.tip + "</p>" +
+          "<table><thead><tr><th>A</th><th>B</th><th>输出 F</th></tr></thead><tbody>" + rows + "</tbody></table>";
+      }
+
+      function renderRule(idx) {
+        const p = PRESETS[idx];
+        outRule.innerHTML = "<div><strong>原式：</strong>" + p.title + "</div>" +
+          "<div style='margin-top:0.35rem;color:#d97706;'>" + p.step1 + "</div>" +
+          "<div style='margin-top:0.35rem;color:#dc2626;'>" + p.inv + "</div>" +
+          "<div style='margin-top:0.35rem;color:#059669;'>" + p.dual + "</div>";
+      }
+
+      tabs.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-gate]");
+        if (!b) return;
+        tabs.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        curGate = b.dataset.gate;
+        renderGate();
+      });
+      btnA.addEventListener("click", () => { valA ^= 1; renderGate(); });
+      btnB.addEventListener("click", () => { valB ^= 1; renderGate(); });
+
+      presets.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-preset]");
+        if (!b) return;
+        presets.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        renderRule(Number(b.dataset.preset));
+      });
+
+      renderGate();
+      renderRule(0);
+    })();
+  </script>
+</body>
+</html>

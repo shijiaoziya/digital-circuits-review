@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 05 讲：组合逻辑设计及部件(1) · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root=".." data-page="lec05" data-chapter="lec05">
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="sidebar-toggle-btn" class="sidebar-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="../index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · 复习站</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="global-search-input" class="search-input" type="search" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle-btn" class="theme-toggle" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <!-- 左侧固定全课程导航栏（14 讲直达 + 独立打卡） -->
+    <aside id="site-sidebar" class="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="../index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="../exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="../exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="lec01" data-chapter="lec01" href="lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec02" data-chapter="lec02" href="lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec03" data-chapter="lec03" href="lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec04" data-chapter="lec04" href="lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec05" data-chapter="lec05" href="lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec06" data-chapter="lec06" href="lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec07" data-chapter="lec07" href="lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec08" data-chapter="lec08" href="lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec09" data-chapter="lec09" href="lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec10" data-chapter="lec10" href="lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec11" data-chapter="lec11" href="lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec12" data-chapter="lec12" href="lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec13" data-chapter="lec13" href="lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec14" data-chapter="lec14" href="lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">第 05 讲 · 核心讲义</div>
+          <h1>组合逻辑电路设计与部件(1)</h1>
+          <div class="chapter-meta">
+            <span class="meta-pill">考频：大题必考（10 分级）</span>
+            <span class="meta-pill">对应作业：hw05（6.1, 6.3, 6.5, 6.8, 6.10）</span>
+            <span class="meta-pill">核心重难点：门电路设计 · 竞争-冒险 · 超前进位 · 8421 BCD 加 6 修正</span>
+          </div>
+        </header>
+
+        <p>前面四讲我们把数字电路的“字母表”和“砖块”全部准备好了：数制码制、逻辑代数、卡诺图化简以及各种基本门电路的外部特性。从这一讲开始，我们正式进入数字系统的<strong>电路搭建阶段</strong>。老师在考前复习中明确指出：<strong>用基本门电路设计组合逻辑电路是期末考试的必考大题</strong>，同时加法器尤其是 <strong>8421 BCD 码加法器的加 6 修正</strong>也是核心考点。这一讲我们将从最底层的电路本质出发，手把手带你打通分析四步法、设计六步法、竞争-冒险的纳秒级物理机制，以及从半加器一路演化到超前进位加法器与 8421 BCD 加法器的完整链路。</p>
+
+        <!-- 小节 1 -->
+        <h2 id="sec-1">1. 组合逻辑电路的本质与特征 <span class="exam-tag badge-high">高频基础</span></h2>
+
+        <p>数字逻辑电路按“有没有记忆能力”划分为两大阵营：<strong>组合逻辑电路（Combinational Circuit）</strong>和<strong>时序逻辑电路（Sequential Circuit）</strong>。理解这两者的根本差异，是后续所有电路分析与设计的起点。</p>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：智能感应灯 vs 银行密码锁</div>
+          <p>想象楼道里的一个纯粹声控/光控感应开关：只要当前同时满足“天黑”且“有声音”，灯就立刻亮；只要条件一消失，灯就熄灭。它完全不在乎一分钟前有没有人走过，这就是<strong>组合逻辑电路</strong>——“只看当下，不记历史”。</p>
+          <p>再想象一个四位数字密码锁：假设正确密码是 <code>1234</code>，当你最后按下 <code>4</code> 时，门能不能打开，不仅取决于你当前按了 <code>4</code>，还取决于你前面依次按过 <code>1</code>、<code>2</code>、<code>3</code>。电路内部必须把“之前按过什么”存下来，这就是<strong>时序逻辑电路</strong>——“既看当下，又记历史”。</p>
+        </div>
+
+        <p>从硬件结构与数学模型上，我们可以给组合逻辑电路下一个严格定义：若一个逻辑电路在任意时刻的稳态输出，<strong>仅仅取决于该时刻各输入变量的取值组合，而与电路过去的输入历史和原有状态完全无关</strong>，则称其为组合逻辑电路。</p>
+
+        <p>由上述定义直接推导出组合逻辑电路在结构上的两条铁律：</p>
+        <ol>
+          <li><strong>内部无记忆元件</strong>：电路完全由与门、或门、非门、与非门、或非门等组合逻辑门构成，绝对不包含触发器（Flip-Flop）或锁存器（Latch）。</li>
+          <li><strong>信号单向传输，无反馈环路</strong>：信号只能从输入端一路流向输出端，任何输出端或中间节点都不能拉回连接到前级门电路的输入端形成闭环反馈。如果把输出接回输入，电路就可能锁存状态，退化成记忆元件。</li>
+        </ol>
+
+        <p>用数学语言描述，设电路有 $n$ 个输入变量 $X_1, X_2, \dots, X_n$ 和 $m$ 个输出变量 $Y_1, Y_2, \dots, Y_m$，则每个输出都可以写成输入变量的纯逻辑函数：</p>
+        <div class="formula-block">
+          $$Y_k = f_k(X_1, X_2, \dots, X_n), \quad k = 1, 2, \dots, m$$
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="组合逻辑与时序逻辑结构对比框图">
+            <rect x="0" y="0" width="680" height="220" fill="none" />
+            <!-- 左侧：组合逻辑电路 -->
+            <text x="160" y="26" fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle">组合逻辑电路（无记忆、无反馈）</text>
+            <rect x="95" y="55" width="130" height="80" rx="8" fill="rgba(37, 99, 235, 0.12)" stroke="#2563eb" stroke-width="2" />
+            <text x="160" y="92" fill="currentColor" font-size="14" text-anchor="middle">组合逻辑阵列</text>
+            <text x="160" y="112" fill="currentColor" font-size="12" opacity="0.8" text-anchor="middle">（纯门电路）</text>
+            <!-- 输入箭头 -->
+            <line x1="25" y1="75" x2="95" y2="75" stroke="currentColor" stroke-width="2" />
+            <polygon points="95,75 87,71 87,79" fill="currentColor" />
+            <line x1="25" y1="115" x2="95" y2="115" stroke="currentColor" stroke-width="2" />
+            <polygon points="95,115 87,111 87,119" fill="currentColor" />
+            <text x="18" y="80" fill="currentColor" font-size="13" text-anchor="end">X₁</text>
+            <text x="18" y="120" fill="currentColor" font-size="13" text-anchor="end">Xₙ</text>
+            <!-- 输出箭头 -->
+            <line x1="225" y1="75" x2="295" y2="75" stroke="#059669" stroke-width="2" />
+            <polygon points="295,75 287,71 287,79" fill="#059669" />
+            <line x1="225" y1="115" x2="295" y2="115" stroke="#059669" stroke-width="2" />
+            <polygon points="295,115 287,111 287,119" fill="#059669" />
+            <text x="302" y="80" fill="#059669" font-size="13">Y₁ = f₁(X)</text>
+            <text x="302" y="120" fill="#059669" font-size="13">Yₘ = fₘ(X)</text>
+
+            <!-- 分割线 -->
+            <line x1="365" y1="20" x2="365" y2="205" stroke="currentColor" stroke-width="1" stroke-dasharray="5,5" opacity="0.4" />
+
+            <!-- 右侧：时序逻辑电路 -->
+            <text x="525" y="26" fill="currentColor" font-size="15" font-weight="bold" text-anchor="middle">时序逻辑电路（有存储、有反馈）</text>
+            <rect x="455" y="50" width="130" height="62" rx="8" fill="rgba(37, 99, 235, 0.12)" stroke="#2563eb" stroke-width="2" />
+            <text x="520" y="86" fill="currentColor" font-size="13" text-anchor="middle">组合逻辑电路</text>
+            <rect x="465" y="142" width="110" height="48" rx="6" fill="rgba(220, 38, 38, 0.12)" stroke="#dc2626" stroke-width="2" />
+            <text x="520" y="170" fill="#dc2626" font-size="13" font-weight="bold" text-anchor="middle">存储电路(触发器)</text>
+            <!-- 输入 -->
+            <line x1="395" y1="72" x2="455" y2="72" stroke="currentColor" stroke-width="2" />
+            <polygon points="455,72 447,68 447,76" fill="currentColor" />
+            <text x="390" y="76" fill="currentColor" font-size="13" text-anchor="end">X</text>
+            <!-- 输出 -->
+            <line x1="585" y1="72" x2="645" y2="72" stroke="#059669" stroke-width="2" />
+            <polygon points="645,72 637,68 637,76" fill="#059669" />
+            <text x="650" y="76" fill="#059669" font-size="13">Y</text>
+            <!-- 驱动到存储 -->
+            <polyline points="555,112 555,132 605,132 605,166 575,166" fill="none" stroke="#d97706" stroke-width="2" />
+            <polygon points="575,166 583,162 583,170" fill="#d97706" />
+            <!-- 状态反馈 -->
+            <polyline points="465,166 420,166 420,96 455,96" fill="none" stroke="#dc2626" stroke-width="2" />
+            <polygon points="455,96 447,92 447,100" fill="#dc2626" />
+            <text x="415" y="135" fill="#dc2626" font-size="12" text-anchor="end">Qⁿ</text>
+          </svg>
+          <figcaption>图 5-1：组合逻辑电路（左）与时序逻辑电路（右）的结构本质对比</figcaption>
+        </figure>
+
+        <p><strong>工程实战中的三条组合逻辑铁律：</strong></p>
+        <ul>
+          <li><strong>严禁普通推挽输出直接“线与”</strong>：两个普通与非门的输出端绝对不能直接拧在一起连到同一根导线上，否则一个输出高电平、一个输出低电平会造成电源到地直接短路烧毁芯片（只有第 4 讲学过的 OC 门/OD 门配合上拉电阻才可以线与）。</li>
+          <li><strong>多余输入端绝不能随意悬空</strong>：虽然实验中 TTL 芯片悬空通常等效于高电平，但极易拾取空间电磁干扰引发误翻转；而 CMOS 芯片悬空输入端更是会因为栅极感应电荷漂移导致功耗剧增甚至烧毁！标准做法是：与门/与非门多余端接高电平 $V_{CC}$（或与有效端并接），或门/或非门多余端接地 $\mathrm{GND}$（或与有效端并接）。</li>
+          <li><strong>传输延迟的级联累加效应</strong>：虽然组合逻辑理想上没有时钟限制，但信号从输入端经过 $k$ 级门电路到达输出端，总传播延迟为 $t_{pd\_total} = \sum_{i=1}^k t_{pd,i}$。在设计高速电路时，逻辑级数（即从输入到输出经过的最长门路径，称为“关键路径”）越少越好，这也是为什么后面我们要把 2 级与-或结构变换成 2 级与非-与非结构，而不是用 4、5 级门层层串联。</li>
+        </ul>
+
+        <!-- 小节 2 -->
+        <h2 id="sec-2">2. 组合逻辑电路分析四步法 <span class="exam-tag badge-mid">基础必会</span></h2>
+
+        <p>所谓“分析”，就是给你一张已经画好的逻辑电路图，让你弄清楚它到底干什么用的。就像拆解一台未知的黑盒子，我们必须遵循一套标准、防错的<strong>四步流水线</strong>，绝不能凭直觉瞎猜：</p>
+
+        <ol>
+          <li><strong>第 1 步（由图写式）</strong>：从最左边的输入端开始，顺着信号流向，给每一级逻辑门的输出起一个中间变量名（如 $G_1, G_2, \dots$），逐级写出逻辑表达式，直到写出最终输出表达式 $F$。</li>
+          <li><strong>第 2 步（化简变换）</strong>：利用逻辑代数的基本定律（尤其是<strong>摩根定律 $\overline{A\cdot B} = \overline{A}+\overline{B}$、$\overline{A+B} = \overline{A}\cdot\overline{B}$</strong> 和 <strong>吸收律</strong>）或卡诺图，把冗长多层括号的表达式化简成最简与或式，或辨识出标准运算形式（如异或、同或）。</li>
+          <li><strong>第 3 步（列真值表）</strong>：把化简后的逻辑表达式代入所有输入组合，列出完整真值表，直观观察输入和输出之间的对应关系。</li>
+          <li><strong>第 4 步（总结功能）</strong>：用精炼、准确的中文或专业术语描述电路功能（例如“两输入异或门”、“2选1数据选择器”、“1位数值比较器”等）。</li>
+        </ol>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 1：全或非门与全与非门电路分析（PPT Slide 005 &amp; 006）</div>
+          <p><strong>题目：</strong>分析下面两个由单一门电路构成的组合逻辑电路，分别求出输出 $F$ 的最简逻辑表达式并说明其逻辑功能：</p>
+          <ul>
+            <li><strong>电路（a）</strong>：由 4 个或非门组成（对应 PPT Slide 005）。输入 $A, B$ 接第 1 个或非门 $G_1$；$A$ 与 $G_1$ 接第 2 个或非门 $G_2$；$B$ 与 $G_1$ 接第 3 个或非门 $G_3$；$G_2$ 与 $G_3$ 接第 4 个或非门输出 $F$。</li>
+            <li><strong>电路（b）</strong>：由 4 个与非门组成（对应 PPT Slide 006）。输入 $A, B$ 接第 1 个与非门 $H_1$；$A$ 与 $H_1$ 接第 2 个与非门 $H_2$；$B$ 与 $H_1$ 接第 3 个与非门 $H_3$；$H_2$ 与 $H_3$ 接第 4 个与非门输出 $F$。</li>
+          </ul>
+          <p><strong>解（零跳步逐级推导）：</strong></p>
+          <p><strong>对于电路（a）（4 个或非门）：</strong></p>
+          <ol>
+            <li><strong>逐级写式</strong>：
+              <br />第 1 级输出：$G_1 = \overline{A + B}$
+              <br />第 2 级输出：$G_2 = \overline{A + G_1} = \overline{A + \overline{A + B}}$
+              <br />第 3 级输出：$G_3 = \overline{B + G_1} = \overline{B + \overline{A + B}}$
+              <br />第 4 级输出：$F = \overline{G_2 + G_3}$
+            </li>
+            <li><strong>代数化简（每步注明定理）</strong>：
+              <br />先化简 $G_2$：由摩根定律 $\overline{X+Y} = \overline{X}\cdot\overline{Y}$ 及还原律 $\overline{\overline{Z}} = Z$，得
+              $$G_2 = \overline{A} \cdot \overline{\overline{A + B}} = \overline{A}(A + B) = \overline{A}A + \overline{A}B = 0 + \overline{A}B = \overline{A}B$$
+              <br />同理化简 $G_3$：
+              $$G_3 = \overline{B} \cdot \overline{\overline{A + B}} = \overline{B}(A + B) = A\overline{B} + \overline{B}B = A\overline{B}$$
+              <br />代入输出 $F$，再连续使用两次摩根定律与分配律展开：
+              $$F = \overline{\overline{A}B + A\overline{B}} = (\overline{\overline{A}B}) \cdot (\overline{A\overline{B}}) = (A + \overline{B})(\overline{A} + B) = A\overline{A} + AB + \overline{A}\overline{B} + \overline{B}B = AB + \overline{A}\overline{B} = A \odot B$$
+            </li>
+            <li><strong>结论</strong>：当 $A, B$ 取值相同时 $F=1$，不同时 $F=0$，因此电路（a）实现的是<strong>同或（XNOR）逻辑功能</strong>。</li>
+          </ol>
+
+          <p><strong>对于电路（b）（4 个与非门）：</strong></p>
+          <ol>
+            <li><strong>逐级写式</strong>：
+              <br />$H_1 = \overline{AB}$，$H_2 = \overline{A \cdot H_1} = \overline{A \cdot \overline{AB}}$，$H_3 = \overline{B \cdot H_1} = \overline{B \cdot \overline{AB}}$，$F = \overline{H_2 \cdot H_3}$。
+            </li>
+            <li><strong>代数化简</strong>：
+              <br />先利用摩根定律将 $\overline{AB}$ 展开为 $\overline{A} + \overline{B}$，再结合 $A\overline{A} = 0$：
+              $$H_2 = \overline{A(\overline{A} + \overline{B})} = \overline{A\overline{A} + A\overline{B}} = \overline{A\overline{B}}$$
+              <br />同理得 $H_3 = \overline{B(\overline{A} + \overline{B})} = \overline{\overline{A}B}$。
+              <br />代入 $F$，利用摩根定律与还原律：
+              $$F = \overline{\overline{A\overline{B}} \cdot \overline{\overline{A}B}} = \overline{\overline{A\overline{B}}} + \overline{\overline{\overline{A}B}} = A\overline{B} + \overline{A}B = A \oplus B$$
+            </li>
+            <li><strong>结论</strong>：当 $A, B$ 取值不同时 $F=1$，相同时 $F=0$，因此电路（b）实现的是<strong>异或（XOR）逻辑功能</strong>。（注：这也是硬件工程中仅用一片 74LS00 四2输入与非门芯片就能搭出一个异或门的经典技巧！）</li>
+          </ol>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 2：信号选通电路分析（PPT Slide 007）</div>
+          <p><strong>题目：</strong>某组合电路由 1 个非门和 3 个与非门构成：控制信号 $M$ 直接接入第 2 个与非门 $G_2$（另一输入为 $A$），同时 $M$ 经非门取反后接入第 3 个与非门 $G_3$（另一输入为 $B$），$G_2$ 与 $G_3$ 的输出一起接入第 4 个与非门 $G_4$ 得到最终输出 $F$。请分析其逻辑功能。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>逐级写式</strong>：
+              <br />非门输出为 $\overline{M}$；与非门 $G_2$ 输出为 $\overline{M A}$；与非门 $G_3$ 输出为 $\overline{\overline{M} B}$；输出级与非门 $G_4$ 输出为：
+              $$F = \overline{(\overline{MA}) \cdot (\overline{\overline{M}B})}$$
+            </li>
+            <li><strong>摩根定律化简</strong>：
+              <br />由摩根定律 $\overline{X \cdot Y} = \overline{X} + \overline{Y}$ 及还原律 $\overline{\overline{Z}} = Z$：
+              $$F = \overline{\overline{MA}} + \overline{\overline{\overline{M}B}} = MA + \overline{M}B$$
+            </li>
+            <li><strong>讨论控制端 $M$ 与归纳功能</strong>：
+              <ul>
+                <li>当 $M = 1$ 时，$\overline{M} = 0$，代入表达式得 $F = 1\cdot A + 0\cdot B = A$（$B$ 路被封锁，$A$ 路信号直通输出）；</li>
+                <li>当 $M = 0$ 时，$\overline{M} = 1$，代入表达式得 $F = 0\cdot A + 1\cdot B = B$（$A$ 路被封锁，$B$ 路信号直通输出）。</li>
+              </ul>
+              <strong>结论</strong>：这是一个<strong>二选一信号选通电路（2选1数据选择器 MUX）</strong>，$M$ 为选择控制端，$M=1$ 选通 $A$ 路，$M=0$ 选通 $B$ 路。
+            </li>
+          </ol>
+        </div>
+
+        <!-- 小节 3 -->
+        <h2 id="sec-3">3. 组合逻辑电路设计六步法（必考大题） <span class="exam-tag badge-high">期末必考</span></h2>
+
+        <p>老师在考前串讲中反复强调：“<strong>分析与设计中，重点放在设计上，用门电路去设计方案肯定会考！</strong>”而且考试通常会明确要求你“<strong>全用与非门实现</strong>”或“<strong>全用或非门实现</strong>”。要想在 10 分大题中拿满分，必须严格执行以下<strong>设计六步法</strong>：</p>
+
+        <ol>
+          <li><strong>第 1 步（逻辑抽象）</strong>：把大白话题目翻译成数学符号。明确有哪些输入变量、哪些输出变量，并白纸黑字规定清楚每个变量取 <code>1</code> 和 <code>0</code> 分别代表什么物理状态（例如：“开关按下为 1，断开为 0；灯亮为 1，灭为 0”）。<em>提示：这一步不写清楚，后面真值表必乱，且阅卷会扣步骤分！</em></li>
+          <li><strong>第 2 步（列出真值表）</strong>：把所有 $2^n$ 种输入组合按自然二进制顺序列出，对照题意填入输出值。如果题干给出了某些“不可能出现”或“不关心输出”的约束条件，对应的输出位置必须明确填入无关项 <code>×</code>（或 <code>d</code>）。</li>
+          <li><strong>第 3 步（卡诺图化简）</strong>：把真值表搬进卡诺图。务必检查<strong>变量高低位顺序</strong>和<strong>格雷码排列顺序（00, 01, 11, 10）</strong>，合理利用无关项 <code>×</code>（当 1 用还是当 0 用取决于能不能让圈更大、更少），画圈拉线，写出<strong>最简与或表达式</strong>。</li>
+          <li><strong>第 4 步（门型等效变换）</strong>：如果题目要求用指定门电路（最常见的是“全用与非门”），利用<strong>摩根定律与双非恒等式 $F = \overline{\overline{F}}$</strong>，把最简与或式转换成全与非式。
+            <ul>
+              <li>口诀（与或 → 与非-与非）：给最简与或式整体加上两层反号 $\overline{\overline{P_1 + P_2 + \dots}}$，用摩根定律拆开内层反号，得到 $\overline{\overline{P_1} \cdot \overline{P_2} \cdots}$，每个乘积项对应一个前级与非门，最外层大反号对应一个输出级与非门！</li>
+            </ul>
+          </li>
+          <li><strong>第 5 步（绘制标准逻辑电路图）</strong>：对照变换后的表达式画出规范的逻辑图（建议使用国标矩形框符号：与非门框内写 <code>&amp;</code> 加输出小圆圈，或非门写 <code>≥1</code> 加输出小圆圈，输入输出标号清晰）。</li>
+          <li><strong>第 6 步（芯片选型与引脚连线，实验/工程题必做）</strong>：如果题目指定用某型号芯片（如 74LS00 四2输入与非门、74LS20 双4输入与非门），则清点所需门的数量与扇入数，查引脚图在逻辑图上标出具体管脚号，并接好电源 $V_{CC}$ 与地 $\mathrm{GND}$。</li>
+        </ol>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 防坑警示：全用与非门/或非门变换的 3 大经典丢分点</div>
+          <ul>
+            <li><strong>丢分点 1：表达式末尾漏掉最外层大非号，或只变了半截</strong>。记住：与或式变成全与非式时，结果中<strong>绝对不能出现“+”号和独立的“非门”符号</strong>（如果实在需要单变量反相，如 $\overline{A}$，必须把 $\overline{A}$ 写成 $\overline{A \cdot A}$ 或 $\overline{A \cdot 1}$，在电路图上画成一个两输入端并接或一端接高电平的与非门！）。</li>
+            <li><strong>丢分点 2：多变量输入直接画成 3 输入/4 输入，却没看清题目限制</strong>。如果题干要求“仅使用 2 输入与非门（74LS00）”，而你的表达式是 $\overline{\overline{AB} \cdot \overline{CD} \cdot \overline{EF}}$，外层需要一个 3 输入与非门，此时必须拆分成两级 2 输入与非门加反相，绝对不能直接画一个 3 输入门。</li>
+            <li><strong>丢分点 3：卡诺图变量排列与题干高低位反置</strong>。特别是题干给出 <code>F(D,C,B,A)</code> 而不是 <code>F(A,B,C,D)</code> 时，最小项编号 $m_i$ 对应的格位位置必须重新核对！</li>
+          </ul>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 3：三人表决器设计与 74LS00/74LS20 芯片实现（PPT Slide 010~014）</div>
+          <p><strong>题目：</strong>设计一个三人表决电路（表决人 $A, B, C$）。每人一个按键，同意则按下，不同意则不按。结果用指示灯表示：“通过”（多数同意，即至少 2 人同意）则绿灯亮，“否决”则红灯亮。要求画出逻辑图，并转化为<strong>全与非门</strong>实现，给出基于 74LS00 和 74LS20 的芯片实现方案。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>逻辑抽象</strong>：设 3 个输入变量 $A, B, C$，按键按下（同意）为 <code>1</code>，断开（不同意）为 <code>0</code>。设两个输出：绿灯 $Y$（通过），红灯 $N$（否决），灯亮为 <code>1</code>，灯灭为 <code>0</code>。显然绿灯与红灯互斥，满足 $N = \overline{Y}$。</li>
+            <li><strong>列真值表</strong>：当 $A, B, C$ 中 1 的个数 $\ge 2$ 时，$Y=1, N=0$；否则 $Y=0, N=1$。真值表如图 5-2 所示。</li>
+          </ol>
+
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec05/s011_img2.png" alt="三人表决电路真值表" />
+            <figcaption>图 5-2：三人表决电路真值表（来源：第 5 讲 PPT 第 11 页）</figcaption>
+          </figure>
+
+          <ol start="3">
+            <li><strong>卡诺图化简</strong>：将真值表中 $Y=1$ 的 4 个最小项 $m_3(011), m_5(101), m_6(110), m_7(111)$ 填入 3 变量卡诺图（行 $A$，列 $BC$ 按格雷码 00, 01, 11, 10 排列）。
+              <br />在卡诺图中，$m_7$ 可以分别与 $m_6, m_5, m_3$ 圈成 3 个相邻对（两两重叠覆盖），分别消去一个变量，得最简与或式：
+              $$Y = AB + AC + BC$$
+              <br />而红灯信号直接取绿灯的非即可：$N = \overline{Y}$。
+            </li>
+            <li><strong>全用与非门变换</strong>：对 $Y$ 施加两次求反并应用摩根定律：
+              $$Y = \overline{\overline{AB + AC + BC}} = \overline{\overline{AB} \cdot \overline{AC} \cdot \overline{BC}}$$
+              <br />这样一来，前级需要 <strong>3 个 2 输入与非门</strong>（分别计算 $\overline{AB}, \overline{AC}, \overline{BC}$），输出级需要 <strong>1 个 3 输入与非门</strong>（把上述 3 路结果再与非得到 $Y$），最后还需要 <strong>1 个反相器（用与非门两输入端并接构成）</strong>把 $Y$ 取反得到红灯信号 $N = \overline{Y} = \overline{Y \cdot Y}$。</li>
+            <li><strong>芯片选型与管脚连接（对应 PPT Slide 014）</strong>：
+              <ul>
+                <li>前级 3 个 2 输入与非门 + 末级反相器，共需 4 个 2 输入与非门 → 恰好用 <strong>1 片 74LS00（四 2 输入与非门）</strong>（引脚图见图 5-3）；</li>
+                <li>输出级需要 1 个 3 输入与非门 → 选用 <strong>1 片 74LS20（双 4 输入与非门）</strong> 中的 1 个门，将其多余的第 4 个输入端接到高电平（$+5\text{V}$）或与任一有效输入端并接即可当作 3 输入与非门使用！</li>
+              </ul>
+            </li>
+          </ol>
+
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec05/s014_img2.png" alt="74LS00 四2输入与非门引脚图" />
+            <figcaption>图 5-3：74LS00 四 2 输入与非门引脚排列图（第 14 脚接 $V_{CC}$，第 7 脚接 $\mathrm{GND}$，来源：第 5 讲 PPT 第 14 页）</figcaption>
+          </figure>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 4：交通灯故障监测逻辑电路设计（PPT Slide 015~017）</div>
+          <p><strong>题目：</strong>十字路口交通信号灯有红灯 $R$、黄灯 $Y$、绿灯 $G$ 三盏。正常运行时，只允许<strong>三盏灯单独亮</strong>，或者<strong>黄灯与绿灯同时亮</strong>；其余任何亮灯组合（如全灭、红绿同亮、红黄同亮、三灯全亮）均属于故障状态。请设计一个故障监测电路，发生故障时输出报警信号。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>逻辑抽象</strong>：设输入变量 $R, Y, G$，灯亮为 <code>1</code>，灯灭为 <code>0</code>；设输出报警信号为 $Z$，故障（不正常）时 $Z = 1$，正常时 $Z = 0$。</li>
+            <li><strong>列出真值表</strong>：
+              <br />合法正常状态（$Z=0$）共有 4 种：$RYG = 001$（单绿）、$010$（单黄）、$011$（黄绿同亮）、$100$（单红）。
+              <br />其余 4 种状态（$000, 101, 110, 111$）均为故障，$Z=1$。
+            </li>
+            <li><strong>卡诺图化简</strong>：填入 3 变量卡诺图（行 $R$，列 $YG$）：
+              <table class="kmap-table">
+                <thead>
+                  <tr><th>$R \backslash YG$</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>0</th><td><strong>1</strong> ($m_0$)</td><td>0</td><td>0</td><td>0</td></tr>
+                  <tr><th>1</th><td>0</td><td><strong>1</strong> ($m_5$)</td><td><strong>1</strong> ($m_7$)</td><td><strong>1</strong> ($m_6$)</td></tr>
+                </tbody>
+              </table>
+              <ul>
+                <li>$m_0(000)$ 孤立无相邻的 1，单独成圈：$\overline{R}\overline{Y}\overline{G}$；</li>
+                <li>$m_5(101)$ 与 $m_7(111)$ 相邻成圈（消去 $Y$）：$RG$；</li>
+                <li>$m_7(111)$ 与 $m_6(110)$ 相邻成圈（消去 $G$）：$RY$。</li>
+              </ul>
+              得到最简与或式：$Z = \overline{R}\overline{Y}\overline{G} + RY + RG$。
+            </li>
+            <li><strong>全用与非门实现</strong>：
+              $$Z = \overline{\overline{\overline{R}\overline{Y}\overline{G} + RY + RG}} = \overline{\overline{\overline{R}\overline{Y}\overline{G}} \cdot \overline{RY} \cdot \overline{RG}}$$
+              其中 $\overline{R}, \overline{Y}, \overline{G}$ 分别用 3 个两输入端并接的与非门当作反相器产生，再接入 1 个 3 输入与非门和 2 个 2 输入与非门，最后经 1 个 3 输入与非门输出 $Z$。
+            </li>
+          </ol>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 5：含约束项的 8421 BCD 检码电路设计（PPT Slide 018）</div>
+          <p><strong>题目：</strong>设计一个检码电路，输入是 8421 BCD 码的四位二进制数 $D, C, B, A$（$D$ 为最高位，$A$ 为最低位）。当输入的十进制数<strong>能被 2 或 3 整除</strong>时，输出 $F=1$，否则 $F=0$。要求：列出真值表，用卡诺图化简，写出最简与或式和全与非表达式。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>分析有效输入与约束项</strong>：
+              <br />8421 BCD 码只用 $0000 \sim 1001$（十进制 $0 \sim 9$）。在 0~9 中，能被 2 或 3 整除的数有：
+              <ul>
+                <li>$0$（$0$ 能被任何非零整数整除，故 $0000$ 时 $F=1$）、$2$（$0010$）、$3$（$0011$）、$4$（$0100$）、$6$（$0110$）、$8$（$1000$）、$9$（$1001$）→ 这些输入下 $F = 1$。</li>
+                <li>不能被 2 或 3 整除的数有：$1$（$0001$）、$5$（$0101$）、$7$（$0111$）→ 这些输入下 $F = 0$。</li>
+                <li>伪码 $1010 \sim 1111$（十进制 $10 \sim 15$）在 8421 BCD 码中永远不会出现，属于<strong>约束项（无关项 $\times$）</strong>！</li>
+              </ul>
+            </li>
+            <li><strong>卡诺图化简（务必注意行是 $DC$，列是 $BA$）</strong>：
+              <table class="kmap-table">
+                <thead>
+                  <tr><th>$DC \backslash BA$</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>00</th><td><strong>1</strong> (0)</td><td>0 (1)</td><td><strong>1</strong> (3)</td><td><strong>1</strong> (2)</td></tr>
+                  <tr><th>01</th><td><strong>1</strong> (4)</td><td>0 (5)</td><td>0 (7)</td><td><strong>1</strong> (6)</td></tr>
+                  <tr><th>11</th><td>$\times$ (12)</td><td>$\times$ (13)</td><td>$\times$ (15)</td><td>$\times$ (14)</td></tr>
+                  <tr><th>10</th><td><strong>1</strong> (8)</td><td><strong>1</strong> (9)</td><td>$\times$ (11)</td><td>$\times$ (10)</td></tr>
+                </tbody>
+              </table>
+              巧用 $\times$ 格把圈画到最大：
+              <ul>
+                <li>第 1 列（$BA=00$）四个格（0, 4, 12, 8）构成一个 4 格大圈 → $\overline{B}\overline{A}$；</li>
+                <li>第 4 列（$BA=10$）四个格（2, 6, 14, 10）与第 1 列不合圈，但第 4 列自身 4 格成圈 → $B\overline{A}$；进一步看，第 1 列与第 4 列左右相邻，居然可以合并成 <strong>8 格超大圈</strong>！消去 $D, C, B$，只剩 $\overline{A}$（物理含义：凡是最低位 $A=0$ 的偶数都能被 2 整除！）；</li>
+                <li>第 3、4 行（$DC=11, 10$）共 8 个格（其中 8, 9 为 1，其余 6 个均为 $\times$）也可以直接圈成 <strong>8 格超大圈</strong>？不对，先看剩下没被 $\overline{A}$ 覆盖的 1：还剩 $m_3(0011)$ 和 $m_9(1001)$！</li>
+                <li>把 $m_9(1001)$ 所在的下两行全圈（8, 9, 11, 10, 12, 13, 15, 14 共 8 格）→ 得到项 $D$；</li>
+                <li>剩下 $m_3(0011)$ 只能与旁边的 $m_2(0010)$ 圈成 2 格圈 → 得到项 $\overline{D}\overline{C}B$。</li>
+              </ul>
+              因此最简与或式为：
+              $$F = \overline{A} + D + \overline{D}\overline{C}B$$
+              <em>（注：也可以写成 $F = \overline{A} + D + \overline{C}B$？检验一下：如果圈 $\overline{C}B$，会覆盖 $m_2(0010), m_3(0011), m_{10}(1010), m_{11}(1011)$，这四个格里只有 $1, 1, \times, \times$，完全合法！而且比 $\overline{D}\overline{C}B$ 少了一个变量 $\overline{D}$！）</em>
+              所以真正最简的与或式是：
+              $$F = \overline{A} + D + \overline{C}B$$
+            </li>
+            <li><strong>全与非表达式</strong>：
+              $$F = \overline{\overline{\overline{A} + D + \overline{C}B}} = \overline{A \cdot \overline{D} \cdot \overline{\overline{C}B}}$$
+            </li>
+          </ol>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 6：8421 BCD 码转余 3 码电路设计（PPT Slide 023~024）</div>
+          <p><strong>题目：</strong>设计一个码制转换电路，将 4 位 8421 BCD 码（$B_3B_2B_1B_0$）转换成 4 位余 3 码（$E_3E_2E_1E_0$）。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>列真值表</strong>：余 3 码是在对应的 8421 BCD 码数值上加 3（$0011_2$）。对于 $0 \sim 9$（$0000 \sim 1001$），余 3 码为 $0011 \sim 1100$；其余 $1010 \sim 1111$ 均作为无关项 $\times$ 处理（真值表见图 5-4）。</li>
+          </ol>
+
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec05/s023_img1.png" alt="8421 BCD 码转余 3 码真值表" />
+            <figcaption>图 5-4：8421 BCD 码转余 3 码真值表（来源：第 5 讲 PPT 第 23 页）</figcaption>
+          </figure>
+
+          <ol start="2">
+            <li><strong>逐个输出变量画卡诺图化简</strong>：
+              <ul>
+                <li><strong>最低位 $E_0$</strong>：观察真值表发现，当 $B_0=0$ 时 $E_0=1$，$B_0=1$ 时 $E_0=0$（因为加 3 等于加奇数，必然翻转奇偶性）。卡诺图左右两列合并成 8 格大圈，得：
+                  $$E_0 = \overline{B_0}$$
+                </li>
+                <li><strong>次低位 $E_1$</strong>：$E_1=1$ 出现在 $0, 3, 4, 7, 8$。结合约束项 $10\sim 15$，卡诺图中圈出 $B_1B_0=00$（0,4,12,8）和 $B_1B_0=11$（3,7,15,11）两个 4 格圈，得：
+                  $$E_1 = \overline{B_1}\overline{B_0} + B_1B_0 = B_1 \odot B_0 = \overline{B_1 \oplus B_0}$$
+                </li>
+                <li><strong>第 2 位 $E_2$</strong>：$E_2=1$ 出现在 $1, 2, 3, 4, 9$。利用约束项化简得：
+                  $$E_2 = \overline{B_2}B_0 + \overline{B_2}B_1 + B_2\overline{B_1}\overline{B_0} = \overline{B_2}(B_1+B_0) + B_2\overline{B_1+B_0} = B_2 \oplus (B_1 + B_0)$$
+                </li>
+                <li><strong>最高位 $E_3$</strong>：$E_3=1$ 出现在 $5, 6, 7, 8, 9$。利用约束项 $10\sim 15$ 圈成 8 格（$B_3$）和两个 4 格（$B_2B_1, B_2B_0$），得：
+                  $$E_3 = B_3 + B_2B_1 + B_2B_0 = B_3 + B_2(B_1 + B_0)$$
+                </li>
+              </ul>
+            </li>
+          </ol>
+          <p><em>（思考彩蛋：到了第 5 节学完 4 位超前进位加法器 74LS283 后，你会发现根本不用画 4 张卡诺图，只要拿一片 74LS283 把 8421 码和常数 <code>0011</code> 直接相加，1 颗芯片就能瞬间搞定余 3 码转换！）</em></p>
+        </div>
+
+        <p><strong>关于“简易真值表”（PPT Slide 024）的审慎提示：</strong>在部分简单问题中，有些同学喜欢把几个无关紧要的输入条件合并写成带有 <code>×</code> 的“压缩/简易真值表”以减少行数。但老师在 PPT 第 24 页特别提醒：<em>“并不是所有的问题都能容易地建立简易真值表，切忌把捷径当成万能公式。”</em>对于初学者和考场大题，老老实实按自然二进制顺序列全 $2^n$ 行标准真值表（4 变量最多也就 16 行，不到 1 分钟就能写完），是最稳妥、零漏项、且阅卷老师最认可的做法。</p>
+
+        <p><strong>期末 10 分组合设计大题“五步采分点”自查清单：</strong></p>
+        <ol>
+          <li><strong>变量定义清晰（1~2 分）</strong>：明确写清哪个字母是输入、哪个是输出，谁代表 1、谁代表 0，尤其注意题目给定的高位到低位顺序。</li>
+          <li><strong>真值表完整无误（2~3 分）</strong>：若有约束项（如 8421 BCD 的 $1010\sim 1111$），必须在真值表和卡诺图中明确标出 <code>×</code>。</li>
+          <li><strong>卡诺图画圈规范（2~3 分）</strong>：格雷码顺序 <code>00, 01, 11, 10</code> 不可写错，必须画出包围圈并拉线写出最简与或式。</li>
+          <li><strong>指定门电路变换正确（2 分）</strong>：若题目指定“全用与非门”或“全用或非门”，必须给出完整的摩根定律变换式，不可只写与或式就完事。</li>
+          <li><strong>逻辑图标准整洁（2 分）</strong>：门符号与变换后的表达式逐项一一对应，输入端不漏反相处理，输出端标号清晰。</li>
+        </ol>
+
+        <!-- 小节 4 -->
+        <h2 id="sec-4">4. 竞争-冒险现象与消除方法 <span class="exam-tag badge-trap">高频陷阱</span></h2>
+
+        <p>前面我们画真值表、用卡诺图化简时，都默认了一个理想假设：<strong>“信号从输入端传到输出端是瞬间完成、没有延迟的。”</strong>但在真实芯片里，电子信号穿过每一个非门、与门、或门都需要消耗几纳秒（$\text{ns}$）的传输延迟时间 $t_{pd}$。正是这几纳秒的微小时间差，会在本来稳如泰山的逻辑电路输出端，制造出短暂而致命的虚假窄脉冲——这就是<strong>竞争-冒险（Race and Hazard）</strong>。</p>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：两条路赛跑引发的“接力空档”</div>
+          <p>设想这样一个简单电路：$F = AB + \overline{A}C$。现在假设控制开关 $B=1$、$C=1$，此时无论 $A$ 是 0 还是 1，理论上输出都应该恒等于 $1$（因为 $1 + 0 = 1$，$0 + 1 = 1$）。</p>
+          <p>但现实中，输入信号 $A$ 分成两路奔向输出级或门：<strong>直通路</strong>直接进上面的与门 $AB$（耗时短，比如 1 个与门延迟 $5\text{ ns}$）；<strong>反相路</strong>必须先钻过一个非门变成 $\overline{A}$，再进下面的与门 $\overline{A}C$（耗时长，非门 $3\text{ ns}$ + 与门 $5\text{ ns} = 8\text{ ns}$）。</p>
+          <p>当 $A$ 在 $t = 0\text{ ns}$ 时刻从 $1$ 突然跳变成 $0$ 时：直通路在 $t = 5\text{ ns}$ 率先感知到 $A$ 变 $0$，于是上路熄火变成 $0$；但反相路由于多过了一个非门，信号在路上多跑了 $3\text{ ns}$，直到 $t = 8\text{ ns}$ 才反应过来变成 $1$！结果在 $5\text{ ns} \sim 8\text{ ns}$ 这短暂的 $3\text{ ns}$ 空档里，上下两路<strong>同时为 0</strong>，导致总输出 $F$ 突然往下跌落成一个 $1 \to 0 \to 1$ 的负脉冲毛刺！如果这个 $F$ 后面接的是计数器的时钟端，计数器就会莫名其妙多记一次数！</p>
+        </div>
+
+        <h3>4.1 竞争与冒险的严格定义及 0 型 / 1 型毛刺</h3>
+        <ul>
+          <li><strong>竞争（Race）</strong>：在组合逻辑电路中，某一输入变量经过两条或两条以上<strong>传输延迟不同</strong>的路径到达同一个汇合逻辑门，当该输入变量发生跳变时，不同路径上的信号到达汇合点有先有后，这种时间上的竞速现象称为<strong>竞争</strong>。<em>（注意：有竞争不一定都会产生错误毛刺，正如赛跑有快慢但不一定每次都会掉棒。）</em></li>
+          <li><strong>冒险（Hazard）</strong>：由于竞争的存在，在输入信号变化的瞬间，导致电路输出端出现了<strong>违背稳态逻辑关系的短暂虚假窄脉冲（毛刺）</strong>，这种现象称为<strong>冒险</strong>（特指静态冒险）。</li>
+        </ul>
+
+        <p>静态冒险按稳态输出电平和毛刺方向分为两种类型：</p>
+        <ol>
+          <li><strong>0 型冒险（Static 1-Hazard，负脉冲毛刺）</strong>：在稳态下输出本应保持高电平 <code>1</code>，但在输入跳变瞬间短暂跌落到 <code>0</code> 再回到 <code>1</code>，波形呈现 <strong>$1 \to 0 \to 1$ 下冲负毛刺</strong>。其代数根源是电路在特定稳态下退化出了互补或项 <strong>$F = A + \overline{A}$</strong>。</li>
+          <li><strong>1 型冒险（Static 0-Hazard，正脉冲毛刺）</strong>：在稳态下输出本应保持低电平 <code>0</code>，但在输入跳变瞬间短暂冲高到 <code>1</code> 再跌回 <code>0</code>，波形呈现 <strong>$0 \to 1 \to 0$ 上冲正毛刺</strong>。其代数根源是电路在特定稳态下退化出了互补与项 <strong>$F = A \cdot \overline{A}$</strong>。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 300" width="100%" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="0型与1型竞争冒险逐纳秒波形图">
+            <rect x="0" y="0" width="680" height="300" fill="none" />
+            <!-- 标题 -->
+            <text x="170" y="22" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle">0 型冒险：F = A + Ā (B=C=1 时)</text>
+            <text x="510" y="22" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle">1 型冒险：F = A · Ā</text>
+            <line x1="340" y1="15" x2="340" y2="285" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.4" />
+
+            <!-- 左侧：0型冒险逐纳秒波形 -->
+            <text x="20" y="55" fill="currentColor" font-size="12" font-family="monospace">A</text>
+            <polyline points="55,40 130,40 130,65 300,65" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <text x="130" y="78" fill="currentColor" font-size="10" text-anchor="middle">0ns</text>
+
+            <text x="20" y="105" fill="currentColor" font-size="12" font-family="monospace">P₁=AB</text>
+            <polyline points="55,90 165,90 165,115 300,115" fill="none" stroke="#059669" stroke-width="2.2" />
+            <text x="165" y="128" fill="currentColor" font-size="10" text-anchor="middle">5ns</text>
+
+            <text x="20" y="155" fill="currentColor" font-size="12" font-family="monospace">P₂=ĀC</text>
+            <polyline points="55,165 200,165 200,140 300,140" fill="none" stroke="#d97706" stroke-width="2.2" />
+            <text x="200" y="178" fill="currentColor" font-size="10" text-anchor="middle">8ns</text>
+
+            <!-- 阴影区指示空档 -->
+            <rect x="165" y="190" width="35" height="45" fill="rgba(220, 38, 38, 0.18)" />
+            <text x="20" y="210" fill="currentColor" font-size="12" font-family="monospace">F</text>
+            <polyline points="55,195 165,195 165,225 200,225 200,195 300,195" fill="none" stroke="#dc2626" stroke-width="2.5" />
+            <text x="182" y="248" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">1→0→1 负毛刺</text>
+            <text x="170" y="272" fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">5ns~8ns 两路同为 0，跌落成 0</text>
+
+            <!-- 右侧：1型冒险逐纳秒波形 -->
+            <text x="360" y="55" fill="currentColor" font-size="12" font-family="monospace">A</text>
+            <polyline points="395,65 470,65 470,40 640,40" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <text x="470" y="78" fill="currentColor" font-size="10" text-anchor="middle">0ns</text>
+
+            <text x="360" y="105" fill="currentColor" font-size="12" font-family="monospace">S₁=A</text>
+            <polyline points="395,115 505,115 505,90 640,90" fill="none" stroke="#059669" stroke-width="2.2" />
+            <text x="505" y="128" fill="currentColor" font-size="10" text-anchor="middle">5ns</text>
+
+            <text x="360" y="155" fill="currentColor" font-size="12" font-family="monospace">S₂=Ā</text>
+            <polyline points="395,140 540,140 540,165 640,165" fill="none" stroke="#d97706" stroke-width="2.2" />
+            <text x="540" y="178" fill="currentColor" font-size="10" text-anchor="middle">8ns</text>
+
+            <rect x="505" y="190" width="35" height="45" fill="rgba(220, 38, 38, 0.18)" />
+            <text x="360" y="210" fill="currentColor" font-size="12" font-family="monospace">F</text>
+            <polyline points="395,225 505,225 505,195 540,195 540,225 640,225" fill="none" stroke="#dc2626" stroke-width="2.5" />
+            <text x="522" y="248" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">0→1→0 正毛刺</text>
+            <text x="510" y="272" fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">5ns~8ns 两路同为 1，冲高成 1</text>
+          </svg>
+          <figcaption>图 5-5：门延迟差异导致 0 型冒险（负毛刺）与 1 型冒险（正毛刺）的逐纳秒波形推演</figcaption>
+        </figure>
+
+        <h3>4.2 竞争-冒险的两大判别方法</h3>
+        <ol>
+          <li><strong>方法一：代数判别法</strong>（针对单输入变量变化）：
+            <br />逐一考察表达式中的每一个变量（设为 $X$）。把其余变量固定为某组常数（0 或 1），<strong>严禁在化简消去互补项</strong>，观察未化简的原始结构表达式是否能退化成：
+            <ul>
+              <li>$F = X + \overline{X}$（与或结构）：存在 <strong>0 型冒险</strong>；</li>
+              <li>$F = X \cdot \overline{X}$（或与结构）：存在 <strong>1 型冒险</strong>。</li>
+            </ul>
+            如果无论其余变量取什么 0/1 组合，都无法出现 $X + \overline{X}$ 或 $X \cdot \overline{X}$，则说明该变量跳变不会引发静态冒险。
+          </li>
+          <li><strong>方法二：卡诺图判别法</strong>（最直观！考试秒杀利器）：
+            <br />在卡诺图中画出逻辑表达式当前<strong>每一个乘积项对应的包围圈</strong>。如果存在<strong>两个相切的包围圈</strong>（即两个圈里分别有逻辑相邻的 1 方格紧挨在一起，中间只隔一条边界），并且<strong>没有任何第三个包围圈同时跨接覆盖这两个相邻的 1 方格</strong>，那么电路就一定存在竞争-冒险！
+            <br />原因非常直观：当输入跨越这两个相邻方格跳变时，相当于从一个圈跳进另一个圈，旧圈灭了、新圈还没亮起的瞬间，就会出现空档毛刺！
+          </li>
+        </ol>
+
+        <h3>4.3 消除竞争-冒险的四大工程手段</h3>
+        <ol>
+          <li><strong>增加冗余项（卡诺图加跨接圈）——最根本的逻辑修正法</strong>：
+            <br />在卡诺图中发现哪两个圈相切而没有公共覆盖时，人为再画一个<strong>跨接在两个圈交界处的冗余圈</strong>，把对应的乘积项加到表达式中。
+            <br />例如对于 $F = AB + \overline{A}C$，当 $B=1, C=1$ 时，$AB$（覆盖 $ABC$）与 $\overline{A}C$（覆盖 $\overline{A}BC$）在卡诺图上相切。我们加上冗余项 <strong>$BC$</strong>，使表达式变为：
+            $$F = AB + \overline{A}C + BC$$
+            从数学上看，$AB + \overline{A}C + BC = AB + \overline{A}C$，稳态逻辑功能丝毫未变！但从物理电路上看，当 $B=1, C=1$ 且 $A$ 跳变时，新增的第三路与门 $BC$ <strong>全程稳稳输出 1</strong>，就像在两根接力棒之间架起一座桥，彻底封死了 $5\text{ ns}\sim 8\text{ ns}$ 的跌落空档！
+          </li>
+          <li><strong>在输出端并联小滤波电容</strong>：由于冒险毛刺极窄（仅几个纳秒，属于高频成分），在输出端对地接一个几皮法到几十皮法（$\text{pF}$）的小电容，利用电容电压不能突变的特性把毛刺“吃掉”。缺点是会稍微拉缓正常信号的上升/下降边沿速度。</li>
+          <li><strong>引入选通脉冲（Strobe）</strong>：在输入信号跳变期间先封锁输出，等几个纳秒后所有内部门电路都稳定下来，再打开选通脉冲采样读取结果。这也是同步时序电路用时钟统一采样的核心思想。</li>
+          <li><strong>改用单位距离码（格雷码）</strong>：如果多个输入变量同时改变，也可能引发多变量竞争；使用格雷码可以保证每次状态切换只跳变 1 个比特，从源头消除多变量竞争。</li>
+        </ol>
+
+        <p><strong>考场秒杀口诀（卡诺图消除竞争-冒险的 3 步检查法）：</strong>第一，先检查表达式里有没有单变量跳变时可能退化为 $X+\overline{X}$ 或 $X\overline{X}$ 的结构；第二，直接在卡诺图上画出各个乘积项的包围圈，凡是发现两个圈“背靠背相切”且交界处没有第三个圈跨过去，就立刻画一个 2 格或 4 格跨接冗余圈；第三，注意<strong>只有“非必需的冗余项”才能消除冒险，千万不要画完冗余圈又在化简时手滑把它划掉</strong>！</p>
+
+        <!-- 原生 JS 交互演示：竞争-冒险毛刺消除器 -->
+        <div class="interactive-widget" id="lec05-hazard-widget">
+          <div class="box-title">🧪 互动小实验：竞争-冒险毛刺消除器（$F = AB + \overline{A}C$）</div>
+          <p style="margin-top:0; font-size:0.92rem; opacity:0.88;">固定危险条件 $B=1, C=1$，点击开关切换是否加入冗余项 <strong>$+BC$</strong>，并调节反相器延迟，观察 $A$ 从 $1 \to 0$ 跳变时输出 $F$ 的实时波形变化！</p>
+          <div class="widget-controls" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px;">
+            <button type="button" id="lec05-btn-no-red" class="widget-btn active">未加冗余项：$F = AB + \overline{A}C$</button>
+            <button type="button" id="lec05-btn-with-red" class="widget-btn">已加冗余项：$F = AB + \overline{A}C + BC$</button>
+            <label style="font-size:0.9rem; display:inline-flex; align-items:center; gap:6px; margin-left:6px;">
+              非门延迟 $\Delta t$:
+              <input id="lec05-delay-slider" type="range" min="1" max="8" value="4" />
+              <span id="lec05-delay-val" style="font-family:monospace; font-weight:bold;">4 ns</span>
+            </label>
+          </div>
+          <div class="widget-output" id="lec05-hazard-output">
+            <svg id="lec05-hazard-svg" viewBox="0 0 600 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div id="lec05-hazard-status" style="margin-top:8px; font-size:0.92rem;"></div>
+          </div>
+        </div>
+
+        <!-- 小节 5 -->
+        <h2 id="sec-5">5. 组合逻辑部件(1)：加法器与 8421 BCD 加 6 修正 <span class="exam-tag badge-high">期末必考</span></h2>
+
+        <p>用小规模门电路（SSI）搭复杂功能固然万能，但每次做个加法都要画卡诺图未免太累。工程上把最常用的成熟功能封装成标准化芯片，称为<strong>中规模集成组合逻辑部件（MSI）</strong>，包括加法器、数值比较器、编码器、译码器、数据选择器等。本讲先攻克最基础也最核心的算术部件——<strong>加法器</strong>。</p>
+
+        <h3>5.1 一位半加器（Half Adder, HA）</h3>
+        <p>回忆小学竖式加法：相加两个多位数时，<strong>最右边最低位</strong>只需要把两个数的最低位直接相加，不需要考虑来自更低位的进位；而左边其余各位都要把“被加数、加数、低位进位”三个数加起来。因此，我们把只计算两个 1 位二进制数相加、不考虑低位进位的电路，叫做<strong>半加器</strong>。</p>
+        <p>设被加数为 $A$、加数为 $B$，输出为本位和 $S$（Sum）与向高位的进位 $C$（Carry）。列出 4 行真值表：只有在 $0+1$ 和 $1+0$ 时 $S=1$；只有在 $1+1$ 时 $C=1$。因此半加器逻辑表达式极其简洁：</p>
+        <div class="formula-block">
+          $$S = A \oplus B, \qquad C = A \cdot B$$
+        </div>
+        <p>也就是说，一个 2 输入异或门再配一个 2 输入与门，就是一台完整的 1 位半加器。</p>
+
+        <h3>5.2 一位全加器（Full Adder, FA）与 74LS183</h3>
+        <p>考虑来自低位的进位 $C_{i-1}$（也常记作 $CI$ 或 $C_{in}$），将本位被加数 $A_i$、加数 $B_i$ 与低位进位 $C_{i-1}$ 三个 1 位数相加，产生本位和 $S_i$ 与向高位的进位 $C_i$（也常记作 $CO$ 或 $C_{out}$），这就是<strong>全加器</strong>。其真值表如图 5-6 所示。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec05/s021_img1.png" alt="一位全加器真值表" />
+          <figcaption>图 5-6：一位全加器标准真值表（来源：第 5 讲 PPT 第 21 页）</figcaption>
+        </figure>
+
+        <p>对照真值表，逐行统计输入中 <code>1</code> 的个数：当 3 个输入中有奇数个 1（1 个或 3 个）时，本位和 $S_i = 1$；当至少有 2 个 1 时，向高位产生进位 $C_i = 1$。由此写出标准逻辑表达式：</p>
+        <div class="formula-block">
+          $$S_i = A_i \oplus B_i \oplus C_{i-1}$$
+          $$C_i = A_i B_i + (A_i \oplus B_i)C_{i-1} = A_i B_i + A_i C_{i-1} + B_i C_{i-1}$$
+        </div>
+
+        <p>观察上面两式可以发现一个巧妙的模块化结构：先用第一级半加器算出 $A_i \oplus B_i$ 和 $A_i B_i$；再用第二级半加器把 $(A_i \oplus B_i)$ 和 $C_{i-1}$ 相加，恰好得出总和 $S_i = (A_i \oplus B_i) \oplus C_{i-1}$ 以及第二个进位项 $(A_i \oplus B_i)C_{i-1}$；最后用一个或门把两个半加器的进位输出相或，就得到总进位 $C_i$。<strong>结论：两个半加器 + 一个或门 = 一个全加器。</strong></p>
+
+        <p>在实际芯片中，<strong>74LS183</strong> 是一块典型的<strong>双一位全加器</strong>（14 引脚封装，内部包含两个相互独立的全加器单元 FA1 和 FA2，内部采用高速<strong>与或非结构</strong>）。为什么芯片内部不用异或门而用与或非门？因为在 TTL/CMOS 工艺中，用晶体管直接实现“与或非”只需要一级反相延迟，速度比拼装两个异或门快得多！我们来看看 PPT 第 21~22 页如何用与或非门写出全加器的反函数并求反：</p>
+        <p>先看进位 $C_i$：因为 $C_i = A_i B_i + A_i C_{i-1} + B_i C_{i-1}$，它的反函数恰好就是标准的与或非形式 $\overline{C_i} = \overline{A_i B_i + A_i C_{i-1} + B_i C_{i-1}}$，再过一级非门取反即得 $C_i$。而本位和 $S_i$ 则可以巧妙地借用 $\overline{C_i}$ 写成：
+        $$S_i = \overline{(A_i + B_i + C_{i-1})\overline{C_i} + A_i B_i C_{i-1}}$$
+        大家可以代入几组数验证一下：当 $A_i=1, B_i=0, C_{i-1}=0$ 时，$\overline{C_i}=1$，括号内为 $1\cdot 1 + 0 = 1$，取反得 $S_i=0$？不对，注意这里 $(A_i + B_i + C_{i-1})\overline{C_i}$ 取反后是 $\overline{S_i}$！让我们仔细核对：在全加器真值表中，$S_i = 1$ 出现在 1 个 1（此时 $A_i+B_i+C_{i-1}=1, \overline{C_i}=1$）和 3 个 1（此时 $A_iB_iC_{i-1}=1$）。所以 $S_i$ 自身就等于 $(A_i + B_i + C_{i-1})\overline{C_i} + A_i B_i C_{i-1}$，对其求两次反即得 $\overline{S_i} = \overline{(A_i + B_i + C_{i-1})\overline{C_i} + A_i B_i C_{i-1}}$，再经一个非门即可输出 $S_i$！这就是 74LS183 内部高速电路的真实面貌。</p>
+        <p>需要注意 74LS183 的引脚分配（作业 6.10 专门考到）：第 14 脚接 $V_{CC}$，第 7 脚接 $\mathrm{GND}$，第 2、9 脚为空脚（NC）；FA1 的输入为 <code>1A(1)</code>、<code>1B(3)</code>、<code>1CI(4)</code>，输出为 <code>1F(6)</code>、<code>1CO(5)</code>；FA2 的输入为 <code>2A(13)</code>、<code>2B(12)</code>、<code>2CI(11)</code>，输出为 <code>2F(8)</code>、<code>2CO(10)</code>。</p>
+
+        <h3>5.3 从串行进位到超前进位（CLA）的零跳步推导</h3>
+        <p>如果要算 4 位二进制数 $A_3A_2A_1A_0 + B_3B_2B_1B_0$，最直观的办法就是把 4 个一位全加器串联起来：第 0 位的进位输出 $C_0$ 接到第 1 位的进位输入，第 1 位的 $C_1$ 接到第 2 位……这就是<strong>串行进位加法器（行波进位，Ripple-Carry Adder）</strong>。</p>
+        <p>串行进位的致命缺点是<strong>慢</strong>！第 3 位（最高位）必须干等着第 0 位算出 $C_0$、第 1 位算出 $C_1$、第 2 位算出 $C_2$ 才能得到正确的最终和。如果是 64 位 CPU，进位链就像多米诺骨牌一样一路推过去，延迟会大到无法接受。</p>
+
+        <p>工程师思考：<strong>能不能不等前一位，直接从最原始的输入 $A, B$ 和最低位总进位 $C_{-1}$ 一步算出每一位的进位？</strong>答案就是<strong>超前进位加法器（Carry Lookahead Adder, CLA）</strong>！我们只需定义两个只取决于本位输入的中间信号：</p>
+        <ul>
+          <li><strong>进位产生函数（Generate）</strong>：$G_i = A_i B_i$。当 $A_i=1, B_i=1$ 时，$G_i = 1$，说明这一位不管低位有没有进位，自己必定“凭空制造”出一个进位。</li>
+          <li><strong>进位传递函数（Propagate）</strong>：$P_i = A_i \oplus B_i$（注：在纯进位计算中，由于 $G_i=1$ 时必有 $A_i=B_i=1$，此时 $A_i+B_i=1$，故也有教材将 $P_i$ 定义为 $A_i + B_i$，两种定义代入 $C_i$ 结果完全等价！）。当 $A_i, B_i$ 恰有一个为 1 时，只要低位送来进位 $C_{i-1}=1$，本位就会把它“接力传递”给下一位。</li>
+        </ul>
+
+        <p>利用 $G_i$ 和 $P_i$，任意第 $i$ 位的进位输出公式可以统一写为极其优美的递推式：</p>
+        <div class="formula-block">
+          $$C_i = G_i + P_i C_{i-1}$$
+        </div>
+
+        <p>现在我们从第 0 位开始，<strong>零跳步逐位代入展开</strong>（设最低位初始进位输入为 $C_{-1} = C_{in}$）：</p>
+        <div class="formula-block">
+          $$\begin{aligned}
+          C_0 &= G_0 + P_0 C_{-1} \\
+          C_1 &= G_1 + P_1 C_0 = G_1 + P_1(G_0 + P_0 C_{-1}) = G_1 + P_1 G_0 + P_1 P_0 C_{-1} \\
+          C_2 &= G_2 + P_2 C_1 = G_2 + P_2 G_1 + P_2 P_1 G_0 + P_2 P_1 P_0 C_{-1} \\
+          C_3 &= G_3 + P_3 C_2 = G_3 + P_3 G_2 + P_3 P_2 G_1 + P_3 P_2 P_1 G_0 + P_3 P_2 P_1 P_0 C_{-1}
+          \end{aligned}$$
+        </div>
+
+        <p>请仔细端详这四个展开式：<strong>右边出现的所有变量 $G_0\sim G_3$、$P_0\sim P_3$ 以及 $C_{-1}$，在输入端刚一稳定的时候就已经全部同时就绪了！</strong>没有任何一位需要等待前一级的 $C_{i-1}$！只要经过两级与-或门延迟，$C_0, C_1, C_2, C_3$ 就能在同一时间全部算出来，彻底打破了串行进位的速度瓶颈。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="串行进位与超前进位延迟对比图">
+            <rect x="0" y="0" width="680" height="230" fill="none" />
+            <!-- 左：串行进位 -->
+            <text x="165" y="24" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle">串行进位（延迟 ∝ 位数 n）</text>
+            <rect x="30" y="60" width="55" height="50" rx="5" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="57" y="90" fill="currentColor" font-size="12" text-anchor="middle">FA₀</text>
+            <rect x="105" y="60" width="55" height="50" rx="5" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="132" y="90" fill="currentColor" font-size="12" text-anchor="middle">FA₁</text>
+            <rect x="180" y="60" width="55" height="50" rx="5" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="207" y="90" fill="currentColor" font-size="12" text-anchor="middle">FA₂</text>
+            <rect x="255" y="60" width="55" height="50" rx="5" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="282" y="90" fill="currentColor" font-size="12" text-anchor="middle">FA₃</text>
+            <!-- 串行箭头 -->
+            <line x1="85" y1="85" x2="105" y2="85" stroke="#dc2626" stroke-width="2" />
+            <line x1="160" y1="85" x2="180" y2="85" stroke="#dc2626" stroke-width="2" />
+            <line x1="235" y1="85" x2="255" y2="85" stroke="#dc2626" stroke-width="2" />
+            <text x="95" y="78" fill="#dc2626" font-size="11" text-anchor="middle">C₀</text>
+            <text x="170" y="78" fill="#dc2626" font-size="11" text-anchor="middle">C₁</text>
+            <text x="245" y="78" fill="#dc2626" font-size="11" text-anchor="middle">C₂</text>
+            <text x="165" y="145" fill="#dc2626" font-size="12" text-anchor="middle">必须逐级等待，总延迟 = 4 × t_carry</text>
+
+            <line x1="340" y1="15" x2="340" y2="215" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.4" />
+
+            <!-- 右：超前进位 -->
+            <text x="515" y="24" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle">超前进位 CLA（延迟为常数）</text>
+            <rect x="380" y="45" width="270" height="44" rx="6" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.8" />
+            <text x="515" y="72" fill="currentColor" font-size="12" text-anchor="middle">本位 Gᵢ / Pᵢ 产生级（4 位并行同时计算）</text>
+            <rect x="380" y="115" width="270" height="48" rx="6" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8" />
+            <text x="515" y="144" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">超前进位网络（同时直出 C₀, C₁, C₂, C₃）</text>
+            <!-- 并行下传箭头 -->
+            <line x1="415" y1="89" x2="415" y2="115" stroke="#059669" stroke-width="2" />
+            <line x1="480" y1="89" x2="480" y2="115" stroke="#059669" stroke-width="2" />
+            <line x1="550" y1="89" x2="550" y2="115" stroke="#059669" stroke-width="2" />
+            <line x1="615" y1="89" x2="615" y2="115" stroke="#059669" stroke-width="2" />
+            <text x="515" y="192" fill="#059669" font-size="12" text-anchor="middle">仅需恒定 2~3 级门延迟，速度极大提升！</text>
+          </svg>
+          <figcaption>图 5-7：4 位串行进位（左）与超前进位 CLA（右）的信号延迟机制对比</figcaption>
+        </figure>
+
+        <p><strong>74LS283</strong> 就是最经典的<strong>四位超前进位二进制全加器</strong>（16 引脚封装）。它能一次完成两个 4 位二进制数 $A_3A_2A_1A_0$、$B_3B_2B_1B_0$ 与低位进位 $C_{in}$ 的超前进位求和，输出 4 位和数 $S_3S_2S_1S_0$ 以及总进位输出 $C_{out}$。回顾前面例题 6 的 8421 BCD 转余 3 码，如果用 74LS283 来做，只需将 $A_{3..0}$ 接 8421 BCD 码，$B_{3..0}$ 固定接常数 <code>0011</code>（即 $B_3=0, B_2=0, B_1=1, B_0=1$），$C_{in}$ 接地（<code>0</code>），输出端 $S_{3..0}$ 就直接是余 3 码！</p>
+
+        <h3>5.4 8421 BCD 码加法器与“加 6（<code>0110</code>）修正”零跳步推导（必考重点！）</h3>
+        <p>老师在考前点题中专门指出：<strong>“8421 BCD 码加法修正——两数相加大于 9 或产生进位时加 6（<code>0110</code>）修正，必须掌握！”</strong></p>
+
+        <p><strong>为什么 8421 BCD 码相加不能直接用普通二进制加法器算完就完事？</strong>因为 4 位二进制加法器遵循的是<strong>“逢 16 进 1”</strong>（$1111 + 0001 = 1\,0000$），而十进制 8421 BCD 码遵循的是<strong>“逢 10 进 1”</strong>，并且从 $1010$ 到 $1111$ 这 <strong>6 个编码（$10, 11, 12, 13, 14, 15$）</strong>在 8421 BCD 码中是非法伪码！每当跨越十进制的“10”时，二进制加法器因为没有跳过这 6 个无效编码，结果就会比正确的 BCD 码少 6。</p>
+
+        <p>因此，把两个 1 位 8421 BCD 码 $A$ 和 $B$（以及低位十进制进位 $C_{in}$）送入普通 4 位二进制加法器得到初步结果 $(C_4, S_3S_2S_1S_0)$ 后，真实十进制总和的范围是 $0 \sim 19$（最大 $9+9+1=19$）。下面分三种情况讨论：</p>
+        <ol>
+          <li><strong>情况一：总和 $\le 9$（$0000 \sim 1001$，且 $C_4 = 0$）</strong>：此时结果恰好是合法的 8421 BCD 码，<strong>无需修正</strong>（相当于加 <code>0000</code>），向高位十进制进位 $C_{out} = 0$。</li>
+          <li><strong>情况二：总和在 $10 \sim 15$ 之间（$1010 \sim 1111$，此时 $C_4 = 0$）</strong>：二进制加法器没有产生进位，但结果落入了非法伪码区，实际应该向十位进 1 且个位减去 10。在 4 位二进制算术中，“减 10 并向高位进 1（即 $+16-10$）”恰好等价于<strong>加 6（$+0110$）</strong>！加 6 后必然自动产生向高位的进位 $1$，且低 4 位变成正确的个位 BCD 码。</li>
+          <li><strong>情况三：总和在 $16 \sim 19$ 之间（此时 $C_4 = 1$，初步低 4 位 $S_3S_2S_1S_0$ 为 $0000 \sim 0011$）</strong>：虽然初步低 4 位看起来 $\le 9$，甚至只有 $0000$，但因为 $C_4 = 1$ 已经代表“逢 16 进 1”而不是“逢 10 进 1”（多扣了 6），所以低 4 位少算了 6，同样<strong>必须加 6（<code>0110</code>）修正</strong>！</li>
+        </ol>
+
+        <p>综合情况二和情况三，需要加 6 修正（同时也标志着向高位十进制产生进位 $C_{out} = 1$）的充要条件是：<strong>“$C_4 = 1$，或者初步 4 位和 $S_3S_2S_1S_0 \gt 9$（即落在 $1010 \sim 1111$）”。</strong></p>
+
+        <p>现在我们来<strong>零跳步推导</strong>判断 $S_3S_2S_1S_0 \gt 9$ 的最简逻辑表达式！在 4 变量 $S_3S_2S_1S_0$（$0000 \sim 1111$）中，大于 9 的最小项为 $m_{10}(1010), m_{11}(1011), m_{12}(1100), m_{13}(1101), m_{14}(1110), m_{15}(1111)$。画出 4 变量卡诺图：</p>
+        <table class="kmap-table">
+          <thead>
+            <tr><th>$S_3S_2 \backslash S_1S_0$</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>00</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th>01</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th>11</th><td><strong>1</strong> (12)</td><td><strong>1</strong> (13)</td><td><strong>1</strong> (15)</td><td><strong>1</strong> (14)</td></tr>
+            <tr><th>10</th><td>0 (8)</td><td>0 (9)</td><td><strong>1</strong> (11)</td><td><strong>1</strong> (10)</td></tr>
+          </tbody>
+        </table>
+        <p>在卡诺图中圈选两个 4 格圈：</p>
+        <ul>
+          <li>第 3 行（$S_3S_2 = 11$）整行 4 个 1 成圈 → 消去 $S_1, S_0$，得乘积项 <strong>$S_3 S_2$</strong>；</li>
+          <li>第 3、4 行与第 3、4 列的交集（15, 14, 11, 10）共 4 个 1 成圈 → 消去 $S_2, S_0$，得乘积项 <strong>$S_3 S_1$</strong>。</li>
+        </ul>
+        <p>再把 $C_4$ 并入（或门相连），最终得到工程上无比经典的 <strong>8421 BCD 修正与进位判别公式</strong>：</p>
+        <div class="formula-block">
+          $$C_{out} = C_4 + S_3 S_2 + S_3 S_1$$
+        </div>
+        <p>怎么用硬件完成“当 $C_{out}=1$ 时加 <code>0110</code>，当 $C_{out}=0$ 时加 <code>0000</code>”？方法绝妙：再放第二片 74LS283，把第一片算出的 $S_3S_2S_1S_0$ 送入第二片的 $A_{3..0}$；而第二片的 $B_{3..0}$ 分别接 <code>(0, C_out, C_out, 0)</code>（即 $B_3=0, B_2=C_{out}, B_1=C_{out}, B_0=0$）！这样当 $C_{out}=1$ 时自动加 <code>0110</code>，当 $C_{out}=0$ 时自动加 <code>0000</code>！</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两片74LS283构成的8421 BCD加法器电路框图">
+            <rect x="0" y="0" width="680" height="245" fill="none" />
+            <!-- 第一片 74LS283 -->
+            <rect x="45" y="35" width="150" height="105" rx="6" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2" />
+            <text x="120" y="65" fill="#2563eb" font-size="13" font-weight="bold" text-anchor="middle">第 1 片 74LS283</text>
+            <text x="120" y="88" fill="currentColor" font-size="12" text-anchor="middle">初步二进制求和</text>
+            <text x="120" y="108" fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">A₃..₀ + B₃..₀ + Cᵢₙ</text>
+            <line x1="15" y1="60" x2="45" y2="60" stroke="currentColor" stroke-width="2" />
+            <text x="12" y="64" fill="currentColor" font-size="12" text-anchor="end">A</text>
+            <line x1="15" y1="90" x2="45" y2="90" stroke="currentColor" stroke-width="2" />
+            <text x="12" y="94" fill="currentColor" font-size="12" text-anchor="end">B</text>
+            <line x1="15" y1="120" x2="45" y2="120" stroke="currentColor" stroke-width="2" />
+            <text x="12" y="124" fill="currentColor" font-size="12" text-anchor="end">Cᵢₙ</text>
+
+            <!-- 中间连线 S3..S0 到 第二片 -->
+            <line x1="195" y1="65" x2="430" y2="65" stroke="currentColor" stroke-width="2.2" />
+            <text x="310" y="57" fill="currentColor" font-size="12" text-anchor="middle">初步和 S₃ S₂ S₁ S₀</text>
+
+            <!-- 修正判别逻辑盒 -->
+            <rect x="235" y="140" width="175" height="68" rx="6" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2" />
+            <text x="322" y="166" fill="#d97706" font-size="12" font-weight="bold" text-anchor="middle">修正判别门电路</text>
+            <text x="322" y="188" fill="currentColor" font-size="12" text-anchor="middle">Cₒᵤₜ = C₄ + S₃S₂ + S₃S₁</text>
+            <!-- C4 进入判别 -->
+            <polyline points="195,120 215,120 215,182 235,182" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="208" y="114" fill="#dc2626" font-size="11">C₄</text>
+            <!-- S3, S2, S1 分支进判别 -->
+            <polyline points="265,65 265,140" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3,2" />
+            <text x="285" y="125" fill="currentColor" font-size="10">S₃,S₂,S₁</text>
+
+            <!-- 第二片 74LS283 -->
+            <rect x="430" y="35" width="160" height="105" rx="6" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2" />
+            <text x="510" y="65" fill="#059669" font-size="13" font-weight="bold" text-anchor="middle">第 2 片 74LS283</text>
+            <text x="510" y="88" fill="currentColor" font-size="12" text-anchor="middle">加 6 修正级</text>
+            <text x="510" y="108" fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">B₃..₀ = (0, Cₒᵤₜ, Cₒᵤₜ, 0)</text>
+
+            <!-- Cout 连到第2片 B 与最终输出 -->
+            <polyline points="410,174 420,174 420,108 430,108" fill="none" stroke="#d97706" stroke-width="2" />
+            <line x1="410" y1="174" x2="645" y2="174" stroke="#d97706" stroke-width="2.2" />
+            <text x="650" y="178" fill="#d97706" font-size="12" font-weight="bold">Cₒᵤₜ</text>
+
+            <!-- 最终 BCD 和输出 -->
+            <line x1="590" y1="75" x2="645" y2="75" stroke="#059669" stroke-width="2.2" />
+            <text x="650" y="79" fill="#059669" font-size="12" font-weight="bold">BCD 和</text>
+          </svg>
+          <figcaption>图 5-8：两片 74LS283 构成的一位 8421 BCD 码加法器（自动判别并加 0110 修正）</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 7：8421 BCD 码加法与加 6 修正三组实算演示（PPT Slide 034）</div>
+          <p><strong>题目：</strong>用上述 8421 BCD 加法器分别计算以下三组十进制加法（设低位进位 $C_{in}=0$），给出每一步的二进制编码与修正过程：</p>
+          <p>（1）$3 + 5$；（2）$6 + 8$；（3）$9 + 7$。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>（1）计算 $3 + 5$</strong>：
+              <br />$3_{10} = 0011_{\text{BCD}}$，$5_{10} = 0101_{\text{BCD}}$。
+              <br />第 1 片 74LS283 求和：$0011 + 0101 = 1000$，产生进位 $C_4 = 0$。
+              <br />代入判别式：$C_{out} = C_4 + S_3S_2 + S_3S_1 = 0 + 1\cdot 0 + 1\cdot 0 = 0$。
+              <br />故第 2 片加 <code>0000</code>，最终结果为进位 $C_{out} = 0$，本位和 <code>1000</code>（即十进制 $8$）。
+            </li>
+            <li><strong>（2）计算 $6 + 8$（无初步进位但和大于 9）</strong>：
+              <br />$6_{10} = 0110_{\text{BCD}}$，$8_{10} = 1000_{\text{BCD}}$。
+              <br />第 1 片 74LS283 求和：$0110 + 1000 = 1110$（十进制 14，属于伪码），$C_4 = 0$。
+              <br />代入判别式：$C_{out} = 0 + 1\cdot 1 + 1\cdot 1 = 1$（触发加 6 修正！）。
+              <br />第 2 片加 <code>0110</code>：$1110 + 0110 = 1\,0100$（注意第 2 片内部进位忽略，总进位直接由 $C_{out}=1$ 提供）。
+              <br />最终结果：十位进位 $C_{out} = 1$，个位 <code>0100</code>（$4$），合起来即为十进制 <strong>14</strong>！
+            </li>
+            <li><strong>（3）计算 $9 + 7$（有初步进位 $C_4 = 1$）</strong>：
+              <br />$9_{10} = 1001_{\text{BCD}}$，$7_{10} = 0111_{\text{BCD}}$。
+              <br />第 1 片 74LS283 求和：$1001 + 0111 = 1\,0000$，即 $S_3S_2S_1S_0 = 0000$，但 $C_4 = 1$。
+              <br />代入判别式：$C_{out} = C_4 + S_3S_2 + S_3S_1 = 1 + 0 + 0 = 1$（由 $C_4=1$ 触发加 6 修正！）。
+              <br />第 2 片加 <code>0110</code>：$0000 + 0110 = 0110$。
+              <br />最终结果：十位进位 $C_{out} = 1$，个位 <code>0110</code>（$6$），合起来即为十进制 <strong>16</strong>！
+            </li>
+          </ol>
+        </div>
+
+        <p><strong>拓展延伸：如何把“1 位 8421 BCD 加法器”扩展成多位数（如两位数、四位数十进制加法器）？</strong></p>
+        <p>方法非常简单，只需要把多个“1 位 8421 BCD 加法器模块”像普通全加器那样级联起来即可！具体做法是：把个位 BCD 加法器的修正后总进位输出 $C_{out,0}$，直接接到十位 BCD 加法器第 1 片 74LS283 的进位输入端 $C_{in,1}$（注意：<strong>绝不是接第 2 片修正级，而是接第 1 片初步求和级！</strong>）。例如计算十进制 $58 + 79$：个位 $8 + 9 = 17$，经过加 6 修正后个位输出 <code>0111</code>（7）并向十位发出进位 $C_{out,0} = 1$；十位第 1 片 74LS283 把 $5 + 7 + 1 = 13$ 算成 <code>1101</code>，触发十位的加 6 修正电路加 <code>0110</code> 后变成十位 <code>0011</code>（3）与百位进位 $C_{out,1} = 1$，最终直接输出正确的百位 <code>1</code>、十位 <code>3</code>、个位 <code>7</code>，即 <code>137</code>！这就是早年电子计算器和银行金融专用处理器底层做十进制精确运算的核心硬件电路。</p>
+
+        <!-- 小节 6 -->
+        <h2 id="sec-6">6. 第 5 讲作业精讲（hw05 全 5 题） <span class="exam-tag badge-high">作业全解</span></h2>
+        <p>下面把第 5 讲配套作业 <code>hw05</code> 的全部 5 道题目原题图、审题要点与完整标准解答一一拆解，建议先自己遮住答案在草稿纸上画一遍卡诺图和逻辑图，再核对每一步推导与管脚连接。</p>
+
+        <!-- hw05 第 1 题（6.1） -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw05 第 1 题 · 习题 6.1）</div>
+          <p><strong>原题：</strong>分析下列各组合逻辑电路的逻辑功能，写出输出表达式并列出真值表。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw05/q6_1_text.png" alt="习题 6.1 原题文字" />
+            <figcaption>hw05 习题 6.1 题干</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw05/q6_1_fig.png" alt="习题 6.1 电路图" />
+            <figcaption>hw05 习题 6.1 原题电路图（图 T6-1(a)(b)(c)）</figcaption>
+          </figure>
+          <p><strong>审题思路：</strong>严格执行第 2 节的“分析四步法”——给每一级中间门电路命名（如 $G_1, G_2, G_3$ 或 $H_1, H_2, H_3$），从输入逐级写到输出，再用摩根定律化简。注意图（c）有三个输出 $X, Y, Z$，需要分别判断其有效电平。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>（1）图 T6-1(a)：4 个或非门组成</strong></p>
+            <p>设各级中间输出依次为 $G_1, G_2, G_3$：</p>
+            <div class="formula-block">
+              $$\begin{aligned}
+              G_1 &= \overline{A + B} \\
+              G_2 &= \overline{A + G_1} = \overline{A + \overline{A + B}} = \overline{A}(A + B) = \overline{A}B \\
+              G_3 &= \overline{B + G_1} = \overline{B + \overline{A + B}} = \overline{B}(A + B) = A\overline{B} \\
+              F &= \overline{G_2 + G_3} = \overline{\overline{A}B + A\overline{B}} = AB + \overline{A}\overline{B} = A \odot B
+              \end{aligned}$$
+            </div>
+            <p>真值表：当 $(A,B) = (0,0), (0,1), (1,0), (1,1)$ 时，$(G_1, G_2, G_3, F)$ 依次为 $(1,0,0,1), (0,1,0,0), (0,0,1,0), (0,0,0,1)$。</p>
+            <p><strong>结论：</strong>当 $A=B$ 时 $F=1$，$A \ne B$ 时 $F=0$，该电路实现<strong>同或（XNOR）</strong>功能。</p>
+
+            <p><strong>（2）图 T6-1(b)：4 个与非门组成</strong></p>
+            <p>设各级中间输出依次为 $H_1, H_2, H_3$：</p>
+            <div class="formula-block">
+              $$\begin{aligned}
+              H_1 &= \overline{AB} \\
+              H_2 &= \overline{A \cdot H_1} = \overline{A \cdot \overline{AB}} = \overline{A(\overline{A}+\overline{B})} = \overline{A\overline{B}} \\
+              H_3 &= \overline{B \cdot H_1} = \overline{B \cdot \overline{AB}} = \overline{B(\overline{A}+\overline{B})} = \overline{\overline{A}B} \\
+              F &= \overline{H_2 \cdot H_3} = \overline{\overline{A\overline{B}} \cdot \overline{\overline{A}B}} = A\overline{B} + \overline{A}B = A \oplus B
+              \end{aligned}$$
+            </div>
+            <p>真值表：当 $(A,B) = (0,0), (0,1), (1,0), (1,1)$ 时，$F$ 依次为 $0, 1, 1, 0$。</p>
+            <p><strong>结论：</strong>该电路实现<strong>异或（XOR）</strong>功能。</p>
+
+            <p><strong>（3）图 T6-1(c)：2 个非门 + 2 个与非门 + 1 个与或非门</strong></p>
+            <div class="formula-block">
+              $$\begin{aligned}
+              X &= \overline{\overline{A}B} = A + \overline{B} \\
+              Y &= \overline{\overline{A}B + A\overline{B}} = AB + \overline{A}\overline{B} = A \odot B \\
+              Z &= \overline{A\overline{B}} = \overline{A} + B
+              \end{aligned}$$
+            </div>
+            <p>列真值表观察：$(0,0)\to (X,Y,Z)=(1,1,1)$；$(0,1)\to (0,0,1)$；$(1,0)\to (1,0,0)$；$(1,1)\to (1,1,1)$。</p>
+            <p><strong>结论：</strong>这是一个<strong>1 位数值比较器</strong>：$X$ 为 $A \lt B$ 指示端（<strong>低电平有效</strong>），$Y$ 为 $A = B$ 指示端（<strong>高电平有效</strong>），$Z$ 为 $A \gt B$ 指示端（<strong>低电平有效</strong>）。</p>
+          </details>
+        </div>
+
+        <!-- hw05 第 2 题（6.3） -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw05 第 2 题 · 习题 6.3）</div>
+          <p><strong>原题：</strong>分析图 T6-3 所示电路，写出逻辑表达式，说明逻辑功能及控制信号 $S_3, S_2, S_1, S_0$ 的作用。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw05/q6_3_text.png" alt="习题 6.3 原题文字" />
+            <figcaption>hw05 习题 6.3 题干</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw05/q6_3_fig.png" alt="习题 6.3 电路图" />
+            <figcaption>hw05 习题 6.3 原题电路图（图 T6-3）</figcaption>
+          </figure>
+          <p><strong>审题思路：</strong>注意电路中包含两个与或非门（输出分别记为 $G_1, G_2$）和一个或非门。写完 $F = \overline{G_1 + G_2} = \overline{G_1} \cdot \overline{G_2}$ 后，一定要睁大眼睛看吸收律 $A(A+X)=A$，看看有没有多余的项被吃掉了！</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>（1）逻辑表达式推导：</strong></p>
+            <p>信号 $B$ 经非门产生 $\overline{B}$；上方与或非门输出 $G_1$，下方与或非门输出 $G_2$，再经输出端或非门得 $F$：</p>
+            <div class="formula-block">
+              $$\begin{aligned}
+              G_1 &= \overline{ABS_3 + A\overline{B}S_2} \\
+              G_2 &= \overline{\overline{B}S_1 + BS_0 + A} \\
+              F &= \overline{G_1 + G_2} = \overline{G_1} \cdot \overline{G_2} = (ABS_3 + A\overline{B}S_2)(A + BS_0 + \overline{B}S_1)
+              \end{aligned}$$
+            </div>
+            <p>提取公因子 $A$ 并应用吸收律 $A(A + X) = A$：</p>
+            <div class="formula-block">
+              $$F = A(BS_3 + \overline{B}S_2)(A + BS_0 + \overline{B}S_1) = A(BS_3 + \overline{B}S_2) = ABS_3 + A\overline{B}S_2$$
+            </div>
+            <p><strong>（2）逻辑功能与控制信号作用：</strong></p>
+            <ul>
+              <li><strong>$S_3, S_2$ 为有效功能控制端</strong>：
+                <br />$(S_3, S_2) = (0,0)$ 时 $F = 0$（封锁输出恒为 0）；
+                <br />$(S_3, S_2) = (0,1)$ 时 $F = A\overline{B}$（实现“$A$ 与 $\overline{B}$”禁止门）；
+                <br />$(S_3, S_2) = (1,0)$ 时 $F = AB$（实现“$A$ 与 $B$”与门）；
+                <br />$(S_3, S_2) = (1,1)$ 时 $F = A$（输入 $A$ 直通输出）。
+              </li>
+              <li><strong>$S_1, S_0$ 为冗余控制端</strong>：由于下方与或非门中直接接入了 $A$，使 $(BS_0 + \overline{B}S_1)$ 在与 $A$ 相与时被完全吸收，因此 $S_1, S_0$ 的电平变化对输出 $F$ 毫无影响。</li>
+            </ul>
+          </details>
+        </div>
+
+        <!-- hw05 第 3 题（6.5） -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw05 第 3 题 · 习题 6.5）</div>
+          <p><strong>原题：</strong>设计一个 4 人表决逻辑电路，仅当 3 人或 3 人以上赞成时表决才通过。要求用全与非门实现。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw05/q6_5_text.png" alt="习题 6.5 原题文字" />
+            <figcaption>hw05 习题 6.5 题干</figcaption>
+          </figure>
+          <p><strong>审题思路：</strong>这是经典的 4 变量多数表决设计题。注意“3 人或 3 人以上”意味着 $A+B+C+D \ge 3$（即 1 的个数为 3 个或 4 个，共 $C_4^3 + C_4^4 = 5$ 个最小项）。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>（1）逻辑抽象与真值表：</strong>设 4 个表决人输入为 $A, B, C, D$（赞成为 <code>1</code>，反对为 <code>0</code>），输出为 $F$（通过为 <code>1</code>，不通过为 <code>0</code>）。当且仅当有 3 个或 4 个 1 时 $F=1$，即：</p>
+            <div class="formula-block">
+              $$F(A,B,C,D) = \sum m(7, 11, 13, 14, 15)$$
+            </div>
+            <p><strong>（2）卡诺图化简：</strong>4 变量卡诺图中，$m_{15}(1111)$ 位于第 3 行第 3 列，恰好与它上下左右的四个 1（$m_7, m_{11}, m_{13}, m_{14}$）分别组成 4 个 2 格圈：</p>
+            <ul>
+              <li>$m_7 + m_{15} \implies BCD$；</li>
+              <li>$m_{11} + m_{15} \implies ACD$；</li>
+              <li>$m_{13} + m_{15} \implies ABD$；</li>
+              <li>$m_{14} + m_{15} \implies ABC$。</li>
+            </ul>
+            <p>得最简与或式：$F = ABC + ABD + ACD + BCD$。</p>
+            <p><strong>（3）全与非门变换：</strong>利用摩根定律与双非恒等式：</p>
+            <div class="formula-block">
+              $$F = \overline{\overline{ABC} \cdot \overline{ABD} \cdot \overline{ACD} \cdot \overline{BCD}}$$
+            </div>
+            <p><strong>电路实现：</strong>前级用 4 个 3 输入与非门分别产生 $\overline{ABC}, \overline{ABD}, \overline{ACD}, \overline{BCD}$，输出级用 1 个 4 输入与非门汇总输出 $F$。</p>
+          </details>
+        </div>
+
+        <!-- hw05 第 4 题（6.8） -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw05 第 4 题 · 习题 6.8）</div>
+          <p><strong>原题：</strong>某车间有 4 台用电设备（每台耗电 $10\text{ kW}$），配备 1 台 $20\text{ kW}$ 和 1 台 $40\text{ kW}$ 发电机。试设计用最省电方式控制两台发电机启停的组合逻辑电路（假设任何时候至少有 1 台设备工作，且不可能 4 台同时工作）。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw05/q6_8_text.png" alt="习题 6.8 原题文字" />
+            <figcaption>hw05 习题 6.8 题干</figcaption>
+          </figure>
+          <p><strong>审题思路：</strong>这道题是“约束项巧用”的绝佳案例！注意题干括号里的条件：“至少有 1 台工作，且不可能同时都工作”，直接送了你两个无关项 $m_0(0000)$ 和 $m_{15}(1111)$！当 $1\sim 2$ 台工作（$10\sim 20\text{ kW}$）时开 $20\text{ kW}$ 发电机；当 $3$ 台工作（$30\text{ kW}$）时开 $40\text{ kW}$ 发电机。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>（1）因果分析与约束项：</strong></p>
+            <ul>
+              <li>设 4 台设备状态为 $A, B, C, D$（工作为 <code>1</code>，停机为 <code>0</code>）。</li>
+              <li>因至少 1 台工作且不可能 4 台同开，故 $m_0(0000)$ 与 $m_{15}(1111)$ 为<strong>约束项（$\times$）</strong>。</li>
+              <li>设两台发电机控制信号为 $G_1$（$20\text{ kW}$）与 $G_2$（$40\text{ kW}$），开启为 <code>1</code>，关闭为 <code>0</code>。</li>
+              <li>$1$ 台或 $2$ 台设备工作（总功率 $10\text{ kW}$ 或 $20\text{ kW}$）时：$G_1=1, G_2=0$；</li>
+              <li>$3$ 台设备工作（总功率 $30\text{ kW}$）时：$G_1=0, G_2=1$。</li>
+              <li>在所有有效状态下，$G_1$ 与 $G_2$ 永远互补，即 $G_1 = \overline{G_2}$！</li>
+            </ul>
+            <p><strong>（2）卡诺图化简：</strong></p>
+            <div class="formula-block">
+              $$G_2(A,B,C,D) = \sum m(7, 11, 13, 14) + \sum d(0, 15)$$
+            </div>
+            <p>在卡诺图中，令 $m_{15} = \times = 1$（令 $m_0 = \times = 0$），则 $G_2$ 的化简结果瞬间变得和习题 6.5 一模一样！</p>
+            <div class="formula-block">
+              $$G_2 = ABC + ABD + ACD + BCD = \overline{\overline{ABC} \cdot \overline{ABD} \cdot \overline{ACD} \cdot \overline{BCD}}$$
+            </div>
+            <p>而 $G_1$ 只需将 $G_2$ 再经过一个反相器（用 2 输入端并接的与非门实现）：$G_1 = \overline{G_2} = \overline{G_2 \cdot G_2}$。</p>
+            <p><strong>评分要点：</strong>必须明确写出 $m_0, m_{15}$ 为约束项（$\times$），否则卡诺图圈不出 4 个 2 格圈，表达式会多出很多项导致扣分。</p>
+          </details>
+        </div>
+
+        <!-- hw05 第 5 题（6.10） -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw05 第 5 题 · 习题 6.10）</div>
+          <p><strong>原题：</strong>试用双一位二进制数全加器 74LS183 构成一个 4 位二进制数全加器，画出逻辑电路图（标明芯片及引脚编号）。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw05/q6_10_text.png" alt="习题 6.10 原题文字" />
+            <figcaption>hw05 习题 6.10 题干</figcaption>
+          </figure>
+          <p><strong>审题思路：</strong>每片 74LS183 内部有 2 个独立的 1 位全加器（FA1 与 FA2），所以拼装 4 位加法器需要 <strong>2 片 74LS183</strong>（记为 $U_1, U_2$），采用串行进位级联，把低位的进位输出 <code>CO</code> 接到相邻高位的进位输入 <code>CI</code> 即可。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>（1）芯片分配与级联关系：</strong></p>
+            <ul>
+              <li>第 1 片 $U_1$ 的 FA1 计算第 0 位（最低位）：输入 $A_0(1), B_0(3), C_{in}(4)$，输出本位和 $S_0(6)$ 与进位 $C_0(5)$；</li>
+              <li>第 1 片 $U_1$ 的 FA2 计算第 1 位：输入 $A_1(13), B_1(12)$，进位输入 <code>2CI(11)</code> 接来自 $U_1$ FA1 的 $C_0(5)$，输出 $S_1(8)$ 与进位 $C_1(10)$；</li>
+              <li>第 2 片 $U_2$ 的 FA1 计算第 2 位：输入 $A_2(1), B_2(3)$，进位输入 <code>1CI(4)</code> 接来自 $U_1$ FA2 的 $C_1(10)$，输出 $S_2(6)$ 与进位 $C_2(5)$；</li>
+              <li>第 2 片 $U_2$ 的 FA2 计算第 3 位（最高位）：输入 $A_3(13), B_3(12)$，进位输入 <code>2CI(11)</code> 接来自 $U_2$ FA1 的 $C_2(5)$，输出 $S_3(8)$ 与总进位 $C_{out}(10)$。</li>
+            </ul>
+            <p><strong>（2）电源与空脚说明（加分细节）：</strong>两片 74LS183 的第 14 脚均接 $+5\text{V}$ ($V_{CC}$)，第 7 脚均接地 ($\mathrm{GND}$)，第 2、9 脚为空脚（悬空不接）。</p>
+          </details>
+        </div>
+
+        <!-- 章节页脚：打卡与上下讲导航 -->
+        <footer class="chapter-footer">
+          <div class="complete-bar">
+            <span>学完本讲并核对完对应作业题？</span>
+            <button id="chapter-complete-btn" class="complete-btn" type="button">标记本讲已学完</button>
+          </div>
+          <div class="prev-next-grid">
+            <a class="prev-next-card prev-card" href="lec04.html">
+              <div class="prev-next-label">← 上一讲</div>
+              <div class="prev-next-title">第 04 讲：门电路与电气特性</div>
+            </a>
+            <a class="prev-next-card next-card" href="lec06.html">
+              <div class="prev-next-label">下一讲 →</div>
+              <div class="prev-next-title">第 06 讲：组合逻辑部件(2)与冒险</div>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <!-- 右侧页内 TOC（自动生成） -->
+      <aside class="toc-aside">
+        <div class="toc-sticky">
+          <div class="toc-title">本讲目录</div>
+          <ul id="toc-list" class="toc-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 离线脚本顺序不可更改 -->
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/search_index.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      var btnNo = document.getElementById("lec05-btn-no-red");
+      var btnWith = document.getElementById("lec05-btn-with-red");
+      var slider = document.getElementById("lec05-delay-slider");
+      var delayVal = document.getElementById("lec05-delay-val");
+      var svg = document.getElementById("lec05-hazard-svg");
+      var status = document.getElementById("lec05-hazard-status");
+      if (!btnNo || !btnWith || !slider || !svg || !status) return;
+
+      var hasRedundant = false;
+
+      function renderHazard() {
+        var dt = parseInt(slider.value, 10) || 4;
+        delayVal.textContent = dt + " ns";
+
+        // 坐标参数：x从70到570，t=0对应x=220，1ns=20px，直通路固定延迟5ns(100px -> x=320)
+        var t0 = 220;
+        var tGate = t0 + 5 * 14; // 70px -> x=290
+        var tInv = tGate + dt * 14; // 延迟dt ns
+
+        var html = [];
+        html.push('<rect x="0" y="0" width="600" height="185" fill="none" />');
+        // 输入 A (1 -> 0 at t0)
+        html.push('<text x="14" y="28" fill="currentColor" font-size="12" font-family="monospace">A</text>');
+        html.push('<polyline points="65,16 ' + t0 + ',16 ' + t0 + ',36 575,36" fill="none" stroke="#2563eb" stroke-width="2" />');
+        // P1 = AB (1 -> 0 at tGate)
+        html.push('<text x="14" y="64" fill="currentColor" font-size="12" font-family="monospace">AB</text>');
+        html.push('<polyline points="65,52 ' + tGate + ',52 ' + tGate + ',72 575,72" fill="none" stroke="#059669" stroke-width="2" />');
+        // P2 = A'C (0 -> 1 at tInv)
+        html.push('<text x="14" y="100" fill="currentColor" font-size="12" font-family="monospace">ĀC</text>');
+        html.push('<polyline points="65,108 ' + tInv + ',108 ' + tInv + ',88 575,88" fill="none" stroke="#d97706" stroke-width="2" />');
+
+        // P3 = BC (冗余项)
+        html.push('<text x="14" y="132" fill="currentColor" font-size="12" font-family="monospace">BC</text>');
+        if (hasRedundant) {
+          html.push('<line x1="65" y1="122" x2="575" y2="122" stroke="#7c3aed" stroke-width="2.2" />');
+        } else {
+          html.push('<line x1="65" y1="138" x2="575" y2="138" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4,4" opacity="0.4" />');
+        }
+
+        // 输出 F
+        html.push('<text x="14" y="168" fill="currentColor" font-size="12" font-weight="bold" font-family="monospace">输出 F</text>');
+        if (!hasRedundant) {
+          html.push('<rect x="' + tGate + '" y="148" width="' + (tInv - tGate) + '" height="30" fill="rgba(220,38,38,0.22)" />');
+          html.push('<polyline points="65,154 ' + tGate + ',154 ' + tGate + ',174 ' + tInv + ',174 ' + tInv + ',154 575,154" fill="none" stroke="#dc2626" stroke-width="2.5" />');
+          status.innerHTML = '<span style="color:#dc2626; font-weight:bold;">⚠️ 存在 0 型冒险毛刺！</span> 在 <code>B=1, C=1</code> 时，<code>AB</code> 先熄灭而 <code>ĀC</code> 慢了 ' + dt + ' ns 才点亮，输出 <code>F</code> 跌落出一个宽 ' + dt + ' ns 的 <strong>1→0→1 负毛刺</strong>。';
+        } else {
+          html.push('<line x1="65" y1="154" x2="575" y2="154" stroke="#059669" stroke-width="2.8" />');
+          status.innerHTML = '<span style="color:#059669; font-weight:bold;">✅ 毛刺已彻底消除！</span> 冗余项 <code>BC</code> 在 <code>B=1, C=1</code> 期间全程稳稳输出 1，完全架空并封死了这 ' + dt + ' ns 的延迟空档！';
+        }
+        svg.innerHTML = html.join("");
+      }
+
+      btnNo.addEventListener("click", function () {
+        hasRedundant = false;
+        btnNo.classList.add("active");
+        btnWith.classList.remove("active");
+        renderHazard();
+      });
+      btnWith.addEventListener("click", function () {
+        hasRedundant = true;
+        btnWith.classList.add("active");
+        btnNo.classList.remove("active");
+        renderHazard();
+      });
+      slider.addEventListener("input", renderHazard);
+      renderHazard();
+    })();
+  </script>
+</body>
+</html>

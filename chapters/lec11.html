@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 11 讲：寄存器与计数器 · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root=".." data-page="lec11" data-chapter="lec11">
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="sidebar-toggle-btn" class="sidebar-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="../index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · 复习站</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="global-search-input" class="search-input" type="search" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle-btn" class="theme-toggle" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <!-- 左侧固定全课程导航栏（14 讲直达 + 独立打卡） -->
+    <aside id="site-sidebar" class="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="../index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="../exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="../exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="lec01" data-chapter="lec01" href="lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec02" data-chapter="lec02" href="lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec03" data-chapter="lec03" href="lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec04" data-chapter="lec04" href="lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec05" data-chapter="lec05" href="lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec06" data-chapter="lec06" href="lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec07" data-chapter="lec07" href="lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec08" data-chapter="lec08" href="lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec09" data-chapter="lec09" href="lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec10" data-chapter="lec10" href="lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec11" data-chapter="lec11" href="lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec12" data-chapter="lec12" href="lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec13" data-chapter="lec13" href="lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec14" data-chapter="lec14" href="lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">第 11 讲 · 核心讲义</div>
+          <h1>寄存器与计数器（74LS194 / 74LS90 / 74LS161·163）</h1>
+          <div class="chapter-meta">
+            <span class="meta-pill">考频：大题必考（10分压轴）</span>
+            <span class="meta-pill">对应作业：hw11（8.10, 8.13, 8.15, 8.19, 8.20, 8.22）</span>
+            <span class="meta-pill">核心方法：状态图 + 差一态铁律 + 级联清零/置数</span>
+          </div>
+        </header>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 本讲定位与考前情报导读</div>
+          <p>在第 8 讲和第 10 讲中，我们已经学会了单个触发器（如 D 触发器、JK 触发器）的工作原理，以及从零开始设计通用时序逻辑电路的完整方法。然而在实际数字系统（例如计算机 CPU、数字时钟、串口通信接口）中，我们不可能每次需要存一个 8 位数据、或者数到 60 秒时，都从几颗触发器和一堆门电路重新搭一遍。于是，工业界把最常用的两类时序模块做成了标准化的<strong>中规模集成电路（MSI）</strong>——这就是本讲的主角：<strong>寄存器（Register）</strong>和<strong>计数器（Counter）</strong>。</p>
+          <p>根据考前复习课的权威情报，本讲是期末大题的<strong>核心得分点与“防阴”重灾区</strong>：老师明确点名重点关注双向移位寄存器 <strong>74LS194</strong>、二-五-十进制计数器 <strong>74LS90（尤其要防 5421 BCD 冷门接法）</strong>，以及四位二进制同步计数器 <strong>74LS161 / 160 / 163（异步清零接 $S_N$ 毛刺态 vs 同步置数/同步清零接 $S_{N-1}$ 稳定态的“差一态”陷阱）</strong>。因为 74LS161/163 管脚较多，考试通常会附带功能表，但如何读懂功能表、如何处理非零起始态、如何两片级联构成 24 进制或 60 进制，以及如何检验<strong>自启动</strong>，全靠本讲的底层逻辑打通。</p>
+        </div>
+
+        <!-- 小节 1 -->
+        <h2 id="sec-1">1. 寄存器：数据寄存器与移位寄存器（74LS374 / 74LS194） <span class="exam-tag badge-high">高频</span></h2>
+
+        <h3 id="sec-1-1">1.1 什么是寄存器？为什么需要三态输出（74LS374）？</h3>
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：把“一排储物柜”装进同一张门禁卡</div>
+          <p>一个 D 触发器在时钟上升沿到来时，可以把输入端 $D$ 的 1 位二进制数（0 或 1）锁存到输出端 $Q$ 并一直保持下去。如果我们需要同时存下一整个字节（8 位）或者一个四位二进制数（4 位），最直接的想法就是把 $n$ 个 D 触发器并排放在一起，让它们共用同一个时钟信号 $CP$（以及同一个异步清零端 $\overline{CLR}$）。只要时钟上升沿“咔哒”一响，这 $n$ 个触发器就会在同一瞬间把各自门前的输入数据同时锁进内部，这就是<strong>数据寄存器（Data Register）</strong>，也叫数码寄存器。</p>
+        </div>
+        <p>按照 PPT 第 3 页的四位数据寄存器模型，一个完整的数据寄存器工作过程分为三步：第一步，通过异步清零端先将所有触发器复位为 $0000$；第二步，在时钟脉冲 $CP$ 的上升沿到来时，将待存数据 $D_3 D_2 D_1 D_0$ 同时并行送入各 D 触发器的输入端并锁存起来，此时 $Q_3 Q_2 Q_1 Q_0 = D_3 D_2 D_1 D_0$；第三步，当外部电路需要读取这组数据时，加上<strong>取数脉冲</strong>（或称输出使能信号），将寄存器所存数据送到输出端。</p>
+        <p>在真实计算机总线系统中，往往有十几个寄存器同时挂在一条公共数据总线上。如果所有寄存器都时刻往总线上输出高低电平，就会发生“多台广播同时喊话”导致的电气短路冲突。为了解决这个问题，工业标准芯片 <strong>74LS374（8 位三态输出 D 寄存器）</strong>在每个 D 触发器的输出端后面都加了一个<strong>三态输出缓冲门</strong>。我们来逐个拆解 74LS374 的关键引脚：</p>
+        <ul>
+          <li><strong>8 路数据输入 $D_0 \sim D_7$ 与 8 路三态输出 $Q_0 \sim Q_7$</strong>：内部包含 8 个完全独立的上升沿触发 D 触发器。</li>
+          <li><strong>时钟输入端 $CLK$（上升沿有效）</strong>：当 $CLK$ 发生从低到高的跳变（$\uparrow$）时，8 位输入数据被同时锁存到内部触发器中。</li>
+          <li><strong>输出使能端 $\overline{OE}$（或 PPT 中标为低电平有效的 $EN$，第 1 脚）</strong>：注意引脚上的小圆圈或上划线表示<strong>低电平有效</strong>。当 $\overline{OE} = 0$ 时，输出三态门导通，$Q_0 \sim Q_7$ 正常输出内部锁存的数据；当 $\overline{OE} = 1$ 时，所有输出端进入<strong>高阻态（Hi-Z）</strong>，相当于从总线上物理断开，但芯片内部触发器里保存的数据丝毫不会丢失。</li>
+        </ul>
+
+        <h3 id="sec-1-2">1.2 移位寄存器的四大分类（SISO / SIPO / PISO / PIPO）</h3>
+        <p>数据寄存器只能“原地存、原地取”，而<strong>移位寄存器（Shift Register）</strong>则更进一步：每来一个移位时钟脉冲 $CP$，寄存器内部每一位触发器所存的数据，都会整齐划一地向左或向右搬家一格。这种“排队往前挪”的硬件结构，在串行通信（如 UART、SPI 把 8 位并行字节一位一位发出去）、数据延时、伪随机序列生成中无处不在。</p>
+        <p>从电路构造上看，把 $n$ 个上升沿 D 触发器排成一排：如果前一个触发器的输出 $Q_i$ 接到后一个触发器的输入 $D_{i+1}$（即从左往右依次连接，最低位或最右端作为输出），那么每来一个 $CP$ 上升沿，数据就整体向下一个触发器移动一位。根据数据“怎么进去”和“怎么出来”，移位寄存器分为四种标准结构：</p>
+        <ol>
+          <li><strong>串行输入—串行输出（SISO）</strong>：数据一位接一位地从首端输入引脚送入，经过 $n$ 个时钟周期后，再从末端输出引脚一位接一位地吐出来。常用于数字信号的固定拍数延迟线。</li>
+          <li><strong>串行输入—并行输出（SIPO）</strong>：数据一位接一位地串行送入，经过 $n$ 个时钟周期填满全部触发器后，从所有触发器的 $Q$ 端同时并行读出。这是<strong>串口转并口（串并转换）</strong>的核心原理，例如用少量单片机引脚扩展出 8 个或 16 个 LED 控制脚（常见芯片如 74HC595）。</li>
+          <li><strong>并行输入—串行输出（PISO）</strong>：先利用异步置位/清零端或同步并行置数端，把 $n$ 位数据一次性同时装入各个触发器，随后在 $n$ 个移位时钟脉冲驱动下，从最末端触发器依次一位一位地移出。这是<strong>并口转串口（并串转换）</strong>的核心，本讲后面会用两片 74LS194 演练一个完整的 7 位并转串电路。</li>
+          <li><strong>并行输入—并行输出（PIPO）</strong>：既支持并行装入，又支持并行读出，同时内部仍保留移位通路，典型代表就是全能型双向移位寄存器 74LS194。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec11/s007_img3.png" alt="移位寄存器时序波形与状态转换" />
+          <figcaption>图 11-1：移位寄存器在连续移位脉冲作用下的状态推进与波形延迟关系（来源：第 11 讲 PPT 第 7 页）</figcaption>
+        </figure>
+
+        <p>理解左移和右移时，千万不要被物理画图方向绕晕，一定要盯紧<strong>触发器下标和数位权重</strong>。习惯上，我们把排在最左边的触发器记为 $Q_A$（或 $Q_3$，高位），最右边的记为 $Q_D$（或 $Q_0$，低位）：</p>
+        <ul>
+          <li><strong>右移（Right Shift，$Q_A \to Q_B \to Q_C \to Q_D$）</strong>：数据从最左端 $Q_A$ 的串行右移输入端 $R$（也常记作 $D_{SR}$）进入，每来一个 $CP$ 上升沿，$Q_A^{n+1} = R$，$Q_B^{n+1} = Q_A^n$，$Q_C^{n+1} = Q_B^n$，$Q_D^{n+1} = Q_C^n$，最终数据从最右端 $Q_D$ 串行输出。在二进制数值意义上，如果高位在左、低位在右，向右移一位（高位补 0）相当于数值<strong>除以 2</strong>。</li>
+          <li><strong>左移（Left Shift，$Q_D \to Q_C \to Q_B \to Q_A$）</strong>：数据从最右端 $Q_D$ 的串行左移输入端 $L$（也常记作 $D_{SL}$）进入，每来一个 $CP$ 上升沿，$Q_D^{n+1} = L$，$Q_C^{n+1} = Q_D^n$，$Q_B^{n+1} = Q_C^n$，$Q_A^{n+1} = Q_B^n$，数据从最左端 $Q_A$ 串行输出。在二进制数值意义上，向左移一位（低位补 0）相当于数值<strong>乘以 2</strong>。</li>
+        </ul>
+
+        <h3 id="sec-1-3">1.3 双向移位寄存器 74LS194 全解与级联应用 <span class="exam-tag badge-high">必考</span></h3>
+        <p>如果只给移位寄存器设置一个控制端 $S$（用 2 选 1 数据选择器 MUX 接在每个 D 触发器的输入端前），令 $S=0$ 时选通左邻触发器输出、$S=1$ 时选通右邻触发器输出，就能实现既能左移又能右移。而集成芯片 <strong>74LS194</strong> 更进一步，在每个 D 触发器前面放了一个 <strong>4 选 1 数据选择器</strong>，由两位模式控制端 $S_1 S_0$ 统一指挥，实现了<strong>清零、保持、右移、左移、并行置数</strong>五大功能。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec11/s011_img1.png" alt="74LS194 功能表" />
+          <figcaption>图 11-2：双向移位寄存器 74LS194 官方功能表（来源：第 11 讲 PPT 第 11 页）</figcaption>
+        </figure>
+
+        <p>为了做题时不出错，我们逐一核对 74LS194 的所有引脚与功能表逻辑：</p>
+        <ul>
+          <li><strong>异步清零端 $\overline{CLR}$（低电平有效）</strong>：优先级最高！只要 $\overline{CLR} = 0$，无论 $CP$、$S_1$、$S_0$ 是什么状态，输出立即变为 $Q_A Q_B Q_C Q_D = 0000$。正常工作时必须接高电平（$\overline{CLR} = 1$）。</li>
+          <li><strong>时钟端 $CP$（上升沿有效）</strong>：除异步清零外，其余四种操作都必须在 $\overline{CLR} = 1$ 且 $CP$ 上升沿（$\uparrow$）到来时才会执行。</li>
+          <li><strong>模式控制端 $S_1, S_0$（与并行/串行输入配合）</strong>：
+            <ul>
+              <li>$S_1 S_0 = 00$：<strong>保持</strong>。内部 MUX 选通触发器自身的当前输出 $Q_i$ 接回 $D_i$，即使 $CP$ 上升沿到来，数据也原封不动。</li>
+              <li>$S_1 S_0 = 01$：<strong>右移（$Q_A \to Q_B \to Q_C \to Q_D$）</strong>。次态方程为 $Q_A^{n+1} = R$，$Q_B^{n+1} = Q_A^n$，$Q_C^{n+1} = Q_B^n$，$Q_D^{n+1} = Q_C^n$。其中 $R$ 是右移串行输入端（部分教材记作 $D_{SR}$）。</li>
+              <li>$S_1 S_0 = 10$：<strong>左移（$Q_D \to Q_C \to Q_B \to Q_A$）</strong>。次态方程为 $Q_D^{n+1} = L$，$Q_C^{n+1} = Q_D^n$，$Q_B^{n+1} = Q_C^n$，$Q_A^{n+1} = Q_B^n$。其中 $L$ 是左移串行输入端（部分教材记作 $D_{SL}$）。</li>
+              <li>$S_1 S_0 = 11$：<strong>并行输入（同步置数）</strong>。次态方程为 $Q_A^{n+1} = A$，$Q_B^{n+1} = B$，$Q_C^{n+1} = C$，$Q_D^{n+1} = D$。在 $CP$ 上升沿到来时，把并行输入端 $A, B, C, D$ 上的 4 位数据一次性装入。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 防坑警示：74LS194 的左移与右移方向千万别背反！</div>
+          <p>很多同学只记 $01$ 和 $10$ 却记混了哪个是左移、哪个是右移。这里教你一个绝对不会忘的“二进制位置记忆法”：把控制端 $S_1 S_0$ 看成一个两位二进制数，数字 $1$ 指向哪边就往哪边移！看：$S_1 S_0 = 01$ 中，$1$ 在<strong>右边</strong>（$S_0=1$），所以是<strong>右移</strong>（数据从 $Q_A$ 流向 $Q_D$，右移输入端 $R$ 生效）；$S_1 S_0 = 10$ 中，$1$ 在<strong>左边</strong>（$S_1=1$），所以是<strong>左移</strong>（数据从 $Q_D$ 流向 $Q_A$，左移输入端 $L$ 生效）。再检查题目中如果给出的是反序标注（比如把 $Q_0$ 画在最左、$Q_3$ 画在最右），一定要以芯片引脚名称 $Q_A \to Q_D$ 为准！</p>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 1：两片 74LS194 级联构成 7 位并行输入—串行输出变换电路</div>
+          <p><strong>题目（PPT 第 12~14 页）：</strong>某数字通信系统需要将 7 位并行数据 $D_6 D_5 D_4 D_3 D_2 D_1 D_0$ 转换为串行数据流输出。请用两片 74LS194 设计该数据传送方式变换电路，并说明如何利用“启动脉冲”完成一次“先装入、后右移串出”的完整工作过程。</p>
+          <p><strong>思路分析：</strong>一片 74LS194 只有 4 位，7 位并行数据需要两片 74LS194 级联（共提供 8 个触发器位，空余 1 位可用来放“启动/空闲标志位”）。要求并行装入后按次序串行输出，需要让两片芯片同时处于并行输入模式（$S_1 S_0 = 11$）装数，然后切换到右移模式（$S_1 S_0 = 01$）一位一位从最右端 $Q_{D2}$ 推出。</p>
+          <p><strong>分步设计与工作过程：</strong></p>
+          <ol>
+            <li><strong>级联连线</strong>：将片 1（低/前级）的最右端输出 $Q_{D1}$ 连接到片 2（后级）的右移串行输入端 $R_2$，这样片 1 右移出来的数据就能无缝滑入片 2 的最高位 $Q_{A2}$。两片的时钟端 $CP$ 并联接同一个移位脉冲，两片的 $\overline{CLR}$ 接高电平 $1$，两片的 $S_0$ 都接高电平 $1$（这样只需控制 $S_1$ 即可在 $S_1S_0=11$ 并入和 $S_1S_0=01$ 右移之间切换！）。</li>
+            <li><strong>并行数据分配</strong>：从右往左（从低位到高位）分配到片 2 和片 1 的并行输入端。最先要从 $Q_{D2}$ 输出的数据 $D_0$ 放在片 2 的 $D_2$ 端（对应 $Q_{D2}$），依次为 $C_2 \leftarrow D_1$，$B_2 \leftarrow D_2$，$A_2 \leftarrow D_3$；接着片 1 接 $D_1 \leftarrow D_4$，$C_1 \leftarrow D_5$，$B_1 \leftarrow D_6$；剩下的最左端 $A_1$ 与片 1 的右移输入端 $R_1$ 均接低电平 $0$（或视空闲状态接固定标志位）。</li>
+            <li><strong>启动脉冲与工作时序</strong>：令“启动脉冲”同时控制两片的 $S_1$ 端（因为 $S_0$ 恒接 $1$）。当启动脉冲为高电平（$S_1=1$）时，$S_1 S_0 = 11$，在下一个 $CP$ 上升沿到来瞬间，7 位并行数据 $D_6 \sim D_0$ 同步装入两片 74LS194 中，此时最末端 $Q_{D2}$ 立即输出 $D_0$。随后启动脉冲撤除变为低电平（$S_1=0$），$S_1 S_0 = 01$，芯片进入右移状态。每来一个移位脉冲 $CP$ 上升沿，所有数据向右挪动一格，从 $Q_{D2}$ 依次串行输出 $D_1, D_2, D_3, D_4, D_5, D_6$，经过 6 个移位脉冲后 7 位数据全部发送完毕。</li>
+          </ol>
+        </div>
+
+        <h3 id="sec-1-4">1.4 用 74LS194 构成移位型计数器（环形、扭环形与自启动）</h3>
+        <p>把移位寄存器末端输出的数据，直接或经过组合逻辑门电路反馈回首端的串行输入端，移位寄存器就摇身一变成为了<strong>移位型计数器（也称序列发生器）</strong>。这类电路结构极其规则，是期末大题和作业（如 hw11 习题 8.20、8.22）的常客！最基础的有两种：</p>
+        <ul>
+          <li><strong>环形计数器（Ring Counter）</strong>：将 $n$ 位右移寄存器的末端原端 $Q_n$（对 4 位 74LS194 即 $Q_D$）直接连回右移输入端 $R$（即 $R = Q_D$）。如果初始预置为 $1000$，随着时钟脉冲推进，唯一的“1”会在环里不断转圈：$1000 \to 0100 \to 0010 \to 0001 \to 1000$，一共只有 <strong>$n$ 个有效状态</strong>（模 $n$）。但环形计数器有一个致命缺点：剩下 $2^n - n$ 个状态（例如 $0000, 1111, 1010 \to 0101 \to 1010$ 等）会各自陷入死循环，<strong>不能自启动</strong>！因此工程上若用环形计数器，要么先用置数端预置初态，要么把反馈改为 $R = \overline{Q_A + Q_B + Q_C}$（只有前三位全 0 时才送入 1），这样无论从哪个无效状态开机，最多 3 拍就能清出“1000”主循环，实现自启动。</li>
+          <li><strong>扭环形计数器（约翰逊计数器，Johnson Counter）</strong>：将 $n$ 位右移寄存器的末端反相输出 $\overline{Q_D}$ 连回右移输入端 $R$（即 $R = \overline{Q_D}$）。从 $0000$ 出发，数据像“拧麻花”一样先填满 1 再填满 0：$0000 \to 1000 \to 1100 \to 1110 \to 1111 \to 0111 \to 0011 \to 0001 \to 0000$，有效状态数达到 <strong>$2n$ 个</strong>（4 位即 <strong>8 进制</strong>，利用率翻倍）。不过，单纯的 $R = \overline{Q_D}$ 同样不能自启动（比如 $0101 \to 0010 \to 1001 \to 0100 \to 1010 \to 1101 \to 0110 \to 1011 \to 0101$ 会陷入另一个长度为 8 的无效寄生环！），必须加自启动修正逻辑（如 $R = \overline{Q_C \cdot Q_D}$ 等）才能消除寄生环。</li>
+        </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="环形与扭环形计数器对比图">
+            <rect x="0" y="0" width="680" height="230" fill="none" />
+            <!-- 左侧：4位环形计数器 -->
+            <text x="165" y="24" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">4 位环形计数器 (R = QD，模 4)</text>
+            <rect x="45" y="45" width="240" height="70" rx="6" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="75" y="75" text-anchor="middle" fill="currentColor" font-size="13">QA</text>
+            <text x="135" y="75" text-anchor="middle" fill="currentColor" font-size="13">QB</text>
+            <text x="195" y="75" text-anchor="middle" fill="currentColor" font-size="13">QC</text>
+            <text x="255" y="75" text-anchor="middle" fill="currentColor" font-size="13">QD</text>
+            <line x1="105" y1="45" x2="105" y2="115" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="165" y1="45" x2="165" y2="115" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="225" y1="45" x2="225" y2="115" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" />
+            <text x="165" y="102" text-anchor="middle" fill="#2563eb" font-size="12">右移：S1S0 = 01</text>
+            <polyline points="285,80 310,80 310,145 20,145 20,80 45,80" fill="none" stroke="#059669" stroke-width="2.2" />
+            <polygon points="45,80 36,75 36,85" fill="#059669" />
+            <text x="34" y="70" fill="#059669" font-size="12" font-weight="bold">R</text>
+            <text x="165" y="175" text-anchor="middle" fill="currentColor" font-size="12">主循环：1000 → 0100 → 0010 → 0001</text>
+            <text x="165" y="198" text-anchor="middle" fill="#dc2626" font-size="12">缺点：12 个无效态，不能自启动！</text>
+
+            <!-- 分隔线 -->
+            <line x1="340" y1="15" x2="340" y2="215" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.4" />
+
+            <!-- 右侧：4位扭环形计数器 -->
+            <text x="515" y="24" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">4 位扭环形计数器 (R = ~QD，模 8)</text>
+            <rect x="395" y="45" width="240" height="70" rx="6" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="425" y="75" text-anchor="middle" fill="currentColor" font-size="13">QA</text>
+            <text x="485" y="75" text-anchor="middle" fill="currentColor" font-size="13">QB</text>
+            <text x="545" y="75" text-anchor="middle" fill="currentColor" font-size="13">QC</text>
+            <text x="605" y="75" text-anchor="middle" fill="currentColor" font-size="13">QD</text>
+            <line x1="455" y1="45" x2="455" y2="115" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="515" y1="45" x2="515" y2="115" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="575" y1="45" x2="575" y2="115" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" />
+            <text x="515" y="102" text-anchor="middle" fill="#2563eb" font-size="12">右移：S1S0 = 01</text>
+            <!-- 非门 -->
+            <polyline points="635,80 658,80 658,145 538,145" fill="none" stroke="#d97706" stroke-width="2.2" />
+            <polygon points="538,133 538,157 516,145" fill="none" stroke="#d97706" stroke-width="2" />
+            <circle cx="511" cy="145" r="4.5" fill="none" stroke="#d97706" stroke-width="2" />
+            <polyline points="506,145 370,145 370,80 395,80" fill="none" stroke="#d97706" stroke-width="2.2" />
+            <polygon points="395,80 386,75 386,85" fill="#d97706" />
+            <text x="384" y="70" fill="#d97706" font-size="12" font-weight="bold">R</text>
+            <text x="515" y="175" text-anchor="middle" fill="currentColor" font-size="12">主循环：0000→1000→1100→1110→1111→0111→0011→0001</text>
+            <text x="515" y="198" text-anchor="middle" fill="#dc2626" font-size="12">注意：纯 ~QD 仍有 8 个无效态自成一环</text>
+          </svg>
+          <figcaption>图 11-3：基于 74LS194 的环形计数器与扭环形计数器反馈拓扑及自启动对比（原创 SVG）</figcaption>
+        </figure>
+
+        <!-- 小节 2 -->
+        <h2 id="sec-2">2. 触发器构成的计数器：异步 vs 同步与自启动分析 <span class="exam-tag badge-mid">基础核心</span></h2>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：为什么计数器一定是 Moore 型时序电路？</div>
+          <p>计数器是用来记录输入时钟脉冲 $CP$ 个数的时序逻辑电路。回顾第 10 讲的两种状态机模型：Mealy 型电路的输出不仅取决于当前状态，还直接受当前外部输入 $X$ 影响；而 Moore 型电路的输出只取决于当前触发器的状态。普通的计数器通常没有额外的数据输入端 $X$（或者控制端仅决定是否使能计数），它的输出就是当前计数值本身（即触发器的状态 $Q$），因此<strong>计数器本质上属于 Moore 型时序电路</strong>，其分析步骤与一般同步/异步时序逻辑电路完全一致。</p>
+        </div>
+
+        <h3 id="sec-2-1">2.1 异步二进制计数器：多米诺骨牌式的纹波进位</h3>
+        <p>在<strong>异步计数器（Asynchronous Counter）</strong>中，所有触发器并不是同时听同一个时钟的命令：只有最低位触发器（$\mathrm{FF}_0$）直接受外部输入计数脉冲 $CP$ 控制；而更高位触发器（$\mathrm{FF}_1, \mathrm{FF}_2, \dots$）的时钟端，接的是前一级触发器的输出端（$Q_0, Q_1, \dots$）。</p>
+        <p>以 PPT 第 19 页的<strong>三位二进制异步加法计数器</strong>为例：将三个下降沿触发的 JK 触发器（或 T 触发器）都接成翻转模式（即 $J = K = 1$，$T = 1$，每来一个时钟有效沿就翻转一次）。令外部时钟 $CP$ 接 $\mathrm{FF}_0$ 的时钟端，$\mathrm{FF}_0$ 的 $Q_0$ 接 $\mathrm{FF}_1$ 的时钟端，$\mathrm{FF}_1$ 的 $Q_1$ 接 $\mathrm{FF}_2$ 的时钟端。我们来推演一下它的工作过程：</p>
+        <ol>
+          <li>初始状态为 $Q_2 Q_1 Q_0 = 000$。</li>
+          <li>第 1 个 $CP$ 下降沿到来：$\mathrm{FF}_0$ 翻转，状态从 $000 \to 001$。因为 $Q_0$ 是从 $0$ 跳到 $1$（上升沿），$\mathrm{FF}_1$ 的下降沿时钟未触发，所以 $Q_1, Q_2$ 保持不变。</li>
+          <li>第 2 个 $CP$ 下降沿到来：$\mathrm{FF}_0$ 翻转，状态先短暂经过 $000$，就在 $Q_0$ 从 $1$ 跳回 $0$ 的这一瞬间产生了一个<strong>下降沿</strong>！这个下降沿触发了 $\mathrm{FF}_1$ 翻转，于是 $Q_1$ 变成 $1$，电路稳定在 $010$。</li>
+          <li>依此类推：每当低位从 $1$ 变回 $0$（相当于逢二进一产生借位/进位下降沿）时，高一位才翻转一次。从 $000 \to 001 \to 010 \to 011 \to 100 \to 101 \to 110 \to 111 \to 000$，构成 8 进制（模 8）加法计数器，最高位 $Q_2$ 的输出频率恰好是输入 $CP$ 频率的 $1/8$（<strong>八分频</strong>）。</li>
+        </ol>
+        <p><strong>异步计数器的致命缺点</strong>：就像一排多米诺骨牌，从 $011 \to 100$ 翻转时，必须先等 $\mathrm{FF}_0$ 翻转产生延迟 $t_{pd}$，再去触发 $\mathrm{FF}_1$ 翻转再产生延迟 $t_{pd}$，最后才轮到 $\mathrm{FF}_2$。位数越多，累计传输延迟 $n \cdot t_{pd}$ 越大，最高工作频率受限，而且在中间瞬间会出现 $011 \to 010 \to 000 \to 100$ 的<strong>译码毛刺（竞争冒险）</strong>。</p>
+
+        <h3 id="sec-2-2">2.2 同步二进制计数器：全体齐步走的精确设计</h3>
+        <p>为了消除异步计数器的级联延迟和译码毛刺，我们把所有触发器的时钟端全部并联接到同一个公共计数脉冲 $CP$ 上，这就是<strong>同步计数器（Synchronous Counter）</strong>。在每个 $CP$ 有效沿到来时，所有需要翻转的触发器在同一瞬间齐步翻转！</p>
+        <p>以 PPT 第 20~24 页的<strong>三位二进制同步加法计数器</strong>为例：怎样才能让高位触发器知道“这一拍该不该翻转”呢？在二进制加法中，某一位要发生翻转，当且仅当<strong>它右边的所有低位目前全都是 $1$</strong>！于是利用 JK 触发器在 $J=K=1$ 时翻转、$J=K=0$ 时保持的特性，直接写出驱动（激励）方程：</p>
+        <div class="formula-block">
+          $$J_0 = K_0 = 1, \qquad J_1 = K_1 = Q_0, \qquad J_2 = K_2 = Q_1 Q_0$$
+        </div>
+        <p>我们将 JK 触发器的特性方程 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$ 代入检验：当 $Q_2 Q_1 Q_0 = 011$ 时，$J_0=K_0=1$、$J_1=K_1=1$、$J_2=K_2=1\cdot 1 = 1$，三个触发器将在下一个 $CP$ 上升沿同时翻转，一步到位从 $011$ 变成 $100$，中间绝不经过任何过渡毛刺状态！同时，$Q_0$ 实现二分频，$Q_1$ 实现四分频，$Q_2$ 实现八分频。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="异步计数器延迟毛刺与同步计数器齐步跳变对比">
+            <rect x="0" y="0" width="680" height="220" fill="none" />
+            <text x="340" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">异步计数器传播延迟毛刺 vs 同步计数器齐步跳变（011 → 100 瞬间）</text>
+            <!-- 公共时钟轴 -->
+            <text x="18" y="55" fill="currentColor" font-size="12" font-family="monospace">CP</text>
+            <polyline points="55,60 120,60 120,38 220,38 220,60 320,60" fill="none" stroke="#2563eb" stroke-width="2" />
+            <line x1="120" y1="35" x2="120" y2="205" stroke="#2563eb" stroke-width="1" stroke-dasharray="3,3" opacity="0.6" />
+            <!-- 异步 Q0, Q1, Q2 -->
+            <text x="18" y="95" fill="currentColor" font-size="12" font-family="monospace">异步Q0</text>
+            <polyline points="55,80 138,80 138,102 320,102" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="18" y="130" fill="currentColor" font-size="12" font-family="monospace">异步Q1</text>
+            <polyline points="55,115 156,115 156,137 320,137" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="18" y="165" fill="currentColor" font-size="12" font-family="monospace">异步Q2</text>
+            <polyline points="55,172 174,172 174,150 320,150" fill="none" stroke="#dc2626" stroke-width="2" />
+            <!-- 阴影标记过渡毛刺区 -->
+            <rect x="138" y="75" width="36" height="105" fill="#dc2626" opacity="0.14" />
+            <text x="156" y="198" text-anchor="middle" fill="#dc2626" font-size="11">瞬态毛刺: 010→000</text>
+
+            <!-- 右侧同步对比 -->
+            <text x="365" y="55" fill="currentColor" font-size="12" font-family="monospace">CP</text>
+            <polyline points="405,60 470,60 470,38 570,38 570,60 660,60" fill="none" stroke="#2563eb" stroke-width="2" />
+            <line x1="470" y1="35" x2="470" y2="205" stroke="#2563eb" stroke-width="1" stroke-dasharray="3,3" opacity="0.6" />
+            <text x="365" y="95" fill="currentColor" font-size="12" font-family="monospace">同步Q0</text>
+            <polyline points="405,80 482,80 482,102 660,102" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="365" y="130" fill="currentColor" font-size="12" font-family="monospace">同步Q1</text>
+            <polyline points="405,115 482,115 482,137 660,137" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="365" y="165" fill="currentColor" font-size="12" font-family="monospace">同步Q2</text>
+            <polyline points="405,172 482,172 482,150 660,150" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="530" y="198" text-anchor="middle" fill="#059669" font-size="11">仅 1 级 tpd，齐步直达 100（无毛刺）</text>
+          </svg>
+          <figcaption>图 11-4：异步计数器多级纹波延迟引起的瞬态假状态 vs 同步计数器齐步跳变（原创 SVG）</figcaption>
+        </figure>
+
+        <h3 id="sec-2-3">2.3 任意进制触发器计数器的分析四步法与自启动验证</h3>
+        <p>在期末考试中，如果给出一个由若干触发器（如 JK 触发器或 D 触发器）组成的计数器电路图，要求分析其逻辑功能（即求进制数并判断能否自启动），请严格按照 PPT 第 25~27 页的四步法作答，一步都不能漏：</p>
+        <ol>
+          <li><strong>第一步：写出驱动（激励）方程</strong>。盯紧电路图，写出每个触发器控制端（$J_i, K_i$ 或 $D_i$）关于现态 $Q_n$ 的逻辑表达式（如果时钟不是接在一起，还必须先判断是同步还是异步！）。</li>
+          <li><strong>第二步：代入特性方程求状态方程（次态方程）</strong>。将驱动方程代入 JK 触发器特性方程 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$ 或 D 触发器特性方程 $Q^{n+1} = D$。</li>
+          <li><strong>第三步：列写全部 $2^n$ 个状态的状态转换表，并画出状态转换图</strong>。绝对不能只从 $000$ 开始算到回到 $000$ 就停笔！一定要把 $n$ 个触发器的全部 $2^n$ 种组合（例如 3 个触发器就是 $000 \sim 111$ 共 8 个状态）都算出来。</li>
+          <li><strong>第四步：确定计数器进制（模）并检验自启动</strong>。找出闭合的主循环，数出主循环里的状态个数就是进制数；然后逐一检查所有未在主循环里的<strong>无效状态</strong>，沿着状态转换图箭头走下去，看是否都能在有限步内进入主循环。如果全部能进入，则<strong>能自启动</strong>；只要有一个无效状态陷入了自循环或另一个死循环，则<strong>不能自启动</strong>。</li>
+        </ol>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 2：同步五进制计数器的分析与自启动检验（PPT 第 25~26 页原题精讲）</div>
+          <p><strong>题目：</strong>已知某同步时序电路由三个上升沿触发的 JK 触发器构成，时钟端共用 $CP$，驱动方程为：$J_2 = Q_1 Q_0$，$K_2 = 1$；$J_1 = Q_0$，$K_1 = Q_0$；$J_0 = \overline{Q_2}$，$K_0 = 1$。试分析其逻辑功能并检验能否自启动。</p>
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec11/s026_img1.png" alt="同步五进制计数器状态转换图" />
+            <figcaption>图 11-5：例题 2 的同步五进制计数器状态转换图与无效状态汇入路径（来源：第 11 讲 PPT 第 26 页）</figcaption>
+          </figure>
+          <p><strong>零跳步解析：</strong></p>
+          <ol>
+            <li><strong>求状态方程</strong>：将驱动方程分别代入 JK 触发器特性方程 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$：
+              <ul>
+                <li>$Q_2^{n+1} = Q_1^n Q_0^n \overline{Q_2^n} + \overline{1}\cdot Q_2^n = Q_1^n Q_0^n \overline{Q_2^n}$</li>
+                <li>$Q_1^{n+1} = Q_0^n \overline{Q_1^n} + \overline{Q_0^n} Q_1^n = Q_1^n \oplus Q_0^n$</li>
+                <li>$Q_0^{n+1} = \overline{Q_2^n}\cdot\overline{Q_0^n} + \overline{1}\cdot Q_0^n = \overline{Q_2^n}\cdot\overline{Q_0^n}$</li>
+              </ul>
+            </li>
+            <li><strong>列写全部 8 个状态转移</strong>：
+              <ul>
+                <li>$000 \to Q_2^{n+1}=0,\; Q_1^{n+1}=0,\; Q_0^{n+1}=1\cdot 1 = 1 \implies 001$</li>
+                <li>$001 \to Q_2^{n+1}=0,\; Q_1^{n+1}=1,\; Q_0^{n+1}=1\cdot 0 = 0 \implies 010$</li>
+                <li>$010 \to Q_2^{n+1}=0,\; Q_1^{n+1}=1,\; Q_0^{n+1}=1\cdot 1 = 1 \implies 011$</li>
+                <li>$011 \to Q_2^{n+1}=1\cdot 1\cdot 1=1,\; Q_1^{n+1}=0,\; Q_0^{n+1}=1\cdot 0 = 0 \implies 100$</li>
+                <li>$100 \to Q_2^{n+1}=0,\; Q_1^{n+1}=0,\; Q_0^{n+1}=0\cdot 1 = 0 \implies 000$</li>
+                <li>剩余无效态逐一验算：$101 \to 010$（1 拍直接回到主循环！）；$110 \to 010$（1 拍回到主循环！）；$111 \to 000$（1 拍回到主循环！）。</li>
+              </ul>
+            </li>
+            <li><strong>结论</strong>：主循环为 $000 \to 001 \to 010 \to 011 \to 100 \to 000$，共 5 个有效状态，故该电路为<strong>可自启动的同步五进制（模 5）加法计数器</strong>。</li>
+          </ol>
+        </div>
+
+        <!-- 小节 3 -->
+        <h2 id="sec-3">3. 集成异步计数器 74LS90 / 290：8421 vs 5421 双接法 <span class="exam-tag badge-trap">冷门陷阱</span></h2>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：为什么把“模 2”和“模 5”拆开卖给你？</div>
+          <p>十进制计数器在数字钟、仪表显示中需求量最大。芯片设计师在 <strong>74LS90</strong>（以及引脚排列更规整的升级版 <strong>74LS290</strong>）内部并没有直接焊死一个十进制计数器，而是非常聪明地把一个<strong>模 2（二进制）计数器</strong>和一个<strong>模 5（五进制）计数器</strong>独立封在同一个封装里，并且把各自的时钟输入端单独引出！这样一来，2×5 = 10，怎么串联由用户决定：你先过 2 再过 5，就是标准的 8421 BCD 码；反过来先过 5 再过 2，就变成了特殊的 5421 BCD 码，还能只用半边当纯粹的 2 分频或 5 分频器。</p>
+        </div>
+
+        <h3 id="sec-3-1">3.1 74LS90 内部 2×5 结构、引脚命名对照与清零/置 9 规则</h3>
+        <p>在开始接法之前，必须先扫清一个最容易让同学在考场上发懵的“符号翻译障碍”：老师 PPT（参考国外原版器件手册习惯）与部分中文教材（如阎石《数字电子技术基础》）对 74LS90 引脚的字母下标叫法略有不同，但对应关系是完全一一对应的：</p>
+        <ul>
+          <li><strong>输出端（低位到高位）</strong>：PPT 记为 $Q_A, Q_B, Q_C, Q_D$（$Q_A$ 是模 2 部分的输出，$Q_D Q_C Q_B$ 是模 5 部分的输出，其中 $Q_D$ 最高、$Q_B$ 最低）；部分教材/习题记为 $Q_0, Q_1, Q_2, Q_3$（$Q_0$ 对应 $Q_A$，$Q_3 Q_2 Q_1$ 对应 $Q_D Q_C Q_B$）。</li>
+          <li><strong>两个独立的下降沿时钟输入端</strong>：PPT 记为 $CP_A$（驱动模 2，使 $Q_A$ 翻转）和 $CP_B$（驱动模 5，使 $Q_D Q_C Q_B$ 计数）；部分教材记为 $CP_0$ 和 $CP_1$。注意时钟端带小圆圈，都是<strong>下降沿（$\downarrow$）有效</strong>！</li>
+          <li><strong>异步清零端（置 0 端）$R_{0(1)}, R_{0(2)}$</strong>（又称 $R_{01}, R_{02}$）：内部接了一个 2 输入与非门，<strong>高电平有效（且必须两个同时为 1 才清零！）</strong>。即只有当 $R_{0(1)} \cdot R_{0(2)} = 1$（且置 9 端未同时有效）时，无需等待时钟，输出立即清零为 $0000$。只要任意一个清零端接 $0$，清零功能就处于关闭状态。</li>
+          <li><strong>异步置 9 端 $R_{9(1)}, R_{9(2)}$</strong>（部分教材记为 $S_{91}, S_{92}$）：同样是<strong>高电平有效（必须两个同时为 1 才置 9！）</strong>，且<strong>置 9 优先级高于清零</strong>！当 $R_{9(1)} = R_{9(2)} = 1$ 时，输出立即被置为 $Q_D Q_C Q_B Q_A = 1001$（十进制 9）。因此正常计数时，务必让“至少一个 $R_0$ 端接 0”且“至少一个 $R_9$ 端接 0”（通常把不用的 $R_{9(1)}, R_{9(2)}$ 直接接地）。</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec11/s031_img2.png" alt="74LS90 功能表" />
+          <figcaption>图 11-6：74LS90 异步清零与异步置 9 控制功能真值表（来源：第 11 讲 PPT 第 31 页）</figcaption>
+        </figure>
+
+        <h3 id="sec-3-2">3.2 8421 BCD 码接法 vs 5421 BCD 码接法（考前情报重点！）</h3>
+        <p>老师在考前复习课中专门提醒：大家通常只死记了 74LS90 接成 8421 BCD 码的接法，如果考场上题目故意让你接成 <strong>5421 BCD 码</strong>，或者把 $CP_A, CP_B$ 的连线改了方向让你反推状态表，直接背结论必挂！下面我们从“谁先计数、谁向谁进位”的物理本质出发，把两种接法彻底讲透。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 235" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS90 两种十进制接法对比">
+            <rect x="0" y="0" width="680" height="235" fill="none" />
+            <!-- 左侧：8421 接法 -->
+            <text x="165" y="22" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">接法一：8421 BCD 码（先模 2 后模 5）</text>
+            <rect x="35" y="45" width="90" height="65" rx="5" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="80" y="72" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">模 2 (÷2)</text>
+            <text x="80" y="95" text-anchor="middle" fill="#2563eb" font-size="12">输出 QA (权1)</text>
+            <rect x="195" y="45" width="115" height="65" rx="5" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="252" y="72" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">模 5 (÷5)</text>
+            <text x="252" y="95" text-anchor="middle" fill="#059669" font-size="12">QD QC QB (842)</text>
+            <!-- 连线 CP -> CPA, QA -> CPB -->
+            <line x1="8" y1="68" x2="35" y2="68" stroke="currentColor" stroke-width="2" />
+            <text x="6" y="60" fill="currentColor" font-size="11">CP↓</text>
+            <text x="48" y="62" fill="currentColor" font-size="10">CPA</text>
+            <line x1="125" y1="68" x2="195" y2="68" stroke="#2563eb" stroke-width="2" />
+            <polygon points="195,68 187,64 187,72" fill="#2563eb" />
+            <text x="160" y="60" text-anchor="middle" fill="#2563eb" font-size="11">QA 接 CPB↓</text>
+            <text x="165" y="138" text-anchor="middle" fill="currentColor" font-size="12">输出排列（高→低）：QD QC QB QA</text>
+            <text x="165" y="160" text-anchor="middle" fill="currentColor" font-size="12">状态 0~9：0000 ~ 1001（权值 8,4,2,1）</text>
+            <text x="165" y="182" text-anchor="middle" fill="#059669" font-size="12">对称方波？否（QD 占空比 20%）</text>
+
+            <!-- 分隔线 -->
+            <line x1="340" y1="15" x2="340" y2="220" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.4" />
+
+            <!-- 右侧：5421 接法 -->
+            <text x="515" y="22" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">接法二：5421 BCD 码（先模 5 后模 2）</text>
+            <rect x="375" y="45" width="115" height="65" rx="5" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="432" y="72" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">模 5 (÷5)</text>
+            <text x="432" y="95" text-anchor="middle" fill="#059669" font-size="12">QD QC QB (421)</text>
+            <rect x="560" y="45" width="90" height="65" rx="5" fill="none" stroke="#d97706" stroke-width="2" />
+            <text x="605" y="72" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">模 2 (÷2)</text>
+            <text x="605" y="95" text-anchor="middle" fill="#d97706" font-size="12">输出 QA (权5)</text>
+            <!-- 连线 CP -> CPB, QD -> CPA -->
+            <line x1="350" y1="68" x2="375" y2="68" stroke="currentColor" stroke-width="2" />
+            <text x="348" y="60" fill="currentColor" font-size="11">CP↓</text>
+            <text x="388" y="62" fill="currentColor" font-size="10">CPB</text>
+            <line x1="490" y1="68" x2="560" y2="68" stroke="#d97706" stroke-width="2" />
+            <polygon points="560,68 552,64 552,72" fill="#d97706" />
+            <text x="525" y="60" text-anchor="middle" fill="#d97706" font-size="11">QD 接 CPA↓</text>
+            <text x="515" y="138" text-anchor="middle" fill="currentColor" font-size="12">输出排列（高→低）：QA QD QC QB</text>
+            <text x="515" y="160" text-anchor="middle" fill="currentColor" font-size="12">状态 0~4: 0000~0100; 5~9: 1000~1100</text>
+            <text x="515" y="182" text-anchor="middle" fill="#d97706" font-size="12">优点：最高位 QA 为 1:1 对称方波（十分频）</text>
+          </svg>
+          <figcaption>图 11-7：74LS90 内部 2×5 模块构成 8421 BCD 与 5421 BCD 两种接法对比（原创 SVG）</figcaption>
+        </figure>
+
+        <p>我们来把这两种接法逐拍拆开看清楚：</p>
+        <ol>
+          <li><strong>8421 BCD 码十进制接法（外部脉冲接 $CP_A$，$Q_A$ 接 $CP_B$）</strong>：
+            外部时钟 $CP$ 先驱动模 2 计数器 $Q_A$，$Q_A$ 按 $0 \to 1 \to 0 \to 1$ 变化。每当 $Q_A$ 从 $1$ 跳回 $0$ 时，产生一个下降沿驱动模 5 计数器 $Q_D Q_C Q_B$ 加 $1$。因此 $Q_A$ 相当于个位权 $1$，$Q_B, Q_C, Q_D$ 的权依次放大 $2$ 倍变成 $2, 4, 8$。按高位在左排列为 $Q_D Q_C Q_B Q_A$，计数序列正是标准的 $0000(0) \to 0001(1) \to \cdots \to 1001(9) \to 0000(0)$。</li>
+          <li><strong>5421 BCD 码十进制接法（外部脉冲接 $CP_B$，$Q_D$ 接 $CP_A$）</strong>：
+            外部时钟 $CP$ 先驱动模 5 计数器 $Q_D Q_C Q_B$，它每来一个时钟就加 $1$：$000(0) \to 001(1) \to 010(2) \to 011(3) \to 100(4)$，然后第 5 个脉冲到来时从 $100$ 跳回 $000$！注意就在 $Q_D$ 从 $1$ 跳回 $0$ 的这一瞬间，产生了一个下降沿送给 $CP_A$，使 $Q_A$ 从 $0$ 翻转为 $1$！接下来第 5~9 个脉冲时，$Q_A$ 保持为 $1$，低三位 $Q_D Q_C Q_B$ 又走一遍 $000 \sim 100$；第 10 个脉冲时 $Q_D$ 再次从 $1$ 跳回 $0$，$Q_A$ 翻回 $0$。此时如果我们把 <strong>$Q_A$ 当作最高位</strong>、按 $Q_A Q_D Q_C Q_B$ 排列输出，它的位权恰好是 <strong>$5, 4, 2, 1$</strong>：前 5 个状态 $0000(0) \sim 0100(4)$，后 5 个状态 $1000(5) \sim 1100(9)$，而且最高位 $Q_A$ 在前 5 拍输出 $0$、后 5 拍输出 $1$，天然就是一个占空比 50% 的完美十分频对称方波！</li>
+        </ol>
+
+        <h3 id="sec-3-3">3.3 用 74LS90 构成任意进制（$M$ 进制）计数器：对比 8421 与 5421 清零</h3>
+        <p>当需要构成小于 10 的 $M$ 进制（或用 $n$ 片 74LS90 构成小于 $10^n$ 的 $X$ 进制）计数器时，由于 74LS90 的清零端 $R_{0(1)}, R_{0(2)}$ 是<strong>异步清零</strong>，因此遵循<strong>“计到 $M$ 就立刻清零”</strong>的原则：让计数器从 $0$ 开始数，数到第 $M$ 个状态（即十进制数值 $M$ 对应的编码）的瞬间，把该状态里为 $1$ 的输出端引出来接到 $R_{0(1)}$ 和 $R_{0(2)}$（刚好 74LS90 自带两个相与的清零端，如果只需要检测 2 个为 1 的位，连外接与门都省了！）。</p>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 3：用 74LS90 分别构成 8421 码和 5421 码的六进制计数器（PPT 第 38~40 页）</div>
+          <p><strong>题目：</strong>用一片 74LS90 分别设计：(1) 8421 码六进制计数器；(2) 5421 码六进制计数器。</p>
+          <p><strong>解析与对比：</strong>六进制的有效状态数为 $6$（即稳定存在 $0 \sim 5$ 共 6 个状态），因此要在第 6 个状态（数值 $6$）出现的那一瞬间将其异步清零回 $0$。</p>
+          <ol>
+            <li><strong>(1) 8421 码六进制</strong>：先按 8421 接法连接（$CP \to CP_A$，$Q_A \to CP_B$，$R_{9(1)}=R_{9(2)}=0$）。有效态为 $Q_D Q_C Q_B Q_A = 0000 \sim 0101$（0~5）。当第 6 个脉冲使输出跳变到 $6$ 时，8421 编码为 $Q_D Q_C Q_B Q_A = 0110$。在 $0 \sim 5$ 中从末同时出现过 $Q_C=1$ 且 $Q_B=1$，首次同时为 $1$ 的正是 $0110$！因此直接连线：$R_{0(1)} = Q_C$，$R_{0(2)} = Q_B$（完全不用额外逻辑门！）。一进入 $0110$ 瞬间清零回 $0000$，故 $0110$ 为极短暂过渡态，不在稳定循环内。</li>
+            <li><strong>(2) 5421 码六进制（易错！）</strong>：先按 5421 接法连接（$CP \to CP_B$，$Q_D \to CP_A$，$R_{9(1)}=R_{9(2)}=0$）。有效态为 $Q_A Q_D Q_C Q_B = 0000(0), 0001(1), 0010(2), 0011(3), 0100(4), 1000(5)$。第 6 个脉冲到来时，状态跳变到 $6$，注意在 5421 码中十进制 $6$ 的编码是 $Q_A Q_D Q_C Q_B = \mathbf{1001}$（即 $5 + 1 = 6$，$Q_A=1$ 且 $Q_B=1$）！在 $0 \sim 5$ 中从未出现过 $Q_A=1$ 且 $Q_B=1$。因此连线为：$R_{0(1)} = Q_A$，$R_{0(2)} = Q_B$！千万不要照抄 8421 码去接 $Q_C, Q_B$，否则状态 $1001$ 根本不会触发清零，电路就会数成十进制！</li>
+          </ol>
+        </div>
+
+        <p><strong>多片 74LS90 级联构成任意进制（如 36 进制、365 进制）</strong>：第一步，先确定片数 $n$（满足 $10^{n-1} \lt X \le 10^n$，如 36 进制用 2 片，365 进制用 3 片）；第二步，把每片都先接成 8421 码十进制，再把低位片的最高位 $Q_D$（即 $Q_3$，在 $9 \to 0$ 时产生下降沿进位）接到高位片的时钟输入端 $CP_A$，构成 $10^n$ 进制级联计数器；第三步，写出目标进制数 $X$ 的 8421 BCD 码，把所有为 $1$ 的位分成两组（利用与门相与），分别接到所有芯片并联起来的 $R_{0(1)}$ 和 $R_{0(2)}$ 总线上，实现“到 $X$ 全体瞬间异步清零”。（见后文作业 hw11 习题 8.19 的 365 进制实战！）</p>
+
+        <h3 id="sec-3-4">3.4 74LS90 与 74LS290 引脚差异及清零毛刺提示</h3>
+        <p>在教材与历年真题中，常把 74LS90 和 74LS290 并列提及。两者内部的逻辑功能完全一模一样（都是一个下降沿模 2 加法器 + 一个下降沿模 5 加法器，外加双高有效异步清零端和双高有效异步置 9 端），唯一的区别仅在于<strong>物理封装引脚编号不同</strong>：74LS90 沿用了早期 TTL 的非对称电源脚（第 5 脚接 $V_{CC}$、第 10 脚接地），而 74LS290 则改成了符合现代标准的对角电源脚（第 16 脚接 $V_{CC}$、第 8 脚接地，且输入输出排布更整齐）。考试做逻辑设计时，我们通常画国标方框逻辑符号，因此两者通用。</p>
+        <p>需要额外提醒的是：用 74LS90 构成任意进制（例如六进制或 365 进制）时，由于其清零端是<strong>异步清零</strong>，同样存在“跨界态 $S_N$ 瞬间出现几十纳秒毛刺”以及“各个触发器清零速度不完全一致”的潜在风险。如果是接两片或三片 74LS90 级联做大容量计数器（如习题 8.19 的 365 进制），一旦百位、十位、个位中某一位提前清零撤除了与门的高电平，可能会出现局部清零不全的工程隐患；但在期末纸面作答时，只要严格按照“<strong>状态 $X$ 的 8421 BCD 码全部为 1 的位分组相与，接入并联的 $R_{01}, R_{02}$</strong>”这一标准方法画出电路图，即可拿满全部步骤分。</p>
+
+        <!-- 小节 4 -->
+        <h2 id="sec-4">4. 集成同步计数器 74LS161 / 160 / 163：差一态铁律与级联 <span class="exam-tag badge-trap">重中之重</span></h2>
+
+        <p>如果说 74LS90 是“异步十进制”的代表，那么 <strong>74LS161 / 74LS160 / 74LS163</strong> 就是数字系统里最强大、期末考试最爱考的<strong>中规模同步加法计数器家族</strong>。考试时虽然通常会给出它们的功能表，但如果你不理解表格背后的时序逻辑，在考场上 90% 会踩进“差一态”的陷阱。</p>
+
+        <h3 id="sec-4-1">4.1 四兄弟速辨与 74LS161/163 功能表逐行精读</h3>
+        <p>首先分清这一家子的型号规律（末位为奇数的是二进制，末位为偶数的是十进制；1/0 为异步清零，3/2 为同步清零）：</p>
+        <ul>
+          <li><strong>74LS161</strong>：4 位<strong>二进制</strong>同步加法计数器（模 16），<strong>异步清零</strong>、<strong>同步置数</strong>。</li>
+          <li><strong>74LS163</strong>：4 位<strong>二进制</strong>同步加法计数器（模 16），<strong>同步清零</strong>、<strong>同步置数</strong>。</li>
+          <li><strong>74LS160</strong>：4 位 <strong>8421 BCD 十进制</strong>同步加法计数器（模 10），<strong>异步清零</strong>、<strong>同步置数</strong>。</li>
+          <li><strong>74LS162</strong>：4 位 <strong>8421 BCD 十进制</strong>同步加法计数器（模 10），<strong>同步清零</strong>、<strong>同步置数</strong>。</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec11/s043_img1.png" alt="74LS161功能表" />
+          <figcaption>图 11-8：74LS161 四位二进制同步加法计数器功能表（74LS163 仅清零行变为需 CP↑）（来源：第 11 讲 PPT 第 43 页）</figcaption>
+        </figure>
+
+        <p>我们来逐个核对 74LS161 / 163 芯片符号上的每一个引脚及其优先级别（从高到低排列）：</p>
+        <ol>
+          <li><strong>清零端 $\overline{CLR}$（部分教材记为 $\overline{CR}$ 或 $\overline{RD}$，低电平有效）</strong>：优先级最高！
+            <ul>
+              <li>对于 <strong>74LS161 / 160（异步清零）</strong>：只要 $\overline{CLR} = 0$，无需等待时钟 $CP$ 上升沿，输出端 $Q_3 Q_2 Q_1 Q_0$ <strong>立刻变成 $0000$</strong>。</li>
+              <li>对于 <strong>74LS163 / 162（同步清零）</strong>：$\overline{CLR} = 0$ 只是“做好清零准备”，必须等到下一个 $CP$ 上升沿到来时，输出才会变为 $0000$。</li>
+            </ul>
+          </li>
+          <li><strong>并行置数端 $\overline{LD}$（部分教材记为 $\overline{LOAD}$ 或 $\overline{PE}$，低电平有效）</strong>：优先级仅次于清零。无论是 161、160 还是 163，置数操作<strong>全都是同步的</strong>！当 $\overline{CLR} = 1$ 且 $\overline{LD} = 0$ 时，芯片并不立即改变输出，而是在<strong>下一个 $CP$ 上升沿到来时</strong>，把并行数据输入端 $D_3 D_2 D_1 D_0$（PPT 中标为 $D, C, B, A$）的值装入触发器。</li>
+          <li><strong>计数使能端 $P$ 和 $T$（部分教材记为 $EP, ENP$ 和 $ET, ENT$，均高电平有效）</strong>：当 $\overline{CLR} = 1$ 且 $\overline{LD} = 1$ 时，只有当 <strong>$P = 1$ 且 $T = 1$</strong>，计数器才会在 $CP$ 上升沿加 $1$；只要 $P=0$ 或 $T=0$，计数器就<strong>保持</strong>当前状态不变。</li>
+          <li><strong>进位输出端 $RCO$（或记为 $CO$、$C$，高电平有效）</strong>：这是一个纯粹的组合逻辑输出信号，专门用于多片级联！其逻辑表达式极其关键：
+            <div class="formula-block">
+              $$RCO = Q_3 Q_2 Q_1 Q_0 \cdot T \quad (\text{对十进制 74LS160/162 则为 } RCO = Q_3 Q_0 \cdot T)$$
+            </div>
+            注意：$RCO$ 只受 $Q$ 和 $T$（$ET$）控制，不受 $P$（$EP$）控制！这正是为什么功能表第 4 行写着“$T=0$ 时保持（$RCO=0$）”，而第 3 行“$P=0, T=1$”时虽然也保持，但若此时恰逢 $1111$，进位信号仍由 $T$ 决定。</li>
+        </ol>
+
+        <h3 id="sec-4-2">4.2 异步清零接 $S_N$ vs 同步置数/163 同步清零接 $S_{N-1}$ 的“差一态”铁律！</h3>
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 绝对核心红线：为什么一个是 $S_N$，另一个却是 $S_{N-1}$？</div>
+          <p>这是老师在考前复习课里专门点名强调、也是历年期末挂分率最高的知识点！假设我们要构成一个从 $0$ 数到 $N-1$ 的 <strong>$N$ 进制计数器</strong>（共有 $N$ 个有效稳定状态：$S_0, S_1, \dots, S_{N-1}$）：</p>
+          <ul>
+            <li><strong>情况 A：74LS161 异步反馈清零法（接 $S_N$，即第 $N+1$ 个状态，数值为 $N$）</strong><br/>
+            因为 74LS161 的 $\overline{CLR}$ 是<strong>异步直接清零</strong>。如果把 $\overline{CLR}$ 译码接在 $S_{N-1}$ 上，那么当计数器刚跳到 $S_{N-1}$ 的那一微秒（甚至几纳秒内），$\overline{CLR}$ 瞬间变成 $0$，立刻把 $S_{N-1}$ 抹杀清回 $0000$！结果 $S_{N-1}$ 根本站不住脚，有效状态只剩 $S_0 \sim S_{N-2}$，计数器莫名其妙变成了 <strong>$N-1$ 进制</strong>！<br/>
+            所以，异步清零法必须让 $S_{N-1}$ 稳稳地待满一整拍；等到下一个 $CP$ 上升沿把状态推进到 $S_N$ 时，译码门才瞬间输出 $\overline{CLR}=0$，在极短的门延迟（几十纳秒毛刺）后立刻异步拉回 $S_0$。$S_N$ 是<strong>瞬态毛刺</strong>，不计入有效状态。</li>
+            <li><strong>情况 B：74LS161/163 同步反馈置数法、或 74LS163 同步反馈清零法（接 $S_{N-1}$，即最后一个有效态，数值为 $N-1$）</strong><br/>
+            因为 74LS161/163 的 $\overline{LD}$ 和 74LS163 的 $\overline{CLR}$ 都是<strong>同步操作（必须等下一个 $CP$ 上升沿才生效）</strong>！当计数器进入 $S_{N-1}$ 时，译码门让 $\overline{LD}=0$（或 163 的 $\overline{CLR}=0$），但芯片<strong>不会立刻动作</strong>，$S_{N-1}$ 会稳稳当当地持续一整拍！直到下一个 $CP$ 上升沿到来，芯片看到 $\overline{LD}=0$，才一拍到位直接置入预置数 $0000$（或同步清零为 $0000$），全程连一纳秒的毛刺过渡态都不会出现！如果你误把同步置数接在 $S_N$ 上，就会多出一个 $S_N$ 有效态，变成 <strong>$N+1$ 进制</strong>！</li>
+          </ul>
+          <p><strong>一句话考场铁律：异步清零接“跨界态 $S_N$”（有毛刺）；同步置数 / 163 同步清零接“末态 $S_{N-1}$”（无毛刺）！</strong></p>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 250" width="100%" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS161异步清零与同步置数差一态时序对比">
+            <rect x="0" y="0" width="680" height="250" fill="none" />
+            <text x="340" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">模 6 计数器“差一态”时序对比（0→1→2→3→4→5→0）</text>
+            <!-- 时钟 -->
+            <text x="16" y="55" fill="currentColor" font-size="12" font-family="monospace">CP↑</text>
+            <polyline points="55,60 95,60 95,38 140,38 140,60 185,60 185,38 230,38 230,60 275,60 275,38 320,38 320,60 365,60 365,38 410,38 410,60 455,60 455,38 500,38 500,60 545,60 545,38 590,38 590,60 650,60" fill="none" stroke="#2563eb" stroke-width="2" />
+            <!-- 节拍标注 -->
+            <text x="140" y="78" text-anchor="middle" fill="currentColor" font-size="11">1</text>
+            <text x="230" y="78" text-anchor="middle" fill="currentColor" font-size="11">2</text>
+            <text x="320" y="78" text-anchor="middle" fill="currentColor" font-size="11">3</text>
+            <text x="410" y="78" text-anchor="middle" fill="currentColor" font-size="11">4</text>
+            <text x="500" y="78" text-anchor="middle" fill="currentColor" font-size="11">5</text>
+            <text x="590" y="78" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">6(第6拍)</text>
+
+            <!-- 方案A：74LS161 异步清零 -->
+            <text x="16" y="112" fill="#dc2626" font-size="12" font-weight="bold">161异步</text>
+            <text x="16" y="128" fill="#dc2626" font-size="11">~CLR(接6)</text>
+            <rect x="75" y="96" width="65" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="107" y="112" text-anchor="middle" fill="currentColor" font-size="11">0</text>
+            <rect x="140" y="96" width="90" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="185" y="112" text-anchor="middle" fill="currentColor" font-size="11">1</text>
+            <rect x="230" y="96" width="90" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="275" y="112" text-anchor="middle" fill="currentColor" font-size="11">2</text>
+            <rect x="320" y="96" width="90" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="365" y="112" text-anchor="middle" fill="currentColor" font-size="11">3</text>
+            <rect x="410" y="96" width="90" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="455" y="112" text-anchor="middle" fill="currentColor" font-size="11">4</text>
+            <rect x="500" y="96" width="90" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="545" y="112" text-anchor="middle" fill="currentColor" font-size="11">5</text>
+            <rect x="590" y="96" width="16" height="24" fill="#dc2626" opacity="0.35" stroke="#dc2626" stroke-width="1.5" />
+            <text x="598" y="112" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">6</text>
+            <rect x="606" y="96" width="54" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="633" y="112" text-anchor="middle" fill="currentColor" font-size="11">0</text>
+            <!-- ~CLR 波形 -->
+            <polyline points="75,146 590,146 590,162 606,162 606,146 660,146" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="598" y="176" text-anchor="middle" fill="#dc2626" font-size="11">毛刺负脉冲(几十ns立即清0)</text>
+
+            <!-- 方案B：74LS161/163 同步置数 -->
+            <text x="16" y="205" fill="#059669" font-size="12" font-weight="bold">同步置数</text>
+            <text x="16" y="221" fill="#059669" font-size="11">~LD(接5)</text>
+            <rect x="75" y="192" width="65" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="107" y="208" text-anchor="middle" fill="currentColor" font-size="11">0</text>
+            <rect x="140" y="192" width="90" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="185" y="208" text-anchor="middle" fill="currentColor" font-size="11">1</text>
+            <rect x="230" y="192" width="90" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="275" y="208" text-anchor="middle" fill="currentColor" font-size="11">2</text>
+            <rect x="320" y="192" width="90" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="365" y="208" text-anchor="middle" fill="currentColor" font-size="11">3</text>
+            <rect x="410" y="192" width="90" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="455" y="208" text-anchor="middle" fill="currentColor" font-size="11">4</text>
+            <rect x="500" y="192" width="90" height="24" fill="#059669" opacity="0.2" stroke="#059669" stroke-width="1.5" />
+            <text x="545" y="208" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">5 (稳定1拍)</text>
+            <rect x="590" y="192" width="70" height="24" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="625" y="208" text-anchor="middle" fill="currentColor" font-size="11">0 (无毛刺)</text>
+            <!-- ~LD 波形 -->
+            <polyline points="75,226 500,226 500,242 590,242 590,226 660,226" fill="none" stroke="#059669" stroke-width="2" />
+          </svg>
+          <figcaption>图 11-9：74LS161 异步清零（接 6 瞬态毛刺）与同步置数/163 同步清零（接 5 稳定一拍）时序图对比（原创 SVG）</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 4：用一片 74LS161 实现“任意非零起始态”的模 10 计数器（PPT 第 49 页进阶）</div>
+          <p><strong>题目：</strong>请用一片 74LS161 构成一个计数范围为 $6 \sim 15$（即 $0110 \to 0111 \to \dots \to 1111 \to 0110$）的十进制（模 10）计数器，要求<strong>不允许外加任何逻辑门电路</strong>。</p>
+          <p><strong>思路分析：</strong>既然不能从 $0000$ 开始，清零法就彻底出局，只能用<strong>同步置数法（预置数 $D_3 D_2 D_1 D_0 = 0110$）</strong>！而且题目要求“不外加任何逻辑门”，我们该从哪里白嫖一个低电平有效的 $\overline{LD}$ 信号呢？别忘了 74LS161 自带的进位输出端 $RCO$！当计数器到达最大值 $1111$（且 $T=1$）时，$RCO = 1$！</p>
+          <p><strong>接线与验证：</strong></p>
+          <ol>
+            <li><strong>设置起始态</strong>：令并行输入端 $D_3 D_2 D_1 D_0 = 0110_2$（十进制 6），$\overline{CLR} = 1$，$P = T = 1$。</li>
+            <li><strong>借用进位端产生置数信号</strong>：在 $1111$ 时 $RCO = 1$，但 $\overline{LD}$ 是低电平有效，只需要用一个反相器（或者如果题目允许用 1 个非门，即 $\overline{LD} = \overline{RCO}$；若用外部 74LS161 自身，PPT 第 49 页给出了 $\overline{LD}$ 接反相后的进位输出 $RCO$）。当计数从 $0110(6)$ 一路加到 $1111(15)$ 时，$RCO$ 变为 $1$，经过非门使 $\overline{LD} = 0$。</li>
+            <li><strong>下一拍动作与自启动</strong>：在 $1111$ 这一拍稳稳保持一个周期后，下一个 $CP$ 上升沿到来，芯片同步装入 $D_3 D_2 D_1 D_0 = 0110(6)$，形成 $6 \to 7 \to \dots \to 15 \to 6$ 共 10 个状态的闭环！且无效状态 $0 \sim 5$ 会依次加 1 进入 $6$，故天然具备自启动能力。</li>
+          </ol>
+          <p><strong>通用非零起始态公式总结：</strong>若用同步置数法设计任意区间 $[S_{start}, S_{end}]$ 的计数器，只需将并行输入端置为 $S_{start}$，并将 $\overline{LD}$ 译码接在末态 $S_{end}$ 上，则模数 $M = S_{end} - S_{start} + 1$。例如 PPT 第 49 页令 $D=0100(4)$、利用 $1111$ 的进位反相置数，得到的就是 $4 \sim 15$ 的十二进制计数器（$15 - 4 + 1 = 12$）。</p>
+        </div>
+
+        <h3 id="sec-4-3">4.3 两片 74LS161/163 级联构成大容量计数器（模 24 / 60 / 100）</h3>
+        <p>一片 74LS161 最多只能数到 16，当遇到数字钟的 <strong>24 进制（小时）</strong>、<strong>60 进制（分/秒）</strong> 或 <strong>100 进制</strong> 时，就必须把两片 74LS161 级联起来（共 8 位，最大模 256）。两片同步计数器有两种标准级联方式：</p>
+        <ul>
+          <li><strong>串行进位接法（最常用）</strong>：两片共用同一个时钟 $CP$；低位片 $P_L = T_L = 1$（永远允许计数）；将低位片的进位输出 $RCO_L$ 直接连到高位片的两个计数使能端 $P_H$ 和 $T_H$（即 $P_H = T_H = RCO_L$）。这样只有当低位片数到 $1111$（产生 $RCO_L = 1$）时，高位片才会在下一个 $CP$ 上升沿加 $1$，而低位片同时从 $1111$ 翻回 $0000$，完全同步！</li>
+          <li><strong>并行进位接法（适合 3 片以上超高速级联）</strong>：每片的 $T$ 接前级进位 $RCO$，而所有片的 $P$ 接第一片的 $RCO$ 或总使能，以减少 $RCO$ 链式延迟。考试中两片级联通常用上面这种简单的“$RCO_L$ 接 $P_H, T_H$”。</li>
+        </ul>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 5：两片 74LS161/163 级联构成 24 进制与 60 进制计数器（PPT 第 47~48 页全解）</div>
+          <p><strong>题目：</strong>请分别用两片 74LS161（采用同步置数清零法）设计：(1) 24 进制计数器；(2) 60 进制计数器。</p>
+          <p><strong>分步演练：</strong>两片级联组成 8 位二进制数 $N = 16 Q_H + Q_L$（$Q_H$ 为高四位 $Q_{H3}Q_{H2}Q_{H1}Q_{H0}$，$Q_L$ 为低四位 $Q_{L3}Q_{L2}Q_{L1}Q_{L0}$），先把两片按串行进位连成 256 进制，两片 $\overline{CLR}$ 均接 $1$，两片并行数据输入 $D$ 全部接地（$0000\_0000_2$）。</p>
+          <ol>
+            <li><strong>(1) 24 进制（同步置数清零法，接末态 $23$）</strong>：
+              <ul>
+                <li>因为是同步置数，有效状态为 $0 \sim 23$，必须在状态 $23$ 时令两片的 $\overline{LD}$ 同时变为 $0$，下一拍全部同步置零！</li>
+                <li>把十进制 $23$ 写成 8 位二进制：$23 = 1 \times 16 + 7 = 0001\_0111_2$。</li>
+                <li>检查 $0 \sim 22$ 中有没有哪个状态也会同时满足 $Q_{H0}=1, Q_{L2}=1, Q_{L1}=1, Q_{L0}=1$？高四位首次出现 $Q_{H0}=1$ 是 $16$，此时低四位从 $0$ 开始数，首次同时出现 $Q_{L2}Q_{L1}Q_{L0}=111$ 正好就是 $16 + 7 = 23$！</li>
+                <li>因此，只需一个 4 输入与非门，输出同时接两片的 $\overline{LD}$ 端：
+                  $$\overline{LD_H} = \overline{LD_L} = \overline{Q_{H0} \cdot Q_{L2} \cdot Q_{L1} \cdot Q_{L0}}$$
+                </li>
+                <li><em>对比</em>：如果题目要求改用 74LS161 的<strong>异步清零法</strong>，则必须接状态 $24 = 0001\_1000_2$，即 $\overline{CLR} = \overline{Q_{H0} \cdot Q_{L3}}$（仅需 2 输入与非门！）。</li>
+              </ul>
+            </li>
+            <li><strong>(2) 60 进制（同步置数清零法，接末态 $59$）</strong>：
+              <ul>
+                <li>有效状态为 $0 \sim 59$，末态 $59 = 3 \times 16 + 11 = 0011\_1011_2$（高片 $0011$，低片 $1011$）。</li>
+                <li>首次同时满足高片 $Q_{H1}Q_{H0}=11$ 且低片 $Q_{L3}Q_{L1}Q_{L0}=111$ 的状态正好是 $59$，故 $\overline{LD} = \overline{Q_{H1}Q_{H0}Q_{L3}Q_{L1}Q_{L0}}$（5 输入与非门）。</li>
+                <li><em>实用扩展（60 进制 BCD 秒计数器，用两片十进制 74LS160）</em>：如果用十进制计数器 74LS160 级联做电子钟的“秒”显示（个位 0~9，十位 0~5），其实连门电路都不用怎么复杂：低位片直接自由做模 10 计数（$RCO_L$ 接高位片 $P_H, T_H$），高位片单独接成模 6 计数器（十位异步清零接 $6 = 0110_2$，或同步置数接 $5 = 0101_2$）即可！千万注意：用 74LS160 做模 60 时，高位片的 $\overline{LD}$ 信号在十位为 5 且个位为 9 时（即 59）才能有效，否则十位在 50~58 期间如果只看十位等于 5 就置数，会在 50 的下一拍就归零变成模 51！因此 74LS160 做模 60 同步置数时必须把低位片的 $RCO_L$（正好在个位为 9 时为 1）也与进 $\overline{LD}_H$ 的逻辑里，即 $\overline{LD}_H = \overline{Q_{H2} Q_{H0} \cdot RCO_L}$！</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两片74LS161级联构成24进制电路框图">
+            <rect x="0" y="0" width="680" height="220" fill="none" />
+            <text x="340" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">两片 74LS161 级联构成模 24 同步加法计数器（同步置数接 23 = 0001_0111）</text>
+            <!-- 低位片 -->
+            <rect x="65" y="45" width="190" height="105" rx="6" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="160" y="95" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">74LS161 (低位片 L)</text>
+            <text x="160" y="116" text-anchor="middle" fill="#2563eb" font-size="11">PL=TL=1, DL=0000, ~CR=1</text>
+            <text x="248" y="98" text-anchor="end" fill="#059669" font-size="11" font-weight="bold">RCOL</text>
+            <!-- 高位片 -->
+            <rect x="360" y="45" width="190" height="105" rx="6" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="455" y="95" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">74LS161 (高位片 H)</text>
+            <text x="455" y="116" text-anchor="middle" fill="#2563eb" font-size="11">DH=0000, ~CR=1</text>
+            <text x="368" y="98" fill="#059669" font-size="11" font-weight="bold">PH, TH</text>
+            <!-- 级联线 RCOL -> PH, TH -->
+            <line x1="255" y1="94" x2="360" y2="94" stroke="#059669" stroke-width="2.2" />
+            <polygon points="360,94 352,90 352,98" fill="#059669" />
+            <!-- 时钟线 -->
+            <polyline points="20,135 65,135" stroke="currentColor" stroke-width="2" />
+            <polyline points="40,135 40,165 335,165 335,135 360,135" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <text x="18" y="130" fill="currentColor" font-size="11">CP</text>
+            <!-- 输出引线 -->
+            <text x="160" y="62" text-anchor="middle" fill="currentColor" font-size="11">QL3  QL2  QL1  QL0</text>
+            <text x="455" y="62" text-anchor="middle" fill="currentColor" font-size="11">QH3  QH2  QH1  QH0</text>
+            <!-- 与非门 -->
+            <rect x="580" y="65" width="56" height="46" rx="4" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="608" y="93" text-anchor="middle" fill="#dc2626" font-size="16" font-weight="bold">&amp;</text>
+            <circle cx="608" cy="116" r="4.5" fill="none" stroke="#dc2626" stroke-width="2" />
+            <!-- 反馈输入 QH0, QL2, QL1, QL0 -->
+            <polyline points="200,45 200,32 595,32 595,65" fill="none" stroke="#d97706" stroke-width="1.5" />
+            <polyline points="505,45 505,37 620,37 620,65" fill="none" stroke="#d97706" stroke-width="1.5" />
+            <text x="608" y="55" text-anchor="middle" fill="#d97706" font-size="10">QH0,QL2,QL1,QL0</text>
+            <!-- ~LD 总线 -->
+            <polyline points="608,121 608,192 160,192 160,150" fill="none" stroke="#dc2626" stroke-width="2" />
+            <polyline points="455,192 455,150" fill="none" stroke="#dc2626" stroke-width="2" />
+            <circle cx="455" cy="192" r="3.5" fill="#dc2626" />
+            <text x="340" y="208" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">公共同步置数信号 ~LD（两片并联，23 时为 0，下一拍同时置 0000_0000）</text>
+          </svg>
+          <figcaption>图 11-10：两片 74LS161 串行进位级联构成模 24 同步加法计数器电路框图（原创 SVG）</figcaption>
+        </figure>
+
+        <h3 id="sec-4-4">4.4 74LS161 / 163 考场高频“防阴”六连问与自启动速判</h3>
+        <p>结合考前复习课中老师反复强调的“考场没有仿真没有实验全是手写，绕个弯就卡住”的出题风格，我们在冲刺阶段把 74LS161 / 163 最容易丢分的六个隐蔽细节单独拎出来逐一排雷，确保考场上无论题目怎么换引脚、换芯片、换起始状态都能一眼识破：</p>
+        <ol>
+          <li><strong>第一问：题目给的芯片图上把使能端 $P$ 和 $T$ 标成了 $EP, ET$ 甚至 $ENP, ENT$，如果其中一个接低电平 $0$ 会发生什么？</strong><br/>
+          答：只要 $P=0$ 或 $T=0$（且 $\overline{CLR}=1, \overline{LD}=1$），计数器处于<strong>保持状态</strong>，不管来多少个 $CP$ 上升沿，输出都纹丝不动！但千万注意两者的细微差别：当 $P=0, T=1$ 时，芯片虽然保持不计数，但进位输出 $RCO = Q_3 Q_2 Q_1 Q_0 \cdot T$ 仍然可能为 $1$（如果当前恰好停在 $1111$）；而当 $T=0$ 时，不仅保持不计数，连 $RCO$ 也会被强制封锁为 $0$！在两片 74LS161 级联时，如果误把低位片的 $RCO_L$ 只接到高位片的 $P_H$ 而把 $T_H$ 接成了 $1$（而不是 $P_H = T_H = RCO_L$），那么一旦出现全 1 进位链就会乱套。最稳妥的级联接法永远是把 $RCO_L$ 同时接到高位片的 $P_H$ 和 $T_H$。</li>
+          <li><strong>第二问：如果同时把 $\overline{CLR}=0$ 和 $\overline{LD}=0$ 送到 74LS161 或 74LS163，谁听谁的？</strong><br/>
+          答：查阅功能表第一行可知，<strong>清零（$\overline{CLR}=0$）的优先级永远高于置数（$\overline{LD}=0$）</strong>！无论是 74LS161 的异步清零，还是 74LS163 的同步清零，只要 $\overline{CLR}=0$，功能表后面 $\overline{LD}, P, T$ 全都是“$X$（任意）”，输出一律归零。因此，若题目要求同时使用清零和置数做复杂控制，务必检查两个控制端会不会同时变成低电平引发冲突。</li>
+          <li><strong>第三问：74LS161 用反馈置数法实现 $0 \sim 5$ 六进制时，把 $D_3 D_2 D_1 D_0$ 接地后，如果电路一上电就随机掉进了无效状态 $1100(12)$，它能自己回到 $0 \sim 5$ 的主循环吗？</strong><br/>
+          答：<strong>这取决于你的译码门有没有把无关项化简过度！</strong>我们来看一个经典反面教材：设计模 6 同步置数计数器时，有效态是 $0000 \sim 0101$，需要在 $0101(5)$ 时让 $\overline{LD}=0$。有些同学一看 $0 \sim 5$ 中只要 $Q_2=1$ 且 $Q_0=1$ 的只有 $0101(5)$，于是画蛇添足地把与非门接成了 $\overline{LD} = \overline{\overline{Q_3} \cdot Q_2 \cdot \overline{Q_1} \cdot Q_0}$（多加了反相器限制 $Q_3=0, Q_1=0$）。结果电路一上电如果掉进无效态 $1100(12)$，它会数到 $13(1101) \to 14(1110) \to 15(1111) \to 0000$，虽然最终还能回到 $0$；但如果他使用的是非零起始态 $D=0110(6)$、译码接在 $1011(11)$ 且用了全译码 $\overline{Q_2}$，那么 $1100(12) \to 13 \to 14 \to 15 \to 0 \to 1 \to 2 \to 3 \to 4 \to 5 \to 6$ 虽然也能回环，可要是设计成在 $0 \sim 5$ 循环而只用 $Q_2 Q_0$（不加 $\overline{Q_3}, \overline{Q_1}$），则无效态 $7(0111), 13(1101), 15(1111)$ 都能在 1 拍内直接置零回到 $0$！<strong>考场自启动检验铁律：</strong>把全部 $16$ 个状态（对 4 位计数器）分成“主循环”和“无效态”，对每一个无效态顺着电路实际连接逐拍推演，直到亲眼看到它掉进主循环里的某一个状态为止，绝不能想当然跳过！</li>
+          <li><strong>第四问：为什么 74LS161 做异步清零时，PPT 上说“不能把外部信号接在 $S_{N-1}$，而必须接在 $S_N$”，万一各触发器速度不一样会不会清零失败？</strong><br/>
+          答：这是一个非常深刻的高阶工程问题！在 74LS161 异步清零中，假设我们在 $0110(6)$ 时译码输出 $\overline{CLR}=0$。当四个触发器收到 $\overline{CLR}=0$ 后，假设 $Q_2$ 反应特别快、在 $5\text{ ns}$ 内先清零变成了 $0$，而 $Q_1$ 反应慢还在 $1$，那么译码与非门 $\overline{Q_2 Q_1}$ 的输入刚变成 $01$，输出 $\overline{CLR}$ 就会立刻撤销变回 $1$！如果此时 $Q_1$ 还没来得及被彻底拉成 $0$，就会发生<strong>“异步清零不彻底（险象清零失败）”</strong>！这正是为什么工业工程中<strong>更推荐同步置数法或 74LS163 同步清零法</strong>——因为同步信号只受 $CP$ 上升沿统一采样，不存在触发器清零快慢不一导致的半途撤除问题。但在考试作答时，只要题目明确要求用 74LS161 的异步清零端，我们就严格按理论接 $S_N$。</li>
+          <li><strong>第五问：两片 74LS161 级联时，高位片和低位片一定要用“相同的清零/置数方法”吗？能不能低位片清零、高位片置数？</strong><br/>
+          答：在标准级联中，如果用“整体反馈清零/置数法”（例如模 24、模 60、模 72），两片必须<strong>同时清零</strong>或<strong>同时置数</strong>。以模 24 为例，当状态到达 $23 = 0001\_0111_2$ 时，低位片正停在 $7(0111)$，如果只把高位片置零而忘了给低位片置零，下一拍高位片变成 $0$，低位片却自己加 1 变成了 $8$，计数器就会跳到 $0000\_1000(8)$ 而不是 $0000\_0000(0)$，彻底数乱！唯一例外是做“10×6 = 60”这类 BCD 级联（低位用模 10 的 74LS160 自由循环，高位用模 6 计数器）：因为低位在 59 的下一拍本来就会自己从 9 跳回 0，所以只需要对高位片进行模 6 控制，但控制条件里仍必须包含低位片的进位信号 $RCO_L$。</li>
+          <li><strong>第六问：如果题目把 74LS161 的 $D_3 D_2 D_1 D_0$ 接成 $0001(1)$，却用异步清零法接在 $1010(10)$，这到底是什么进制？</strong><br/>
+          答：小心这是老师最喜欢的“混合双打”题！开机时如果从 $0$ 开始，或者由于异步清零直接清回到 $0000$（注意清零永远清成 $0000$，不会清成 $D$！），那么电路根本不会用到 $D_3 \sim D_0$ 上的 $0001$（除非 $\overline{LD}$ 也被触发过）。只要 $\overline{LD}$ 一直恒接高电平 $1$，并行输入端 $D_3 \sim D_0$ 无论接什么数据都完全不起作用！做题时一定要先看 $\overline{CLR}$ 和 $\overline{LD}$ 到底哪个被接了反馈逻辑。</li>
+        </ol>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 6：考场综合防坑演练——74LS161 非零起始态 + 同步置数 + 自启动全过程</div>
+          <p><strong>题目：</strong>已知一片 74LS161 的使能端 $P=T=1$，$\overline{CLR}=1$，并行数据输入端接 $D_3 D_2 D_1 D_0 = 0011_2$，反馈置数端接 $\overline{LD} = \overline{Q_3 Q_1}$。试写出该计数器的有效计数循环、进制数，并检验其自启动能力。</p>
+          <p><strong>零跳步解析：</strong></p>
+          <ol>
+            <li><strong>判断工作模式</strong>：$\overline{CLR}=1$ 表示异步清零关闭；$\overline{LD} = \overline{Q_3 Q_1}$ 说明采用的是<strong>同步反馈置数法</strong>，当 $Q_3 = 1$ 且 $Q_1 = 1$ 时，$\overline{LD}=0$，将在<strong>下一个 $CP$ 上升沿</strong>把 $D_3 D_2 D_1 D_0 = 0011_2(3)$ 同步装入计数器。</li>
+            <li><strong>推演有效主循环</strong>：从预置数 $0011_2(3)$ 出发，逐拍检查 $Q_3 Q_1$ 是否为 $11$：
+              <ul>
+                <li>$0011(3) \to 0100(4) \to 0101(5) \to 0110(6) \to 0111(7) \to 1000(8) \to 1001(9)$，这 7 个状态均不满足 $Q_3 Q_1 = 11$（因为 $3\sim 7$ 的 $Q_3=0$，$8\sim 9$ 的 $Q_1=0$），故 $\overline{LD}=1$，稳步加 $1$。</li>
+                <li>当计数进入 $1010_2(10)$ 时，首次出现 $Q_3=1$ 且 $Q_1=1$！此时 $\overline{LD}=0$，但因为置数是同步的，状态 $1010(10)$ <strong>稳稳存在一整拍</strong>，直到下一个 $CP$ 上升沿到来才同步置入 $0011(3)$！</li>
+                <li>因此主循环为：$3 \to 4 \to 5 \to 6 \to 7 \to 8 \to 9 \to 10 \to 3$，共有 $10 - 3 + 1 = \mathbf{8}$ 个有效状态，这是一个<strong>八进制（模 8）同步加法计数器</strong>。</li>
+              </ul>
+            </li>
+            <li><strong>逐一检验所有 8 个无效状态的自启动</strong>：
+              <ul>
+                <li>无效态 $0000(0) \to 0001(1) \to 0010(2) \to 0011(3)$：最多经过 $3$ 拍全部顺次进入主循环！</li>
+                <li>无效态 $1011(11), 1110(14), 1111(15)$：它们都满足 $Q_3=1$ 且 $Q_1=1$，使 $\overline{LD}=0$，下一个 $CP$ 上升沿<strong>直接 $1$ 拍</strong>同步置数进入 $0011(3)$！</li>
+                <li>无效态 $1100(12) \to 1101(13) \to 1110(14) \to 0011(3)$：从 $12$ 出发经过 $13 \to 14$ 后在第 3 拍进入 $0011(3)$！</li>
+              </ul>
+              所有 8 个无效态均可在至多 3 拍内进入主循环，故该电路<strong>能够自启动</strong>。
+            </li>
+          </ol>
+        </div>
+
+        <!-- 小节 5 -->
+        <h2 id="sec-5">5. Verilog 参考实现与互动演练器 <span class="exam-tag badge-mid">实战</span></h2>
+
+        <p>在考场手写 Verilog 时，寄存器和计数器是最常出现的时序逻辑基础模块。务必牢记：<strong>时序逻辑块（<code>always @(posedge clk ...)</code>）内一律使用非阻塞赋值 <code>&lt;=</code></strong>；异步复位信号必须以 <code>negedge rst_n</code> 写入敏感列表，而同步清零/同步置数信号则绝对不能写入敏感列表（只在时钟上升沿触发后用 <code>if-else</code> 判断）。</p>
+
+        <div class="verilog-box">
+          <div class="verilog-header">
+            <span>ls194_ls161_ref.v</span>
+            <button type="button" class="verilog-copy-btn">复制代码</button>
+          </div>
+          <pre><code>// 1. 74LS194 4位双向移位寄存器参考模型（异步清零，同步控制）
+module ls194 (
+    input  wire       clk,
+    input  wire       clr_n,   // 低电平异步清零
+    input  wire [1:0] s,       // {S1, S0}: 00保持, 01右移, 10左移, 11并入
+    input  wire       r_in,    // 右移串行输入 R
+    input  wire       l_in,    // 左移串行输入 L
+    input  wire [3:0] d_in,    // 并行输入 {A, B, C, D}
+    output reg  [3:0] q        // {QA, QB, QC, QD}
+);
+    always @(posedge clk or negedge clr_n) begin
+        if (!clr_n)
+            q &lt;= 4'b0000;
+        else begin
+            case (s)
+                2'b00: q &lt;= q;
+                2'b01: q &lt;= {r_in, q[3:1]}; // 右移：QA &lt;= R, QB &lt;= QA...
+                2'b10: q &lt;= {q[2:0], l_in}; // 左移：QD &lt;= L, QC &lt;= QD...
+                2'b11: q &lt;= d_in;           // 同步并行置数
+            endcase
+        end
+    end
+endmodule
+
+// 2. 74LS161 4位同步加法计数器参考模型（异步清零，同步置数）
+module ls161 (
+    input  wire       clk,
+    input  wire       clr_n,   // 异步低电平清零（若改为163则去掉敏感列表 negedge clr_n）
+    input  wire       ld_n,    // 同步低电平置数
+    input  wire       ep, et,  // 高电平计数允许
+    input  wire [3:0] d_in,
+    output reg  [3:0] q,
+    output wire       rco      // 进位输出 RCO = (&amp;q) &amp; et
+);
+    assign rco = (&amp;q) &amp; et;
+    always @(posedge clk or negedge clr_n) begin
+        if (!clr_n)
+            q &lt;= 4'b0000;
+        else if (!ld_n)
+            q &lt;= d_in;
+        else if (ep &amp;&amp; et)
+            q &lt;= q + 4'd1;
+    end
+endmodule</code></pre>
+          <div class="verilog-note">
+            考试对比：把 <code>ls161</code> 敏感列表里的 <code>or negedge clr_n</code> 删掉，就瞬间变成了同步清零的 <strong>74LS163</strong>！另外注意 <code>rco</code> 是纯粹的组合逻辑输出，只由 <code>q == 4'b1111</code> 和 <code>et</code> 决定，与 <code>ep</code> 无关。
+          </div>
+        </div>
+
+        <div class="interactive-widget" id="lec11-counter-lab">
+          <div class="box-title">🧪 互动小实验：74LS161 / 163 异步清零 vs 同步置数任意进制演练器</div>
+          <p style="margin-bottom:10px;">切换芯片型号、反馈方式与目标模数 $M$，实时观察<strong>反馈译码态是 $S_N$ 还是 $S_{N-1}$</strong>、是否出现瞬态毛刺、有效计数循环以及单步脉冲推进！</p>
+          <div class="widget-controls" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <label>芯片与模式：
+              <select id="lec11-mode-select">
+                <option value="161-async">74LS161 异步清零（接 S_N 瞬态毛刺）</option>
+                <option value="161-load">74LS161/163 同步置数（接 S_{N-1} 稳定态）</option>
+                <option value="163-sync">74LS163 同步清零（接 S_{N-1} 稳定态）</option>
+              </select>
+            </label>
+            <label>目标模数 $M$（2~16）：
+              <input id="lec11-mod-input" type="number" min="2" max="16" value="6" style="width:64px;" />
+            </label>
+            <label>预置起始值 $D$（仅同步置数有效，0~14）：
+              <input id="lec11-load-input" type="number" min="0" max="14" value="0" style="width:64px;" />
+            </label>
+            <button type="button" id="lec11-step-btn" class="widget-btn active">单步 CP↑</button>
+            <button type="button" id="lec11-reset-btn" class="widget-btn">复位到初态</button>
+          </div>
+          <div class="widget-output" id="lec11-lab-output" style="margin-top:12px;line-height:1.7;"></div>
+        </div>
+
+        <!-- 小节 6 -->
+        <h2 id="sec-6">6. 本讲课后作业全解（hw11 共 6 题） <span class="exam-tag badge-high">必刷</span></h2>
+        <p>以下完整收录第 11 讲全部 6 道课后作业原题图（习题 8.10、8.13、8.15、8.19、8.20、8.22）与经 Python 仿真脚本 <code>verify_hw11.py</code> 逐态验算的标准解答。建议先遮住折叠解答独立画状态图，再核对差一态与自启动步骤。</p>
+
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw11 第 1 题：习题 8.10）</div>
+          <p><strong>原题：</strong>分析图所示由 74LS163 构成的两种同步计数器电路，求它们的进制数并检验能否自启动。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw11/q8_10_text.png" alt="习题 8.10 题干" />
+            <figcaption>图 11-11：习题 8.10 原题题干</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw11/q8_10_fig.png" alt="习题 8.10 电路图" />
+            <figcaption>图 11-12：习题 8.10 原题电路图 (a) 与 (b)</figcaption>
+          </figure>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>核心提示：</strong>74LS163 为 4 位二进制同步加法计数器，具有<strong>同步清零</strong>（$\overline{CR}=0$ 时在 $CLK\uparrow$ 清零，清零优先）与<strong>同步置数</strong>（$\overline{CR}=1, \overline{LD}=0$ 时在 $CLK\uparrow$ 置入 $D_3D_2D_1D_0$）功能。</p>
+            <p><strong>1. 图 (a) 电路分析：</strong></p>
+            <ul>
+              <li><strong>控制端与置数信号</strong>：$EP = ET = 1$，$\overline{CR} = 1$（清零无效）；并行数据输入 $D_3D_2D_1D_0 = 0110_2$（十进制 $6$）；反馈置数方程为 $\overline{LD} = \overline{Q_3 Q_2 Q_1}$。</li>
+              <li><strong>状态转换分析</strong>：当 $Q_3Q_2Q_1 \neq 111$ 时，$\overline{LD}=1$，计数器在 $CLK\uparrow$ 加 $1$ 计数；当计数至 $Q_3Q_2Q_1Q_0 = 1110_2$（十进制 $14$）时，$\overline{LD}=0$，在下一个 $CLK\uparrow$ 同步置入预置数 $0110_2$（$6$）。</li>
+              <li><strong>主循环与自启动</strong>：主循环为 $6 \to 7 \to 8 \to 9 \to 10 \to 11 \to 12 \to 13 \to 14 \to 6$，共 <strong>$9$ 个有效状态（九进制）</strong>。无效状态 $0000 \sim 0101$ 依次加 $1$ 进入 $0110$；无效状态 $1111(15)$ 使 $\overline{LD}=0$，下一拍直接置入 $0110$。所有无效状态均能在有限拍内进入主循环，故<strong>能自启动</strong>。</li>
+            </ul>
+            <p><strong>2. 图 (b) 电路分析：</strong></p>
+            <ul>
+              <li><strong>控制端与清零信号</strong>：$EP = ET = 1$，$\overline{LD} = 1$（置数无效）；反馈清零方程为 $\overline{CR} = \overline{Q_3 Q_1 Q_0}$。</li>
+              <li><strong>状态转换分析</strong>：由于 74LS163 为<strong>同步清零</strong>，当计数至 $Q_3Q_2Q_1Q_0 = 1011_2$（十进制 $11$）时，$\overline{CR}=0$，在下一个 $CLK\uparrow$ 同步清零回到 $0000_2$（$0$），$1011_2$ 本身为有效状态！</li>
+              <li><strong>主循环与自启动</strong>：主循环为 $0 \to 1 \to 2 \to \cdots \to 11 \to 0$，共 <strong>$12$ 个有效状态（十二进制）</strong>。无效状态 $12 \to 13 \to 14 \to 15(1111_2)$，在 $1111_2$ 时 $\overline{CR}=0$，下一拍同步清零回到 $0000_2$，故<strong>能自启动</strong>。</li>
+            </ul>
+            <p><strong>评分要点：</strong>图 (b) 若误按异步清零把 $11$ 算成过渡态而答成十一进制，直接扣一半分数；未验证全部无效状态自启动过程会扣 2~3 分。</p>
+          </details>
+        </div>
+
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw11 第 2 题：习题 8.13）</div>
+          <p><strong>原题：</strong>分析两片 74LS161 级联构成的同步计数器电路，求计数模数并检验自启动。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw11/q8_13_text.png" alt="习题 8.13 题干" />
+            <figcaption>图 11-13：习题 8.13 原题题干</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw11/q8_13_fig.png" alt="习题 8.13 电路图" />
+            <figcaption>图 11-14：习题 8.13 原题电路图</figcaption>
+          </figure>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>分步解答：</strong>记低位片输出为 $Q_{L3}Q_{L2}Q_{L1}Q_{L0}$，高位片输出为 $Q_{H3}Q_{H2}Q_{H1}Q_{H0}$，组成 8 位二进制数 $N = 16 Q_H + Q_L$。</p>
+            <ol>
+              <li><strong>级联方式</strong>：公共时钟 $CLK$ 接两片时钟端；低位片 $EP_L = ET_L = 1$，其进位输出 $CO_L$ 接高位片的 $EP_H$ 和 $ET_H$，构成标准 8 位同步二进制加法计数器。两片 $\overline{CR} = 1$（清零无效）。</li>
+              <li><strong>预置数与置数逻辑</strong>：两片并行输入均接地，即 $D_{H3\sim H0}D_{L3\sim L0} = 0000\_0000_2$。反馈置数方程为 $\overline{LD} = \overline{Q_{H2} Q_{L2} Q_{L1} Q_{L0}}$。</li>
+              <li><strong>主循环计数分析</strong>：从 $0000\_0000_2(0)$ 开始加 $1$ 计数，首次满足 $Q_{H2} Q_{L2} Q_{L1} Q_{L0} = 1111$ 的状态为 $Q_H = 0100_2(4)$、$Q_L = 0111_2(7)$，对应十进制数 $N = 4 \times 16 + 7 = 71$。在该状态时 $\overline{LD}=0$，下一个 $CLK\uparrow$ 两片同时同步置零回到 $0$。有效计数序列为 $0 \to 1 \to \cdots \to 71 \to 0$，共 <strong>$72$ 个状态（七十二进制 / 模 72）</strong>。</li>
+              <li><strong>自启动检查</strong>：对任意 8 位初始状态 $N \in [0, 255]$，若不满足 $Q_{H2} Q_{L2} Q_{L1} Q_{L0} = 1111$ 则持续加 $1$ 递增（模 $256$）；至多经过 $72$ 个时钟周期必将遇到某个满足 $Q_{H2}=1, Q_{L2}Q_{L1}Q_{L0}=111$ 的状态（如 $71, 79, 87, \dots, 255$），此时 $\overline{LD}=0$，下一拍同步置零回到 $0$。因此该电路<strong>能够自启动</strong>。</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw11 第 3 题：习题 8.15）</div>
+          <p><strong>原题：</strong>分别用 74LS161 和 74LS163 设计一个十三进制加法计数器，画出逻辑电路图。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw11/q8_15_text.png" alt="习题 8.15 题干" />
+            <figcaption>图 11-15：习题 8.15 原题题干</figcaption>
+          </figure>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p>十三进制加法计数器需要 $13$ 个有效状态：$0000_2(0) \sim 1100_2(12)$。</p>
+            <p><strong>1. 用 74LS161 实现（异步反馈清零法）：</strong></p>
+            <ul>
+              <li>令 $EP = ET = 1$，$\overline{LD} = 1$（$D_3\sim D_0$ 接地）。从 $0000_2$ 开始计数，当刚跳变到 $13_{10} = 1101_2$（最小满足 $Q_3Q_2Q_0=111$ 的状态）时，利用 3 输入与非门产生异步清零信号 $\overline{CR} = \overline{Q_3 Q_2 Q_0}$，使计数器立即异步清零回到 $0000_2$（$1101_2$ 仅作为瞬态毛刺存在极短时间）。</li>
+              <li><strong>自启动</strong>：无效态 $1101(13), 1111(15)$ 直接异步清零到 $0000$；$1110(14)$ 经一拍计数至 $1111(15)$ 后清零到 $0000$，故可自启动。</li>
+            </ul>
+            <p><strong>2. 用 74LS163 实现（同步反馈清零法）：</strong></p>
+            <ul>
+              <li>令 $EP = ET = 1$，$\overline{LD} = 1$（$D_3\sim D_0$ 接地）。由于 74LS163 为<strong>同步清零</strong>，当计数到 $12_{10} = 1100_2$（最小满足 $Q_3Q_2=11$ 的状态）时，利用 2 输入与非门产生 $\overline{CR} = \overline{Q_3 Q_2}$，在下一个 $CLK\uparrow$ 同步清零回到 $0000_2$（无瞬态毛刺；若改用同步置数法 $\overline{LD}=\overline{Q_3 Q_2}$、$D=0000$、$\overline{CR}=1$ 亦完全等效）。</li>
+              <li><strong>自启动</strong>：无效态 $1101(13), 1110(14), 1111(15)$ 均满足 $Q_3Q_2=11$，下一拍直接同步清零回到 $0000_2$，故可自启动。</li>
+            </ul>
+            <p><strong>评分要点：</strong>本题专门对比 161 异步清零（接 $13 = 1101$）与 163 同步清零（接 $12 = 1100$）的“差一态”区别，两者接错任何一个都会扣主要步骤分。</p>
+          </details>
+        </div>
+
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw11 第 4 题：习题 8.19）</div>
+          <p><strong>原题：</strong>用 74LS90 设计一个 365 进制 8421 BCD 码计数器，画出逻辑电路图。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw11/q8_19_text.png" alt="习题 8.19 题干" />
+            <figcaption>图 11-16：习题 8.19 原题题干</figcaption>
+          </figure>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <ol>
+              <li><strong>构建 1000 进制级联计数器</strong>：需要 $3$ 片 74LS90（个位片 $U_0$、十位片 $U_1$、百位片 $U_2$）。每片均将 $Q_0$（即 $Q_A$）接本片 $CP_1$（即 $CP_B$），接成 8421 BCD 码十进制计数器；三片的置 9 端 $S_{91}, S_{92}$ 全部接地（$0$）。总计数脉冲 $CP$ 接 $U_0$ 的 $CP_0$，$U_0$ 的最高位 $Q_{03}$ 接 $U_1$ 的 $CP_0$，$U_1$ 的 $Q_{13}$ 接 $U_2$ 的 $CP_0$（在 $9\to 0$ 跳变时 $Q_3$ 产生下降沿进位）。</li>
+              <li><strong>反馈清零逻辑（365 译码）</strong>：要求计数范围 $000 \sim 364$，当计至 $365$ 时立即异步清零回到 $000$。状态 $365$ 对应的 8421 BCD 码为：
+                $$U_2: 0011_2\;(Q_{21}=Q_{20}=1), \quad U_1: 0110_2\;(Q_{12}=Q_{11}=1), \quad U_0: 0101_2\;(Q_{02}=Q_{00}=1)$$
+                在 $000 \sim 364$ 范围内，上述 $6$ 位不同时为 $1$，首次同时为 $1$ 即为 $365$。利用 74LS90 双清零端 $R_{01}\cdot R_{02}=1$ 才清零的特性，仅需两个 $3$ 输入与门：
+                $$R_{01} = Q_{21} Q_{20} Q_{12}, \qquad R_{02} = Q_{11} Q_{02} Q_{00}$$
+                将 $R_{01}$ 和 $R_{02}$ 分别并联接到三片 74LS90 的清零端。当且仅当计数到达 $365$ 时 $R_{01}=R_{02}=1$，三片同时异步清零回到 $000$。</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw11 第 5 题：习题 8.20）</div>
+          <p><strong>原题：</strong>分析图所示移位寄存器型时序电路，列出状态转换表、画出状态转换图，说明其逻辑功能并检验能否自启动。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw11/q8_20_text.png" alt="习题 8.20 题干" />
+            <figcaption>图 11-17：习题 8.20 原题题干</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw11/q8_20_fig.png" alt="习题 8.20 电路图" />
+            <figcaption>图 11-18：习题 8.20 原题电路图</figcaption>
+          </figure>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <ol>
+              <li><strong>驱动方程与输出方程</strong>：电路由 3 个上升沿 D 触发器组成右移寄存器，记现态为 $Q_0 Q_1 Q_2$：
+                $$D_0 = \overline{Q_1 + Q_2} + (Q_1 \oplus Q_2) = \overline{Q_1}\overline{Q_2} + \overline{Q_1}Q_2 + Q_1\overline{Q_2} = \overline{Q_1 Q_2}$$
+                $$D_1 = Q_0, \qquad D_2 = Q_1, \qquad Y = Q_1 Q_2$$
+                次态方程为 $Q_0^{n+1} = \overline{Q_1^n Q_2^n}$，$Q_1^{n+1} = Q_0^n$，$Q_2^{n+1} = Q_1^n$。</li>
+              <li><strong>全部 8 个状态转移</strong>：
+                <ul>
+                  <li>主循环：$100/0 \to 110/0 \to 111/1 \to 011/1 \to 001/0 \to 100/0$（共 5 个状态）。</li>
+                  <li>无效态：$000/0 \to 100$（1 拍入环）；$010/0 \to 101/0 \to 110$（2 拍入环）。</li>
+                </ul>
+              </li>
+              <li><strong>结论</strong>：该电路为<strong>可自启动的五进制（模 5）移位型计数器</strong>（无效态至多经 2 拍进入主循环）。</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw11 第 6 题：习题 8.22）</div>
+          <p><strong>原题：</strong>试用集成双向移位寄存器 74LS194 及少量门电路设计一个能自启动的十二进制移位型计数器。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw11/q8_22_text.png" alt="习题 8.22 题干" />
+            <figcaption>图 11-19：习题 8.22 原题题干</figcaption>
+          </figure>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>设计思路：</strong>令 $\overline{CLR}=1$、$S_1=0$、$S_0=1$，使 74LS194 工作在<strong>右移状态</strong>（并行输入 $A,B,C,D$ 与左移输入 $L$ 接地），满足 $Q_A^{n+1} = R$，$Q_B^{n+1} = Q_A^n$，$Q_C^{n+1} = Q_B^n$，$Q_D^{n+1} = Q_C^n$。</p>
+            <ol>
+              <li><strong>反馈逻辑设计</strong>：选取右移串行输入反馈方程为
+                $$R = (Q_C \oplus Q_D) + \overline{Q_B + Q_C}$$
+                仅需 $1$ 个异或门、$1$ 个或非门与 $1$ 个或门（无需反相输出端）。</li>
+              <li><strong>主循环验证（12 个状态）</strong>：$1000 \to 1100 \to 0110 \to 1011 \to 0101 \to 1010 \to 1101 \to 1110 \to 1111 \to 0111 \to 0011 \to 0001 \to 1000$，恰好形成 12 个状态的闭环！</li>
+              <li><strong>自启动验证（其余 4 个无效态）</strong>：$0000 \to 1000$（1 拍入环）；$0100 \to 0010 \to 1001 \to 1100$（至多 3 拍入环）。全部 16 个状态均可进入主循环，<strong>具备自启动能力</strong>。</li>
+            </ol>
+          </details>
+        </div>
+
+        <script>
+        (function () {
+          var modeSel = document.getElementById('lec11-mode-select');
+          var modInp = document.getElementById('lec11-mod-input');
+          var loadInp = document.getElementById('lec11-load-input');
+          var stepBtn = document.getElementById('lec11-step-btn');
+          var resetBtn = document.getElementById('lec11-reset-btn');
+          var outDiv = document.getElementById('lec11-lab-output');
+          if (!modeSel || !outDiv) return;
+
+          var curState = 0;
+
+          function toBin4(n) {
+            return (n & 15).toString(2).padStart(4, '0');
+          }
+
+          function render() {
+            var mode = modeSel.value;
+            var M = Math.max(2, Math.min(16, parseInt(modInp.value, 10) || 6));
+            modInp.value = M;
+            var D = 0;
+            if (mode === '161-load') {
+              D = Math.max(0, Math.min(16 - M, parseInt(loadInp.value, 10) || 0));
+              loadInp.disabled = false;
+              loadInp.max = 16 - M;
+              loadInp.value = D;
+            } else {
+              loadInp.disabled = true;
+              loadInp.value = 0;
+            }
+
+            var start = D;
+            var lastValid = start + M - 1;
+            var seq = [];
+            for (var s = start; s <= lastValid; s++) seq.push(s);
+
+            var triggerState, triggerDesc, glitchNote;
+            if (mode === '161-async') {
+              triggerState = (start + M) % 16;
+              triggerDesc = '异步清零端 ~CLR 译码接在 <strong>跨界态 S_N = ' + triggerState + ' (' + toBin4(triggerState) + ')</strong>';
+              glitchNote = '<span style="color:#dc2626;font-weight:bold;">存在瞬态毛刺！</span>状态 ' + triggerState + ' (' + toBin4(triggerState) + ') 仅出现几十 ns 即被异步拉回 0000，不计入有效态。';
+            } else if (mode === '161-load') {
+              triggerState = lastValid;
+              triggerDesc = '同步置数端 ~LD 译码接在 <strong>末态 S_{N-1} = ' + triggerState + ' (' + toBin4(triggerState) + ')</strong>，D = ' + D + ' (' + toBin4(D) + ')';
+              glitchNote = '<span style="color:#059669;font-weight:bold;">无毛刺！</span>末态 ' + lastValid + ' (' + toBin4(lastValid) + ') 稳定保持一拍，下一 CP↑ 同步置入 ' + D + ' (' + toBin4(D) + ')。';
+            } else {
+              triggerState = lastValid;
+              triggerDesc = '74LS163 同步清零端 ~CLR 译码接在 <strong>末态 S_{N-1} = ' + triggerState + ' (' + toBin4(triggerState) + ')</strong>';
+              glitchNote = '<span style="color:#059669;font-weight:bold;">无毛刺！</span>末态 ' + lastValid + ' (' + toBin4(lastValid) + ') 稳定保持一拍，下一 CP↑ 同步清零回 0000。';
+            }
+
+            var seqHtml = seq.map(function (v) {
+              var isCur = (v === curState);
+              return '<span style="display:inline-block;padding:2px 7px;margin:2px;border-radius:4px;border:1px solid ' +
+                (isCur ? '#2563eb' : 'rgba(128,128,128,0.35)') + ';background:' +
+                (isCur ? 'rgba(37,99,235,0.18)' : 'transparent') + ';font-weight:' + (isCur ? 'bold' : 'normal') + ';">' +
+                v + ' (' + toBin4(v) + ')</span>';
+            }).join(' → ');
+
+            outDiv.innerHTML =
+              '<div><strong>当前稳定态：</strong>' + curState + ' (<code>' + toBin4(curState) + '</code>)</div>' +
+              '<div><strong>反馈接线原则：</strong>' + triggerDesc + '</div>' +
+              '<div><strong>毛刺与稳定态：</strong>' + glitchNote + '</div>' +
+              '<div><strong>有效主循环（模 ' + M + '）：</strong><div style="margin-top:4px;">' + seqHtml + ' → 循环回 ' + start + '</div></div>';
+          }
+
+          stepBtn.addEventListener('click', function () {
+            var mode = modeSel.value;
+            var M = Math.max(2, Math.min(16, parseInt(modInp.value, 10) || 6));
+            var D = (mode === '161-load') ? (Math.max(0, Math.min(16 - M, parseInt(loadInp.value, 10) || 0))) : 0;
+            var lastValid = D + M - 1;
+            if (curState >= lastValid || curState < D) {
+              curState = D;
+            } else {
+              curState = (curState + 1) % 16;
+            }
+            render();
+          });
+
+          resetBtn.addEventListener('click', function () {
+            var mode = modeSel.value;
+            var M = Math.max(2, Math.min(16, parseInt(modInp.value, 10) || 6));
+            curState = (mode === '161-load') ? (Math.max(0, Math.min(16 - M, parseInt(loadInp.value, 10) || 0))) : 0;
+            render();
+          });
+
+          modeSel.addEventListener('change', function () { resetBtn.click(); });
+          modInp.addEventListener('change', function () { resetBtn.click(); });
+          loadInp.addEventListener('change', function () { resetBtn.click(); });
+          render();
+        })();
+        </script>
+
+        <!-- 章节页脚：打卡与上下讲导航 -->
+        <footer class="chapter-footer">
+          <div class="complete-bar">
+            <span>学完本讲并核对完对应作业题？</span>
+            <button id="chapter-complete-btn" class="complete-btn" type="button">标记本讲已学完</button>
+          </div>
+          <div class="prev-next-grid">
+            <a class="prev-next-card prev-card" href="lec10.html">
+              <div class="prev-next-label">← 上一讲</div>
+              <div class="prev-next-title">第 10 讲：时序电路分析与设计</div>
+            </a>
+            <a class="prev-next-card next-card" href="lec12.html">
+              <div class="prev-next-label">下一讲 →</div>
+              <div class="prev-next-title">第 12 讲：时序 Verilog 与 Testbench</div>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <!-- 右侧页内 TOC（自动生成） -->
+      <aside class="toc-aside">
+        <div class="toc-sticky">
+          <div class="toc-title">本讲目录</div>
+          <ul id="toc-list" class="toc-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 脚本顺序不可更改，严禁使用异步模块化或网络请求 -->
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/search_index.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

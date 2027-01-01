@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 08 讲：锁存器与触发器 · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root=".." data-page="lec08" data-chapter="lec08">
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="sidebar-toggle-btn" class="sidebar-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="../index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · 复习站</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="global-search-input" class="search-input" type="search" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle-btn" class="theme-toggle" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <!-- 左侧固定全课程导航栏（14 讲直达 + 独立打卡） -->
+    <aside id="site-sidebar" class="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="../index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="../exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="../exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="lec01" data-chapter="lec01" href="lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec02" data-chapter="lec02" href="lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec03" data-chapter="lec03" href="lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec04" data-chapter="lec04" href="lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec05" data-chapter="lec05" href="lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec06" data-chapter="lec06" href="lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec07" data-chapter="lec07" href="lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec08" data-chapter="lec08" href="lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec09" data-chapter="lec09" href="lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec10" data-chapter="lec10" href="lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec11" data-chapter="lec11" href="lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec12" data-chapter="lec12" href="lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec13" data-chapter="lec13" href="lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec14" data-chapter="lec14" href="lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">第 08 讲 · 核心讲义</div>
+          <h1>锁存器、触发器与时序逻辑电路初步</h1>
+          <div class="chapter-meta">
+            <span class="meta-pill">考频：全卷基石（必考）</span>
+            <span class="meta-pill">对应作业：hw08（7.6, 7.11, 7.13, 7.15）</span>
+            <span class="meta-pill">核心口诀：先看符号定沿、JK 必背、异步优先</span>
+          </div>
+        </header>
+
+        <p>在前面第 1 讲到第 6 讲中，我们一直在研究<strong>组合逻辑电路</strong>（如与门、或门、译码器、加法器）。组合逻辑电路有一个最显著的“短板”——它就像一个没有脑子的计算器：只要你把输入撤走，输出立刻跟着改变，它<strong>记不住过去发生过什么</strong>。但在现实的数字系统里，哪怕是最简单的电子表、红绿灯、密码锁或者电脑内存，都必须能“记住当前处于第几步”。从第 8 讲开始，我们将正式跨越数字电路的分水岭，进入<strong>时序逻辑电路</strong>的世界，而构建一切记忆能力的最小砖块，就是今天的主角——<strong>锁存器（Latch）与触发器（Flip-Flop）</strong>。</p>
+
+        <!-- 小节 1 -->
+        <h2 id="sec-1">1. 为什么电路能记住 0 和 1？—— 双稳态环路与基本 SR 锁存器 <span class="exam-tag badge-high">高频</span></h2>
+
+        <h3>1.1 生活中的直觉类比：普通门铃 vs 带自锁的电灯开关</h3>
+        <p>想象两个场景：第一种是你家门口的<strong>普通按压门铃</strong>，手指按下去就响（输出为 1），手指一松开立刻不响（输出变回 0）。这就是组合逻辑电路，输出完全由此时此刻的输入决定，输入一撤，状态就消失。第二种是你卧室墙上的<strong>翘板电灯开关</strong>，或者商场电梯里的<strong>自锁按钮</strong>：你用手指轻轻按一下“开”，哪怕随后把手指完全拿走（输入撤除），电灯依然一直亮着，直到你下次按“关”为止。电路之所以能记住信息，本质上就是在内部构造了一个“自己咬住自己尾巴”的<strong>反馈闭环</strong>，让输出信号反过来维持自己的状态。</p>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：两个首尾相连的反相器（双稳态环路）</div>
+          <p>怎样用最简单的逻辑门造出一个“能记住 1 比特”的记忆单元？把两个普通的<strong>非门（反相器）</strong>首尾相连即可：非门 1 的输出 $Q$ 接到非门 2 的输入，非门 2 的输出 $\overline{Q}$ 再绕回来接到非门 1 的输入。我们来推演一下这个环路会发生什么：</p>
+          <ul>
+            <li><strong>假设初始 $Q = 1$：</strong>经过非门 2 取反，得到 $\overline{Q} = 0$；这个 $0$ 绕回来喂给非门 1，再次取反得到 $Q = 1$。两者严丝合缝、自洽循环！只要不断电，它就会永远稳稳地保持在 $Q = 1, \overline{Q} = 0$。</li>
+            <li><strong>假设初始 $Q = 0$：</strong>经过非门 2 取反，得到 $\overline{Q} = 1$；这个 $1$ 绕回来喂给非门 1，再次取反得到 $Q = 0$。同样严丝合缝、自洽循环！它会永远稳稳地保持在 $Q = 0, \overline{Q} = 1$。</li>
+          </ul>
+          <p>这种只有两个稳定平衡点（要么 $(1,0)$，要么 $(0,1)$）的电路，在电子学上称为<strong>双稳态电路（Bistable Circuit）</strong>。这就是数字世界“1 比特记忆”的物理起源！</p>
+        </div>
+
+        <p>不过，两个纯非门首尾相连有个致命缺陷：它虽然能记住 $0$ 或 $1$，但没有对外的控制引脚，上电后随机落入哪一态就再也改不了了，就像一个没有拉链的保险箱。为了能让外部信号随时“往里写 1”或“往里写 0”，我们需要把两个非门升级为两个带有外部控制端的<strong>二输入与非门</strong>或<strong>二输入或非门</strong>——这就是<strong>基本 SR 锁存器（Basic SR Latch）</strong>。</p>
+
+        <h3>1.2 与非门构成的基本 SR 锁存器（低电平有效 $\overline{S_D}, \overline{R_D}$）</h3>
+        <p>教材与本讲 PPT 首先介绍的是由两个交叉耦合的<strong>二输入与非门</strong>组成的基本 RS 触发器（更严谨的现代命名是<strong>基本 SR 锁存器</strong>）。先把每个元件的引脚和命名看清楚：</p>
+        <ul>
+          <li>左上方与非门 $a$：一个输入接外部置位端 $\overline{S_D}$（有的教材也标为 $\overline{S}$），另一个输入接下方门 $b$ 的输出 $\overline{Q}$，门 $a$ 的输出就是锁存器的正相输出端 $Q$。</li>
+          <li>左下方与非门 $b$：一个输入接外部复位/清零端 $\overline{R_D}$（有的教材也标为 $\overline{R}$），另一个输入接上方门 $a$ 的输出 $Q$，门 $b$ 的输出就是锁存器的反相输出端 $\overline{Q}$。</li>
+        </ul>
+        <p>为什么输入端头顶都带一条横杠（$\overline{S_D}, \overline{R_D}$）？因为与非门的性格是<strong>“有 0 出 1，全 1 才出 0”</strong>。只要给与非门的任意一个脚送入 $0$，不用看另一个脚是什么，输出立刻强制为 $1$！因此，对于与非门基本 SR 锁存器，输入信号是<strong>低电平有效（0 有效）</strong>。下面我们用最笨但最稳的办法，把四种输入组合 $(0,1)$、$(1,0)$、$(1,1)$、$(0,0)$ 逐一推导一遍：</p>
+
+        <ol>
+          <li><strong>情况一：$\overline{S_D} = 0, \overline{R_D} = 1$（置 1 功能，Set）</strong><br />
+          因为门 $a$ 的输入 $\overline{S_D} = 0$，根据与非门“有 0 出 1”的铁律，无论原来 $Q$ 和 $\overline{Q}$ 是多少，门 $a$ 的输出立刻被强行拉高为 $Q = 1$。这个新生成的 $Q = 1$ 沿着反馈线送到门 $b$ 的输入端，此时门 $b$ 的两个输入分别为 $\overline{R_D} = 1$ 和 $Q = 1$，全 1 出 0，于是门 $b$ 输出 $\overline{Q} = 0$。接着 $\overline{Q} = 0$ 再反馈回门 $a$，门 $a$ 两个输入都是 $0$，输出依然稳稳保持 $Q = 1$。<strong>结论：只要 $\overline{S_D}=0, \overline{R_D}=1$，电路被强制置 1（$Q=1, \overline{Q}=0$），与原状态无关。</strong></li>
+
+          <li><strong>情况二：$\overline{S_D} = 1, \overline{R_D} = 0$（清 0 / 复位功能，Reset）</strong><br />
+          因为门 $b$ 的输入 $\overline{R_D} = 0$，根据与非门“有 0 出 1”，门 $b$ 的输出立刻被强行拉高为 $\overline{Q} = 1$。这个 $\overline{Q} = 1$ 反馈到门 $a$ 的输入端，此时门 $a$ 两个输入分别为 $\overline{S_D} = 1$ 和 $\overline{Q} = 1$，全 1 出 0，于是门 $a$ 输出 $Q = 0$。$Q = 0$ 回到门 $b$ 维持 $\overline{Q} = 1$。<strong>结论：只要 $\overline{S_D}=1, \overline{R_D}=0$，电路被强制清 0（$Q=0, \overline{Q}=1$），与原状态无关。</strong></li>
+
+          <li><strong>情况三：$\overline{S_D} = 1, \overline{R_D} = 1$（保持功能，Hold / Memory）</strong><br />
+          当两个控制端都撤回高电平 $1$ 时，与非门输入一个 $1$ 就相当于退化成了一个“反相器”（因为 $\overline{1 \cdot X} = \overline{X}$）。于是电路瞬间退化回前面讲的“两个首尾相连的反相器”！<br />
+          — 如果在此之前原状态是 $Q^n = 1, \overline{Q}^n = 0$：门 $a$ 看到 $\overline{Q}^n = 0$，继续输出 $Q^{n+1} = 1$；门 $b$ 看到 $Q^n = 1$ 和 $\overline{R_D} = 1$，继续输出 $\overline{Q}^{n+1} = 0$。状态纹丝不动！<br />
+          — 如果在此之前原状态是 $Q^n = 0, \overline{Q}^n = 1$：门 $a$ 看到 $1$ 和 $1$，继续输出 $Q^{n+1} = 0$；门 $b$ 看到 $Q^n = 0$，继续输出 $\overline{Q}^{n+1} = 1$。状态同样纹丝不动！<br />
+          <strong>结论：$\overline{S_D}=1, \overline{R_D}=1$ 时，次态等于现态（$Q^{n+1} = Q^n$），电路把刚才写入的数据牢牢“锁存”住了。</strong></li>
+
+          <li><strong>情况四：$\overline{S_D} = 0, \overline{R_D} = 0$（非法 / 禁止状态，Forbidden）</strong><br />
+          如果同时让两个低有效脚都变成 $0$，门 $a$ 和门 $b$ 都收到了 $0$，于是“有 0 出 1”同时生效，强行输出 $Q = 1$ 且 $\overline{Q} = 1$！这直接破坏了 $Q$ 与 $\overline{Q}$ 必须逻辑互补的基本约定。更灾难的是<strong>撤去输入的那一瞬间</strong>：假如 $\overline{S_D}$ 和 $\overline{R_D}$ 同时从 $0$ 跳变回 $1$（试图进入保持态），门 $a$ 和门 $b$ 此时都面对 $(1,1)$ 输入，同时试图把自己的输出从 $1$ 拉成 $0$。在实际物理电路中，两个门电路的晶体管传输延迟总有微小的制造差异（哪怕差 0.1 纳秒）：谁先拉低到 0，谁就把对方锁死在 1！于是最终可能落入 $(0,1)$，也可能落入 $(1,0)$，完全不可预测——这就是所谓的<strong>不定态竞争（Race Condition）</strong>。因此工程上必须严格规定：禁止同时出现 $\overline{S_D}=\overline{R_D}=0$。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 640 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="与非门与或非门基本SR锁存器对比结构图">
+            <rect x="0" y="0" width="640" height="240" fill="none" />
+            <!-- 左侧：与非门基本SR锁存器 -->
+            <text x="155" y="24" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle">与非门基本 SR 锁存器（0 有效）</text>
+            <!-- 门a -->
+            <rect x="100" y="45" width="70" height="50" rx="4" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="135" y="75" fill="#2563eb" font-size="16" font-weight="bold" text-anchor="middle">&amp;</text>
+            <circle cx="176" cy="70" r="5" fill="none" stroke="#2563eb" stroke-width="2" />
+            <!-- 门b -->
+            <rect x="100" y="145" width="70" height="50" rx="4" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="135" y="175" fill="#2563eb" font-size="16" font-weight="bold" text-anchor="middle">&amp;</text>
+            <circle cx="176" cy="170" r="5" fill="none" stroke="#2563eb" stroke-width="2" />
+            <!-- 输入输出线 -->
+            <line x1="40" y1="58" x2="100" y2="58" stroke="currentColor" stroke-width="2" />
+            <text x="20" y="63" fill="currentColor" font-size="13" font-family="monospace">S̄_D</text>
+            <line x1="40" y1="182" x2="100" y2="182" stroke="currentColor" stroke-width="2" />
+            <text x="20" y="187" fill="currentColor" font-size="13" font-family="monospace">R̄_D</text>
+            <line x1="181" y1="70" x2="270" y2="70" stroke="#dc2626" stroke-width="2" />
+            <text x="278" y="75" fill="#dc2626" font-size="14" font-weight="bold">Q</text>
+            <line x1="181" y1="170" x2="270" y2="170" stroke="#059669" stroke-width="2" />
+            <text x="278" y="175" fill="#059669" font-size="14" font-weight="bold">Q̄</text>
+            <!-- 交叉反馈线 -->
+            <polyline points="220,70 220,105 78,135 78,158 100,158" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <circle cx="220" cy="70" r="3" fill="#dc2626" />
+            <polyline points="235,170 235,135 78,105 78,82 100,82" fill="none" stroke="#059669" stroke-width="1.8" />
+            <circle cx="235" cy="170" r="3" fill="#059669" />
+            <text x="155" y="222" fill="currentColor" font-size="12" text-anchor="middle">约束：S̄_D + R̄_D = 1（禁止同为 0）</text>
+
+            <!-- 分隔虚线 -->
+            <line x1="320" y1="15" x2="320" y2="225" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.3" />
+
+            <!-- 右侧：或非门基本SR锁存器 -->
+            <text x="480" y="24" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle">或非门基本 SR 锁存器（1 有效）</text>
+            <!-- 门1（接R，输出Q） -->
+            <rect x="425" y="45" width="70" height="50" rx="4" fill="none" stroke="#7c3aed" stroke-width="2" />
+            <text x="460" y="75" fill="#7c3aed" font-size="15" font-weight="bold" text-anchor="middle">≥1</text>
+            <circle cx="501" cy="70" r="5" fill="none" stroke="#7c3aed" stroke-width="2" />
+            <!-- 门2（接S，输出Q̄） -->
+            <rect x="425" y="145" width="70" height="50" rx="4" fill="none" stroke="#7c3aed" stroke-width="2" />
+            <text x="460" y="175" fill="#7c3aed" font-size="15" font-weight="bold" text-anchor="middle">≥1</text>
+            <circle cx="501" cy="170" r="5" fill="none" stroke="#7c3aed" stroke-width="2" />
+            <!-- 输入输出线 -->
+            <line x1="365" y1="58" x2="425" y2="58" stroke="currentColor" stroke-width="2" />
+            <text x="348" y="63" fill="currentColor" font-size="13" font-family="monospace">R</text>
+            <line x1="365" y1="182" x2="425" y2="182" stroke="currentColor" stroke-width="2" />
+            <text x="348" y="187" fill="currentColor" font-size="13" font-family="monospace">S</text>
+            <line x1="506" y1="70" x2="595" y2="70" stroke="#dc2626" stroke-width="2" />
+            <text x="603" y="75" fill="#dc2626" font-size="14" font-weight="bold">Q</text>
+            <line x1="506" y1="170" x2="595" y2="170" stroke="#059669" stroke-width="2" />
+            <text x="603" y="175" fill="#059669" font-size="14" font-weight="bold">Q̄</text>
+            <!-- 交叉反馈线 -->
+            <polyline points="545,70 545,105 403,135 403,158 425,158" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <circle cx="545" cy="70" r="3" fill="#dc2626" />
+            <polyline points="560,170 560,135 403,105 403,82 425,82" fill="none" stroke="#059669" stroke-width="1.8" />
+            <circle cx="560" cy="170" r="3" fill="#059669" />
+            <text x="480" y="222" fill="currentColor" font-size="12" text-anchor="middle">约束：S · R = 0（禁止同为 1）</text>
+          </svg>
+          <figcaption>图 8-1：与非门基本 SR 锁存器（低有效）与或非门基本 SR 锁存器（高有效）结构对比</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec08/s006_img1.png" alt="基本RS触发器（锁存器）功能表" />
+          <figcaption>图 8-2：与非门基本 SR 锁存器功能表（来源：第 8 讲 PPT 第 6 页）</figcaption>
+        </figure>
+
+        <h3>1.3 或非门构成的基本 SR 锁存器（高电平有效 $S, R$）</h3>
+        <p>理解了与非门版，再看<strong>或非门</strong>构成的 SR 锁存器就极其容易了。或非门的性格是<strong>“有 1 出 0，全 0 才出 1”</strong>，所以它的控制端是<strong>高电平有效（1 有效）</strong>。注意一个极易画错的细节：在或非门版里，<strong>$R$ 接在输出 $Q$ 的那扇门上，$S$ 接在输出 $\overline{Q}$ 的那扇门上</strong>（正好和与非门版上下对调！）。原因很简单：当 $R=1$ 时，我们要的是把 $Q$ 强行清 $0$，而或非门“有 1 出 0”，所以 $R$ 必须直接控制产生 $Q$ 的那扇门；同理，$S=1$ 时要把 $\overline{Q}$ 强行拉成 $0$（从而让另一扇门输出 $Q=1$），所以 $S$ 必须接在产生 $\overline{Q}$ 的那扇门上。</p>
+        <ul>
+          <li><strong>$S=1, R=0$（置 1）：</strong>$S=1$ 使下方或非门立即输出 $\overline{Q}=0$；反馈到上方或非门，此时输入 $(R=0, \overline{Q}=0)$，全 0 出 1，故 $Q=1$。</li>
+          <li><strong>$S=0, R=1$（清 0）：</strong>$R=1$ 使上方或非门立即输出 $Q=0$；反馈到下方或非门，此时输入 $(S=0, Q=0)$，全 0 出 1，故 $\overline{Q}=1$。</li>
+          <li><strong>$S=0, R=0$（保持）：</strong>输入全为 $0$ 时，或非门退化为反相器，构成双稳态环路，$Q^{n+1} = Q^n$。</li>
+          <li><strong>$S=1, R=1$（非法状态）：</strong>两扇门同时被 $1$ 强制拉低，输出 $Q=\overline{Q}=0$，撤去输入后同样发生不定态竞争，因此约束条件为 $S \cdot R = 0$。</li>
+        </ul>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 防坑警示：与非门 vs 或非门 SR 锁存器千万别背反</div>
+          <p>考试遇到基本锁存器，第一眼先看门电路图形：看到 <code>&amp;</code> 加小圆圈（与非门），立刻反应“低电平 0 有效，禁止同为 0”；看到 <code>≥1</code> 加小圆圈（或非门），立刻反应“高电平 1 有效，禁止同为 1，且 $R$ 对 $Q$、$S$ 对 $\overline{Q}$”。</p>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 1：与非门基本 SR 锁存器的毛刺与竞争分析</div>
+          <p><strong>题目：</strong>已知一个由与非门构成的基本 SR 锁存器（低电平有效，输入为 $\overline{S_D}, \overline{R_D}$），初始状态 $Q = 0$。若输入信号依次经历以下 5 个阶段，请逐段写出输出 $(Q, \overline{Q})$ 的状态：</p>
+          <p>阶段①：$(\overline{S_D}, \overline{R_D}) = (1, 1)$；阶段②：$(0, 1)$；阶段③：$(1, 1)$；阶段④：$(0, 0)$；阶段⑤：$(1, 1)$（同时跳变）。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>阶段① $(1, 1)$：</strong>对于低有效锁存器，$(1,1)$ 是保持状态，因初态 $Q=0$，故保持 $Q=0, \overline{Q}=1$。</li>
+            <li><strong>阶段② $(0, 1)$：</strong>$\overline{S_D}=0$ 有效、$\overline{R_D}=1$ 无效，执行<strong>置 1</strong>操作，输出立刻变为 $Q=1, \overline{Q}=0$。</li>
+            <li><strong>阶段③ $(1, 1)$：</strong>控制端撤回，进入保持状态，锁存阶段②的结果，输出维持 $Q=1, \overline{Q}=0$。</li>
+            <li><strong>阶段④ $(0, 0)$：</strong>两个低有效端同时有效，违反约束条件，两扇与非门同时输出高电平，即 $Q=1, \overline{Q}=1$（非法状态，互补关系被破坏）。</li>
+            <li><strong>阶段⑤ $(1, 1)$：</strong>若两输入同时从 $0$ 跳变为 $1$，两门电路因物理延迟差异发生竞争，最终稳定在 $(0,1)$ 还是 $(1,0)$ 无法确定，必须记为<strong>不定态 $\mathrm{X}$</strong>（除非其中某一路明确先撤回为 1，则由后撤回的那一路决定最终状态）。</li>
+          </ol>
+        </div>
+
+        <!-- 小节 2 -->
+        <h2 id="sec-2">2. 门控电平触发锁存器与“空翻”痛点 <span class="exam-tag badge-high">高频</span></h2>
+
+        <h3>2.1 为什么需要时钟 $CP$？—— 门控同步 SR 锁存器</h3>
+        <p>基本 SR 锁存器有一个很大的麻烦：它太“敏感”了！只要外部输入线 $\overline{S_D}$ 或 $\overline{R_D}$ 上稍微出现一点电磁干扰毛刺，锁存器里的内容就会瞬间被篡改。在复杂数字系统（比如 CPU）里，成千上万个寄存器需要步调一致地更新数据——就像军训走正步，大家必须听教官的哨声（<strong>时钟信号 $CP$ 或 $CLK$</strong>）统一行动，没吹哨的时候，外部数据线怎么乱动都不理它。</p>
+        <p>于是人们在基本 SR 锁存器的前面，加了两个由时钟 $CP$ 控制的与非门（门 $c$ 和门 $d$），构成<strong>门控电平触发 SR 锁存器</strong>（PPT 中称为时钟控制的 RS 触发器）：</p>
+        <ul>
+          <li>当 $CP = 0$ 时：前级与非门 $c, d$ 各自有一个输入脚是 $0$，于是它们的输出强行等于 $1$。送给后级基本 SR 锁存器的信号是 $(1, 1)$，后级恰好处于<strong>保持状态</strong>！此时不管外部的 $S$ 和 $R$ 怎么变化，门被关死了，输出 $Q$ 纹丝不动。</li>
+          <li>当 $CP = 1$ 时：前级与非门 $c, d$ 打开，输入 $S, R$ 经过取反后变成 $\overline{S}, \overline{R}$ 送入后级低有效 SR 锁存器（$S=1$ 变成 $\overline{S}=0$ 去置位，$R=1$ 变成 $\overline{R}=0$ 去复位）。因为两次负负得正，门控 SR 锁存器外部表现为<strong>高电平 $1$ 有效</strong>：$(S,R)=(0,0)$ 保持，$(1,0)$ 置 1，$(0,1)$ 置 0，$(1,1)$ 依然是不允许的非法状态。</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec08/s009_img1.png" alt="门控RS触发器功能表" />
+          <figcaption>图 8-3：高电平有效门控 SR 锁存器功能表（来源：第 8 讲 PPT 第 9 页）</figcaption>
+        </figure>
+
+        <h3>2.2 零跳步推导：SR 锁存器的特性方程</h3>
+        <p>什么叫<strong>特性方程（Characteristic Equation）</strong>？就是用逻辑代数式精确写出“下一个状态 $Q^{n+1}$”和“当前状态 $Q^n$、当前输入 $S, R$”之间的数学关系。我们从真值表和卡诺图一步步推出来（绝对不靠死背）：</p>
+        <p>设输入为 $S, R$，现态为 $Q^n$，共有 $2^3 = 8$ 种组合：</p>
+        <ul>
+          <li>当 $S=0, R=0$ 时（保持）：$Q^n=0 \Rightarrow Q^{n+1}=0$；$Q^n=1 \Rightarrow Q^{n+1}=1$。</li>
+          <li>当 $S=0, R=1$ 时（清 0）：无论 $Q^n$ 是 $0$ 还是 $1$，$Q^{n+1}$ 统统等于 $0$。</li>
+          <li>当 $S=1, R=0$ 时（置 1）：无论 $Q^n$ 是 $0$ 还是 $1$，$Q^{n+1}$ 统统等于 $1$。</li>
+          <li>当 $S=1, R=1$ 时（非法）：禁止出现，在卡诺图中填入无关项 $\times$（也可以理解为约束条件 $SR=0$）。</li>
+        </ul>
+        <p>把上述 8 项填入三变量卡诺图，合并相邻项（把 $S=1, R=1$ 的两个 $\times$ 当成 $1$ 与 $S=1, R=0$ 合并，得到 $S$；把 $Q^n=1, R=0$ 的两格合并，得到 $\overline{R}Q^n$），立刻得到 SR 锁存器/触发器的标准特性方程：</p>
+        <div class="formula-block">
+          $$Q^{n+1} = S + \overline{R}Q^n \quad (\text{约束条件：} SR = 0)$$
+        </div>
+        <p>我们来验算一下这个公式是不是完全自洽：若 $S=1, R=0$，则 $Q^{n+1} = 1 + 1\cdot Q^n = 1$（置 1）；若 $S=0, R=1$，则 $Q^{n+1} = 0 + 0\cdot Q^n = 0$（清 0）；若 $S=0, R=0$，则 $Q^{n+1} = 0 + 1\cdot Q^n = Q^n$（保持）。分毫不差！</p>
+
+        <h3>2.3 电平触发 D 锁存器：如何彻底消灭 $SR=1$ 非法态？</h3>
+        <p>在实际写代码或搭电路时，$SR=0$ 这个约束条件实在太烦人了——万一上游电路抽风同时输出了 $S=1, R=1$ 怎么办？工程大师想出了一个天才的改法：既然 $S$ 和 $R$ 不能同时为 $1$，那我干脆只留一根数据线 $D$，让 $S = D$，同时经过一个非门让 $R = \overline{D}$！</p>
+        <p>这样一来，无论 $D$ 取什么值：当 $D=1$ 时，$(S,R)=(1,0)$，强制置 $1$；当 $D=0$ 时，$(S,R)=(0,1)$，强制清 $0$。$S$ 和 $R$ 永远不可能同时为 $1$，也不可能同时为 $0$！把它代入刚才的 SR 特性方程验算一遍：</p>
+        <div class="formula-block">
+          $$Q^{n+1} = S + \overline{R}Q^n = D + \overline{\overline{D}}Q^n = D + D Q^n = D(1 + Q^n) = D$$
+        </div>
+        <p>这就是大名鼎鼎的<strong>D 锁存器（Data Latch）</strong>：在使能/时钟有效电平期间（例如高电平 $CP=1$），$Q$ 直接无条件跟随 $D$（$Q^{n+1} = D$）；一旦时钟回到无效电平（$CP=0$），$Q$ 就把时钟关闭前最后那一刻的 $D$ 值死死锁住。</p>
+
+        <h3>2.4 电平触发的致命痛点：“透明”与“空翻”现象</h3>
+        <p>加了时钟 $CP$ 之后，问题彻底解决了吗？<strong>远远没有！</strong>电平触发锁存器有一个与生俱来的阿喀琉斯之踵：<strong>在整个有效电平持续期间（比如 $CP=1$ 的整段高电平时间里），门一直是敞开的，输出 $Q$ 对输入是“透明（Transparent）”的。</strong></p>
+        <p>这会引发两个灾难性的工程问题：</p>
+        <ol>
+          <li><strong>无法阻挡有效电平期间的输入抖动：</strong>只要 $CP=1$ 还没结束，输入端 $D$（或 $S, R$）哪怕只抖动了一个微小的毛刺，输出 $Q$ 就会立刻跟着上下跳变一次。</li>
+          <li><strong>“空翻（Multiple Toggling / Race-Around）”痛点：</strong>如果把触发器的反相输出 $\overline{Q}$ 接回到输入端（比如构成二分频器或计数器，要求每来一个时钟脉冲输出只翻转一次），在 $CP=1$ 的高电平期间，假设 $Q$ 刚从 $0$ 翻成 $1$，$\overline{Q}$ 变成 $0$ 并迅速反馈回输入端；如果此时 $CP$ 依然处于高电平 $1$，这股反馈信号又会穿过敞开的大门，把 $Q$ 再次从 $1$ 翻回 $0$！于是在<strong>同一个时钟高电平脉冲内，输出疯狂地 $0 \to 1 \to 0 \to 1 \dots$ 连续翻转好几次</strong>，直到 $CP$ 变低才停下来，最终停在 $0$ 还是 $1$ 完全看门延迟和脉冲宽度的运气！这就是课本上反复强调的<strong>“空翻现象”</strong>。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 640 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电平触发锁存器与上升沿触发器波形对比图">
+            <rect x="0" y="0" width="640" height="245" fill="none" />
+            <!-- 网格辅助线（时钟边沿） -->
+            <line x1="120" y1="20" x2="120" y2="230" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1" />
+            <line x1="260" y1="20" x2="260" y2="230" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1" />
+            <line x1="360" y1="20" x2="360" y2="230" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1" />
+            <line x1="500" y1="20" x2="500" y2="230" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1" />
+
+            <!-- 高电平透明阴影区 -->
+            <rect x="120" y="25" width="140" height="145" fill="#f59e0b" fill-opacity="0.10" />
+            <rect x="360" y="25" width="140" height="145" fill="#f59e0b" fill-opacity="0.10" />
+            <text x="190" y="20" fill="#d97706" font-size="11" text-anchor="middle">CP=1 透明窗口</text>
+            <text x="430" y="20" fill="#d97706" font-size="11" text-anchor="middle">CP=1 透明窗口</text>
+
+            <!-- CP -->
+            <text x="15" y="55" fill="currentColor" font-size="13" font-family="monospace">CP</text>
+            <polyline points="80,60 120,60 120,30 260,30 260,60 360,60 360,30 500,30 500,60 590,60" fill="none" stroke="#2563eb" stroke-width="2.5" />
+            <!-- 上升沿箭头 -->
+            <polygon points="120,40 116,48 124,48" fill="#2563eb" />
+            <polygon points="360,40 356,48 364,48" fill="#2563eb" />
+
+            <!-- D -->
+            <text x="15" y="105" fill="currentColor" font-size="13" font-family="monospace">D</text>
+            <polyline points="80,110 100,110 100,80 175,80 175,110 215,110 215,80 310,80 310,110 410,110 410,80 460,80 460,110 590,110" fill="none" stroke="#059669" stroke-width="2.5" />
+            <text x="195" y="75" fill="#dc2626" font-size="11" text-anchor="middle">抖动/变化</text>
+
+            <!-- Q_latch (高电平有效 D 锁存器) -->
+            <text x="15" y="155" fill="currentColor" font-size="13" font-family="monospace">Q_锁存</text>
+            <polyline points="80,160 120,160 120,130 175,130 175,160 215,160 215,130 410,130 410,160 590,160" fill="none" stroke="#d97706" stroke-width="2.5" />
+            <text x="515" y="150" fill="#d97706" font-size="11">CP=1期间全程跟随D</text>
+
+            <!-- Q_edge (上升沿 D 触发器) -->
+            <text x="15" y="210" fill="currentColor" font-size="13" font-family="monospace">Q_边沿</text>
+            <polyline points="80,215 120,215 120,185 360,185 360,215 590,215" fill="none" stroke="#dc2626" stroke-width="2.5" />
+            <text x="515" y="205" fill="#dc2626" font-size="11">仅在↑瞬间采样一次</text>
+          </svg>
+          <figcaption>图 8-4：高电平有效 D 锁存器（透明跟随、易受干扰）与上升沿 D 触发器（仅沿采样）波形对比</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 2：高电平有效门控 SR 锁存器波形分析</div>
+          <p><strong>题目：</strong>已知高电平有效的门控 SR 锁存器初始状态 $Q^0 = 0$。在第一个时钟脉冲 $CP=1$ 期间，$(S, R)$ 先为 $(1, 0)$，接着变为 $(0, 1)$，最后变为 $(0, 0)$；在第二个时钟脉冲到来前（$CP=0$ 期间），$(S, R)$ 变成 $(1, 0)$，而在第二个 $CP=1$ 期间 $(S, R)$ 始终保持 $(0, 0)$。请问两个脉冲结束后 $Q$ 分别为多少？</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>第一个 $CP=1$ 期间：</strong>因为是电平触发，只要 $CP=1$ 门就一直开着！刚开始 $(S,R)=(1,0)$，于是 $Q$ 立刻跳变置为 $1$；紧接着还在同一个 $CP=1$ 期间，$(S,R)$ 变成了 $(0,1)$，于是 $Q$ 又立刻被清 $0$；最后 $(S,R)=(0,0)$ 保持 $0$。所以第一个脉冲结束时，$Q = 0$（注意：它在同一个高电平内先升后降，发生了多次翻转！）。</li>
+            <li><strong>$CP=0$ 期间：</strong>虽然 $(S,R)$ 变成了 $(1,0)$ 试图置 1，但此时大门紧闭（$CP=0$），电路根本不理睬外部输入，因此 $Q$ 依然保持为 $0$。</li>
+            <li><strong>第二个 $CP=1$ 期间：</strong>此时 $(S,R)=(0,0)$ 为保持态，故整个第二个脉冲期间及结束后，$Q$ 始终保持为 $0$。</li>
+          </ol>
+        </div>
+
+        <!-- 小节 3 -->
+        <h2 id="sec-3">3. 从主从触发到边沿触发 —— 时序约束与异步最高优先权 <span class="exam-tag badge-mid">重点</span></h2>
+
+        <h3>3.1 主从触发器的历史过渡（老师弱化内部原理，仅作概念理解）</h3>
+        <p>为了彻底干掉电平触发锁存器的“空翻”痛点，工程师们先发明了<strong>主从触发器（Master-Slave Flip-Flop）</strong>。它的核心想法非常像潜水艇的双层防水气密舱：把两个电平触发的锁存器串联起来，前面那个叫<strong>主锁存器</strong>，后面那个叫<strong>从锁存器</strong>，而且两扇门的时钟刚好相反——</p>
+        <ul>
+          <li>当 $CP = 1$ 时：<strong>前门开、后门关</strong>。主锁存器接收外部输入信号，但从锁存器被锁死，因此外部输出 $Q$ 稳如泰山，绝不会因为输入反馈而产生连续空翻。</li>
+          <li>当 $CP$ 从 $1$ 跳变到 $0$（下降沿）时：<strong>前门关、后门开</strong>。主锁存器被锁死，同时把刚才存好的结果一次性放行送到从锁存器，更新最终输出 $Q$。</li>
+        </ul>
+        <p>主从结构确实保证了在一个时钟周期内输出最多只更新一次，但它依然有个小毛病——<strong>“一次变化现象”</strong>：在 $CP=1$ 期间，主锁存器对输入还是敞开的，如果 $J, K$（或 $S, R$）在 $CP=1$ 期间不小心受干扰变了一次，主锁存器就会把那次错误状态记住，等到下降沿一到照样送出去。因此，现代数字系统几乎全部进化到了终极形态——<strong>边沿触发器</strong>。</p>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 考情减负提示（主从内部原理弱化，重点全在边沿触发）</div>
+          <p>根据老师考前复习划重点：<strong>考试弱化主从触发器的内部电路结构推导，核心考点全部集中在“边沿触发器”的功能、特性方程、波形绘制与时序分析上！</strong> 不过要留意一种常见符号：如果在输出端看到延迟符号 <code>┐</code>（如教材习题 7.6 的主从 RS 触发器），它表示在时钟<strong>下降沿</strong>把主级状态送到输出端，且要求在 $CP=1$ 期间输入保持稳定。</p>
+        </div>
+
+        <h3>3.2 边沿触发器（Edge-Triggered Flip-Flop）与国标符号识别</h3>
+        <p><strong>边沿触发器</strong>就像一台高速照相机：它只在时钟信号跳变的那一瞬间（<strong>上升沿 $\uparrow$</strong> 或 <strong>下降沿 $\downarrow$</strong>，时间窗口仅几皮秒到几纳秒）按下快门，把输入端的电平“咔嚓”拍下来送到输出端；而在其余 99.99% 的时间里（无论是 $CP=1$ 还是 $CP=0$），输入端怎么上蹿下跳都完全被无视！这就从根本上杜绝了透明窗口和空翻现象。</p>
+        <p>在考场上，第一眼必须能从国标逻辑符号上认出触发器的触发方式（千万不能看错沿！）：</p>
+        <ul>
+          <li><strong>动态输入符号（小三角 <code>&gt;</code>）：</strong>只要时钟端 $C1$ 门口画了一个小尖角 <code>&gt;</code>，就代表它是<strong>边沿触发器</strong>（而不是电平触发锁存器）。</li>
+          <li><strong>上升沿触发（Positive-Edge）：</strong>时钟端只有 <code>&gt;</code>，<strong>没有小圆圈</strong>，表示仅在 $CLK$ 从 $0 \to 1$ 的上升沿（$\uparrow$）瞬间采样输入并更新 $Q$。</li>
+          <li><strong>下降沿触发（Negative-Edge）：</strong>时钟端既有小圆圈又有 <code>&gt;</code>（写作 <code>○&gt;</code>），表示仅在 $CLK$ 从 $1 \to 0$ 的下降沿（$\downarrow$）瞬间采样输入并更新 $Q$。</li>
+          <li><strong>电平触发锁存器（Level-Sensitive）：</strong>时钟端<strong>没有小尖角 <code>&gt;</code></strong>！只有 <code>C1</code> 表示高电平有效（$CP=1$ 期间透明），<code>○C1</code> 表示低电平有效（$CP=0$ 期间透明）。</li>
+        </ul>
+
+        <h3>3.3 照相机快门的物理极限：建立时间 $t_{su}$、保持时间 $t_h$ 与传输延迟 $t_{pd}$</h3>
+        <p>虽然边沿触发器只在时钟沿瞬间采样，但物理器件的晶体管充放电需要时间，它并不是数学上零宽度的理想点。为了保证快门拍出来的照片不模糊（不陷入 $0$ 和 $1$ 之间的<strong>亚稳态</strong>），输入信号必须在时钟有效沿前后满足两条铁律：</p>
+        <ol>
+          <li><strong>建立时间（Setup Time，$t_{su}$）：</strong>在有效时钟沿到来<strong>之前</strong>，输入数据（如 $D$、$J$、$K$）必须提前到达并保持稳定的最短时间。好比拍照按下快门前，被拍的人必须提前站好摆好姿势不能动。</li>
+          <li><strong>保持时间（Hold Time，$t_h$）：</strong>在有效时钟沿到来<strong>之后</strong>，输入数据还必须继续维持不变的最短时间。好比快门按下去的瞬间，曝光还没完全结束，人不能立刻转身跑开。</li>
+          <li><strong>传输延迟时间（Propagation Delay，$t_{pd}$ / $t_{CQ}$）：</strong>从有效时钟沿到达触发器开始，到输出端 $Q$ 真正稳定输出新状态为止所经过的时间延迟。</li>
+        </ol>
+        <p>在手算画波形题时，题目通常会给出“输入在时钟沿前早已稳定”或“输入在时钟沿处变化”。记住一条考场画波形的黄金法则：<strong>当输入信号正好在有效时钟沿那一刻发生跳变时，触发器采样到的是跳变“之前”（即 $t - \varepsilon$ 时刻）的旧电平！</strong>（因为旧电平满足建立时间 $t_{su}$，而新电平来不及建立）。</p>
+
+        <h3>3.4 异步置位 $\overline{S_D}$ 与异步清零 $\overline{R_D}$：拥有最高优先权的“急停按钮”</h3>
+        <p>在实际电路中，刚通电时触发器内部的状态是随机的（可能是 0 也可能是 1）。为了在系统开机时一键把所有计数器、寄存器归零，触发器除了受时钟控制的同步输入端（$D, J, K$）外，往往还配备了<strong>异步直接置位端</strong>（常标为 $\overline{S_D}$ 或 $\overline{PRE}$）和<strong>异步直接清零端</strong>（常标为 $\overline{R_D}$ 或 $\overline{CLR}$）。</p>
+        <ul>
+          <li><strong>什么是“异步”？</strong>就是<strong>完全不看时钟 $CLK$ 的脸色！</strong>不管此时时钟是高电平、低电平，还是没来边沿，只要异步有效信号一到，输出 $Q$ <strong>立刻、马上、当场</strong>变成指定状态。</li>
+          <li><strong>优先权最高：</strong>异步端的优先级永远高于同步输入端和时钟沿。只要异步端处于有效状态，时钟沿来了也白来，触发器完全听异步端的。</li>
+          <li><strong>注意有效电平（看小圆圈！）：</strong>如果引脚上方有横杠（$\overline{S_D}, \overline{R_D}$）或符号上画了小圆圈 <code>○</code>，则是<strong>低电平 0 有效</strong>（如 $\overline{R_D}=0$ 立即清零，平时不用时必须接高电平 $1$）；如果符号上<strong>没有小圆圈</strong>（如教材 7.13 题的 $R_d$），则是<strong>高电平 1 有效</strong>（$R_d=1$ 立即清零，平时不用时接 $0$）。</li>
+          <li><strong>禁用状态：</strong>不能同时让异步置位和异步清零都有效（例如低有效时禁止 $\overline{S_D}=\overline{R_D}=0$），否则会导致 $Q=\overline{Q}=1$ 的冲突。</li>
+        </ul>
+
+        <h3>3.5 经典工程应用：四人抢答器电路（PPT 第 23 页）</h3>
+        <p>理解了边沿 D 触发器和异步清零，我们就能秒懂老师 PPT 第 23 页的<strong>四人抢答电路</strong>。它使用了一片四上升沿 D 触发器芯片 <strong>74LS175</strong>（内部有 4 个共用一个 $CLK$ 和一个低电平异步清零端 $\overline{CLR}$ 的 D 触发器）：</p>
+        <ol>
+          <li><strong>赛前清零：</strong>主持人按下复位开关，给芯片低有效清零端送入 $0$，于是 4 个触发器的输出全部被强制清零：$Q_1=Q_2=Q_3=Q_4=0$，而它们的反相输出全部为 $1$（$\overline{Q_1}=\overline{Q_2}=\overline{Q_3}=\overline{Q_4}=1$）。</li>
+          <li><strong>开门等待抢答：</strong>4 个 $\overline{Q}$ 全部接入一个 4 输入与门，当前全为 $1$，所以与门输出 $1$，把后面的时钟控制门打开，允许抢答按钮的脉冲通过并到达芯片的 $CLK$ 引脚。同时 4 个触发器的 $D$ 输入端都接各自选手的按钮（或者常高电平配合按钮产生上升沿）。</li>
+          <li><strong>第一个人按下按钮（锁定胜者，封锁其余人）：</strong>假设 2 号选手手速最快，按下了按钮，$CLK$ 收到一个上升沿，2 号触发器立刻被置为 $Q_2 = 1$（灯亮！），同时它的反相输出立刻变成 $\overline{Q_2} = 0$。这个 $0$ 送到 4 输入与门，导致与门输出瞬间变成 $0$，<strong>直接把 $CLK$ 时钟通道死死封锁！</strong>此后 1、3、4 号选手再怎么猛拍按钮，$CLK$ 再也收不到上升沿，芯片状态被永久锁定，直到主持人再次按清零开关。</li>
+        </ol>
+
+        <!-- 小节 4 -->
+        <h2 id="sec-4">4. 四大触发器全家桶（SR / JK 必背 / D / T / T'）与相互转换 <span class="exam-tag badge-high">必考</span></h2>
+
+        <div class="pitfall-box">
+          <div class="box-title">🚨 考前最高级别警报：JK 触发器考场不给功能表！必须死记！</div>
+          <p>任课老师在考前复习课中点名强调：<strong>“最重要的是 JK 触发器！大家要刻意记住 JK 触发器！我不会给功能表！”</strong> 不仅选择题会直接考，后面第 10、11 讲的时序电路分析、计数器分析全靠它！请把下面 JK 触发器的功能表、特性方程 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$、激励表刻在脑子里。</p>
+        </div>
+
+        <h3>4.1 五大触发器功能表、特性方程与状态图逐一精讲</h3>
+        <p>按照逻辑功能划分，触发器共有 4 种基本类型（外加 T 触发器的特例 T' 触发器，合称 5 种）。无论它们是上升沿触发还是下降沿触发，只要在有效沿到来的那一刻，它们的<strong>次态 $Q^{n+1}$ 与现态 $Q^n$、输入信号之间的逻辑关系</strong>都严格遵循以下规律：</p>
+
+        <h4>（1）SR 触发器（置位/复位触发器）</h4>
+        <ul>
+          <li><strong>功能口诀：</strong>$S$ 管置 $1$（Set），$R$ 管清 $0$（Reset），同为 $0$ 保持，同为 $1$ 非法。</li>
+          <li><strong>特性方程：</strong>$Q^{n+1} = S + \overline{R}Q^n$（约束条件：$SR = 0$）。</li>
+          <li><strong>状态转移图说明：</strong>状态 $0 \xrightarrow{SR=10} 1$；状态 $0 \xrightarrow{SR=00\text{或}01} 0$；状态 $1 \xrightarrow{SR=01} 0$；状态 $1 \xrightarrow{SR=00\text{或}10} 1$。</li>
+        </ul>
+
+        <h4>（2）JK 触发器（万能全功能触发器 —— 必背核心！）</h4>
+        <p>SR 触发器唯一的遗憾是 $S=R=1$ 时会炸（不定态）。工程师在 SR 触发器的基础上做了一点巧妙改造，把 $S$ 改名 $J$、把 $R$ 改名 $K$，并把输出 $\overline{Q}$ 反馈去控制输入门 $J$、把 $Q$ 反馈去控制输入门 $K$（即 $S = J\overline{Q^n}, R = KQ^n$）。奇迹发生了：当 $J=1, K=1$ 时，$S$ 和 $R$ 一个是 $\overline{Q^n}$ 一个是 $Q^n$，正好一正一反，<strong>永远不会同时为 1</strong>！而且当 $J=K=1$ 时，触发器会精准地实现<strong>翻转（Toggle，$Q^{n+1} = \overline{Q^n}$）</strong>！把 $S=J\overline{Q^n}, R=KQ^n$ 代入 SR 特性方程并化简，就推导出 JK 触发器的特性方程：</p>
+        <div class="formula-block">
+          $$Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n \quad (\text{无约束条件！})$$
+        </div>
+        <p>我们把 $J, K$ 的全部 4 种组合代入方程核对一遍（请务必烂熟于心）：</p>
+        <ul>
+          <li><strong>$J = 0, K = 0$（保持）：</strong>$Q^{n+1} = 0\cdot\overline{Q^n} + 1\cdot Q^n = Q^n$，输出不变。</li>
+          <li><strong>$J = 0, K = 1$（置 0 / 清零）：</strong>$Q^{n+1} = 0\cdot\overline{Q^n} + 0\cdot Q^n = 0$，强行清 0。</li>
+          <li><strong>$J = 1, K = 0$（置 1）：</strong>$Q^{n+1} = 1\cdot\overline{Q^n} + 1\cdot Q^n = \overline{Q^n} + Q^n = 1$，强行置 1。</li>
+          <li><strong>$J = 1, K = 1$（翻转）：</strong>$Q^{n+1} = 1\cdot\overline{Q^n} + 0\cdot Q^n = \overline{Q^n}$，0 变 1、1 变 0！</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec08/s020_img1.png" alt="JK触发器功能表" />
+          <figcaption>图 8-5：JK 触发器功能表（考场必背！来源：第 8 讲 PPT 第 20 页）</figcaption>
+        </figure>
+
+        <h4>（3）D 触发器（数据 / 延迟触发器）</h4>
+        <ul>
+          <li><strong>功能口诀：</strong>“给啥出啥，指哪打哪”。有效沿一到，输出 $Q^{n+1}$ 直接等于输入 $D$，与原状态 $Q^n$ 无关。</li>
+          <li><strong>特性方程：</strong>$Q^{n+1} = D$。</li>
+          <li><strong>主要用途：</strong>寄存器存数、移位寄存器（把数据拍存并延迟一个时钟周期）、现代 FPGA/ASIC 设计中最常用的触发器。</li>
+        </ul>
+
+        <h4>（4）T 触发器与 $T'$ 触发器（翻转触发器 / 二分频器）</h4>
+        <p>如果把 JK 触发器的 $J$ 和 $K$ 两个脚拧在一起接成同一个输入端 $T$（即令 $J = K = T$），它就变成了 <strong>T 触发器</strong>！把 $J=K=T$ 代入 JK 特性方程：</p>
+        <div class="formula-block">
+          $$Q^{n+1} = T\overline{Q^n} + \overline{T}Q^n = T \oplus Q^n$$
+        </div>
+        <ul>
+          <li><strong>$T = 0$（保持）：</strong>$Q^{n+1} = 0 \oplus Q^n = Q^n$，保持原状。</li>
+          <li><strong>$T = 1$（翻转）：</strong>$Q^{n+1} = 1 \oplus Q^n = \overline{Q^n}$，每来一个有效时钟沿就翻转一次。</li>
+          <li><strong>特例——$T'$ 触发器（计数触发器）：</strong>当把 T 触发器的输入端永久接高电平 $1$（即 $T \equiv 1$，无外部控制脚）时，就称为 <strong>$T'$ 触发器</strong>，其特性方程为 $Q^{n+1} = \overline{Q^n}$。每来一个时钟脉冲，输出翻转一次；来两个时钟脉冲，输出完成一次完整周期，因此 $T'$ 触发器天然就是一个<strong>二分频器</strong>（也是二进制异步计数器的核心单元）。</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec08/s021_img2.png" alt="T触发器功能表" />
+          <figcaption>图 8-6：T 触发器功能表（来源：第 8 讲 PPT 第 21 页）</figcaption>
+        </figure>
+
+        <h3>4.2 五大触发器终极对比表与状态转换图</h3>
+        <p>很多初学者在学完这五种触发器之后，经常产生一个困惑：“既然 JK 触发器功能这么全，为什么实际芯片和 Verilog 里几乎清一色用 D 触发器，而考卷大题却偏偏爱考 JK 触发器？”这背后其实有非常清晰的工程与命题逻辑：</p>
+        <ul>
+          <li><strong>工程实战为什么偏爱 D 触发器？</strong>因为 D 触发器只有 1 根数据输入线 $D$，芯片引脚少、布线面积小、不存在约束条件，在高速数字电路和 FPGA 综合中把组合逻辑统一放在 $D$ 端前面算好、时钟沿一到直接“一拍存进寄存器”，时序分析最简单可靠。</li>
+          <li><strong>考卷大题为什么偏爱 JK 触发器？</strong>因为 JK 触发器有两根控制线 $J$ 和 $K$，且同时具备保持、清 0、置 1、翻转四种能力，既能直接用它的激励表里的大量无关项 $\times$ 大幅化简组合门电路（经常比 D 触发器少用一半逻辑门），又刚好能检验学生有没有真正背熟 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$（考场不给功能表，背错一行就会全盘皆输）。</li>
+          <li><strong>做题时的防呆检查清单：</strong>拿到任何触发器题目，先看时钟符号确定沿（上升沿 <code>&gt;</code> 还是下降沿 <code>○&gt;</code> 还是电平无 <code>&gt;</code>），再看异步置位/清零端（有圈低有效还是无圈高有效），最后再把激励代入特性方程，绝对不要凭印象跳步心算！</li>
+        </ul>
+        <p>为了方便大家在考前最后 5 分钟速览，以及做第 10 讲“时序电路设计”时反查<strong>激励表（Excitation Table：已知要从 $Q^n$ 变到 $Q^{n+1}$，问输入端该给什么）</strong>，下面把 4 种常用触发器的核心参数全部汇总在一张表里：</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>触发器类型</th>
+              <th>特性方程</th>
+              <th>约束条件</th>
+              <th>功能一句话口诀</th>
+              <th>激励表：$0\to 0$ / $0\to 1$ / $1\to 0$ / $1\to 1$</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SR 触发器</strong></td>
+              <td>$Q^{n+1} = S + \overline{R}Q^n$</td>
+              <td>$SR = 0$</td>
+              <td>00 保、01 清、10 置、11 禁</td>
+              <td>$0\times$ / $10$ / $01$ / $\times 0$</td>
+            </tr>
+            <tr>
+              <td><strong>JK 触发器（必背）</strong></td>
+              <td>$Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$</td>
+              <td>无</td>
+              <td>00 保、01 清、10 置、11 翻</td>
+              <td>$0\times$ / $1\times$ / $\times 1$ / $\times 0$</td>
+            </tr>
+            <tr>
+              <td><strong>D 触发器</strong></td>
+              <td>$Q^{n+1} = D$</td>
+              <td>无</td>
+              <td>给 0 出 0，给 1 出 1</td>
+              <td>$0$ / $1$ / $0$ / $1$</td>
+            </tr>
+            <tr>
+              <td><strong>T 触发器</strong></td>
+              <td>$Q^{n+1} = T\overline{Q^n} + \overline{T}Q^n = T \oplus Q^n$</td>
+              <td>无</td>
+              <td>0 保持，1 翻转</td>
+              <td>$0$ / $1$ / $1$ / $0$</td>
+            </tr>
+            <tr>
+              <td><strong>$T'$ 触发器</strong></td>
+              <td>$Q^{n+1} = \overline{Q^n}$</td>
+              <td>$T \equiv 1$</td>
+              <td>来沿必翻（二分频）</td>
+              <td>无输入端（自动翻转）</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 640 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JK、D、T触发器状态转换图">
+            <rect x="0" y="0" width="640" height="210" fill="none" />
+            <defs>
+              <marker id="arrow8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+
+            <!-- 1. JK 触发器状态图 -->
+            <text x="108" y="24" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle">JK 触发器状态图</text>
+            <circle cx="58" cy="115" r="22" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <text x="58" y="120" fill="#2563eb" font-size="16" font-weight="bold" text-anchor="middle">0</text>
+            <circle cx="158" cy="115" r="22" fill="none" stroke="#dc2626" stroke-width="2.2" />
+            <text x="158" y="120" fill="#dc2626" font-size="16" font-weight="bold" text-anchor="middle">1</text>
+            <!-- 自环 0->0 -->
+            <path d="M 42,99 C 22,55 82,55 64,93" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="48" y="58" fill="currentColor" font-size="11" text-anchor="middle">JK=00, 01</text>
+            <!-- 自环 1->1 -->
+            <path d="M 152,93 C 134,55 194,55 174,99" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="168" y="58" fill="currentColor" font-size="11" text-anchor="middle">JK=00, 10</text>
+            <!-- 0->1 -->
+            <path d="M 78,104 Q 108,82 138,104" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="108" y="88" fill="currentColor" font-size="11" text-anchor="middle">10, 11</text>
+            <!-- 1->0 -->
+            <path d="M 138,126 Q 108,148 78,126" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="108" y="156" fill="currentColor" font-size="11" text-anchor="middle">01, 11</text>
+            <text x="108" y="190" fill="currentColor" font-size="11" text-anchor="middle">（必背：每个状态4条出路）</text>
+
+            <line x1="215" y1="20" x2="215" y2="195" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.25" />
+
+            <!-- 2. D 触发器状态图 -->
+            <text x="320" y="24" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle">D 触发器状态图</text>
+            <circle cx="270" cy="115" r="22" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <text x="270" y="120" fill="#2563eb" font-size="16" font-weight="bold" text-anchor="middle">0</text>
+            <circle cx="370" cy="115" r="22" fill="none" stroke="#dc2626" stroke-width="2.2" />
+            <text x="370" y="120" fill="#dc2626" font-size="16" font-weight="bold" text-anchor="middle">1</text>
+            <path d="M 254,99 C 234,55 294,55 276,93" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="260" y="58" fill="currentColor" font-size="11" text-anchor="middle">D=0</text>
+            <path d="M 364,93 C 346,55 406,55 386,99" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="380" y="58" fill="currentColor" font-size="11" text-anchor="middle">D=1</text>
+            <path d="M 290,104 Q 320,82 350,104" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="320" y="88" fill="currentColor" font-size="11" text-anchor="middle">D=1</text>
+            <path d="M 350,126 Q 320,148 290,126" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="320" y="156" fill="currentColor" font-size="11" text-anchor="middle">D=0</text>
+            <text x="320" y="190" fill="currentColor" font-size="11" text-anchor="middle">（看D不看现态）</text>
+
+            <line x1="425" y1="20" x2="425" y2="195" stroke="currentColor" stroke-dasharray="4 4" stroke-opacity="0.25" />
+
+            <!-- 3. T 触发器状态图 -->
+            <text x="532" y="24" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle">T 触发器状态图</text>
+            <circle cx="482" cy="115" r="22" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <text x="482" y="120" fill="#2563eb" font-size="16" font-weight="bold" text-anchor="middle">0</text>
+            <circle cx="582" cy="115" r="22" fill="none" stroke="#dc2626" stroke-width="2.2" />
+            <text x="582" y="120" fill="#dc2626" font-size="16" font-weight="bold" text-anchor="middle">1</text>
+            <path d="M 466,99 C 446,55 506,55 488,93" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="472" y="58" fill="currentColor" font-size="11" text-anchor="middle">T=0</text>
+            <path d="M 576,93 C 558,55 618,55 598,99" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="592" y="58" fill="currentColor" font-size="11" text-anchor="middle">T=0</text>
+            <path d="M 502,104 Q 532,82 562,104" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="532" y="88" fill="currentColor" font-size="11" text-anchor="middle">T=1</text>
+            <path d="M 562,126 Q 532,148 502,126" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#arrow8)" />
+            <text x="532" y="156" fill="currentColor" font-size="11" text-anchor="middle">T=1</text>
+            <text x="532" y="190" fill="currentColor" font-size="11" text-anchor="middle">（T=1时左右来回跳）</text>
+          </svg>
+          <figcaption>图 8-7：JK、D、T 三大触发器状态转换图对比（对照 PPT 第 40~41 页）</figcaption>
+        </figure>
+
+        <h3>4.3 触发器逻辑功能相互转换（手把手方程对比法）</h3>
+        <p>考场经常出现“给你一个现成的 JK 触发器，请你加几个门电路把它变成 D 触发器”或者“用 D 触发器改造成 JK 触发器 / T 触发器”。别去死记硬背接线图，只要记住一套万能的<strong>三步方程对比法</strong>，任何转换 30 秒搞定：</p>
+        <ol>
+          <li><strong>写出目标触发器的特性方程</strong>（你想要实现的功能）；</li>
+          <li><strong>写出手头现有触发器的特性方程</strong>（你手里有的芯片）；</li>
+          <li><strong>令两者右端相等，对比 $\overline{Q^n}$ 和 $Q^n$ 的系数</strong>，立刻反推出现有触发器输入脚的接法！</li>
+        </ol>
+        <p>先演示 PPT 第 24 页最经典的两种转换：</p>
+        <ul>
+          <li><strong>① JK 触发器 $\to$ D 触发器：</strong><br />
+          目标方程：$Q^{n+1} = D$。为了能和 JK 的方程 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$ 对齐，把目标方程乘以 $(\overline{Q^n} + Q^n) = 1$ 展开：$Q^{n+1} = D(\overline{Q^n} + Q^n) = D\overline{Q^n} + DQ^n$。<br />
+          对比系数：令 $J = D$，令 $\overline{K} = D$ 即 $K = \overline{D}$。<strong>接法：</strong>把 $D$ 直接接 $J$，同时把 $D$ 经过一个非门接 $K$！</li>
+          <li><strong>② JK 触发器 $\to$ T 触发器（及 $T'$ 触发器）：</strong><br />
+          目标方程：$Q^{n+1} = T\overline{Q^n} + \overline{T}Q^n$。直接与 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$ 对比系数：令 $J = T$，令 $\overline{K} = \overline{T}$ 即 $K = T$。<strong>接法：</strong>把 $J$ 和 $K$ 短接在一起作为输入端 $T$ 即可；若再把 $T$ 永久接高电平 $1$（即 $J=K=1$），它就变成了二分频的 $T'$ 触发器！</li>
+        </ul>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 3：用 D 触发器和门电路实现 JK 触发器与 T 触发器</div>
+          <p><strong>题目：</strong>手头只有边沿 D 触发器（特性方程 $Q^{n+1} = D$）以及任意基本逻辑门，请分别推导出将其改造成（1）T 触发器；（2）JK 触发器的驱动表达式。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>改造成 T 触发器：</strong><br />
+            目标 T 触发器特性方程为 $Q^{n+1} = T \oplus Q^n$；手头 D 触发器特性方程为 $Q^{n+1} = D$。<br />
+            令两者相等，直接得：$D = T \oplus Q^n$。<br />
+            <strong>电路接法：</strong>只需在 D 触发器的输入端前加一个二输入<strong>异或门</strong>，异或门一个输入接外部控制端 $T$，另一个输入从触发器输出端 $Q$ 引回反馈即可。</li>
+            <li><strong>改造成 JK 触发器：</strong><br />
+            目标 JK 触发器特性方程为 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$；手头 D 触发器特性方程为 $Q^{n+1} = D$。<br />
+            令两者相等，直接得：$D = J\overline{Q^n} + \overline{K}Q^n$。<br />
+            <strong>电路接法：</strong>用两个与门和一个或门（或全部转为与非门：$D = \overline{\overline{J\overline{Q^n}} \cdot \overline{\overline{K}Q^n}}$）构成组合逻辑，将外部输入 $J, K$ 与触发器自身反馈回来的 $Q, \overline{Q}$ 运算后送入 $D$ 端即可！</li>
+          </ol>
+        </div>
+
+        <!-- 小节 5 -->
+        <h2 id="sec-5">5. 手把手沿每个时钟沿画复杂波形 &amp; 时序逻辑电路初步 <span class="exam-tag badge-high">高频</span></h2>
+
+        <h3>5.1 考场必杀技：手把手“四步找沿画波形法”</h3>
+        <p>在第 8 讲的作业和期中/期末考试中，<strong>“给出时钟 $CLK$ 和若干激励信号波形，画出输出 $Q$ 的波形”</strong>几乎是必考送分/拉分题。很多同学一遇到“异步清零脉冲插在时钟中间”、“输入正好在时钟沿处跳变”、“或者一个电路里混用上升沿、下降沿和电平触发”就彻底懵了。只要严格执行下面这 4 步机械化操作，保证 100% 不出错：</p>
+        <ol>
+          <li><strong>第一步：看符号定规矩（先审题，别急着动笔！）</strong><br />
+          检查时钟端有没有 <code>&gt;</code>、有没有小圆圈 <code>○</code>，确认是<strong>上升沿触发（$\uparrow$）</strong>、<strong>下降沿触发（$\downarrow$）</strong>还是<strong>电平触发</strong>；再检查有没有异步端 $\overline{S_D}, \overline{R_D}$（看清是 0 有效还是 1 有效）。</li>
+          <li><strong>第二步：用直尺画满垂直虚线（对齐一切关键时刻）</strong><br />
+          把所有的<strong>有效时钟沿</strong>（如 $C_1\uparrow, C_2\uparrow, \dots$）以及<strong>异步控制信号有效脉冲的起止沿</strong>，统统用铅笔向下画垂直虚线，贯穿所有波形行！记住：对于边沿触发器，除了这些垂直虚线所在的位置，其它时间 $Q$ 的波形<strong>绝对是一条水平直线</strong>，绝不可能斜着或中途拐弯！</li>
+          <li><strong>第三步：卡点采样（只看虚线左边缘 $t - \varepsilon$ 的瞬态值）</strong><br />
+          依次站在每一条垂直虚线上：先看异步端是否有效（若有效则无条件按异步端置 1 或清 0）；若异步端无效，则在虚线<strong>微微偏左一丁点</strong>的位置读取输入 $D$ 或 $(J, K)$ 或 $T$ 的高低电平，连同当前虚线左侧的现态 $Q^n$，代入对应触发器的特性方程算出次态 $Q^{n+1}$。</li>
+          <li><strong>第四步：分段连线并核对互补端</strong><br />
+          把相邻两条虚线之间的水平线段连接起来，如有必要在跳变处画上垂直跳变线；如果题目还要求画 $\overline{Q}$，直接把 $Q$ 的波形上下翻转即可（基本 SR 锁存器非法态除外）。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 640 280" width="100%" height="280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="手把手逐沿画复杂波形示范图">
+            <rect x="0" y="0" width="640" height="280" fill="none" />
+            <!-- 垂直虚线对齐 C1↓(160), C2↓(280), C3↓(400), S̄_D↓(455), C4↓(520) -->
+            <line x1="160" y1="20" x2="160" y2="265" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.2" />
+            <line x1="280" y1="20" x2="280" y2="265" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.2" />
+            <line x1="400" y1="20" x2="400" y2="265" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.2" />
+            <line x1="455" y1="20" x2="455" y2="265" stroke="#dc2626" stroke-dasharray="3 3" stroke-width="1.4" />
+            <line x1="520" y1="20" x2="520" y2="265" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.2" />
+
+            <text x="130" y="18" fill="currentColor" font-size="11" text-anchor="middle">C1</text>
+            <text x="250" y="18" fill="currentColor" font-size="11" text-anchor="middle">C2</text>
+            <text x="370" y="18" fill="currentColor" font-size="11" text-anchor="middle">C3</text>
+            <text x="455" y="18" fill="#dc2626" font-size="11" text-anchor="middle">异步置1</text>
+            <text x="490" y="18" fill="currentColor" font-size="11" text-anchor="middle">C4</text>
+
+            <!-- CLK (下降沿有效) -->
+            <text x="12" y="50" fill="currentColor" font-size="13" font-family="monospace">CLK(↓)</text>
+            <polyline points="75,55 100,55 100,28 160,28 160,55 220,55 220,28 280,28 280,55 340,55 340,28 400,28 400,55 460,55 460,28 520,28 520,55 595,55" fill="none" stroke="#2563eb" stroke-width="2.3" />
+
+            <!-- S̄_D (低电平异步置位) -->
+            <text x="12" y="95" fill="currentColor" font-size="13" font-family="monospace">S̄_D(0)</text>
+            <polyline points="75,75 455,75 455,100 480,100 480,75 595,75" fill="none" stroke="#7c3aed" stroke-width="2.3" />
+
+            <!-- J -->
+            <text x="12" y="140" fill="currentColor" font-size="13" font-family="monospace">J</text>
+            <polyline points="75,145 120,145 120,118 240,118 240,145 350,145 350,118 420,118 420,145 595,145" fill="none" stroke="#059669" stroke-width="2.3" />
+
+            <!-- K -->
+            <text x="12" y="185" fill="currentColor" font-size="13" font-family="monospace">K</text>
+            <polyline points="75,190 240,190 240,163 320,163 320,190 490,190 490,163 595,163" fill="none" stroke="#0891b2" stroke-width="2.3" />
+
+            <!-- Q (初态=0) -->
+            <text x="12" y="235" fill="currentColor" font-size="13" font-family="monospace">Q</text>
+            <polyline points="75,240 160,240 160,213 280,213 280,240 400,240 455,240 455,213 520,213 520,240 595,240" fill="none" stroke="#dc2626" stroke-width="2.8" />
+            <text x="115" y="258" fill="currentColor" font-size="11" text-anchor="middle">初态0</text>
+            <text x="220" y="258" fill="currentColor" font-size="11" text-anchor="middle">C1↓:JK=10→1</text>
+            <text x="340" y="258" fill="currentColor" font-size="11" text-anchor="middle">C2↓:JK=01→0</text>
+            <text x="428" y="258" fill="currentColor" font-size="11" text-anchor="middle">C3↓:00保0</text>
+            <text x="558" y="258" fill="currentColor" font-size="11" text-anchor="middle">C4↓:JK=01→0</text>
+          </svg>
+          <figcaption>图 8-8：下降沿触发 JK 触发器（含低电平异步置位 $\overline{S_D}$）逐沿画波形示范图</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 4：对应图 8-8 的逐沿波形推理实战</div>
+          <p><strong>题目：</strong>参照图 8-8，已知某<strong>下降沿触发的 JK 触发器</strong>带有低电平有效异步置位端 $\overline{S_D}$，初始状态 $Q^0 = 0$。试逐步写出其在 $C_1\downarrow$、$C_2\downarrow$、$C_3\downarrow$、$\overline{S_D}$ 负脉冲以及 $C_4\downarrow$ 后的状态变化序列。</p>
+          <p><strong>解：</strong>严格按“四步找沿画波形法”核对每一条垂直虚线：</p>
+          <ol>
+            <li><strong>$C_1\downarrow$ 处：</strong>异步端 $\overline{S_D}=1$（无效）。虚线左侧 $J=1, K=0$，查 JK 功能表知 $(1,0)$ 为<strong>置 1</strong>，因此 $Q$ 由 $0$ 跳变为 $1$。</li>
+            <li><strong>$C_2\downarrow$ 处：</strong>$\overline{S_D}=1$（无效）。虚线左侧 $J=0, K=1$，$(0,1)$ 为<strong>清 0</strong>，因此 $Q$ 由 $1$ 跳变为 $0$。</li>
+            <li><strong>$C_3\downarrow$ 处：</strong>$\overline{S_D}=1$（无效）。虚线左侧 $J=0, K=0$（注意 $J$ 在 $C_3\downarrow$ 之前已经变回 0 了，别看错！），$(0,0)$ 为<strong>保持</strong>，故 $Q$ 维持 $0$。</li>
+            <li><strong>$C_3$ 与 $C_4$ 之间 $\overline{S_D}$ 负脉冲到来时：</strong>虽然此时没有时钟下降沿，但 $\overline{S_D}=0$ 拥有最高优先权！因此 $Q$ <strong>当场异步置 1</strong>。</li>
+            <li><strong>$C_4\downarrow$ 处：</strong>此时 $\overline{S_D}$ 已恢复为 $1$（无效），虚线左侧 $J=0, K=1$，执行<strong>清 0</strong>，因此 $Q$ 由 $1$ 跳变回 $0$。</li>
+          </ol>
+          <p><strong>结论：</strong>状态序列为 $0 \xrightarrow{C_1\downarrow} 1 \xrightarrow{C_2\downarrow} 0 \xrightarrow{C_3\downarrow} 0 \xrightarrow{\overline{S_D}=0} 1 \xrightarrow{C_4\downarrow} 0$。</p>
+        </div>
+
+        <h3>5.2 时序逻辑电路模型与 Mealy / Moore 状态机初步（PPT 第 25~38 页）</h3>
+        <p>掌握了单个触发器之后，把多个触发器和组合逻辑门电路拼在一起，就构成了完整的<strong>时序逻辑电路（Sequential Logic Circuit）</strong>。任何一个同步时序逻辑电路（所有触发器共用同一个时钟 $clk$）都可以抽象为三大模块：</p>
+        <ul>
+          <li><strong>存储模块（触发器组）：</strong>保存电路当前的“记忆”，其输出记为<strong>现态 $CS$（Current State）</strong>，即各个触发器当前状态 $Q_1^n, Q_0^n, \dots$ 组成的向量。</li>
+          <li><strong>状态逻辑（次态组合逻辑）：</strong>输入是外部输入 $IN$ 和现态 $CS$，输出是驱动触发器的信号 $W$（或直接决定次态 $Q^{n+1}$）。写出的表达式称为<strong>状态方程</strong>：$W = G[CS, IN]$。</li>
+          <li><strong>输出逻辑（输出组合逻辑）：</strong>产生电路的外部输出 $OUT$。根据 $OUT$ 是否直接受到当前输入 $IN$ 的影响，时序逻辑电路严格分为两大经典模型（<strong>有限状态机 FSM</strong>）：
+            <ul>
+              <li><strong>Mealy 型（米利型）状态机：</strong>输出 $OUT$ 由<strong>现态 $CS$ 和当前输入 $IN$ 共同决定</strong>（$OUT = F[CS, IN]$）。特点是反应快（输入一变输出立刻变），但输出容易受输入毛刺干扰。</li>
+              <li><strong>Moore 型（莫尔型）状态机：</strong>输出 $OUT$ <strong>只由现态 $CS$ 决定</strong>（$OUT = F[CS]$），与当前输入 $IN$ 没有直接连线。特点是输出极其稳定，只会在时钟沿触发状态切换后才改变。</li>
+            </ul>
+          </li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec08/s032_img1.png" alt="Mealy型状态转换表" />
+          <figcaption>图 8-9：Mealy 型状态转换表（格子里写“次态/输出”，输出随路径/输入变化，来源：PPT 第 32 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec08/s032_img2.png" alt="Moore型状态转换表" />
+          <figcaption>图 8-10：Moore 型状态转换表（输出单列一栏，只与现态行一一对应，来源：PPT 第 32 页）</figcaption>
+        </figure>
+
+        <p><strong>怎么一眼区分 Mealy 和 Moore？（考场速判口诀）：</strong></p>
+        <ul>
+          <li>看<strong>电路图</strong>：从输入 $IN$ 有没有直接连线绕过触发器通向输出逻辑？有就是 Mealy，没有就是 Moore。</li>
+          <li>看<strong>状态转换表</strong>：输出 $Y$ 是写在每个 $(现态, 输入)$ 交叉格子里（形式如 <code>Q2/0</code>），还是单独列在最右边一栏只对应现态？前者是 Mealy，后者是 Moore。</li>
+          <li>看<strong>状态转换图</strong>：输出是标在<strong>箭头转移线</strong>上（如 <code>0/1</code> 表示输入 0/输出 1），还是标在<strong>状态圆圈里面</strong>（如 <code>01/1</code> 表示状态 01/输出 1）？标在箭头上的是 Mealy，标在圆圈里的是 Moore！</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec08/s037_img1.png" alt="Moore型状态表转状态图例题" />
+          <figcaption>图 8-11：PPT 第 37 页 Moore 型状态转换表实例（现态 $Q_1^nQ_0^n$ 与输出 $Y$ 一一对应）</figcaption>
+        </figure>
+
+        <h3>5.3 状态转换表、状态转换图与次态卡诺图的互相转换（PPT 第 33~37 页）</h3>
+        <p>在考场上，题目往往只给你“状态转换表”和“状态转换图”中的一种，然后让你画出另一种，并进一步求出状态方程和输出方程。掌握下面两条铁律，转换过程就像连连看一样轻松：</p>
+        <ol>
+          <li><strong>表 $\to$ 图的对应法则：</strong>状态表上有几行现态，状态图上就画几个圆圈（状态节点）；状态表里有几个 $(现态, 输入)$ 交叉格，状态图上就一定有几条带箭头的转移线，一条不多、一条不少！</li>
+          <li><strong>图 $\to$ 表与次态卡诺图的转换：</strong>把状态图中每个圆圈对应的编号（如 $00, 01, 11, 10$）列在表左侧作为现态 $Q_1^n Q_0^n$，再顺着每一条标有输入 $X=0$ 或 $X=1$ 的箭头找到箭头指向的圆圈，填进表里作为次态 $Q_1^{n+1} Q_0^{n+1}$。最后把 $Q_1^{n+1}$ 和 $Q_0^{n+1}$ 分开，各自画一张以现态 $(Q_1^n, Q_0^n)$ 和输入 $X$ 为变量的三变量卡诺图，圈出最简与或式，就得到了驱动/状态方程！</li>
+        </ol>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 5：将图 8-11 的 Moore 型状态表转换为状态方程与输出方程（PPT 第 37 页）</div>
+          <p><strong>题目：</strong>已知图 8-11 所示的 Moore 型时序逻辑电路状态转换表，现态为 $Q_1^n Q_0^n$，输入为 $X$，输出为 $Y$。请写出其状态转换图画法要点，并利用卡诺图推导出最简次态方程 $Q_1^{n+1}$、$Q_0^{n+1}$ 及输出方程 $Y$。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>画状态转换图：</strong>共有 4 个现态（$00, 01, 11, 10$），先画 4 个圆圈并在圈内标出“状态/输出”：$00/0$、$01/1$、$11/1$、$10/0$。再按表格画出 $4 \times 2 = 8$ 条有向边（如从 $00$ 出发，标 $0$ 的箭头指向 $01$，标 $1$ 的箭头指向 $10$；从 $01$ 出发，标 $0$ 的箭头指向自身 $01$，标 $1$ 的箭头指向 $11$，其余同理）。</li>
+            <li><strong>拆解次态真值表并化简 $Q_1^{n+1}$：</strong>观察表中次态的高位 $Q_1^{n+1}$：当 $X=0$ 时，$00\to 0, 01\to 0, 11\to 0, 10\to 1$（仅 $Q_1^nQ_0^nX = 100$ 时为 1）；当 $X=1$ 时，$00\to 1, 01\to 1, 11\to 1, 10\to 0$（即 $Q_1^n\overline{Q_0^n}$ 为 0，其余全为 1）。填入三变量卡诺图合并相邻项（$X=1$ 时的 $001, 011$ 合并为 $\overline{Q_1^n}X$，$011, 111$ 合并为 $Q_0^n X$，加上孤立项 $Q_1^n\overline{Q_0^n}\overline{X}$），得：
+            $$Q_1^{n+1} = \overline{Q_1^n}X + Q_0^n X + Q_1^n\overline{Q_0^n}\overline{X}$$</li>
+            <li><strong>化简 $Q_0^{n+1}$：</strong>观察表中次态的低位 $Q_0^{n+1}$：当 $X=0$ 时四行依次为 $1, 1, 0, 1$；当 $X=1$ 时四行依次为 $0, 1, 1, 1$。在卡诺图中只有两格为 $0$（$110$ 与 $001$），其余六格全为 $1$，合并后得：
+            $$Q_0^{n+1} = \overline{Q_1^n}\overline{X} + Q_0^n X + Q_1^n\overline{Q_0^n}$$</li>
+            <li><strong>写出输出方程 $Y$：</strong>因为是 Moore 型电路，输出 $Y$ 只与现态有关！从表中最后一栏直接读出：仅当 $Q_1^n Q_0^n = 01$ 或 $11$ 时 $Y=1$，无论 $Q_1^n$ 是 $0$ 还是 $1$，只要 $Q_0^n = 1$ 输出就是 $1$！因此最简输出方程为：
+            $$Y = Q_0^n$$</li>
+          </ol>
+        </div>
+
+        <!-- 小节 6 -->
+        <h2 id="sec-6">6. Verilog HDL 参考实现与交互式触发器单步模拟器</h2>
+
+        <h3>6.1 Verilog 描述边沿触发器与锁存器的标准写法</h3>
+        <p>在 Verilog 中（衔接第 7 讲并预热第 12 讲），边沿触发器必须使用 <code>always @(posedge clk ...)</code> 或 <code>always @(negedge clk ...)</code>，且块内赋值<strong>必须使用非阻塞赋值 <code>&lt;=</code></strong>。如果带有异步清零（如低有效 <code>rst_n</code>），则必须把 <code>negedge rst_n</code> 写入敏感列表并在 <code>if (!rst_n)</code> 中最高优先级处理。</p>
+
+        <div class="verilog-box">
+          <div class="verilog-header">
+            <span>lec08_flipflops.v</span>
+            <button type="button" class="verilog-copy-btn">复制代码</button>
+          </div>
+          <pre><code>// 1. 带低电平异步复位的上升沿 D 触发器
+module dff_async_rst (
+    input  wire clk,
+    input  wire rst_n,  // 低电平异步清零（最高优先级）
+    input  wire d,
+    output reg  q
+);
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n)
+            q &lt;= 1'b0;
+        else
+            q &lt;= d;
+    end
+endmodule
+
+// 2. 上升沿触发 JK 触发器（必背功能表直接映射为 case）
+module jkff_pos (
+    input  wire clk,
+    input  wire j,
+    input  wire k,
+    output reg  q
+);
+    always @(posedge clk) begin
+        case ({j, k})
+            2'b00: q &lt;= q;    // 保持
+            2'b01: q &lt;= 1'b0; // 清 0
+            2'b10: q &lt;= 1'b1; // 置 1
+            2'b11: q &lt;= ~q;   // 翻转
+        endcase
+    end
+endmodule</code></pre>
+          <div class="verilog-note">
+            防坑提醒：第 7 讲和考前复习课反复强调，组合逻辑 <code>always @(*)</code> 若漏写分支会意外综合出“电平触发锁存器（Latch）”；而上述时序逻辑 <code>always @(posedge clk)</code> 才是综合出我们想要的“边沿触发器（Flip-Flop）”。
+          </div>
+        </div>
+
+        <h3>6.2 互动小实验室：时钟边沿触发器单步模拟器</h3>
+        <p>纸上谈兵不如亲手点一点！下面这个离线交互模拟器可以让你自由切换 <strong>上升沿 D 触发器</strong>、<strong>上升沿 JK 触发器</strong>、<strong>上升沿 T 触发器</strong> 以及 <strong>高电平有效 D 锁存器</strong>。试着调节输入电平，点击“推进一个时钟沿/半周期”，观察电平触发与边沿触发在波形上的本质区别，以及异步清零 $\overline{R_D}=0$ 的瞬间霸权！</p>
+
+        <div class="interactive-widget" id="lec08-ff-sim">
+          <div class="box-title">🧪 互动小实验：时钟边沿触发器 vs 锁存器单步模拟器</div>
+          <div class="widget-controls" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+            <label style="font-size:0.9rem;">器件类型：
+              <select id="lec08-ff-type" style="padding:4px 8px; border-radius:6px;">
+                <option value="dff_pos">上升沿 D 触发器 (↑)</option>
+                <option value="jkff_pos">上升沿 JK 触发器 (↑)</option>
+                <option value="tff_pos">上升沿 T 触发器 (↑)</option>
+                <option value="dlatch_hi">高电平 D 锁存器 (CP=1透明)</option>
+              </select>
+            </label>
+            <button type="button" class="widget-btn" id="lec08-btn-in1">输入 D/J = 1</button>
+            <button type="button" class="widget-btn" id="lec08-btn-in2">输入 K = 0</button>
+            <button type="button" class="widget-btn" id="lec08-btn-rd">异步清零 R̄_D = 1 (无效)</button>
+            <button type="button" class="widget-btn active" id="lec08-btn-step">⏭ 推进半个时钟周期</button>
+            <button type="button" class="widget-btn" id="lec08-btn-reset">↺ 重置波形</button>
+          </div>
+          <div class="widget-output" id="lec08-sim-output">
+            <div id="lec08-sim-status" style="margin-bottom:8px; font-weight:600;"></div>
+            <svg id="lec08-sim-svg" viewBox="0 0 600 175" width="100%" height="175" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+
+        <!-- 小节 7 -->
+        <h2 id="sec-7">7. 第八讲作业全量精讲（hw08 全部 4 题）</h2>
+        <p>以下完整收录第 8 讲课后作业 <code>hw08</code> 全部 4 道习题（7.6、7.11、7.13、7.15）的原题文字、原题图、零基础切入思路以及完整标准解答。建议先遮住答案自己用“四步找沿画波形法”演练一遍，再展开核对！</p>
+
+        <!-- 作业 1：7.6 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw08 第 1 题 · 教材 7.6）</div>
+          <p><strong>原题：</strong></p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw08/q7_6_text.png" alt="习题 7.6 题干" />
+            <figcaption>图 8-12：习题 7.6 原题文字（来源：hw08）</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw08/q7_6_fig.png" alt="习题 7.6 电路与波形图" />
+            <figcaption>图 8-13：习题 7.6 原题电路符号与输入波形图（来源：hw08）</figcaption>
+          </figure>
+          <p><strong>新手思路拆解：</strong></p>
+          <ol>
+            <li>先认符号：图 (a) 输入为 $1S, 1R, C1$，且输出端带延迟符号 <code>┐</code>，这是标准的<strong>主从 RS 触发器</strong>（注意：在 $CLK=1$ 期间主级接收 $S,R$，在 $CLK$ <strong>下降沿 $\downarrow$</strong> 才把状态送到输出端 $Q$！）。</li>
+            <li>特别留意第 4 个时钟脉冲 $C_4$：在 $C_4$ 高电平期间，$(S,R)$ 变成了 $(1,1)$，违反了约束条件 $SR=0$，因此 $C_4\downarrow$ 之后输出进入<strong>不定态 $\mathrm{X}$</strong>，直到下一个合法脉冲 $C_5$ 才能把它救回来！</li>
+          </ol>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>解：</strong>由图 T7-6(a) 可知，该器件为<strong>主从 RS 触发器</strong>。在 $CLK=1$ 期间主触发器接收 $S, R$ 信号（须满足约束 $SR=0$）；在 $CLK$ 下降沿（$\downarrow$）将主触发器状态传送至从触发器输出端 $Q, \overline{Q}$。设初态 $Q^0 = 0, \overline{Q}^0 = 1$。</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>脉冲区间</th>
+                  <th>$CLK=1$ 期间 $(S, R)$</th>
+                  <th>主触发器动作</th>
+                  <th>触发沿</th>
+                  <th>$Q^{n+1}$</th>
+                  <th>$\overline{Q}^{n+1}$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>初始</td><td>—</td><td>—</td><td>—</td><td>$0$</td><td>$1$</td></tr>
+                <tr><td>$C_1$</td><td>$(1, 0)$</td><td>置 $1$</td><td>$C_1\downarrow$</td><td>$1$</td><td>$0$</td></tr>
+                <tr><td>$C_2$</td><td>$(0, 1)$</td><td>置 $0$</td><td>$C_2\downarrow$</td><td>$0$</td><td>$1$</td></tr>
+                <tr><td>$C_3$</td><td>$(0, 0)$</td><td>保持</td><td>$C_3\downarrow$</td><td>$0$</td><td>$1$</td></tr>
+                <tr><td>$C_4$</td><td>$(1, 1)$</td><td>违反约束 $SR=0$</td><td>$C_4\downarrow$</td><td>$\mathrm{X}$（不定）</td><td>$\mathrm{X}$（不定）</td></tr>
+                <tr><td>$C_5$</td><td>$(0, 1)$</td><td>确定置 $0$</td><td>$C_5\downarrow$</td><td>$0$</td><td>$1$</td></tr>
+              </tbody>
+            </table>
+            <p><strong>结论：</strong>输出端 $Q$ 在 $C_1\downarrow \sim C_5\downarrow$ 后的状态序列依次为：</p>
+            <div class="formula-block">
+              $$Q:\ 0 \xrightarrow{C_1\downarrow} 1 \xrightarrow{C_2\downarrow} 0 \xrightarrow{C_3\downarrow} 0 \xrightarrow{C_4\downarrow} \mathrm{X}\text{（不定态）} \xrightarrow{C_5\downarrow} 0$$
+            </div>
+            <p>$\overline{Q}$ 与 $Q$ 互补（$C_4\downarrow \sim C_5\downarrow$ 期间同为不定态 $\mathrm{X}$，务必在波形图上用阴影或“X”标出不定区，否则会扣分）。</p>
+          </details>
+        </div>
+
+        <!-- 作业 2：7.11 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw08 第 2 题 · 教材 7.11）</div>
+          <p><strong>原题：</strong></p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw08/q7_11_text.png" alt="习题 7.11 题干" />
+            <figcaption>图 8-14：习题 7.11 原题文字（来源：hw08）</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw08/q7_11_fig.png" alt="习题 7.11 电路与波形图" />
+            <figcaption>图 8-15：习题 7.11 原题电路符号与输入波形图（来源：hw08）</figcaption>
+          </figure>
+          <p><strong>新手思路拆解：</strong></p>
+          <ol>
+            <li>看符号：图 (a) 时钟端标为 <code>&gt;C1</code>（有小尖角 <code>&gt;</code>、无小圆圈），输入为 <code>1D</code>，这是最标准的<strong>上升沿触发 D 触发器</strong>！</li>
+            <li>盯紧 $C_4\uparrow$：在 $C_4$ 上升沿那一刻，$D$ 还是高电平 $1$，直到 $C_4$ 高电平中途 $D$ 才跌回 $0$。因为是边沿触发（不是电平触发！），所以 $C_4\uparrow$ 之后 $Q$ 依然稳稳保持为 $1$，千万别被 $C_4$ 中途 $D$ 掉下来给骗了！</li>
+          </ol>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>解：</strong>由图 T7-11(a) 可知，该器件为<strong>上升沿触发的边沿 D 触发器</strong>，特性方程为 $Q^{n+1} = D$，仅在 $CLK$ 上升沿（$\uparrow$）采样输入 $D$ 并更新输出。设初态 $Q^0 = 0, \overline{Q}^0 = 1$。</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>触发沿</th>
+                  <th>采样前 $D$ 值</th>
+                  <th>触发器动作</th>
+                  <th>$Q^{n+1}$</th>
+                  <th>$\overline{Q}^{n+1}$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>初始</td><td>—</td><td>—</td><td>$0$</td><td>$1$</td></tr>
+                <tr><td>$C_1\uparrow$</td><td>$1$</td><td>置 $1$</td><td>$1$</td><td>$0$</td></tr>
+                <tr><td>$C_2\uparrow$</td><td>$0$</td><td>置 $0$</td><td>$0$</td><td>$1$</td></tr>
+                <tr><td>$C_3\uparrow$</td><td>$1$</td><td>置 $1$</td><td>$1$</td><td>$0$</td></tr>
+                <tr><td>$C_4\uparrow$</td><td>$1$（$C_4$ 期间 $D$ 才降为 $0$）</td><td>保持 $1$</td><td>$1$</td><td>$0$</td></tr>
+                <tr><td>$C_5\uparrow$</td><td>$0$</td><td>置 $0$</td><td>$0$</td><td>$1$</td></tr>
+              </tbody>
+            </table>
+            <p><strong>结论：</strong>输出端 $Q$ 在 $C_1\uparrow \sim C_5\uparrow$ 后的状态序列依次为：</p>
+            <div class="formula-block">
+              $$Q:\ 0 \xrightarrow{C_1\uparrow} 1 \xrightarrow{C_2\uparrow} 0 \xrightarrow{C_3\uparrow} 1 \xrightarrow{C_4\uparrow} 1 \xrightarrow{C_5\uparrow} 0$$
+            </div>
+            <p>$\overline{Q}$ 始终与 $Q$ 保持逻辑互补。</p>
+          </details>
+        </div>
+
+        <!-- 作业 3：7.13 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw08 第 3 题 · 教材 7.13）</div>
+          <p><strong>原题：</strong></p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw08/q7_13_text.png" alt="习题 7.13 题干" />
+            <figcaption>图 8-16：习题 7.13 原题文字（来源：hw08）</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw08/q7_13_fig.png" alt="习题 7.13 电路与波形图" />
+            <figcaption>图 8-17：习题 7.13 原题电路符号与输入波形图（来源：hw08）</figcaption>
+          </figure>
+          <p><strong>新手思路拆解：</strong></p>
+          <ol>
+            <li>看符号找陷阱：图 (a) 是上升沿 JK 触发器（<code>&gt;C1</code>），但注意它的直接置位端 $S$ 接地（<code>⊢</code> 接低电平无效），直接清零端 $R_d$ <strong>没有小圆圈</strong>！说明 $R_d$ 是<strong>高电平 1 有效</strong>的异步清零端！</li>
+            <li>盯紧 $C_5$ 脉冲期间：在 $C_5\uparrow$ 时 $J=1, K=0$ 把 $Q$ 置成了 $1$；但就在 $C_5$ 还没结束的高电平期间，$R_d$ 突然跳成了一个正脉冲 $1$！因为异步清零优先级最高，$Q$ 必须<strong>当场立刻清零</strong>，等不到下一个时钟沿！</li>
+          </ol>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>解：</strong>由图 T7-13(a) 可知，该器件为<strong>具有高电平有效异步清零端的上升沿 JK 触发器</strong>。$S$ 端常接低电平无效；当 $R_d = 1$ 时立即异步清零（$Q=0, \overline{Q}=1$），优先级高于时钟与 $J, K$；当 $R_d = 0$ 时，仅在 $CLK$ 上升沿（$\uparrow$）按 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$ 更新。</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>关键时刻</th>
+                  <th>$R_d$</th>
+                  <th>$(J, K)$</th>
+                  <th>触发器动作</th>
+                  <th>$Q^{n+1}$</th>
+                  <th>$\overline{Q}^{n+1}$</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>初始（$C_1\uparrow$ 前）</td><td>$1\to 0$</td><td>—</td><td>异步清零确立初态</td><td>$0$</td><td>$1$</td></tr>
+                <tr><td>$C_1\uparrow$</td><td>$0$</td><td>$(0, 0)$</td><td>保持</td><td>$0$</td><td>$1$</td></tr>
+                <tr><td>$C_2\uparrow$</td><td>$0$</td><td>$(0, 1)$</td><td>置 $0$</td><td>$0$</td><td>$1$</td></tr>
+                <tr><td>$C_3\uparrow$</td><td>$0$</td><td>$(1, 1)$</td><td>翻转</td><td>$1$</td><td>$0$</td></tr>
+                <tr><td>$C_4\uparrow$</td><td>$0$</td><td>$(0, 1)$</td><td>置 $0$</td><td>$0$</td><td>$1$</td></tr>
+                <tr><td>$C_5\uparrow$</td><td>$0$</td><td>$(1, 0)$</td><td>置 $1$</td><td>$1$</td><td>$0$</td></tr>
+                <tr><td>$C_5$ 高电平期间 $R_d\uparrow$</td><td>$1$</td><td>—</td><td><strong>立即异步清零</strong></td><td>$0$</td><td>$1$</td></tr>
+              </tbody>
+            </table>
+            <p><strong>结论：</strong>输出端 $Q$ 初始由 $R_d=1$ 置为 $0$，全过程变化序列为：</p>
+            <div class="formula-block">
+              $$Q:\ 0 \xrightarrow{C_3\uparrow} 1 \xrightarrow{C_4\uparrow} 0 \xrightarrow{C_5\uparrow} 1 \xrightarrow{R_d\uparrow} 0$$
+            </div>
+            <p>$\overline{Q}$ 始终与 $Q$ 保持逻辑互补。</p>
+          </details>
+        </div>
+
+        <!-- 作业 4：7.15 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw08 第 4 题 · 教材 7.15 · 压轴综合）</div>
+          <p><strong>原题：</strong></p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw08/q7_15_text.png" alt="习题 7.15 题干" />
+            <figcaption>图 8-18：习题 7.15 原题文字（来源：hw08）</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw08/q7_15_fig.png" alt="习题 7.15 电路与波形图" />
+            <figcaption>图 8-19：习题 7.15 三种触发器混联电路与输入波形图（来源：hw08）</figcaption>
+          </figure>
+          <p><strong>新手思路拆解：</strong></p>
+          <ol>
+            <li>这道题把三种完全不同触发方式的器件混在一起考，必须把 $Q_1, Q_2, Q_3$ 拆成三道独立小题分别看符号：<br />
+            — $Q_1$ 时钟是 <code>○&gt;C1</code>：<strong>下降沿 D 触发器</strong>，激励接二输入与非门，故 $D_1 = \overline{AB}$。<br />
+            — $Q_2$ 时钟是 <code>&gt;C1</code>：<strong>上升沿 T 触发器</strong>，激励接异或门（<code>=1</code>），故 $T_2 = A \oplus B$。<br />
+            — $Q_3$ 时钟是 <code>○C1</code>（注意<strong>没有 <code>&gt;</code></strong>！）：<strong>低电平有效同步 JK 锁存器</strong>，只在 $CLK = 0$ 期间有效！而且 $1K$ 输入端带了小圆圈接或门（<code>≥1</code>），所以 $K_3 = \overline{B+C}$！</li>
+            <li>最容易漏掉的一点：因为 $Q_3$ 是低电平 $CLK=0$ 期间透明有效，在 $C_1$ 和 $C_2$ 之间的低电平期间，$B$ 发生了上升沿跳变，导致 $(J_3, K_3)$ 瞬间变成 $(1,0)$，此时 $Q_3$ 会<strong>立刻在 $CLK=0$ 中途跳变为 1</strong>！</li>
+          </ol>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>解：（1）推导各触发器驱动方程与次态方程（初态 $Q_1^0 = Q_2^0 = Q_3^0 = 0$）：</strong></p>
+            <ul>
+              <li>$Q_1$（下降沿 D 触发器）：$D_1 = \overline{AB}$，故 $Q_1^{n+1} = \overline{AB}$（仅在 $CLK\downarrow$ 更新）。</li>
+              <li>$Q_2$（上升沿 T 触发器）：$T_2 = A \oplus B$，故 $Q_2^{n+1} = (A\oplus B) \oplus Q_2^n$（仅在 $CLK\uparrow$ 更新）。</li>
+              <li>$Q_3$（低电平有效 JK 触发器）：$J_3 = AB$，$K_3 = \overline{B+C} = \overline{B}\overline{C}$。因 $J_3 K_3 = AB\overline{B}\overline{C} \equiv 0$，故在 $CLK=0$ 期间不会出现 $J_3=K_3=1$ 的空翻现象。次态方程（$CLK=0$ 有效时）为 $Q_3^{n+1} = AB\overline{Q_3^n} + (B+C)Q_3^n$。</li>
+            </ul>
+            <p><strong>（2）逐段关键时刻状态分析：</strong></p>
+            <table>
+              <thead>
+                <tr>
+                  <th>触发器</th>
+                  <th>有效条件</th>
+                  <th>关键时刻输入 $(A, B, C)$</th>
+                  <th>激励值</th>
+                  <th>动作与输出跳变</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>$Q_1$</td>
+                  <td>$C_1\downarrow \sim C_5\downarrow$</td>
+                  <td>$(1,0,*),(1,1,*),(0,1,*),(1,0,*),(0,0,*)$</td>
+                  <td>$D_1: 1, 0, 1, 1, 1$</td>
+                  <td>$0 \xrightarrow{C_1\downarrow} 1 \xrightarrow{C_2\downarrow} 0 \xrightarrow{C_3\downarrow} 1$（后续保持 1）</td>
+                </tr>
+                <tr>
+                  <td>$Q_2$</td>
+                  <td>$C_1\uparrow \sim C_5\uparrow$</td>
+                  <td>$(0,0,*),(1,1,*),(0,1,*),(1,1,*),(1,0,*)$</td>
+                  <td>$T_2: 0, 0, 1, 0, 1$</td>
+                  <td>$0 \xrightarrow{C_3\uparrow} 1 \xrightarrow{C_5\uparrow} 0$</td>
+                </tr>
+                <tr>
+                  <td>$Q_3$</td>
+                  <td>$CLK=0$ 期间</td>
+                  <td>$C_1$ 后 $B\uparrow$ 时 $(1,1,1)$；$C_4\downarrow$ 进入低电平时 $(1,0,0)$</td>
+                  <td>$(J_3,K_3)$ 分别为 $(1,0)$；$(0,1)$</td>
+                  <td>$0 \xrightarrow{B\uparrow} 1 \xrightarrow{C_4\downarrow} 0$</td>
+                </tr>
+              </tbody>
+            </table>
+            <p><strong>评分要点：</strong>$Q_1$ 只看下降沿、$Q_2$ 只看上升沿、$Q_3$ 在 $CLK=0$ 期间随输入变化而动作（特别注意 $B\uparrow$ 发生在 $CLK=0$ 期间立即置 1，$B\downarrow$ 发生在 $C_4$ 的 $CLK=1$ 期间被封锁，直到 $C_4\downarrow$ 刚进入 $CLK=0$ 时才清 0）。</p>
+          </details>
+        </div>
+
+        <!-- 章节页脚：打卡与上下讲导航 -->
+        <footer class="chapter-footer">
+          <div class="complete-bar">
+            <span>学完本讲并核对完对应 4 道作业题？</span>
+            <button id="chapter-complete-btn" class="complete-btn" type="button">标记本讲已学完</button>
+          </div>
+          <div class="prev-next-grid">
+            <a class="prev-next-card prev-card" href="lec07.html">
+              <div class="prev-next-label">← 上一讲</div>
+              <div class="prev-next-title">第 07 讲：Verilog HDL 基础(1)</div>
+            </a>
+            <a class="prev-next-card next-card" href="lec09.html">
+              <div class="prev-next-label">下一讲 →</div>
+              <div class="prev-next-title">第 09 讲：阶段总结与综合脉络</div>
+            </a>
+          </div>
+        </footer>
+
+      <!-- 右侧页内 TOC（自动生成） -->
+      <aside class="toc-aside">
+        <div class="toc-sticky">
+          <div class="toc-title">本讲目录</div>
+          <ul id="toc-list" class="toc-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 脚本顺序不可更改，严禁使用 type="module" 或异步网络请求 -->
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/search_index.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+  (function () {
+    var typeSel = document.getElementById('lec08-ff-type');
+    var btnIn1 = document.getElementById('lec08-btn-in1');
+    var btnIn2 = document.getElementById('lec08-btn-in2');
+    var btnRd = document.getElementById('lec08-btn-rd');
+    var btnStep = document.getElementById('lec08-btn-step');
+    var btnReset = document.getElementById('lec08-btn-reset');
+    var statusEl = document.getElementById('lec08-sim-status');
+    var svgEl = document.getElementById('lec08-sim-svg');
+    if (!typeSel || !svgEl) return;
+
+    var state = {
+      in1: 1,
+      in2: 0,
+      rd: 1,
+      clk: 0,
+      q: 0,
+      stepCount: 0,
+      history: [{ clk: 0, in1: 1, in2: 0, rd: 1, q: 0, note: '初始状态 Q=0' }]
+    };
+
+    function updateLabels() {
+      var mode = typeSel.value;
+      if (mode === 'dff_pos' || mode === 'dlatch_hi') {
+        btnIn1.textContent = '输入 D = ' + state.in1;
+        btnIn2.style.display = 'none';
+      } else if (mode === 'jkff_pos') {
+        btnIn1.textContent = '输入 J = ' + state.in1;
+        btnIn2.style.display = '';
+        btnIn2.textContent = '输入 K = ' + state.in2;
+      } else {
+        btnIn1.textContent = '输入 T = ' + state.in1;
+        btnIn2.style.display = 'none';
+      }
+      btnRd.textContent = '异步清零 R̄_D = ' + state.rd + (state.rd === 0 ? ' (有效!)' : ' (无效)');
+      btnIn1.classList.toggle('active', state.in1 === 1);
+      btnIn2.classList.toggle('active', state.in2 === 1);
+      btnRd.classList.toggle('active', state.rd === 0);
+    }
+
+    function computeNext(prevClk, nextClk) {
+      var mode = typeSel.value;
+      if (state.rd === 0) {
+        return { q: 0, note: '异步清零 R̄_D=0 最高优先权生效 → Q=0' };
+      }
+      if (mode === 'dlatch_hi') {
+        if (nextClk === 1) {
+          return { q: state.in1, note: 'CP=1 高电平透明，Q 跟随 D=' + state.in1 };
+        }
+        return { q: state.q, note: 'CP=0 锁存闭门，Q 保持 ' + state.q };
+      }
+      var rising = (prevClk === 0 && nextClk === 1);
+      if (!rising) {
+        return { q: state.q, note: '非上升沿（↓），边沿触发器保持 Q=' + state.q };
+      }
+      if (mode === 'dff_pos') {
+        return { q: state.in1, note: 'CLK↑ 采样 D=' + state.in1 + ' → Q=' + state.in1 };
+      }
+      if (mode === 'jkff_pos') {
+        var j = state.in1, k = state.in2, nq = state.q;
+        if (j === 0 && k === 0) nq = state.q;
+        else if (j === 0 && k === 1) nq = 0;
+        else if (j === 1 && k === 0) nq = 1;
+        else nq = 1 - state.q;
+        return { q: nq, note: 'CLK↑ 采样 JK=' + j + '' + k + ' → Q=' + nq };
+      }
+      var nqt = state.in1 === 1 ? (1 - state.q) : state.q;
+      return { q: nqt, note: 'CLK↑ 采样 T=' + state.in1 + (state.in1 ? ' (翻转)' : ' (保持)') + ' → Q=' + nqt };
+    }
+
+    function drawWave(pointsArr, yBase, color, label) {
+      var x0 = 65, stepW = 42;
+      var poly = [];
+      for (var i = 0; i < pointsArr.length; i++) {
+        var x = x0 + i * stepW;
+        var y = pointsArr[i] === 1 ? (yBase - 22) : yBase;
+        if (i > 0) {
+          var prevY = pointsArr[i - 1] === 1 ? (yBase - 22) : yBase;
+          if (prevY !== y) poly.push(x + ',' + prevY);
+        }
+        poly.push(x + ',' + y);
+        poly.push((x + stepW) + ',' + y);
+      }
+      return '<text x="10" y="' + (yBase - 6) + '" fill="currentColor" font-size="12" font-family="monospace">' + label + '</text>' +
+             '<polyline points="' + poly.join(' ') + '" fill="none" stroke="' + color + '" stroke-width="2.4" />';
+    }
+
+    function render() {
+      updateLabels();
+      var hist = state.history.slice(-12);
+      var clks = hist.map(function (h) { return h.clk; });
+      var ins = hist.map(function (h) { return h.in1; });
+      var rds = hist.map(function (h) { return h.rd; });
+      var qs = hist.map(function (h) { return h.q; });
+      var last = hist[hist.length - 1];
+      statusEl.textContent = '步数：' + state.stepCount + ' ｜ 当前 CLK=' + last.clk + '，Q=' + last.q + ' ｜ 说明：' + last.note;
+
+      var mode = typeSel.value;
+      var inLabel = (mode === 'jkff_pos') ? 'J' : (mode === 'tff_pos' ? 'T' : 'D');
+      var grid = '';
+      for (var i = 0; i < hist.length; i++) {
+        var gx = 65 + i * 42;
+        grid += '<line x1="' + gx + '" y1="10" x2="' + gx + '" y2="165" stroke="#94a3b8" stroke-dasharray="3 3" stroke-opacity="0.35" />';
+      }
+      svgEl.innerHTML = grid +
+        drawWave(clks, 36, '#2563eb', 'CLK') +
+        drawWave(ins, 76, '#059669', inLabel) +
+        drawWave(rds, 116, '#7c3aed', 'R̄_D') +
+        drawWave(qs, 156, '#dc2626', 'Q');
+    }
+
+    btnIn1.addEventListener('click', function () {
+      state.in1 = 1 - state.in1;
+      if (typeSel.value === 'dlatch_hi' && state.clk === 1 && state.rd === 1) {
+        state.q = state.in1;
+        state.history[state.history.length - 1].in1 = state.in1;
+        state.history[state.history.length - 1].q = state.q;
+        state.history[state.history.length - 1].note = 'CP=1 透明期间 D 变化 → Q 立即跟随为 ' + state.q;
+      }
+      render();
+    });
+    btnIn2.addEventListener('click', function () {
+      state.in2 = 1 - state.in2;
+      render();
+    });
+    btnRd.addEventListener('click', function () {
+      state.rd = 1 - state.rd;
+      if (state.rd === 0) {
+        state.q = 0;
+        state.history[state.history.length - 1].rd = 0;
+        state.history[state.history.length - 1].q = 0;
+        state.history[state.history.length - 1].note = '异步清零 R̄_D=0 立即生效 → Q=0';
+      }
+      render();
+    });
+    btnStep.addEventListener('click', function () {
+      var prevClk = state.clk;
+      var nextClk = 1 - prevClk;
+      var res = computeNext(prevClk, nextClk);
+      state.clk = nextClk;
+      state.q = res.q;
+      state.stepCount += 1;
+      state.history.push({ clk: nextClk, in1: state.in1, in2: state.in2, rd: state.rd, q: state.q, note: res.note });
+      render();
+    });
+    btnReset.addEventListener('click', function () {
+      state.clk = 0; state.q = 0; state.rd = 1; state.stepCount = 0;
+      state.history = [{ clk: 0, in1: state.in1, in2: state.in2, rd: 1, q: 0, note: '已重置：初始状态 Q=0' }];
+      render();
+    });
+    typeSel.addEventListener('change', render);
+    render();
+  })();
+  </script>
+</body>
+</html>

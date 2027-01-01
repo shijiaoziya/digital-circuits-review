@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 13 讲：波形产生与整形 · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root=".." data-page="lec13" data-chapter="lec13">
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="sidebar-toggle-btn" class="sidebar-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="../index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · 复习站</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="global-search-input" class="search-input" type="search" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle-btn" class="theme-toggle" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <!-- 左侧固定全课程导航栏（14 讲直达 + 独立打卡） -->
+    <aside id="site-sidebar" class="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="../index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="../exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="../exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="lec01" data-chapter="lec01" href="lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec02" data-chapter="lec02" href="lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec03" data-chapter="lec03" href="lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec04" data-chapter="lec04" href="lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec05" data-chapter="lec05" href="lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec06" data-chapter="lec06" href="lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec07" data-chapter="lec07" href="lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec08" data-chapter="lec08" href="lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec09" data-chapter="lec09" href="lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec10" data-chapter="lec10" href="lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec11" data-chapter="lec11" href="lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec12" data-chapter="lec12" href="lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec13" data-chapter="lec13" href="lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec14" data-chapter="lec14" href="lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">第 13 讲 · 核心讲义</div>
+          <h1>波形的产生与整形（施密特 / 单稳态 / 多谐 / 555）</h1>
+          <div class="chapter-meta">
+            <span class="meta-pill">考情：大题减负，小题防冷门</span>
+            <span class="meta-pill">对应作业：hw13（9.2, 9.3, 9.8, 9.11）</span>
+            <span class="meta-pill">核心方法：RC 三要素法 + 滞回曲线</span>
+          </div>
+        </header>
+
+        <div class="pitfall-box">
+          <div class="box-title">🚦 考前红绿灯与复习策略（必看！）</div>
+          <p>根据考前最后一讲复习课的权威梳理，老师对本讲内容的期末考查重心给出了非常明确的信号：</p>
+          <ul>
+            <li><strong>🟢 考前明确不考大题 / 弱化区：</strong>老师在考前明确表示<strong>「74LS121~123 单稳态触发器弱化」</strong>，并且明确表态<strong>「555 定时器电路虽然数电常考，但我这次期末不考大题」</strong>。因此大家冲刺时，请把 80% 的大题刷题时间留给卡诺图设计、74LS138/MUX、时序逻辑状态机（含自启动）以及 Verilog 三段式。</li>
+            <li><strong>🟡 为什么本讲依然必须零跳步彻底学透？</strong>一方面，期末试卷仍有约 40 分客观小题，施密特触发器的滞回特性（防毛刺、波形整形）、多谐振荡器的周期计算、石英晶振的稳频原理都是经典小题常客；另一方面，本讲对应的 <strong>hw13 全部 4 道作业题</strong>都是 555 定时器，且 555 与 RC 三要素法是后续电子系统设计、单片机实验和模电课程的基石。本讲义将用最通俗的直觉和零跳步的数学推导带你彻底拿下这一章。</li>
+          </ul>
+        </div>
+
+        <p>在前面的十一讲里，我们已经学会了用各种逻辑门、触发器和寄存器去处理二进制的“0”和“1”。但是，你有没有想过一个最根本的问题：<strong>这些干脆利落的“0/1 方波”和精准跳动的“时钟脉冲 CP”到底是从哪里来的？</strong></p>
+        <p>真实物理世界中的信号往往并不完美。比如，传感器采集到的正弦波变化非常缓慢，传输线上的矩形波常常叠加了各种电磁干扰毛刺，而按键按下时的机械触点还会抖动几十毫秒。如果把这些“不干净”或“不够陡峭”的信号直接送给高速计数器或触发器，电路就会发生误触发甚至逻辑混乱。因此，数字系统迫切需要两类特殊电路：一类负责<strong>把不规则波形整形成干净陡峭的矩形脉冲</strong>（脉冲整形电路，主角是<strong>施密特触发器</strong>和<strong>单稳态触发器</strong>）；另一类负责<strong>不需要外部输入就能自发产生周期性方波时钟</strong>（脉冲产生电路，主角是<strong>多谐振荡器</strong>）。而传奇芯片 <strong>555 定时器</strong>，更是凭借一颗不到一元钱的 8 脚集成块，把这三种功能全部一网打尽。</p>
+
+        <!-- ==================== 第一节 ==================== -->
+        <h2 id="sec-1">1. 施密特触发器：自带“防抖死区”的波形整形师 <span class="exam-tag badge-mid">小题高频</span></h2>
+
+        <h3 id="sec-1-1">1.1 为什么普通反相器搞不定缓慢信号与毛刺？</h3>
+        <p>假设你手里有一个普通 CMOS 反相器，它的翻转阈值电压大约在 $V_{TH} = 2.5\text{V}$。也就是说，只要输入电压从下往上刚一越过 $2.501\text{V}$，输出就立刻翻成低电平；只要输入电压从上往下刚一跌破 $2.499\text{V}$，输出就立刻翻回高电平。如果输入信号是一条带着微小噪声毛刺的缓慢正弦波，当它慢悠悠地经过 $2.5\text{V}$ 附近时，噪声会让电压在 $2.49\text{V}$ 和 $2.51\text{V}$ 之间来回晃荡好几次，结果普通反相器的输出就会在几微秒内疯狂地“0-1-0-1”抽搐，这在数字电路里是致命的误动作。</p>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：空调温控器的“双门槛”智慧</div>
+          <p>家里的空调为什么不会在 $25^\circ\text{C}$ 附近一秒钟开关十次？因为工程师给温控器设了<strong>两个不同的门槛</strong>：当室温<strong>上升到 $27^\circ\text{C}$</strong> 时，压缩机启动制冷；启动之后，哪怕温度降到 $26^\circ\text{C}$、$25^\circ\text{C}$，压缩机也不会立刻停机，必须一直降到<strong>下限门槛 $24^\circ\text{C}$</strong> 才关闭。中间这 $27^\circ\text{C} - 24^\circ\text{C} = 3^\circ\text{C}$ 的缓冲区，就是<strong>回差（滞回死区）</strong>。施密特触发器就是电压世界里的“空调温控器”：它把上升门槛和下降门槛拆成两个不同的电压值，从而彻底免疫门槛附近的微小抖动！</p>
+        </div>
+
+        <h3 id="sec-1-2">1.2 滞回特性曲线与三大核心参数</h3>
+        <p>为了精确描述施密特触发器的这种“双门槛”特性，我们必须牢记以下三个核心电压参数（教材与 PPT 中有时用 $V$ 表示，有时用 $U$ 表示，二者含义完全相同）：</p>
+        <ul>
+          <li><strong>正向阈值电压 $V_{T+}$（或 $U_{T+}$，又称上限阈值电压）：</strong>当输入电压 $u_I$ 从低电平<strong>单调上升</strong>时，引起输出电压 $u_O$ 发生跳变的那一个输入电压值。</li>
+          <li><strong>负向阈值电压 $V_{T-}$（或 $U_{T-}$，又称下限阈值电压）：</strong>当输入电压 $u_I$ 从高电平<strong>单调下降</strong>时，引起输出电压 $u_O$ 发生反向跳变的那一个输入电压值。恒有 $V_{T+} \gt V_{T-}$。</li>
+          <li><strong>回差电压 $\Delta V_T$（或 $\Delta U_T$，又称滞回宽度）：</strong>两个阈值电压之差，即</li>
+        </ul>
+        <div class="formula-block">
+          $$\Delta V_T = V_{T+} - V_{T-}$$
+        </div>
+        <p>施密特触发器分为<strong>同相型</strong>和<strong>反相型</strong>两种，在数字电路中最常用的是<strong>反相型施密特触发器</strong>（如集成芯片 <strong>74LS14</strong> 以及 555 构成的施密特触发器）。对于反相型施密特触发器，其状态转移逻辑非常简单清晰，可以总结为三条铁律：</p>
+        <ol>
+          <li>当 $u_I \gt V_{T+}$ 时，无论之前是什么状态，输出 $u_O$ 必为<strong>低电平 $U_{OL}$</strong>；</li>
+          <li>当 $u_I \lt V_{T-}$ 时，无论之前是什么状态，输出 $u_O$ 必为<strong>高电平 $U_{OH}$</strong>；</li>
+          <li>当 $V_{T-} \le u_I \le V_{T+}$（输入处于回差死区内）时，输出 $u_O$ <strong>保持原状态不变</strong>（这就要求画波形时必须沿着时间轴从左往右追踪历史状态！）。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 250" width="100%" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="反相施密特触发器滞回曲线与波形抗干扰对比">
+            <!-- 左侧：滞回特性曲线 -->
+            <g transform="translate(20, 15)">
+              <text x="115" y="12" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">反相施密特滞回特性曲线</text>
+              <!-- 坐标轴 -->
+              <line x1="30" y1="190" x2="245" y2="190" stroke="currentColor" stroke-width="1.5" />
+              <line x1="30" y1="205" x2="30" y2="28" stroke="currentColor" stroke-width="1.5" />
+              <polygon points="245,186 253,190 245,194" fill="currentColor" />
+              <polygon points="26,28 30,20 34,28" fill="currentColor" />
+              <text x="242" y="208" fill="currentColor" font-size="12">uI</text>
+              <text x="12" y="34" fill="currentColor" font-size="12">uO</text>
+              <text x="18" y="205" fill="currentColor" font-size="11">O</text>
+              <!-- U_OH 与 U_OL -->
+              <text x="6" y="64" fill="currentColor" font-size="11">UOH</text>
+              <text x="6" y="176" fill="currentColor" font-size="11">UOL</text>
+              <!-- 滞回环 -->
+              <polyline points="30,60 175,60 175,172 230,172" fill="none" stroke="#2563eb" stroke-width="2.5" />
+              <polyline points="175,172 95,172 95,60" fill="none" stroke="#dc2626" stroke-width="2.5" />
+              <!-- 箭头 -->
+              <polygon points="128,56 138,60 128,64" fill="#2563eb" />
+              <polygon points="171,115 175,125 179,115" fill="#2563eb" />
+              <polygon points="142,168 132,172 142,176" fill="#dc2626" />
+              <polygon points="91,115 95,105 99,115" fill="#dc2626" />
+              <!-- 虚线与阈值标注 -->
+              <line x1="95" y1="172" x2="95" y2="190" stroke="currentColor" stroke-dasharray="3,3" opacity="0.6" />
+              <line x1="175" y1="172" x2="175" y2="190" stroke="currentColor" stroke-dasharray="3,3" opacity="0.6" />
+              <text x="95" y="206" fill="#dc2626" font-size="12" text-anchor="middle">VT-</text>
+              <text x="175" y="206" fill="#2563eb" font-size="12" text-anchor="middle">VT+</text>
+              <!-- 回差箭头 -->
+              <line x1="97" y1="115" x2="173" y2="115" stroke="#059669" stroke-width="1.8" />
+              <text x="135" y="109" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">ΔVT</text>
+              <!-- 逻辑符号 -->
+              <g transform="translate(185, 28)">
+                <polygon points="0,0 0,28 28,14" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="32" cy="14" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <polyline points="7,17 13,17 13,11 19,11" fill="none" stroke="currentColor" stroke-width="1.4" />
+                <polyline points="11,17 11,11 16,11" fill="none" stroke="currentColor" stroke-width="1.4" />
+              </g>
+            </g>
+
+            <!-- 右侧：波形整形与抗毛刺 -->
+            <g transform="translate(300, 15)">
+              <text x="175" y="12" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">波形整形与“浅毛刺”免疫演示</text>
+              <!-- 上图 uI -->
+              <line x1="30" y1="105" x2="355" y2="105" stroke="currentColor" stroke-width="1.2" />
+              <text x="10" y="55" fill="currentColor" font-size="12">uI</text>
+              <line x1="30" y1="54" x2="345" y2="54" stroke="#2563eb" stroke-dasharray="4,3" stroke-width="1.2" />
+              <line x1="30" y1="80" x2="345" y2="80" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.2" />
+              <text x="3" y="58" fill="#2563eb" font-size="10">VT+</text>
+              <text x="3" y="84" fill="#dc2626" font-size="10">VT-</text>
+              <!-- 含噪声正弦/梯形脉冲 -->
+              <path d="M 30,98 L 65,98 L 80,68 L 85,74 L 92,54 L 110,36 L 135,36 L 143,48 L 150,36 L 175,36 L 195,80 L 210,98 L 235,98 L 243,86 L 250,98 L 275,98 L 292,54 L 315,36 L 340,98" fill="none" stroke="currentColor" stroke-width="2" />
+              <text x="145" y="30" fill="#059669" font-size="10" text-anchor="middle">浅负毛刺(&gt;VT-)</text>
+              <text x="245" y="116" fill="#059669" font-size="10" text-anchor="middle">小正毛刺(&lt;VT+)</text>
+
+              <!-- 下图 uO -->
+              <line x1="30" y1="205" x2="355" y2="205" stroke="currentColor" stroke-width="1.2" />
+              <text x="10" y="165" fill="currentColor" font-size="12">uO</text>
+              <polyline points="30,152 92,152 92,198 195,198 195,152 292,152 292,198 332,198 332,152 348,152" fill="none" stroke="#2563eb" stroke-width="2.5" />
+              <!-- 对齐虚线 -->
+              <line x1="92" y1="54" x2="92" y2="198" stroke="#2563eb" stroke-dasharray="2,2" opacity="0.6" />
+              <line x1="195" y1="80" x2="195" y2="198" stroke="#dc2626" stroke-dasharray="2,2" opacity="0.6" />
+              <line x1="292" y1="54" x2="292" y2="198" stroke="#2563eb" stroke-dasharray="2,2" opacity="0.6" />
+              <line x1="332" y1="80" x2="332" y2="198" stroke="#dc2626" stroke-dasharray="2,2" opacity="0.6" />
+            </g>
+          </svg>
+          <figcaption>图 13-1：反相施密特触发器滞回特性曲线、国标逻辑符号与抗干扰波形整形过程</figcaption>
+        </figure>
+
+        <h3 id="sec-1-3">1.3 如何用普通门电路搭出施密特触发器？</h3>
+        <p>为什么一个小小的符号里画着一个“滞回环”就能实现两个门槛？其实它的底层电路非常巧妙，核心思想只有四个字：<strong>引入正反馈</strong>。以 PPT 第 34 页给出的 CMOS 门电路为例，两个反相器 $G_1$ 和 $G_2$ 串联，通过电阻 $R_1$ 和 $R_2$ 把最终输出 $u_O$ 反馈回 $G_1$ 的输入端节点 $u_{I1}$。</p>
+        <p>让我们用最直观的叠加原理来推算它的两个阈值（设门电路自身的翻转阈值为 $V_{TH} = \frac{1}{2}V_{DD}$）：</p>
+        <ul>
+          <li><strong>当 $u_I$ 从 $0$ 开始往上升时：</strong>起初 $u_O = 0$（低电平）。电阻 $R_1$ 和 $R_2$ 就像两个人在拔河，$u_I$ 想把中间点 $u_{I1}$ 往上拉，而 $u_O = 0$ 通过 $R_2$ 死命把 $u_{I1}$ 往下拽！由分压公式可得 $u_{I1} = \frac{R_2}{R_1+R_2}u_I$。只有当 $u_{I1}$ 终于达到门电路翻转阈值 $V_{TH}$ 时，$G_1$ 和 $G_2$ 才会一起翻转，使 $u_O$ 跳变为高电平 $V_{DD}$。此时对应的输入电压就是正向阈值：
+          $$V_{T+} = \left(1 + \frac{R_1}{R_2}\right)V_{TH}$$
+          只要 $u_O$ 刚一有变高的苗头，正反馈通过 $R_2$ 立刻助推 $u_{I1}$ 猛冲上去，瞬间完成“雪崩式”翻转，所以输出边沿极其陡峭！</li>
+          <li><strong>当 $u_I$ 从高往下降时：</strong>此时 $u_O = V_{DD}$ 已经在高电平位置了，$R_2$ 反过来帮着把 $u_{I1}$ 往上托。由叠加定理得 $u_{I1} = \frac{R_2}{R_1+R_2}u_I + \frac{R_1}{R_1+R_2}V_{DD}$。令 $u_{I1} = V_{TH}$，解得负向阈值：
+          $$V_{T-} = \left(1 + \frac{R_1}{R_2}\right)V_{TH} - \frac{R_1}{R_2}V_{DD}$$</li>
+        </ul>
+        <p>两式相减，回差电压 $\Delta V_T = V_{T+} - V_{T-} = \frac{R_1}{R_2}V_{DD}$。你看，只要调节电阻比值 $R_1/R_2$（前提是 $R_1 \lt R_2$ 以免正反馈过强导致自锁），就能随心所欲地定制回差宽度！实际工程中，我们更常直接使用集成芯片 <strong>74LS14</strong>（六反相施密特触发器）或 <strong>CD40106</strong>。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s035_img1.png" alt="74LS14 集成施密特触发器实测电压传输特性曲线" />
+          <figcaption>图 13-2：74LS14 集成施密特反相器实测滞回曲线（$V_{CC}=5\text{V}$ 时，$V_{T+}\approx 1.6\text{V}, V_{T-}\approx 0.8\text{V}, \Delta V_T\approx 0.8\text{V}$，来源：第 13 讲 PPT 第 35 页）</figcaption>
+        </figure>
+
+        <h3 id="sec-1-4">1.4 施密特触发器的三大核心应用</h3>
+        <ol>
+          <li><strong>波形变换：</strong>将正弦波、三角波、锯齿波等周期性缓慢变化的模拟波形，变换为同频率的矩形脉冲波。注意：只有当输入信号的峰-峰值跨越了 $[V_{T-}, V_{T+}]$ 区间时，输出才会翻转。</li>
+          <li><strong>脉冲整形与抗干扰：</strong>数字信号经过长距离电缆传输后，边沿会变钝且叠加振铃毛刺。通过施密特触发器时，只要叠加在高电平上的向下“浅毛刺”谷底不跌破 $V_{T-}$，叠加在低电平上的向上“小毛刺”峰值不超过 $V_{T+}$，输出就会纹丝不动，毛刺被彻底滤除！（<strong>注意陷阱：</strong>如果毛刺深到跌破了 $V_{T-}$ 或高到超过了 $V_{T+}$，那施密特触发器也会被它骗到，在输出端产生一个窄毛刺脉冲——这正是作业 <strong>hw13 习题 9.3</strong> 的核心考点！）</li>
+          <li><strong>幅度鉴别：</strong>如果把一堆幅度参差不齐的脉冲序列送入施密特触发器，只有幅度大于 $V_{T+}$ 的“大脉冲”才能让输出翻转，幅度小于 $V_{T+}$ 的小脉冲全部被屏蔽在门外，从而实现脉冲选通与幅度鉴别。</li>
+        </ol>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 1：施密特触发器正弦波整形与占空比计算</div>
+          <p><strong>题目：</strong>已知某反相施密特触发器的正向阈值电压 $V_{T+} = 6\text{V}$，负向阈值电压 $V_{T-} = 3\text{V}$，输出高电平 $U_{OH} = 9\text{V}$，低电平 $U_{OL} = 0\text{V}$。若输入信号为带有直流偏置的正弦波 $u_I(t) = 4.5 + 4.5\sin(\omega t)\text{ (V)}$，求输出方波 $u_O(t)$ 的占空比 $q$。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>检查输入范围是否覆盖滞回区：</strong>正弦波最小值为 $4.5 - 4.5 = 0\text{V} \lt V_{T-}$，最大值为 $4.5 + 4.5 = 9\text{V} \gt V_{T+}$，因此输出能够正常周期性翻转。</li>
+            <li><strong>求上升阶段穿过 $V_{T+}$ 的相位 $\theta_1$：</strong>令 $4.5 + 4.5\sin\theta_1 = 6$，解得 $\sin\theta_1 = \frac{1.5}{4.5} = \frac{1}{3}$，所以 $\theta_1 = \arcsin\left(\frac{1}{3}\right) \approx 19.47^\circ$。此时输出从 $U_{OH}$ 跳变为 $U_{OL}$。</li>
+            <li><strong>求下降阶段穿过 $V_{T-}$ 的相位 $\theta_2$：</strong>注意正弦波在 $[90^\circ, 270^\circ]$ 处于下降沿。令 $4.5 + 4.5\sin\theta_2 = 3$，解得 $\sin\theta_2 = -\frac{1}{3}$。因为是下降沿且进入负半周，所以 $\theta_2 = 180^\circ + \arcsin\left(\frac{1}{3}\right) \approx 199.47^\circ$。此时输出从 $U_{OL}$ 跳变回 $U_{OH}$。</li>
+            <li><strong>计算占空比 $q$（高电平持续时间占总周期的比例）：</strong>在一周期 $360^\circ$ 内，低电平持续角度为 $\theta_2 - \theta_1 = 199.47^\circ - 19.47^\circ = 180^\circ$！因此高电平持续角度也是 $360^\circ - 180^\circ = 180^\circ$，故输出方波的占空比 $q = \frac{180^\circ}{360^\circ} = 50\%$。（因为阈值 $3\text{V}$ 和 $6\text{V}$ 恰好关于正弦波直流偏置 $4.5\text{V}$ 上下对称！）</li>
+          </ol>
+        </div>
+
+        <!-- ==================== 第二节 ==================== -->
+        <h2 id="sec-2">2. 单稳态触发器：精准可控的“定时闹钟” <span class="exam-tag badge-mid">三要素法核心</span></h2>
+
+        <h3 id="sec-2-1">2.1 什么是“单稳态”？</h3>
+        <p>前面我们学过双稳态触发器（比如 D 触发器、JK 触发器），它有两个稳态（Q=0 和 Q=1），你不去触发它，它就能永久保持在 0 或者永久保持在 1。而<strong>单稳态触发器（简称“单稳”）只有一个稳定状态</strong>，另一个状态则是<strong>暂稳态</strong>。</p>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：楼道声控灯与不倒翁</div>
+          <p>把单稳态触发器想象成一只不倒翁，或者小区楼道里的声控延时灯。平时没人经过时，灯是灭的（<strong>稳态</strong>，比如 $u_O = 0$）。一旦有人拍手（<strong>外加触发脉冲</strong>），灯立刻亮起来（进入<strong>暂稳态</strong>，$u_O = 1$）；但这个亮着的状态是靠内部的 RC 电容充放电“强行撑住”的，经过一个固定时间 $t_w$ 后，电容充电/放电到达阈值，电路就会<strong>自动翻转</strong>熄灭，回到原本的稳态。最神奇的是：<strong>不管你拍手的声音是短促的 0.1 秒还是拖长的 0.5 秒，声控灯亮起的时间 $t_w$ 只由内部电阻 $R$ 和电容 $C$ 的大小决定</strong>！</p>
+        </div>
+
+        <p>因此，单稳态触发器具有三大鲜明特征：（1）无外加触发脉冲时，输出恒处于唯一的稳态；（2）外加有效触发脉冲后，输出由稳态跳变到暂稳态；（3）暂稳态只能维持有限的时间 $t_w$，随后自动返回稳态。输出脉冲宽度 $t_w$ 取决于电路自身的 RC 定时元件参数，与触发脉冲的宽度和幅度（只要足以触发）无关。</p>
+
+        <h3 id="sec-2-2">2.2 零跳步推导基石：一阶 RC 电路“三要素法”</h3>
+        <p>要彻底吃透第 13 讲里<strong>所有</strong>单稳态触发器和多谐振荡器的脉宽/周期公式，绝对不能靠死记硬背（考场上一紧张就会把 $\ln 2$、$\ln 3$ 记混）。你只需要掌握一个万能工具——电路分析中的<strong>一阶 RC 电路三要素法</strong>。对于任意一阶 RC 充放电过程，电容电压 $v_C(t)$ 随时间 $t$ 的变化规律有且仅有唯一公式：</p>
+        <div class="formula-block">
+          $$v_C(t) = V_\infty + (V_0 - V_\infty)\,e^{-\frac{t}{\tau}}$$
+        </div>
+        <p>其中三个要素的物理含义必须刻在脑子里：</p>
+        <ul>
+          <li><strong>$V_0 = v_C(0_+)$（初始值）：</strong>在状态刚发生跳变后的瞬间（$t = 0_+$），电容两端的电压。记住一条物理铁律：<strong>电容电压不能突变！</strong>所以 $v_C(0_+) = v_C(0_-)$。</li>
+          <li><strong>$V_\infty = v_C(\infty)$（稳态终值）：</strong>假设电路一直维持在当前这个开关状态不变、永远不翻转，经过无穷长时间后，电容电压最终会充（或放）到多少伏？</li>
+          <li><strong>$\tau = R_{eq} C$（时间常数）：</strong>充放电回路的等效戴维南电阻 $R_{eq}$ 与电容 $C$ 的乘积（单位：秒，若 $R$ 为 $\text{k}\Omega$、$C$ 为 $\mu\text{F}$，则 $\tau$ 直接为毫秒 $\text{ms}$）。</li>
+        </ul>
+        <p>反过来，如果我们已知在 $t = t_w$ 时刻电容电压达到了某一个翻转阈值 $V_T$（即 $v_C(t_w) = V_T$），把 $v_C(t_w) = V_T$ 代入三要素公式，一步移项取自然对数，立刻得到<strong>万能时间公式</strong>：</p>
+        <div class="formula-block">
+          $$t_w = \tau \ln \frac{V_\infty - V_0}{V_\infty - V_T} = R_{eq} C \ln \frac{\text{终值} - \text{初值}}{\text{终值} - \text{翻转阈值}}$$
+        </div>
+        <p>请记住这个“<strong>终值减初值，除以终值减阈值，取自然对数再乘 $\tau$</strong>”的通用模板，后面第 13 讲的所有公式全都是它直接代出来的！</p>
+
+        <h3 id="sec-2-3">2.3 微分型与积分型单稳态触发器逐阶段拆解</h3>
+        <p>用两个 CMOS 或非门（或与非门）加上电阻 $R$、电容 $C$，就能搭出最经典的<strong>微分型单稳态触发器</strong>。假设使用两个 CMOS 或非门 $G_1$、$G_2$（阈值电压 $V_{TH} = \frac{1}{2}V_{DD}$），$G_1$ 的输出通过耦合电容 $C$ 连到 $G_2$ 的输入端 $v_{I2}$，$v_{I2}$ 再通过定时电阻 $R$ 接到电源 $+V_{DD}$；$G_2$ 的输出 $u_O$ 直接反馈回 $G_1$ 的另一个输入端，$G_1$ 的主输入端接正触发脉冲 $u_I$。我们来零跳步拆解它的完整工作周期：</p>
+        <ol>
+          <li><strong>第一阶段：稳态（$u_I = 0$）。</strong>因为 $v_{I2}$ 通过电阻 $R$ 接到了 $+V_{DD}$，且此时电容上没有电流流过，所以 $v_{I2} = V_{DD}$（逻辑 1）。$G_2$ 是或非门（兼作反相器），输入为 1 故输出 $u_O = 0$（逻辑 0，稳态低电平）。$u_O = 0$ 反馈给 $G_1$，加上 $u_I = 0$，使 $G_1$ 输出 $u_{O1} = 1$（$V_{DD}$）。此时电容 $C$ 左端是 $V_{DD}$，右端也是 $V_{DD}$，电容两端电压 $u_C = 0$。</li>
+          <li><strong>第二阶段：触发进入暂稳态（$u_I$ 突然来一个正脉冲变 1）。</strong>只要 $u_I$ 变成 1，或非门 $G_1$ 的输出 $u_{O1}$ 立刻从 $V_{DD}$ 跳变为 $0$！因为<strong>电容电压 $u_C$ 不能突变</strong>（依然为 0），所以电容右端 $v_{I2} = u_{O1} + u_C$ 也跟着瞬间从 $V_{DD}$ 向下暴跌到 $0\text{V}$！$v_{I2} = 0$ 立刻让 $G_2$ 的输出 $u_O$ 跳变为 $1$（$V_{DD}$，<strong>进入暂稳态</strong>）。同时，$u_O = 1$ 反馈回 $G_1$ 的输入端，把 $G_1$ 输出死死锁在 $0$——哪怕此时外部触发脉冲 $u_I$ 已经消失变回 $0$，$G_1$ 依然因为反馈信号 $u_O=1$ 而保持输出 $0$，这就是正反馈的自锁效应！</li>
+          <li><strong>第三阶段：暂稳态定时过程（电容充电与 $t_w$ 推导）。</strong>在暂稳态期间，电容左端被 $G_1$ 死死按在 $0\text{V}$，电源 $+V_{DD}$ 通过电阻 $R$ 向电容 $C$ 充电，使右端电位 $v_{I2}$ 按指数规律从 $0\text{V}$ 开始往 $+V_{DD}$ 爬升。套用我们的三要素法：$V_0 = 0$，$V_\infty = V_{DD}$，$\tau = RC$，于是：
+          $$v_{I2}(t) = V_{DD} + (0 - V_{DD})e^{-\frac{t}{RC}} = V_{DD}\left(1 - e^{-\frac{t}{RC}}\right)$$
+          当 $t = t_w$ 时，$v_{I2}$ 终于爬升到了 $G_2$ 的开启阈值 $V_{TH}$（对于对称 CMOS 门，$V_{TH} = \frac{1}{2}V_{DD}$），$G_2$ 立刻翻转，输出 $u_O$ 从 $V_{DD}$ 跌回 $0$！代入万能时间公式：
+          $$t_w = RC\ln\frac{V_{DD} - 0}{V_{DD} - V_{TH}} \xrightarrow{V_{TH}=0.5V_{DD}} t_w = RC\ln 2 \approx 0.693\,RC$$</li>
+          <li><strong>第四阶段：恢复过程（易被忽略的死区！）。</strong>当 $u_O$ 跌回 $0$、且此时外触发 $u_I$ 已回到 $0$ 时，$G_1$ 输出 $u_{O1}$ 突然从 $0$ 跳回 $V_{DD}$。此时电容上已经充了大约 $V_{TH} = 0.5V_{DD}$ 的电压（左负右正），由于电容电压不能突变，右端电位 $v_{I2}$ 会瞬间上冲到 $V_{DD} + 0.5V_{DD} = 1.5V_{DD}$！随后电容通过 $G_2$ 输入端内部的保护钳位二极管和电阻 $R$ 迅速放电（或通过 $R$ 放电），使 $v_{I2}$ 恢复到 $V_{DD}$、$u_C$ 恢复到 $0$。这段时间称为<strong>恢复时间 $t_{re}$</strong>。如果下一个触发脉冲在 $t_{re}$ 还没结束时就提前到来，输出脉宽就会变窄。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微分型单稳态触发器各节点波形对齐图">
+            <text x="340" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">CMOS 微分型单稳态触发器各节点波形对齐图（稳态 → 暂稳态 → 恢复期）</text>
+            <!-- uI -->
+            <text x="15" y="52" fill="currentColor" font-size="12" font-family="monospace">uI</text>
+            <line x1="55" y1="60" x2="640" y2="60" stroke="currentColor" stroke-width="1" opacity="0.4" />
+            <polyline points="55,60 110,60 110,36 145,36 145,60 640,60" fill="none" stroke="currentColor" stroke-width="2" />
+            <!-- uO1 -->
+            <text x="15" y="96" fill="currentColor" font-size="12" font-family="monospace">uO1</text>
+            <line x1="55" y1="104" x2="640" y2="104" stroke="currentColor" stroke-width="1" opacity="0.4" />
+            <polyline points="55,80 110,80 110,104 360,104 360,80 640,80" fill="none" stroke="#059669" stroke-width="2" />
+            <!-- vI2 -->
+            <text x="15" y="148" fill="currentColor" font-size="12" font-family="monospace">vI2</text>
+            <line x1="55" y1="168" x2="640" y2="168" stroke="currentColor" stroke-width="1" opacity="0.4" />
+            <line x1="55" y1="146" x2="640" y2="146" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.2" />
+            <text x="645" y="150" fill="#dc2626" font-size="10">VTH</text>
+            <line x1="55" y1="126" x2="640" y2="126" stroke="currentColor" stroke-dasharray="2,3" stroke-width="1" opacity="0.5" />
+            <text x="645" y="130" fill="currentColor" font-size="10">VDD</text>
+            <path d="M 55,126 L 110,126 L 110,168 Q 200,152 360,146 L 360,112 Q 395,124 440,126 L 640,126" fill="none" stroke="#d97706" stroke-width="2.2" />
+            <!-- uO -->
+            <text x="15" y="206" fill="currentColor" font-size="12" font-family="monospace">uO</text>
+            <line x1="55" y1="214" x2="640" y2="214" stroke="currentColor" stroke-width="1" opacity="0.4" />
+            <polyline points="55,214 110,214 110,186 360,186 360,214 640,214" fill="none" stroke="#2563eb" stroke-width="2.5" />
+            <!-- 标注 -->
+            <line x1="110" y1="36" x2="110" y2="225" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.6" />
+            <line x1="360" y1="80" x2="360" y2="225" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.6" />
+            <line x1="440" y1="126" x2="440" y2="225" stroke="#d97706" stroke-dasharray="3,3" opacity="0.5" />
+            <text x="235" y="232" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">暂稳态脉宽 tw ≈ 0.693 RC</text>
+            <text x="400" y="232" fill="#d97706" font-size="11" text-anchor="middle">恢复期 tre</text>
+          </svg>
+          <figcaption>图 13-3：CMOS 微分型单稳态触发器各节点波形与恢复期示意图</figcaption>
+        </figure>
+
+        <p>与微分型相对的是<strong>积分型单稳态触发器</strong>：它的 RC 电路像一个“低通滤波器”接在门电路输入端与地之间（例如由与非门 $G_1$、$G_2$ 和二极管、RC 积分网络构成）。当正脉冲到来时，电容通过电阻充电，由于电容电压从 $0$ 开始积分爬升，延迟一段时间 $t_d$ 后才越过门槛触发后级翻转，实现脉冲的定时展宽或延时。相比之下，<strong>微分型只响应触发脉冲的跳变沿</strong>（无论输入脉冲多宽、多窄，只要能引发跳变即可），而<strong>积分型要求输入触发脉冲的宽度必须大于特定值</strong>，抗干扰能力强但对输入脉宽有限制。</p>
+
+        <h3 id="sec-2-4">2.4 不可重复触发 vs 可重复触发（74LS121 / 122 / 123）</h3>
+        <p>在工程应用中，集成单稳态触发器芯片（如 74LS121、74LS122、74LS123，虽然本次期末老师明确弱化，但作为数电常识必须分清）分为两大阵营：</p>
+        <ul>
+          <li><strong>不可重复触发单稳（代表芯片：74LS121）：</strong>一旦被触发进入暂稳态，在暂稳态脉宽 $t_w$ 结束之前，电路就像戴上了降噪耳机，<strong>对后续再来的任何触发脉冲一律“充耳不闻”</strong>！只有等这一次的 $t_w$ 走完并经过恢复期后，它才会响应下一次触发。这适合做“按键消抖”或固定分频。</li>
+          <li><strong>可重复触发单稳（代表芯片：74LS122、74LS123）：</strong>在暂稳态期间，如果又来了一个有效触发脉冲，芯片内部的放电晶体管会<strong>立刻瞬间把定时电容放空归零</strong>，让定时器“从头再算一次 $t_w$”！因此，只要触发脉冲连续不断到来（脉冲间隔 $T_{in} \lt t_w$），输出 $Q$ 就会一直维持高电平不断开，直到<strong>最后一个有效触发脉冲过去 $t_w$ 后才跌回低电平</strong>。这非常适合做“失脉冲检测器（看门狗 Watchdog）”——只要电机转速正常、脉冲不断，输出就一直为 1；一旦电机卡死不再产生脉冲，经过 $t_w$ 后输出立刻变 0 报警！</li>
+        </ul>
+        <p>以 PPT 第 26~29 页介绍的 <strong>74LS123</strong>（双可重复触发单稳态触发器）为例，记住它的核心引脚功能：</p>
+        <ul>
+          <li><strong>$\overline{A}$（即 $TR-$）：</strong>下降沿触发输入端（低电平有效触发）；<strong>$B$（即 $TR+$）：</strong>上升沿触发输入端（高电平有效触发）。满足 $A=0$ 且 $B$ 上跳，或 $B=1$ 且 $A$ 下跳即可触发。</li>
+          <li><strong>$\overline{CLR}$：</strong>低电平有效的异步直接清零端。只要 $\overline{CLR}=0$，无论是否处于暂稳态，输出立刻强行复位为 $Q=0, \overline{Q}=1$。</li>
+          <li><strong>$C_T$ 与 $R_T/C_T$：</strong>外接定时电容 $C_T$ 和定时电阻 $R_T$ 的引脚。当 $C_T \gt 1000\text{pF}$ 时，74LS123 的输出脉宽工程估算公式为：
+          $$t_w \approx 0.45\,R_T C_T$$</li>
+        </ul>
+
+        <p>在工程应用中，单稳态触发器最经典的三大场景（对应 PPT 第 30~33 页）包括：（1）<strong>脉冲整形与展宽</strong>：把传感器传来的宽度极窄、极易丢失的尖峰脉冲，统一规整为宽度固定为 $t_w$ 的标准矩形波；（2）<strong>数字测速系统</strong>：电机带动打孔圆盘旋转，红外光电管每转一圈产生若干个脉冲，经单稳态电路整形为标准等宽脉冲后送入计数器，配合晶振提供的闸门时间即可精准换算出每分钟转速；（3）<strong>节日彩灯延时控制</strong>：在双向移位寄存器 74LS194 构成的流水灯电路中，利用两片单稳态触发器分别控制“全亮保持时间”和“全灭等待时间”，当移位寄存器全部移满“1”或全部清“0”时触发对应的单稳态定时，定时结束后再启动下一轮移位循环。</p>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 2：不可重复 vs 可重复触发单稳态波形对比</div>
+          <p><strong>题目：</strong>某单稳态触发器的预设输出脉宽为 $t_w = 5\text{ms}$。现从 $t = 0$ 时刻起，分别在 $t = 0\text{ms}$、$3\text{ms}$、$6\text{ms}$ 和 $14\text{ms}$ 时施加 4 个极窄的正向触发脉冲。请分别算出采用<strong>不可重复触发（如 74LS121）</strong>与<strong>可重复触发（如 74LS123）</strong>时，输出端 $Q$ 保持高电平的时间段。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>不可重复触发（74LS121）：</strong>
+              <ul>
+                <li>$t = 0\text{ms}$ 触发，$Q$ 变高电平，预计维持到 $0 + 5 = 5\text{ms}$；</li>
+                <li>$t = 3\text{ms}$ 脉冲到来时，电路正处于暂稳态（$3 \lt 5$），<strong>被忽略</strong>！$Q$ 在 $t = 5\text{ms}$ 准时跌回低电平；</li>
+                <li>$t = 6\text{ms}$ 脉冲到来时，电路已回到稳态，正常触发，$Q$ 在 $[6\text{ms}, 11\text{ms}]$ 为高电平；</li>
+                <li>$t = 14\text{ms}$ 脉冲到来时正常触发，$Q$ 在 $[14\text{ms}, 19\text{ms}]$ 为高电平。</li>
+              </ul>
+              因此输出共有 <strong>3 个</strong>独立脉冲：$[0,5]$、$[6,11]$、$[14,19]\text{ms}$。
+            </li>
+            <li><strong>可重复触发（74LS123）：</strong>
+              <ul>
+                <li>$t = 0\text{ms}$ 触发，$Q$ 变高电平；</li>
+                <li>$t = 3\text{ms}$ 脉冲到来时，定时电容重新归零并重计 $5\text{ms}$，高电平延长至 $3 + 5 = 8\text{ms}$；</li>
+                <li>$t = 6\text{ms}$ 脉冲到来时（$6 \lt 8$），再次重计 $5\text{ms}$，高电平继续延长至 $6 + 5 = 11\text{ms}$；</li>
+                <li>$t = 14\text{ms}$ 脉冲到来时正常触发，输出 $[14\text{ms}, 19\text{ms}]$。</li>
+              </ul>
+              因此输出合并为 <strong>2 个</strong>脉冲：$[0, 11]\text{ms}$（被连续展宽为 $11\text{ms}$）和 $[14, 19]\text{ms}$。
+            </li>
+          </ol>
+        </div>
+
+        <!-- ==================== 第三节 ==================== -->
+        <h2 id="sec-3">3. 多谐振荡器与石英晶体振荡器：数字系统的“心跳” <span class="exam-tag badge-mid">周期推导</span></h2>
+
+        <h3 id="sec-3-1">3.1 为什么叫“多谐”？没有稳态的跷跷板</h3>
+        <p>施密特触发器有两个稳态（靠输入跨越阈值来切换），单稳态触发器有一个稳态和一个暂稳态（需要外部触发脉冲才能踢一脚）。那么，如果一个电路<strong>连一个稳定状态都没有</strong>，两个状态全都是靠电容充放电撑着的“暂稳态”，会发生什么？</p>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：永不停歇的自动跷跷板</div>
+          <p>想象一个两端都没有底座的跷跷板，刚倒向左边（暂稳态 1），内部的弹簧就开始蓄力；几毫秒后蓄力满格，立刻把跷跷板弹向右边（暂稳态 2）；倒向右边后弹簧又反向蓄力，满了又弹回左边……如此周而复始，<strong>只需接通直流电源，不需要任何外部输入信号，就能自己源源不断地输出方波脉冲</strong>。因为理想方波在傅里叶级数展开中包含基波以及极其丰富的奇次谐波分量，所以工程上把它叫做<strong>多谐振荡器（Astable Multivibrator）</strong>。</p>
+        </div>
+
+        <h3 id="sec-3-2">3.2 基本环形振荡器与 RC 环形振荡器</h3>
+        <p>怎么用最简单的门电路造出“没有稳态”的自激振荡器？把<strong>奇数个</strong>反相器（或者接成反相器的与非门）首尾相接连成一个闭环就行了！比如三个反相器 $G_1, G_2, G_3$ 首尾相连（PPT 第 20 页）：假设某时刻 $G_3$ 的输出为 $0$，经过 $G_1$ 反相变成 $1$，再经过 $G_2$ 反相变成 $0$，最后经过 $G_3$ 反相——$G_3$ 的输出竟然变成了 $1$！这就产生了“$0 = 1$”的逻辑矛盾。由于每个逻辑门都有客观存在的<strong>平均传输延迟时间 $t_{pd}$</strong>，这个矛盾信号就会像接力棒一样在环里永无止境地传递下去。</p>
+        <p>在一个完整周期 $T$ 内，一个上升沿必须绕环跑一圈把 $G_3$ 变成 1（耗时 $n \cdot t_{pd}$），紧接着一个下降沿再绕环跑一圈把 $G_3$ 变回 0（再耗时 $n \cdot t_{pd}$），因此 $n$ 级基本环形振荡器（$n$ 必须为奇数，因为偶数个反相器会形成双稳态锁存器而卡死！）的振荡周期为：</p>
+        <div class="formula-block">
+          $$T = 2 n t_{pd}, \qquad f = \frac{1}{2 n t_{pd}}$$
+        </div>
+        <p>虽然基本环形振荡器只需要 3 个门电路，但它有个致命缺点：门电路的 $t_{pd}$ 只有几纳秒到十几纳秒，算出来的频率高达几十兆赫兹，而且<strong>频率不可调</strong>，电源电压或环境温度一变，频率就乱飘。于是，工程师在环路中串联进一个 <strong>RC 延时网络</strong>，构成了实用的 <strong>RC 环形振荡器</strong>（PPT 第 21~24 页）：</p>
+        <ul>
+          <li><strong>电路结构：</strong>三个与非门（作反相器用）$G_1, G_2, G_3$ 串联，定时电容 $C$ 接在 $G_1$ 的输出 $u_{O1}$ 与 $G_3$ 的输入节点 $A$ 之间，定时电阻 $R$ 跨接在 $G_2$ 的输出 $u_{O2}$ 与节点 $A$ 之间，同时在 $G_3$ 输入端与节点 $A$ 之间串接一个保护电阻 $R_S$（如 $100\Omega$ 或远大于门内阻的限流电阻）。</li>
+          <li><strong>为什么需要保护电阻 $R_S$？</strong>（对应 PPT 第 22 页讲者备注！）当 $u_{O1}$ 跳变导致节点 $A$ 电压 $u_A$ 上冲超过 $V_{CC}$ 或下冲低于 $0\text{V}$ 时，门电路 $G_3$ 输入端内部的保护钳位二极管会导通，产生很大的拉/灌电流。如果直接连在一起，钳位二极管会把电容充放电电流分流甚至烧毁输入级；串联一个保护电阻 $R_S$ 就能把输入钳位电流限制在安全范围内，保证电容按正常的 $RC$ 规律充放电！</li>
+          <li><strong>三要素法推算 RC 环形振荡器周期：</strong>以对称 CMOS 门（阈值 $V_{TH} = \frac{1}{2}V_{DD}$）为例：
+            <ol>
+              <li>设初始 $u_O = 0$，则 $u_{O1} = 1\ (V_{DD})$，$u_{O2} = 0\ (0\text{V})$。此时 $u_A$ 正在向 $0\text{V}$ 放电，当 $u_A$ 刚一跌破 $V_{TH} = 0.5V_{DD}$ 时，电路瞬间翻转：$u_O$ 变 $1$，$u_{O1}$ 从 $V_{DD}$ 跳变到 $0$，$u_{O2}$ 从 $0$ 跳变到 $V_{DD}$。</li>
+              <li>因为电容电压不能突变，当左端 $u_{O1}$ 猛降 $\Delta U = V_{DD}$ 时，右端 $u_A$ 也跟着瞬间暴跌 $V_{DD}$，从 $0.5V_{DD}$ 跌到 $-0.5V_{DD}$（若有保护电阻 $R_S$ 隔离，负压得以维持，或者受钳位影响）。随后电源通过 $u_{O2}(=V_{DD})$ 经电阻 $R$ 给电容充电，$u_A$ 以 $V_0 = -0.5V_{DD}$ 为起点、$V_\infty = V_{DD}$ 为终值向上爬升，直到再次到达 $V_T = 0.5V_{DD}$ 时翻转。代入三要素万能公式，充电半周期为：
+              $$T_1 = RC\ln\frac{V_{DD} - (-0.5V_{DD})}{V_{DD} - 0.5V_{DD}} = RC\ln 3 \approx 1.1\,RC$$</li>
+              <li>同理，下一半周期电容反向放电，从 $+1.5V_{DD}$ 向 $0\text{V}$ 下降至 $0.5V_{DD}$，耗时 $T_2 = RC\ln 3 \approx 1.1\,RC$。因此总振荡周期为：
+              $$T = T_1 + T_2 = 2RC\ln 3 \approx 2.2\,RC$$</li>
+            </ol>
+            （注：若为 PPT 第 24 页所示的 TTL 门电路，逻辑高电平 $U_{OH}\approx 3.4\text{V}$、低电平 $U_{OL}\approx 0.3\text{V}$、阈值 $U_T\approx 1.4\text{V}$，同样直接代入三要素公式 $\tau \ln\frac{V_\infty - V_0}{V_\infty - V_T}$ 即可精确算出 $T_1$ 与 $T_2$。）
+          </li>
+        </ul>
+
+        <h3 id="sec-3-3">3.3 石英晶体振荡器：高精度时钟的终极武器</h3>
+        <p>RC 多谐振荡器虽然简单便宜，但电阻和电容的值会随着温度变化、器件老化而漂移，它的频率相对稳定度 $\Delta f / f$ 通常只有 $10^{-2} \sim 10^{-3}$（误差千分之一到百分之一）。这拿来做流水灯闪烁没问题，但如果要做数字电子表（一天 86400 秒，千分之一误差意味着一天快慢 86 秒！）或者数字频率计的 $1\text{Hz}$ 标准闸门时钟（PPT 第 12 页），就完全不可接受了。</p>
+        <p>于是我们请出了<strong>石英晶体振荡器（简称晶振）</strong>。石英晶体具有极其神奇的<strong>压电效应</strong>，它在电路中相当于一个品质因数 $Q$ 值极高（可达 $10^4 \sim 10^6$）的 RLC 选频网络，存在一个极度稳定的<strong>串联谐振频率 $f_s$</strong>：</p>
+        <ul>
+          <li>当信号频率<strong>恰好等于 $f_s$</strong> 时，石英晶体呈现极小的纯阻性阻抗（近似于一根<strong>短路导线</strong>），正反馈信号畅通无阻地通过，电路稳定在 $f_s$ 上强烈振荡；</li>
+          <li>当信号频率<strong>稍微偏离 $f_s$</strong> 时，石英晶体的阻抗会急剧飙升（近似开路），正反馈被立刻切断，其他频率的杂波根本无法起振。</li>
+        </ul>
+        <p>因此，石英晶体振荡器的振荡频率<strong>几乎完全由石英晶体的物理切割尺寸决定</strong>（与外围电阻电容关系极微），频率稳定度高达 $10^{-5} \sim 10^{-6}$（一块普通电子表每天误差不到 0.1 秒）！</p>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 3：CMOS RC 环形振荡器频率估算与保护电阻作用</div>
+          <p><strong>题目：</strong>一个由三个对称 CMOS 反相器组成的 RC 环形振荡器，电源电压 $V_{DD} = 5\text{V}$，阈值电压 $V_{TH} = 2.5\text{V}$，已知定时电阻 $R = 10\text{k}\Omega$，定时电容 $C = 0.01\mu\text{F}$，保护电阻 $R_S = 100\text{k}\Omega$（远大于 $R$）。试估算该振荡器的输出频率 $f$，并说明 $R_S$ 的作用。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>计算时间常数：</strong>$\tau = RC = 10\times 10^3\,\Omega \times 0.01\times 10^{-6}\,\text{F} = 10^{-4}\text{s} = 0.1\text{ms}$。</li>
+            <li><strong>计算周期 $T$：</strong>由于 $R_S \gg R$，输入钳位二极管几乎不从 $RC$ 充放电回路分流，电容电压跳变幅度接近 $\pm V_{DD}$，故满足对称 CMOS 公式 $T = 2RC\ln 3 \approx 2.2\,RC$：
+            $$T = 2 \times 0.1\text{ms} \times \ln 3 \approx 2 \times 0.1 \times 1.0986 \approx 0.220\text{ms}$$</li>
+            <li><strong>计算频率 $f$：</strong>
+            $$f = \frac{1}{T} = \frac{1}{0.220 \times 10^{-3}\text{s}} \approx 4.55\text{kHz}$$</li>
+            <li><strong>$R_S$ 的作用：</strong>在 $u_{O1}$ 跳变导致 $u_A$ 高于 $V_{DD}$ 或低于 $0\text{V}$ 时，限制流入/流出门电路 $G_3$ 输入端内部钳位保护二极管的电流，既保护芯片不损坏，又防止钳位电流严重干扰定时电容 $C$ 的正常充放电时间。</li>
+          </ol>
+        </div>
+
+        <!-- ==================== 第四节 ==================== -->
+        <h2 id="sec-4">4. 555 定时器：数模混合的传奇芯片 <span class="exam-tag badge-high">hw13 全覆盖</span></h2>
+
+        <h3 id="sec-4-1">4.1 555 内部等效电路完全拆解（4 大模块 + 8 个引脚）</h3>
+        <p>1971 年，工程师 Hans Camenzind 在 Signetics 公司设计出了电子史上销量最高、最经久不衰的芯片——<strong>NE555 定时器</strong>。它集模拟电路与数字电路于一体，工作电源范围极宽（$V_{CC} = 4.5\text{V} \sim 18\text{V}$），输出驱动电流高达 $200\text{mA}$，能直接驱动继电器和蜂鸣器。想要一辈子不用背 555 的各种电路，你只需要把下面这张<strong>内部等效电路图</strong>彻底印在脑海里——它其实只有<strong>四个极简模块</strong>：</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 330" width="100%" height="330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="555定时器内部等效电路与引脚图">
+            <!-- 芯片外框 -->
+            <rect x="110" y="25" width="460" height="280" rx="8" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6,4" opacity="0.6" />
+            <text x="340" y="45" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">555 定时器内部等效原理框图（4大模块 + 8大引脚）</text>
+
+            <!-- 电源线 VCC (8脚) 与 GND (1脚) -->
+            <line x1="160" y1="60" x2="160" y2="290" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="160" cy="60" r="3" fill="currentColor" />
+            <text x="160" y="18" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">8脚 VCC (+4.5~18V)</text>
+            <line x1="160" y1="25" x2="160" y2="60" stroke="#dc2626" stroke-width="2" />
+
+            <!-- 三个 5kΩ 电阻分压链 -->
+            <rect x="150" y="75" width="20" height="40" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="142" y="100" fill="#2563eb" font-size="11" text-anchor="end">5kΩ</text>
+            <rect x="150" y="145" width="20" height="40" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="142" y="170" fill="#2563eb" font-size="11" text-anchor="end">5kΩ</text>
+            <rect x="150" y="215" width="20" height="40" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="142" y="240" fill="#2563eb" font-size="11" text-anchor="end">5kΩ</text>
+            <!-- 地符号 1脚 -->
+            <line x1="145" y1="290" x2="175" y2="290" stroke="currentColor" stroke-width="2" />
+            <line x1="152" y1="296" x2="168" y2="296" stroke="currentColor" stroke-width="1.5" />
+            <text x="160" y="320" fill="currentColor" font-size="12" font-weight="bold" text-anchor="middle">1脚 GND</text>
+
+            <!-- 5脚 VCO 节点 (2/3 VCC) -->
+            <circle cx="160" cy="130" r="3.5" fill="#059669" />
+            <line x1="160" y1="130" x2="225" y2="130" stroke="#059669" stroke-width="1.8" />
+            <line x1="160" y1="130" x2="70" y2="130" stroke="#059669" stroke-width="1.8" />
+            <text x="65" y="126" fill="#059669" font-size="11" font-weight="bold" text-anchor="end">5脚 VCO</text>
+            <text x="65" y="140" fill="#059669" font-size="10" text-anchor="end">(默认 2/3 VCC)</text>
+
+            <!-- 1/3 VCC 节点 -->
+            <circle cx="160" cy="200" r="3.5" fill="#059669" />
+            <line x1="160" y1="200" x2="225" y2="200" stroke="#059669" stroke-width="1.8" />
+            <text x="192" y="194" fill="#059669" font-size="10" text-anchor="middle">1/2 VCO (1/3 VCC)</text>
+
+            <!-- 比较器 A1 (上限) -->
+            <polygon points="225,82 225,142 285,112" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="242" y="116" fill="currentColor" font-size="12" font-weight="bold">A1</text>
+            <text x="232" y="100" fill="currentColor" font-size="12">+</text>
+            <text x="232" y="133" fill="currentColor" font-size="12">-</text>
+            <!-- 6脚 TH -->
+            <line x1="70" y1="96" x2="225" y2="96" stroke="#dc2626" stroke-width="1.8" />
+            <text x="65" y="94" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="end">6脚 TH (阈值)</text>
+            <text x="65" y="108" fill="currentColor" font-size="10" text-anchor="end">&gt;VCO 有效</text>
+
+            <!-- 比较器 A2 (下限) -->
+            <polygon points="225,186 225,246 285,216" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="242" y="220" fill="currentColor" font-size="12" font-weight="bold">A2</text>
+            <text x="232" y="204" fill="currentColor" font-size="12">+</text>
+            <text x="232" y="237" fill="currentColor" font-size="12">-</text>
+            <!-- 2脚 TR -->
+            <line x1="70" y1="232" x2="225" y2="232" stroke="#2563eb" stroke-width="1.8" />
+            <text x="65" y="230" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="end">2脚 TR (触发)</text>
+            <text x="65" y="244" fill="currentColor" font-size="10" text-anchor="end">&lt;1/2 VCO 有效</text>
+
+            <!-- SR 锁存器 -->
+            <rect x="330" y="95" width="95" height="135" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="377" y="165" fill="currentColor" font-size="12" font-weight="bold" text-anchor="middle">SR 锁存器</text>
+            <text x="342" y="116" fill="currentColor" font-size="11">R</text>
+            <text x="342" y="220" fill="currentColor" font-size="11">S</text>
+            <text x="412" y="140" fill="currentColor" font-size="11" text-anchor="end">Q</text>
+            <text x="412" y="200" fill="currentColor" font-size="11" text-anchor="end">Q&#772;</text>
+            <!-- 比较器输出连向 SR -->
+            <line x1="285" y1="112" x2="330" y2="112" stroke="currentColor" stroke-width="1.6" />
+            <line x1="285" y1="216" x2="330" y2="216" stroke="currentColor" stroke-width="1.6" />
+            <!-- 4脚 RD 复位 -->
+            <circle cx="377" cy="90" r="4" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <line x1="377" y1="86" x2="377" y2="55" stroke="#d97706" stroke-width="1.8" />
+            <text x="377" y="18" fill="#d97706" font-size="11" font-weight="bold" text-anchor="middle">4脚 R&#772;D (低电平复位)</text>
+            <line x1="377" y1="25" x2="377" y2="55" stroke="#d97706" stroke-width="1.8" stroke-dasharray="3,2" />
+
+            <!-- 输出反相缓冲器 3脚 uO -->
+            <line x1="425" y1="136" x2="470" y2="136" stroke="currentColor" stroke-width="1.6" />
+            <polygon points="470,120 470,152 505,136" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="510" cy="136" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <line x1="514" y1="136" x2="610" y2="136" stroke="#2563eb" stroke-width="2" />
+            <text x="615" y="133" fill="#2563eb" font-size="12" font-weight="bold">3脚 uO</text>
+            <text x="615" y="148" fill="currentColor" font-size="10">(与 Q&#772; 同相)</text>
+
+            <!-- 放电三极管 T 7脚 DIS -->
+            <line x1="425" y1="196" x2="475" y2="196" stroke="currentColor" stroke-width="1.6" />
+            <line x1="475" y1="180" x2="475" y2="215" stroke="currentColor" stroke-width="2.5" />
+            <line x1="475" y1="190" x2="500" y2="175" stroke="currentColor" stroke-width="1.8" />
+            <line x1="475" y1="205" x2="500" y2="220" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="492,219 500,220 496,212" fill="currentColor" />
+            <line x1="500" y1="220" x2="500" y2="255" stroke="currentColor" stroke-width="1.6" />
+            <line x1="490" y1="255" x2="510" y2="255" stroke="currentColor" stroke-width="1.8" />
+            <line x1="500" y1="175" x2="610" y2="175" stroke="#dc2626" stroke-width="2" />
+            <text x="615" y="172" fill="#dc2626" font-size="12" font-weight="bold">7脚 DIS (放电)</text>
+            <text x="615" y="187" fill="currentColor" font-size="10">(Q&#772;=1 导通接地)</text>
+            <text x="485" y="238" fill="currentColor" font-size="11" font-weight="bold">T</text>
+          </svg>
+          <figcaption>图 13-4：555 定时器内部等效原理框图（三只 $5\text{k}\Omega$ 电阻 + 两比较器 + SR 锁存器 + 反相缓冲/放电管）</figcaption>
+        </figure>
+
+        <ol>
+          <li><strong>三电阻分压链：</strong>3 个等值 $5\text{k}\Omega$ 电阻串联在 $V_{CC}$（8 脚）和 GND（1 脚）之间。当 5 脚（$V_{CO}$）悬空或通过 $0.01\mu\text{F}$ 滤波电容接地（电容对直流开路）时，5 脚的基准电位被精确分压为 $\frac{2}{3}V_{CC}$，而下方的节点电位则为 $\frac{1}{3}V_{CC}$。<strong>如果 5 脚外接了一个直流电压 $V_{CO}$</strong>，那么上限基准就被强制改为 $V_{CO}$，而下面两个 $5\text{k}\Omega$ 电阻仍然均分 $V_{CO}$，因此下限基准自动变为 $\frac{1}{2}V_{CO}$！</li>
+          <li><strong>两个电压比较器 $A_1, A_2$：</strong>运放作比较器时遵循铁律“同相端($+$)大于反相端($-$)输出高电平 1，反之输出低电平 0”。
+            <ul>
+              <li>$A_1$（上限比较器）：同相端接 <strong>6 脚 $TH$（阈值端）</strong>，反相端接基准 $V_{CO}$（默认 $\frac{2}{3}V_{CC}$）。所以当 $u_{TH} \gt V_{CO}$ 时，$A_1$ 输出 $1$，通知锁存器“上限到了，该复位清零了！”。</li>
+              <li>$A_2$（下限比较器）：同相端接基准 $\frac{1}{2}V_{CO}$（默认 $\frac{1}{3}V_{CC}$），反相端接 <strong>2 脚 $\overline{TR}$（触发端）</strong>。所以当 $u_{TR} \lt \frac{1}{2}V_{CO}$ 时，$A_2$ 输出 $1$，通知锁存器“下限到了，该置 1 启动了！”。</li>
+            </ul>
+          </li>
+          <li><strong>SR 锁存器与异步复位 $\overline{R_D}$（4 脚）：</strong>实际芯片内部是反相输出的低有效结构（图 13-4 以正逻辑等价呈现逻辑关系）：当 $A_1=1$（即 6 脚过高）时，锁存器置 $\overline{Q}=1$；当 $A_2=1$（即 2 脚过低）时，锁存器置 $\overline{Q}=0$；当两者都不触发（$\frac{1}{2}V_{CO} \lt u_{TR}$ 且 $u_{TH} \lt V_{CO}$）时，锁存器<strong>保持原状态</strong>。4 脚 $\overline{R_D}$ 是最高优先级的异步清零端，只要 $\overline{R_D}=0$，无论 2 脚、6 脚是什么电压，强行让 $u_O = 0$、放电管 T 导通（平时不用时务必接 $V_{CC}$）。</li>
+          <li><strong>输出缓冲（3 脚 $u_O$）与放电三极管 T（7 脚 $DIS$）：</strong>请注意看图中的连线——$\overline{Q}$ 经过反相器（若锁存器用 $Q$ 输出则取 $\overline{Q}$）送到 3 脚，同时直接接到 NPN 放电三极管 T 的基极！这意味着：
+            <ul>
+              <li>当输出 $u_O = 1$（高电平）时，T 基极为低电平，<strong>放电管 T 截止</strong>（7 脚相当于开路悬空）；</li>
+              <li>当输出 $u_O = 0$（低电平）时，T 基极为高电平，<strong>放电管 T 饱和导通</strong>（7 脚直接对地短路，把外部定时电容上的电荷放掉）。</li>
+            </ul>
+          </li>
+        </ol>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s040_img3.png" alt="555定时器功能表" />
+          <figcaption>图 13-5：555 定时器标准功能表（来源：第 13 讲 PPT 第 40 页）</figcaption>
+        </figure>
+
+        <h3 id="sec-4-2">4.2 555 构成施密特触发器（直接对应 hw13 题 9.2、9.3）</h3>
+        <p>把 555 定时器的 <strong>6 脚（TH）和 2 脚（$\overline{TR}$）并接在一起</strong>作为统一输入端 $u_I$，4 脚接 $V_{CC}$，7 脚悬空不用，5 脚接 $0.01\mu\text{F}$ 电容接地（或接控制电压 $V_{CO}$），它就瞬间变身成了一颗性能极佳的<strong>反相施密特触发器</strong>！对照功能表，逻辑不言自明：</p>
+        <ul>
+          <li>当 $u_I$ 上升超过上限阈值 $V_{T+} = V_{CO}$（默认 $\frac{2}{3}V_{CC}$）时，$TH \gt \frac{2}{3}V_{CC}$ 且 $\overline{TR} \gt \frac{1}{3}V_{CC}$，查功能表第一行得 $u_O = 0$；</li>
+          <li>当 $u_I$ 下降跌破下限阈值 $V_{T-} = \frac{1}{2}V_{CO}$（默认 $\frac{1}{3}V_{CC}$）时，$TH \lt \frac{2}{3}V_{CC}$ 且 $\overline{TR} \lt \frac{1}{3}V_{CC}$，查功能表第二行得 $u_O = 1$；</li>
+          <li>当 $\frac{1}{2}V_{CO} \le u_I \le V_{CO}$ 时，查功能表第三行得 $u_O$ <strong>保持不变</strong>！</li>
+        </ul>
+        <p>由此直接得到 555 施密特触发器的三大参数公式（务必记住 5 脚接 $V_{CO}$ 时的通用形式）：</p>
+        <div class="formula-block">
+          $$V_{T+} = V_{CO}\;\left(\text{默认 }\frac{2}{3}V_{CC}\right), \quad V_{T-} = \frac{1}{2}V_{CO}\;\left(\text{默认 }\frac{1}{3}V_{CC}\right), \quad \Delta V_T = \frac{1}{2}V_{CO}\;\left(\text{默认 }\frac{1}{3}V_{CC}\right)$$
+        </div>
+
+        <h3 id="sec-4-3">4.3 555 构成单稳态触发器（零跳步推导 $t_w \approx 1.1\,RC$）</h3>
+        <p>把 555 的 <strong>6 脚（TH）和 7 脚（DIS）并接在一起</strong>，接到外部定时电阻 $R$ 与定时电容 $C$ 的中间节点上；外部负向触发脉冲接在 2 脚（$\overline{TR}$）上，4 脚接 $V_{CC}$，5 脚经 $0.01\mu\text{F}$ 接地。我们来用三要素法零跳步推算它的输出脉宽：</p>
+        <ol>
+          <li><strong>稳态阶段：</strong>2 脚平时处于高电平（$\gt \frac{1}{3}V_{CC}$）。假设电路处于 $u_O = 0$ 状态，此时放电管 T 饱和导通，7 脚直接把电容 $C$ 短路接地，所以电容电压被死死钳位在 $u_C = 0\text{V}$。同时 6 脚也等于 $0\text{V} \lt \frac{2}{3}V_{CC}$。对照功能表第三行，$u_O = 0$ 自我保持，稳如泰山！</li>
+          <li><strong>触发进入暂稳态：</strong>当 2 脚突然来一个负脉冲（跌破 $\frac{1}{3}V_{CC}$）时，查功能表第二行，输出 $u_O$ 立刻跳变为 $1$（高电平），同时<strong>放电管 T 瞬间截止</strong>！</li>
+          <li><strong>暂稳态定时与三要素法推导：</strong>T 截止后，哪怕 2 脚触发脉冲立刻恢复高电平，$u_O$ 也会自锁在 $1$。此时电源 $+V_{CC}$ 通过电阻 $R$ 向电容 $C$ 充电。套用三要素法：$V_0 = 0$，$V_\infty = V_{CC}$，$\tau = RC$，翻转阈值 $V_T = \frac{2}{3}V_{CC}$（一旦 $u_C$ 充到 $\frac{2}{3}V_{CC}$，6 脚 $TH$ 就会触发复位，使 $u_O$ 跌回 $0$、T 重新导通瞬间放光电容）。代入万能时间公式：
+          $$t_w = RC\ln\frac{V_{CC} - 0}{V_{CC} - \frac{2}{3}V_{CC}} = RC\ln 3 \approx 1.1\,RC$$
+          （若 5 脚外接电压 $V_{CO}$，只需把阈值换成 $V_{CO}$，立刻得出 $t_w = RC\ln\frac{V_{CC}}{V_{CC}-V_{CO}}$！）</li>
+        </ol>
+
+        <p>此外，555 单稳态触发器在刚接通电源的瞬间（上电启动，PPT 第 46 页）也有一个小细节：如果上电时电容电压为 $0\text{V}$，6 脚和 2 脚（若 2 脚经上拉电阻接 $V_{CC}$）初始处于 $u_{TH}=0 \lt \frac{2}{3}V_{CC}$、$u_{TR}=V_{CC} \gt \frac{1}{3}V_{CC}$，或者受上电瞬态影响短暂进入高电平，一旦外部触发信号保持高电平，电容充电到 $\frac{2}{3}V_{CC}$ 后输出就会自动翻回 $u_O=0$ 并让放电管 T 导通把电容放空到 $0\text{V}$，此后便稳定待命。</p>
+
+        <h3 id="sec-4-4">4.4 555 构成多谐振荡器、二极管调占空比与 VCO 压控变形</h3>
+        <p>在 555 单稳态电路的基础上，去掉外触发信号，把 <strong>6 脚和 2 脚并接在一起</strong>接到电容 $C$ 上，再把两个电阻 $R_1$、$R_2$ 串联接在 $V_{CC}$ 和 $C$ 之间，而把 <strong>7 脚（DIS）接在 $R_1$ 与 $R_2$ 的中间节点上</strong>，这就是最经典的 <strong>555 多谐振荡器</strong>（对应 hw13 题 9.8 和 9.11）。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="555多谐振荡器充放电回路与双通道波形图">
+            <!-- 左侧：充放电回路简图 -->
+            <g transform="translate(15, 10)">
+              <text x="115" y="15" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">555 多谐振荡器充放电路径</text>
+              <text x="115" y="34" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">+VCC</text>
+              <line x1="115" y1="38" x2="115" y2="52" stroke="currentColor" stroke-width="1.8" />
+              <!-- R1 -->
+              <rect x="103" y="52" width="24" height="36" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <text x="95" y="75" fill="currentColor" font-size="12" text-anchor="end">R1</text>
+              <line x1="115" y1="88" x2="115" y2="108" stroke="currentColor" stroke-width="1.8" />
+              <!-- 7脚节点 -->
+              <circle cx="115" cy="100" r="3.5" fill="#dc2626" />
+              <line x1="115" y1="100" x2="185" y2="100" stroke="#dc2626" stroke-width="1.8" />
+              <text x="190" y="104" fill="#dc2626" font-size="11" font-weight="bold">接7脚 DIS</text>
+              <!-- R2 -->
+              <rect x="103" y="108" width="24" height="36" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <text x="95" y="131" fill="currentColor" font-size="12" text-anchor="end">R2</text>
+              <line x1="115" y1="144" x2="115" y2="168" stroke="currentColor" stroke-width="1.8" />
+              <!-- 6,2脚节点 -->
+              <circle cx="115" cy="156" r="3.5" fill="#2563eb" />
+              <line x1="115" y1="156" x2="185" y2="156" stroke="#2563eb" stroke-width="1.8" />
+              <text x="190" y="160" fill="#2563eb" font-size="11" font-weight="bold">接6, 2脚</text>
+              <!-- 电容 C -->
+              <line x1="98" y1="168" x2="132" y2="168" stroke="currentColor" stroke-width="2.5" />
+              <line x1="98" y1="176" x2="132" y2="176" stroke="currentColor" stroke-width="2.5" />
+              <text x="90" y="177" fill="currentColor" font-size="12" text-anchor="end">C</text>
+              <line x1="115" y1="176" x2="115" y2="196" stroke="currentColor" stroke-width="1.8" />
+              <line x1="100" y1="196" x2="130" y2="196" stroke="currentColor" stroke-width="2" />
+              <line x1="106" y1="202" x2="124" y2="202" stroke="currentColor" stroke-width="1.5" />
+              <!-- 充放电箭头说明 -->
+              <path d="M 142,46 L 142,162" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="3,2" />
+              <polygon points="138,156 142,165 146,156" fill="#059669" />
+              <text x="148" y="68" fill="#059669" font-size="10">充电(R1+R2)</text>
+              <path d="M 75,162 L 75,104 L 106,104" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="3,2" />
+              <text x="68" y="135" fill="#d97706" font-size="10" text-anchor="end">放电(仅R2)</text>
+            </g>
+
+            <!-- 右侧：uC 与 uO 波形 -->
+            <g transform="translate(290, 10)">
+              <text x="185" y="15" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">电容电压 uC 与输出方波 uO 对齐波形</text>
+              <!-- uC -->
+              <line x1="35" y1="115" x2="365" y2="115" stroke="currentColor" stroke-width="1.2" />
+              <line x1="35" y1="35" x2="35" y2="115" stroke="currentColor" stroke-width="1.2" />
+              <text x="15" y="55" fill="currentColor" font-size="12">uC</text>
+              <line x1="35" y1="42" x2="355" y2="42" stroke="currentColor" stroke-dasharray="2,3" opacity="0.5" />
+              <text x="32" y="45" fill="currentColor" font-size="9" text-anchor="end">VCC</text>
+              <line x1="35" y1="64" x2="355" y2="64" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.2" />
+              <text x="32" y="68" fill="#dc2626" font-size="9" text-anchor="end">2/3VCC</text>
+              <line x1="35" y1="90" x2="355" y2="90" stroke="#059669" stroke-dasharray="4,3" stroke-width="1.2" />
+              <text x="32" y="94" fill="#059669" font-size="9" text-anchor="end">1/3VCC</text>
+              <!-- 指数充放电曲线 -->
+              <path d="M 35,90 Q 85,72 135,64 Q 160,79 185,90 Q 235,72 285,64 Q 310,79 335,90" fill="none" stroke="#d97706" stroke-width="2.2" />
+              <!-- uO -->
+              <line x1="35" y1="190" x2="365" y2="190" stroke="currentColor" stroke-width="1.2" />
+              <text x="15" y="165" fill="currentColor" font-size="12">uO</text>
+              <polyline points="35,142 135,142 135,186 185,186 185,142 285,142 285,186 335,186 335,142 355,142" fill="none" stroke="#2563eb" stroke-width="2.5" />
+              <!-- 对齐虚线与 t1, t2 -->
+              <line x1="135" y1="64" x2="135" y2="198" stroke="#dc2626" stroke-dasharray="2,2" opacity="0.6" />
+              <line x1="185" y1="90" x2="185" y2="198" stroke="#059669" stroke-dasharray="2,2" opacity="0.6" />
+              <line x1="285" y1="64" x2="285" y2="198" stroke="#dc2626" stroke-dasharray="2,2" opacity="0.6" />
+              <text x="85" y="208" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">t1 (高电平)</text>
+              <text x="160" y="208" fill="#d97706" font-size="11" font-weight="bold" text-anchor="middle">t2 (低电平)</text>
+              <text x="110" y="222" fill="currentColor" font-size="11" text-anchor="middle">周期 T = t1 + t2</text>
+            </g>
+          </svg>
+          <figcaption>图 13-6：555 标准多谐振荡器充放电路径与 $u_C / u_O$ 波形对照图</figcaption>
+        </figure>
+
+        <p>我们来用三要素法零跳步推导它的全部公式（设 5 脚接 $0.01\mu\text{F}$ 电容接地，故 $V_{T+}=\frac{2}{3}V_{CC}$，$V_{T-}=\frac{1}{3}V_{CC}$）：</p>
+        <ol>
+          <li><strong>充电阶段（$u_O = 1$，T 截止，时长 $t_1$）：</strong>稳态振荡时，电容电压刚跌到 $\frac{1}{3}V_{CC}$ 触发翻转，因此初值 $V_0 = \frac{1}{3}V_{CC}$。T 截止后，电源 $+V_{CC}$ 必须依次经过 $R_1$ 和 $R_2$ 向电容 $C$ 充电，所以时间常数 $\tau_1 = (R_1 + R_2)C$，终值 $V_\infty = V_{CC}$，充电到达阈值 $V_{T+} = \frac{2}{3}V_{CC}$ 时翻转。代入万能公式：
+          $$t_1 = (R_1 + R_2)C \ln\frac{V_{CC} - \frac{1}{3}V_{CC}}{V_{CC} - \frac{2}{3}V_{CC}} = (R_1 + R_2)C \ln 2 \approx 0.693\,(R_1 + R_2)C$$
+          （工程速算常近似取 $\ln 2 \approx 0.7$。）</li>
+          <li><strong>放电阶段（$u_O = 0$，T 导通，时长 $t_2$）：</strong>一旦电容充到 $\frac{2}{3}V_{CC}$，输出翻低，放电管 T 导通，把 7 脚直接接地！此时电容 $C$ 上的电压只能<strong>仅仅通过 $R_2$</strong> 向 7 脚对地放电（$R_1$ 此时接在 $V_{CC}$ 和地之间，和电容放电毫无关系！）。于是初值 $V_0 = \frac{2}{3}V_{CC}$，终值 $V_\infty = 0$，时间常数 $\tau_2 = R_2 C$，放电跌至 $V_{T-} = \frac{1}{3}V_{CC}$ 时翻转：
+          $$t_2 = R_2 C \ln\frac{0 - \frac{2}{3}V_{CC}}{0 - \frac{1}{3}V_{CC}} = R_2 C \ln 2 \approx 0.693\,R_2 C$$</li>
+          <li><strong>总周期 $T$、频率 $f$ 与占空比 $q$：</strong>
+          <div class="formula-block">
+            $$T = t_1 + t_2 = (R_1 + 2R_2)C\ln 2, \quad f = \frac{1}{T} = \frac{1}{(R_1+2R_2)C\ln 2}, \quad q = \frac{t_1}{T} = \frac{R_1 + R_2}{R_1 + 2R_2}$$
+          </div>
+          </li>
+        </ol>
+
+        <p><strong>【进阶变形 1】如何解决标准电路占空比永远大于 50% 的限制？（加二极管调占空比）</strong></p>
+        <p>仔细看上面的占空比公式 $q = \frac{R_1+R_2}{R_1+2R_2}$：只要 $R_1 \gt 0$，分子 $(R_1+R_2)$ 永远大于分母的一半 $(0.5R_1+R_2)$，所以标准 555 多谐振荡器的占空比<strong>永远大于 50%</strong>！如果题目要求输出 $50\%$ 对称方波，甚至 $20\%$ 的窄脉冲，怎么办？方法是在 $R_2$ 两端并联一个导向二极管 $D_1$（阳极接 7 脚，阴极接 6/2 脚），或者把充电和放电支路用两个二极管 $D_1, D_2$ 完全隔开（PPT 第 45 页）：</p>
+        <ul>
+          <li>充电时，电流从 $V_{CC}$ 经 $R_1$ 和正向导通的二极管 $D_1$ 直接给 $C$ 充电（把 $R_2$ 短路旁路掉了！），于是 $t_1 = R_1 C\ln 2$；</li>
+          <li>放电时，二极管 $D_1$ 反偏截止，电容只能经 $R_2$（或 $R_2$ 与 $D_2$）向 7 脚放电，于是 $t_2 = R_2 C\ln 2$；</li>
+          <li>此时周期 $T = (R_1 + R_2)C\ln 2$，占空比变为 $q = \frac{R_1}{R_1 + R_2}$！只要取 $R_1 = R_2$ 就是完美的 $50\%$ 方波，取 $R_1 \lt R_2$ 就能做出任意小于 $50\%$ 的窄脉冲！</li>
+        </ul>
+
+        <p><strong>【进阶变形 2】5 脚外接控制电压 $V_{CO}$ 构成压控振荡器（VCO，对应 hw13 题 9.11）</strong></p>
+        <p>如果把 5 脚不再接地，而是直接接入一个可调直流控制电压 $u_I$（$0 \lt u_I \lt V_{CC}$），那么电路的上限阈值变成 $V_{T+} = u_I$，下限阈值变成 $V_{T-} = \frac{1}{2}u_I$。再次套用三要素万能公式：</p>
+        <ul>
+          <li><strong>充电时间 $t_1$：</strong>$V_0 = \frac{1}{2}u_I$，$V_\infty = V_{CC}$，$V_T = u_I$，$\tau_1 = (R_1+R_2)C$，故
+          $$t_1 = (R_1+R_2)C\ln\frac{V_{CC} - \frac{1}{2}u_I}{V_{CC} - u_I} = (R_1+R_2)C\ln\frac{2V_{CC}-u_I}{2(V_{CC}-u_I)}$$</li>
+          <li><strong>放电时间 $t_2$：</strong>$V_0 = u_I$，$V_\infty = 0$，$V_T = \frac{1}{2}u_I$，$\tau_2 = R_2 C$，故
+          $$t_2 = R_2 C\ln\frac{0 - u_I}{0 - \frac{1}{2}u_I} = R_2 C\ln 2$$
+          奇妙的是：<strong>放电时间 $t_2$ 竟然与控制电压 $u_I$ 完全无关！</strong>当 $u_I$ 升高时，充电变慢（$t_1$ 增大），总周期 $T$ 变长，因此振荡频率 $f$ <strong>单调降低</strong>！</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s049_img2.png" alt="Multisim 示波器实测 555 多谐振荡器电容充放电与输出方波" />
+          <figcaption>图 13-7：Multisim 示波器实测 555 多谐振荡器波形——橙色为电容 $u_C$ 在 $\frac{1}{3}V_{CC}\sim\frac{2}{3}V_{CC}$ 间的指数充放电曲线，红色为输出方波 $u_O$（来源：第 13 讲 PPT 第 49 页）</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 4：设计占空比 25%、频率 1kHz 的 555 脉冲发生器</div>
+          <p><strong>题目：</strong>试用 555 定时器设计一个振荡频率 $f = 1\text{kHz}$、占空比 $q = 25\%$ 的矩形波发生器，已知定时电容 $C = 0.01\mu\text{F}$。请说明电路接法并计算 $R_1$ 和 $R_2$ 的阻值。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>电路选型防坑：</strong>标准 555 多谐振荡器的占空比 $q = \frac{R_1+R_2}{R_1+2R_2} \gt 50\%$，不可能实现 $q = 25\%$。因此<strong>必须在电路中加入导向二极管 $D_1$ 并联在 $R_2$ 两端</strong>（阳极接 7 脚，阴极接 6/2 脚），使充电仅经 $R_1$ 和 $D_1$，放电仅经 $R_2$。</li>
+            <li><strong>列出方程组：</strong>总周期 $T = \frac{1}{f} = \frac{1}{1000\text{Hz}} = 1\text{ms}$。由二极管调占空比公式得：
+            $$T = (R_1 + R_2)C\ln 2 = 1\text{ms}, \qquad q = \frac{R_1}{R_1 + R_2} = 0.25$$</li>
+            <li><strong>求解 $R_1 + R_2$：</strong>
+            $$R_1 + R_2 = \frac{T}{C\ln 2} = \frac{10^{-3}\text{s}}{0.01\times 10^{-6}\text{F} \times 0.6931} \approx 144.27\text{k}\Omega$$</li>
+            <li><strong>求解 $R_1$ 与 $R_2$：</strong>
+            $$R_1 = 0.25 \times 144.27\text{k}\Omega \approx 36.1\text{k}\Omega, \qquad R_2 = 144.27\text{k}\Omega - 36.1\text{k}\Omega \approx 108.2\text{k}\Omega$$
+            （工程上可选标称值 $R_1 = 36\text{k}\Omega$、$R_2 = 110\text{k}\Omega$ 串联微调电位器。）</li>
+          </ol>
+        </div>
+
+        <!-- ==================== 第五节 ==================== -->
+        <h2 id="sec-5">5. 时序综合脉络与本讲防坑清单 <span class="exam-tag badge-trap">避坑必读</span></h2>
+
+        <h3 id="sec-5-1">5.1 异步时序分析与数字频率计综合脉络（PPT 13.1~13.2 串讲）</h3>
+        <p>细心的同学翻看第 13 讲 PPT 前 18 页时，会发现还包含“13.1 异步时序电路分析”和“13.2 数字频率计综合举例”。这部分内容实际上是把第 10、11 讲的时序分析方法与本讲的脉冲产生电路串联起来，形成完整的系统观：</p>
+        <ul>
+          <li><strong>异步时序电路分析核心：</strong>与同步电路所有触发器共用同一个时钟 $CP$ 不同，异步计数器中各级触发器的时钟端分别接在输入脉冲或前一级输出（如 $Q$ 或 $\overline{Q}$）上。列写状态转换表时，<strong>必须先判断每一级触发器的时钟边沿是否有效</strong>，只有时钟有效的那一级才会按驱动方程翻转，其余级保持原态不变！并且同样必须逐一检验所有无效状态（如异步五进制计数器中的 `101, 110, 111`）能否自启动回到有效循环。</li>
+          <li><strong>数字频率计的三拍工作流（PPT 第 11~18 页）：</strong>要测量一个未知方波的频率（即 1 秒内的脉冲个数），系统用 <strong>$1\text{Hz}$ 石英晶体振荡器</strong>作为时间基准，驱动一个由 3 个触发器构成的状态控制电路，依次循环产生三个节拍：<strong>清零（把 74LS90 计数器归零）→ 计数（打开闸门恰好 1 秒钟让被测信号进入计数器）→ 显示（锁存并保持显示 1 秒钟）</strong>。这正是“振荡器提供心跳 + 时序状态机控制节拍 + 计数器/译码器完成计算显示”的典型数字系统闭环！</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s016_img2.png" alt="数字频率计状态控制电路状态转换表" />
+          <figcaption>图 13-8：数字频率计状态控制电路的状态转换表（含有效循环与自启动验证，来源：第 13 讲 PPT 第 16 页）</figcaption>
+        </figure>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 本讲五大高危防坑警示</div>
+          <ol>
+            <li><strong>施密特触发器误把“深毛刺”当“浅毛刺”：</strong>抗干扰只对幅度在回差区间内的毛刺有效！如果高电平上的向下毛刺跌破了 $V_{T-}$，或者低电平上的向上毛刺冲过了 $V_{T+}$，输出端<strong>一定会翻转并产生窄脉冲</strong>（做 hw13 题 9.3 时务必拿尺子比对两个阈值线）。</li>
+            <li><strong>555 多谐振荡器放电时间错把 $R_1$ 算进去：</strong>充电路径是 $V_{CC} \to R_1 \to R_2 \to C$，所以 $t_1 \propto (R_1+R_2)C$；而放电时 7 脚通过三极管 T 直接接地，电容 $C$ 只经过 $R_2$ 放电，<strong>与 $R_1$ 毫无关系</strong>，所以 $t_2 \propto R_2 C$！</li>
+            <li><strong>标准 555 多谐振荡器占空比不可能小于或等于 50%：</strong>因为 $q = \frac{R_1+R_2}{R_1+2R_2} \gt 0.5$。凡是题目要求设计 $q \le 50\%$（如 $50\%$ 方波或 $25\%$ 窄脉冲）时，必须并联导向二极管 $D_1$ 旁路 $R_2$！</li>
+            <li><strong>555 引脚 5（$V_{CO}$）接电容 vs 接直流电源的区别：</strong>接 $0.01\mu\text{F}$ 电容到地时，电容对直流开路，阈值保持默认的 $\frac{2}{3}V_{CC}$ 和 $\frac{1}{3}V_{CC}$；若直接接外部电压 $u_I$，则阈值变为 $u_I$ 和 $\frac{1}{2}u_I$，且<strong>切忌把公式背成固定的 $\ln 2$</strong>（此时充电时间 $t_1$ 必须用三要素法重算，而放电时间 $t_2$ 仍为 $R_2 C\ln 2$）。</li>
+            <li><strong>4 脚 $\overline{R_D}$ 与 7 脚 $DIS$ 悬空陷阱：</strong>555 的 4 脚低电平有效复位，平时不用必须接 $V_{CC}$；7 脚内部是集电极开路三极管，接电源或电阻时必须确认不会发生电源直接通过 T 对地短路（所以标准接法里 $R_1$ 绝对不能省成 $0\Omega$！）。</li>
+          </ol>
+        </div>
+
+        <!-- ==================== 第六节 ==================== -->
+        <h2 id="sec-6">6. 互动小实验：555 多谐 / 单稳态 &amp; VCO 实时波形绘制器</h2>
+        <p>光看静态公式不够直观？下面这个实时仿真器能让你亲手拖动 $V_{CC}$、$R_1$、$R_2$、$C$ 以及 5 脚控制电压 $V_{CO}$，即时观察电容电压 $u_C(t)$ 的指数充放电曲线、阈值线变化以及输出方波 $u_O(t)$ 的占空比和频率响应！</p>
+
+        <div class="interactive-widget" id="lec13-555-widget">
+          <div class="box-title">🧪 互动小实验：555 定时器多模式实时波形绘制器</div>
+          <div class="widget-controls" style="flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+            <button type="button" class="widget-btn active" data-mode="std">标准多谐振荡器</button>
+            <button type="button" class="widget-btn" data-mode="diode">加二极管调占空比</button>
+            <button type="button" class="widget-btn" data-mode="vco">5脚 VCO 压控振荡</button>
+            <button type="button" class="widget-btn" data-mode="mono">555 单稳态触发器</button>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 14px; font-size: 0.9rem;">
+            <label>电源 $V_{CC}$: <strong id="lec13-val-vcc">12.0 V</strong>
+              <input id="lec13-in-vcc" type="range" min="5" max="15" step="0.5" value="12" style="width:100%;" />
+            </label>
+            <label>电阻 $R_1$: <strong id="lec13-val-r1">5.1 kΩ</strong>
+              <input id="lec13-in-r1" type="range" min="1" max="20" step="0.1" value="5.1" style="width:100%;" />
+            </label>
+            <label id="lec13-wrap-r2">电阻 $R_2$: <strong id="lec13-val-r2">5.1 kΩ</strong>
+              <input id="lec13-in-r2" type="range" min="1" max="20" step="0.1" value="5.1" style="width:100%;" />
+            </label>
+            <label>电容 $C$: <strong id="lec13-val-c">0.01 μF</strong>
+              <input id="lec13-in-c" type="range" min="0.01" max="0.10" step="0.01" value="0.01" style="width:100%;" />
+            </label>
+            <label id="lec13-wrap-vco" style="display:none;">5脚控制 $V_{CO}$: <strong id="lec13-val-vco">8.0 V</strong>
+              <input id="lec13-in-vco" type="range" min="2" max="11" step="0.5" value="8" style="width:100%;" />
+            </label>
+          </div>
+          <div class="widget-output" id="lec13-555-metrics" style="margin-bottom: 10px; font-family: monospace; line-height: 1.6;"></div>
+          <div id="lec13-555-svg-wrap" style="width:100%; overflow-x:auto;"></div>
+        </div>
+
+        <!-- ==================== 第七节 ==================== -->
+        <h2 id="sec-7">7. 课后作业精讲（hw13 全部 4 道题）</h2>
+        <p>第 13 讲对应的作业 <strong>hw13</strong> 共包含 4 道经典 555 定时器习题（9.2、9.3、9.8、9.11），完整覆盖了施密特触发器阈值计算、抗毛刺波形绘制、标准多谐振荡器参数计算以及 5 脚 VCO 三要素法推导。建议先独立在草稿纸上画图推导，再展开折叠答案逐行核对！</p>
+
+        <!-- hw13 第 1 题：习题 9.2 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw13 第 1 题 · 教材习题 9.2）</div>
+          <p><strong>原题：</strong></p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw13/q9_2_text.png" alt="习题 9.2 原题" />
+            <figcaption>图 13-9：hw13 第 1 题（习题 9.2）原题截图</figcaption>
+          </figure>
+          <p><strong>解题思路：</strong>6 脚与 2 脚并接，说明电路接成 555 反相施密特触发器。只需盯紧 5 脚的电位 $U_{CO}$：只要 5 脚悬空或经电容接地，$U_{CO} = \frac{2}{3}V_{CC}$；只要 5 脚直接外接电源，就被强行钳位在该电源电压上。而下限阈值永远是上限阈值的一半（中间和下方两只 $5\text{k}\Omega$ 电阻对称分压）。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p>由 555 内部三只等值 $5\text{k}\Omega$ 电阻分压结构可知，5 引脚电位为上限比较器 $A_1$ 的基准电压 $U_{CO}$，而下限比较器 $A_2$ 的基准电压恒为 $\frac{1}{2}U_{CO}$。当 6 脚与 2 脚并接作输入时，上限阈值 $U_{T+} = U_{CO}$，下限阈值 $U_{T-} = \frac{1}{2}U_{CO}$，回差电压 $\Delta U_T = U_{T+} - U_{T-}$。</p>
+            <ol>
+              <li><strong>当 $V_{CC} = 12\text{V}$，5 引脚经 $0.01\mu\text{F}$ 电容接地时：</strong><br />
+                电容对直流相当于开路，5 脚直流电位由内部分压器决定：$U_{CO} = \frac{2}{3}V_{CC} = \frac{2}{3}\times 12\text{V} = 8\text{V}$。因此：
+                $$U_{T+} = 8\text{V}, \quad U_{T-} = 4\text{V}, \quad \Delta U_T = 8 - 4 = 4\text{V}$$</li>
+              <li><strong>当 $V_{CC} = 12\text{V}$，5 引脚外接 $+5\text{V}$ 电源时：</strong><br />
+                外接电源将 5 脚电位强制钳位在 $U_{CO} = 5\text{V}$，因此：
+                $$U_{T+} = 5\text{V}, \quad U_{T-} = \frac{1}{2}\times 5\text{V} = 2.5\text{V}, \quad \Delta U_T = 5 - 2.5 = 2.5\text{V}$$</li>
+            </ol>
+            <p><strong>评分要点：</strong>画电压传输特性曲线时，必须标出横轴两个跳变点（4V/8V 或 2.5V/5V）、纵轴 $U_{OH}/U_{OL}$，并且<strong>必须画出滞回环上的方向箭头</strong>（上行右移、下行左移，构成逆时针滞回环）。</p>
+          </details>
+        </div>
+
+        <!-- hw13 第 2 题：习题 9.3 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw13 第 2 题 · 教材习题 9.3）</div>
+          <p><strong>原题：</strong></p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw13/q9_3_text.png" alt="习题 9.3 原题文字" />
+            <img src="../assets/hw_img/hw13/q9_3_fig.png" alt="习题 9.3 原题电路与输入波形" />
+            <figcaption>图 13-10：hw13 第 2 题（习题 9.3）原题与输入波形图</figcaption>
+          </figure>
+          <p><strong>解题思路：</strong>先在输入波形 $u_I$ 上用虚线画出 $U_{T+}$ 和 $U_{T-}$ 两条水平阈值线。牢记反相施密特口诀：“<strong>从下往上穿过 $U_{T+}$ 时输出翻低；从上往下跌破 $U_{T-}$ 时输出翻高；只要没越过另一条门槛线，就死守原状态不变</strong>”。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p>图 T9-3(a) 为 555 构成的反相型施密特触发器，初始输入 $u_I \lt U_{T-}$，故输出初始处于高电平 $U_{OH}$。</p>
+            <ul>
+              <li><strong>对应图 T9-3(b) 的 4 个正向半波脉冲：</strong><br />
+                在每个半波上升阶段，当 $u_I$ 穿过 $U_{T+}$ 时，$u_O$ 从 $U_{OH}$ 跳变为 $U_{OL}$；过峰值后下降，当 $u_I$ 穿过 $U_{T-}$ 时，$u_O$ 从 $U_{OL}$ 跳变回 $U_{OH}$。4 个半波被整形为 4 个周期性的干净矩形波。</li>
+              <li><strong>对应图 T9-3(c) 带毛刺的矩形脉冲（抗干扰与深毛刺对比）：</strong>
+                <ol>
+                  <li><strong>第 1 个正脉冲：</strong>上升穿过 $U_{T+}$，$u_O$ 跳低；高电平期间向下的<strong>浅负毛刺</strong>谷底仍高于 $U_{T-}$，处于回差保持区，$u_O$ 保持低电平不变（成功抗干扰！）；脉冲下降穿过 $U_{T-}$ 时，$u_O$ 跳高。</li>
+                  <li><strong>第 1 个低电平期间的小正毛刺：</strong>峰值低于 $U_{T+}$，$u_O$ 保持高电平不变（成功抗干扰！）。</li>
+                  <li><strong>第 2 个正脉冲：</strong>高电平期间向下的<strong>深负毛刺</strong>谷底跌破了 $U_{T-}$！因此 $u_O$ 在其跌破 $U_{T-}$ 时跳高，随即在毛刺回升穿过 $U_{T+}$ 时又跳低，在输出端产生了一个<strong>窄正向毛刺脉冲</strong>。</li>
+                  <li><strong>第 2 个低电平期间的尖峰正毛刺：</strong>峰值冲过了 $U_{T+}$！因此 $u_O$ 在其冲过 $U_{T+}$ 时跳低，随即在回落跌破 $U_{T-}$ 时又跳高，在输出端产生了一个<strong>窄负向毛刺脉冲</strong>。</li>
+                </ol>
+              </li>
+            </ul>
+            <p><strong>评分要点：</strong>作图时务必用垂直虚线将 $u_I$ 与阈值线的交点准确对齐到 $u_O$ 的跳变沿上；特别注意第 2 个脉冲里的“深毛刺”不能忽略。</p>
+          </details>
+        </div>
+
+        <!-- hw13 第 3 题：习题 9.8 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw13 第 3 题 · 教材习题 9.8）</div>
+          <p><strong>原题：</strong></p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw13/q9_8_text.png" alt="习题 9.8 原题文字" />
+            <img src="../assets/hw_img/hw13/q9_8_fig.png" alt="习题 9.8 原题电路图" />
+            <figcaption>图 13-11：hw13 第 3 题（习题 9.8）原题电路图</figcaption>
+          </figure>
+          <p><strong>解题思路：</strong>识别出这是标准 555 多谐振荡器（$R_1 = 5.1\text{k}\Omega$，$R_2 = 5.1\text{k}\Omega$，$C = 0.01\mu\text{F}$，5 脚经 $0.01\mu\text{F}$ 接地）。直接套用推导出的充放电时间、周期、频率与占空比公式即可，也可以顺便把参数输入上面的互动绘制器验证波形！</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p>电路为标准 555 多谐振荡器，阈值 $U_{T+} = \frac{2}{3}V_{CC}$，$U_{T-} = \frac{1}{3}V_{CC}$。</p>
+            <ol>
+              <li><strong>充电时间 $t_1$（输出高电平时间 $T_H$）：</strong>
+                $$t_1 = (R_1 + R_2)C\ln 2 = (5.1 + 5.1)\times 10^3 \times 0.01\times 10^{-6}\times \ln 2 \approx 70.70\text{ }\mu\text{s}$$
+                （若按工程近似 $\ln 2 \approx 0.7$，则 $t_1 \approx 71.4\text{ }\mu\text{s}$。）</li>
+              <li><strong>放电时间 $t_2$（输出低电平时间 $T_L$）：</strong>
+                $$t_2 = R_2 C\ln 2 = 5.1\times 10^3 \times 0.01\times 10^{-6}\times \ln 2 \approx 35.35\text{ }\mu\text{s}$$
+                （工程近似取 $0.7$ 时，$t_2 \approx 35.7\text{ }\mu\text{s}$。）</li>
+              <li><strong>振荡周期 $T$ 与频率 $f$：</strong>
+                $$T = t_1 + t_2 = (R_1 + 2R_2)C\ln 2 \approx 106.05\text{ }\mu\text{s}, \qquad f = \frac{1}{T} \approx 9.43\text{kHz}$$
+                （工程近似取 $0.7$ 时，$T \approx 107.1\text{ }\mu\text{s}$，$f \approx 9.34\text{kHz}$。）</li>
+              <li><strong>占空比 $q$：</strong>
+                $$q = \frac{t_1}{T} = \frac{R_1 + R_2}{R_1 + 2R_2} = \frac{5.1 + 5.1}{5.1 + 2\times 5.1} = \frac{2}{3} \approx 66.7\%$$</li>
+            </ol>
+            <p><strong>评分要点：</strong>画 $u_C$ 与 $u_O$ 波形时，$u_C$ 应在 $\frac{1}{3}V_{CC}$ 与 $\frac{2}{3}V_{CC}$ 之间呈指数曲线变化，且高电平时间 $t_1$ 恰好是低电平时间 $t_2$ 的 2 倍。</p>
+          </details>
+        </div>
+
+        <!-- hw13 第 4 题：习题 9.11 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw13 第 4 题 · 教材习题 9.11）</div>
+          <p><strong>原题：</strong></p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw13/q9_11_text.png" alt="习题 9.11 原题文字" />
+            <img src="../assets/hw_img/hw13/q9_11_fig.png" alt="习题 9.11 原题电路图" />
+            <figcaption>图 13-12：hw13 第 4 题（习题 9.11）原题电路图</figcaption>
+          </figure>
+          <p><strong>解题思路：</strong>5 脚直接接控制电压 $u_I$（$0 \lt u_I \lt V_{CC}$），因此上限阈值变为 $u_I$、下限阈值变为 $\frac{1}{2}u_I$。不要背 $\ln 2$！老老实实对充电阶段和放电阶段各列一次一阶 RC 三要素方程即可。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <ol>
+              <li><strong>充电阶段（$u_O$ 为高电平，T 截止）：</strong><br />
+                电源 $V_{CC}$ 经 $R_1 + R_2$ 向 $C$ 充电，初值 $u_C(0) = \frac{1}{2}u_I$，终值 $u_C(\infty) = V_{CC}$，时间常数 $\tau_1 = (R_1+R_2)C$。由三要素法：
+                $$u_C(t) = V_{CC} + \left(\frac{1}{2}u_I - V_{CC}\right)e^{-\frac{t}{(R_1+R_2)C}}$$
+                令 $u_C(t_1) = u_I$，解得充电时间：
+                $$t_1 = (R_1+R_2)C\ln\frac{V_{CC}-\frac{1}{2}u_I}{V_{CC}-u_I} = (R_1+R_2)C\ln\frac{2V_{CC}-u_I}{2(V_{CC}-u_I)}$$</li>
+              <li><strong>放电阶段（$u_O$ 为低电平，T 导通）：</strong><br />
+                电容 $C$ 经 $R_2$ 向 7 脚放电，初值 $u_C(0) = u_I$，终值 $u_C(\infty) = 0$，时间常数 $\tau_2 = R_2 C$。由三要素法得 $u_C(t) = u_I e^{-\frac{t}{R_2 C}}$，令 $u_C(t_2) = \frac{1}{2}u_I$，解得：
+                $$t_2 = R_2 C\ln 2$$
+                （放电时间 $t_2$ 与控制电压 $u_I$ 无关！）</li>
+              <li><strong>振荡频率 $f(u_I)$ 与单调性判断：</strong>
+                $$T = t_1 + t_2 = (R_1+R_2)C\ln\frac{2V_{CC}-u_I}{2(V_{CC}-u_I)} + R_2 C\ln 2, \qquad f = \frac{1}{T}$$
+                在 $0 \lt u_I \lt V_{CC}$ 内对 $t_1$ 求导：$\frac{\mathrm{d}t_1}{\mathrm{d}u_I} = (R_1+R_2)C\cdot\frac{V_{CC}}{(2V_{CC}-u_I)(V_{CC}-u_I)} \gt 0$，而 $\frac{\mathrm{d}t_2}{\mathrm{d}u_I} = 0$，故 $u_I$ 升高时周期 $T$ 增大，<strong>振荡频率 $f$ 降低</strong>。</li>
+            </ol>
+            <p><strong>评分要点：</strong>必须写出 $0 \lt u_I \lt V_{CC}$ 的起振前提，并清晰展示 $t_1$ 与 $t_2$ 的三要素推导过程以及单调性结论。</p>
+          </details>
+        </div>
+        <!-- 章节页脚：打卡与上下讲导航 -->
+        <footer class="chapter-footer">
+          <div class="complete-bar">
+            <span>学完本讲并核对完对应作业题？</span>
+            <button id="chapter-complete-btn" class="complete-btn" type="button">标记本讲已学完</button>
+          </div>
+          <div class="prev-next-grid">
+            <a class="prev-next-card prev-card" href="lec12.html">
+              <div class="prev-next-label">← 上一讲</div>
+              <div class="prev-next-title">第 12 讲：时序 Verilog 与 Testbench</div>
+            </a>
+            <a class="prev-next-card next-card" href="lec14.html">
+              <div class="prev-next-label">下一讲 →</div>
+              <div class="prev-next-title">第 14 讲：数模(DAC)与模数(ADC)转换</div>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <!-- 右侧页内 TOC（自动生成） -->
+      <aside class="toc-aside">
+        <div class="toc-sticky">
+          <div class="toc-title">本讲目录</div>
+          <ul id="toc-list" class="toc-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 脚本顺序不可更改，严禁使用模块化脚本或异步网络请求 -->
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/search_index.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      var widget = document.getElementById('lec13-555-widget');
+      if (!widget) return;
+
+      var mode = 'std';
+      var btns = widget.querySelectorAll('.widget-btn');
+      var inVcc = document.getElementById('lec13-in-vcc');
+      var inR1 = document.getElementById('lec13-in-r1');
+      var inR2 = document.getElementById('lec13-in-r2');
+      var inC = document.getElementById('lec13-in-c');
+      var inVco = document.getElementById('lec13-in-vco');
+
+      var valVcc = document.getElementById('lec13-val-vcc');
+      var valR1 = document.getElementById('lec13-val-r1');
+      var valR2 = document.getElementById('lec13-val-r2');
+      var valC = document.getElementById('lec13-val-c');
+      var valVco = document.getElementById('lec13-val-vco');
+
+      var wrapR2 = document.getElementById('lec13-wrap-r2');
+      var wrapVco = document.getElementById('lec13-wrap-vco');
+      var metricsEl = document.getElementById('lec13-555-metrics');
+      var svgWrap = document.getElementById('lec13-555-svg-wrap');
+
+      function update() {
+        var vcc = parseFloat(inVcc.value);
+        var r1 = parseFloat(inR1.value) * 1e3;
+        var r2 = parseFloat(inR2.value) * 1e3;
+        var c = parseFloat(inC.value) * 1e-6;
+        var vco = parseFloat(inVco.value);
+
+        if (vco >= vcc - 0.5) {
+          vco = Math.max(1.5, vcc - 0.5);
+          inVco.value = vco;
+        }
+        inVco.max = (vcc - 0.5).toFixed(1);
+
+        valVcc.textContent = vcc.toFixed(1) + ' V';
+        valR1.textContent = (r1 / 1e3).toFixed(1) + ' kΩ';
+        valR2.textContent = (r2 / 1e3).toFixed(1) + ' kΩ';
+        valC.textContent = (c * 1e6).toFixed(2) + ' μF';
+        valVco.textContent = vco.toFixed(1) + ' V';
+
+        wrapR2.style.display = (mode === 'mono') ? 'none' : '';
+        wrapVco.style.display = (mode === 'vco') ? '' : 'none';
+
+        var vtPlus = (mode === 'vco') ? vco : (2 / 3) * vcc;
+        var vtMinus = 0.5 * vtPlus;
+        var ln2 = Math.log(2);
+        var t1, t2, T, f, q;
+
+        if (mode === 'std') {
+          t1 = (r1 + r2) * c * ln2;
+          t2 = r2 * c * ln2;
+          T = t1 + t2;
+          f = 1 / T;
+          q = (t1 / T) * 100;
+        } else if (mode === 'diode') {
+          t1 = r1 * c * ln2;
+          t2 = r2 * c * ln2;
+          T = t1 + t2;
+          f = 1 / T;
+          q = (t1 / T) * 100;
+        } else if (mode === 'vco') {
+          t1 = (r1 + r2) * c * Math.log((vcc - vtMinus) / (vcc - vtPlus));
+          t2 = r2 * c * ln2;
+          T = t1 + t2;
+          f = 1 / T;
+          q = (t1 / T) * 100;
+        } else {
+          t1 = r1 * c * Math.log(3); // tw = 1.1 RC
+          t2 = t1 * 0.6; // 演示恢复/等待时间
+          T = t1 + t2;
+          f = 0;
+          q = 0;
+        }
+
+        if (mode === 'mono') {
+          metricsEl.innerHTML =
+            'VT+ = <b>' + vtPlus.toFixed(2) + ' V</b> | VT- = <b>' + vtMinus.toFixed(2) + ' V</b> | ' +
+            '暂稳态脉宽 tw = <b>' + (t1 * 1e6).toFixed(2) + ' μs</b> (1.1·R1·C)';
+        } else {
+          metricsEl.innerHTML =
+            'VT+ = <b>' + vtPlus.toFixed(2) + ' V</b> | VT- = <b>' + vtMinus.toFixed(2) + ' V</b> | ' +
+            't1 = <b>' + (t1 * 1e6).toFixed(1) + ' μs</b> | t2 = <b>' + (t2 * 1e6).toFixed(1) + ' μs</b> | ' +
+            'T = <b>' + (T * 1e6).toFixed(1) + ' μs</b> | f = <b>' + (f >= 1000 ? (f / 1000).toFixed(2) + ' kHz' : f.toFixed(1) + ' Hz') + '</b> | ' +
+            '占空比 q = <b>' + q.toFixed(1) + '%</b>';
+        }
+
+        renderSVG(vcc, vtPlus, vtMinus, r1, r2, c, t1, t2, T);
+      }
+
+      function renderSVG(vcc, vtPlus, vtMinus, r1, r2, c, t1, t2, T) {
+        var W = 620, H = 220;
+        var x0 = 52, x1 = 595, wPlot = x1 - x0;
+        var yC_top = 22, yC_bot = 108, hC = yC_bot - yC_top;
+        var yO_top = 135, yO_bot = 190;
+
+        function mapY_C(v) {
+          return yC_bot - (v / vcc) * hC;
+        }
+
+        var pathC = '';
+        var pathO = '';
+
+        if (mode === 'mono') {
+          var trigX = x0 + wPlot * 0.18;
+          var endX = trigX + wPlot * 0.50;
+          var N = 50;
+          pathC = 'M ' + x0 + ',' + yC_bot + ' L ' + trigX + ',' + yC_bot;
+          for (var i = 1; i <= N; i++) {
+            var frac = i / N;
+            var t = frac * t1;
+            var vc = vcc * (1 - Math.exp(-t / (r1 * c)));
+            var px = trigX + frac * (endX - trigX);
+            pathC += ' L ' + px.toFixed(1) + ',' + mapY_C(vc).toFixed(1);
+          }
+          pathC += ' L ' + endX.toFixed(1) + ',' + yC_bot + ' L ' + x1 + ',' + yC_bot;
+          pathO = x0 + ',' + yO_bot + ' ' + trigX + ',' + yO_bot + ' ' + trigX + ',' + yO_top + ' ' + endX.toFixed(1) + ',' + yO_top + ' ' + endX.toFixed(1) + ',' + yO_bot + ' ' + x1 + ',' + yO_bot;
+        } else {
+          var cycles = 2.2;
+          var totalT = cycles * T;
+          var tau1 = (mode === 'diode' ? r1 : (r1 + r2)) * c;
+          var tau2 = r2 * c;
+          var ptsC = [];
+          var ptsO = [];
+          var stepsPerSeg = 24;
+
+          for (var k = 0; k < 3; k++) {
+            var tStart = k * T;
+            if (tStart >= totalT) break;
+            // 充电段
+            for (var i = 0; i <= stepsPerSeg; i++) {
+              var dt = (i / stepsPerSeg) * t1;
+              var tAbs = tStart + dt;
+              if (tAbs > totalT) break;
+              var vc = vcc + (vtMinus - vcc) * Math.exp(-dt / tau1);
+              var px = x0 + (tAbs / totalT) * wPlot;
+              ptsC.push(px.toFixed(1) + ',' + mapY_C(vc).toFixed(1));
+            }
+            var xChgStart = x0 + (tStart / totalT) * wPlot;
+            var xChgEnd = x0 + (Math.min(tStart + t1, totalT) / totalT) * wPlot;
+            ptsO.push(xChgStart.toFixed(1) + ',' + yO_bot);
+            ptsO.push(xChgStart.toFixed(1) + ',' + yO_top);
+            ptsO.push(xChgEnd.toFixed(1) + ',' + yO_top);
+
+            // 放电段
+            if (tStart + t1 < totalT) {
+              for (var j = 1; j <= stepsPerSeg; j++) {
+                var dt2 = (j / stepsPerSeg) * t2;
+                var tAbs2 = tStart + t1 + dt2;
+                if (tAbs2 > totalT) break;
+                var vc2 = vtPlus * Math.exp(-dt2 / tau2);
+                var px2 = x0 + (tAbs2 / totalT) * wPlot;
+                ptsC.push(px2.toFixed(1) + ',' + mapY_C(vc2).toFixed(1));
+              }
+              var xDisEnd = x0 + (Math.min(tStart + T, totalT) / totalT) * wPlot;
+              ptsO.push(xChgEnd.toFixed(1) + ',' + yO_bot);
+              ptsO.push(xDisEnd.toFixed(1) + ',' + yO_bot);
+            }
+          }
+          pathC = 'M ' + ptsC.join(' L ');
+          pathO = ptsO.join(' ');
+        }
+
+        var yVcc = mapY_C(vcc).toFixed(1);
+        var yTp = mapY_C(vtPlus).toFixed(1);
+        var yTm = mapY_C(vtMinus).toFixed(1);
+
+        svgWrap.innerHTML =
+          '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">' +
+          '<line x1="' + x0 + '" y1="' + yC_bot + '" x2="' + x1 + '" y2="' + yC_bot + '" stroke="currentColor" stroke-width="1.2" />' +
+          '<line x1="' + x0 + '" y1="' + yC_top + '" x2="' + x0 + '" y2="' + yC_bot + '" stroke="currentColor" stroke-width="1.2" />' +
+          '<text x="12" y="65" fill="currentColor" font-size="12" font-weight="bold">uC(t)</text>' +
+          '<line x1="' + x0 + '" y1="' + yVcc + '" x2="' + x1 + '" y2="' + yVcc + '" stroke="currentColor" stroke-dasharray="2,3" opacity="0.45" />' +
+          '<text x="' + (x0 - 4) + '" y="' + (parseFloat(yVcc) + 4) + '" fill="currentColor" font-size="10" text-anchor="end">VCC</text>' +
+          '<line x1="' + x0 + '" y1="' + yTp + '" x2="' + x1 + '" y2="' + yTp + '" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.2" />' +
+          '<text x="' + (x0 - 4) + '" y="' + (parseFloat(yTp) + 4) + '" fill="#dc2626" font-size="10" text-anchor="end">VT+</text>' +
+          (mode !== 'mono' ? '<line x1="' + x0 + '" y1="' + yTm + '" x2="' + x1 + '" y2="' + yTm + '" stroke="#059669" stroke-dasharray="4,3" stroke-width="1.2" /><text x="' + (x0 - 4) + '" y="' + (parseFloat(yTm) + 4) + '" fill="#059669" font-size="10" text-anchor="end">VT-</text>' : '') +
+          '<path d="' + pathC + '" fill="none" stroke="#d97706" stroke-width="2.4" />' +
+          '<line x1="' + x0 + '" y1="' + yO_bot + '" x2="' + x1 + '" y2="' + yO_bot + '" stroke="currentColor" stroke-width="1.2" />' +
+          '<text x="12" y="168" fill="currentColor" font-size="12" font-weight="bold">uO(t)</text>' +
+          '<polyline points="' + pathO + '" fill="none" stroke="#2563eb" stroke-width="2.5" />' +
+          '<text x="' + (W / 2) + '" y="212" fill="currentColor" font-size="11" opacity="0.75" text-anchor="middle">时间轴 t（实时随滑块参数动态缩放渲染）</text>' +
+          '</svg>';
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          mode = btn.getAttribute('data-mode');
+          update();
+        });
+      });
+
+      [inVcc, inR1, inR2, inC, inVco].forEach(function (el) {
+        el.addEventListener('input', update);
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

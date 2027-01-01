@@ -1,0 +1,967 @@
+% !TEX program = xelatex
+\documentclass[UTF8,fontset=none,a4paper]{ctexart}
+\usepackage[left=5.5mm,right=5.5mm,top=5.5mm,bottom=5.5mm]{geometry}
+\usepackage{xeCJK}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+% 字体配置：Noto Sans SC (静态OTF) + Consolas（高对比微印刷）
+\setmainfont{Noto Sans SC (TrueType).otf}[
+  Path=C:/Windows/Fonts/,
+  BoldFont={Noto Sans SC Bold (TrueType).otf},
+  ItalicFont={Noto Sans SC (TrueType).otf},
+  BoldItalicFont={Noto Sans SC Bold (TrueType).otf}
+]
+\setsansfont{Noto Sans SC (TrueType).otf}[
+  Path=C:/Windows/Fonts/,
+  BoldFont={Noto Sans SC Bold (TrueType).otf}
+]
+\setmonofont{Consolas}[
+  Scale=0.88,
+  BoldFont={Consolas Bold},
+  ItalicFont={Consolas Italic}
+]
+\setCJKmainfont{Noto Sans SC (TrueType).otf}[
+  Path=C:/Windows/Fonts/,
+  BoldFont={Noto Sans SC Bold (TrueType).otf},
+  AutoFakeSlant=0.15
+]
+\setCJKsansfont{Noto Sans SC (TrueType).otf}[
+  Path=C:/Windows/Fonts/,
+  BoldFont={Noto Sans SC Bold (TrueType).otf}
+]
+\setCJKmonofont{Noto Sans SC (TrueType).otf}[
+  Path=C:/Windows/Fonts/,
+  BoldFont={Noto Sans SC Bold (TrueType).otf}
+]
+
+% 彩印/黑白通用高对比配色
+\definecolor{navy}{HTML}{162D4C}
+\definecolor{teal}{HTML}{0E4A59}
+\definecolor{maroon}{HTML}{7A1818}
+\definecolor{tintbg}{HTML}{F3F5F8}
+\definecolor{codebg}{HTML}{F2F3F5}
+\definecolor{rulegray}{HTML}{AEB6C2}
+\definecolor{warnred}{HTML}{B01818}
+\definecolor{hlblue}{HTML}{1F4E79}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.6pt}
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.16}
+
+\AtBeginDocument{
+  \setlength{\abovedisplayskip}{2.2pt}
+  \setlength{\belowdisplayskip}{2.2pt}
+  \setlength{\abovedisplayshortskip}{1.5pt}
+  \setlength{\belowdisplayshortskip}{1.5pt}
+}
+
+% 微印刷基础字号 6.0pt / 行距 7.5pt
+\newcommand{\microfont}{\fontsize{6.0pt}{7.5pt}\selectfont}
+\newcommand{\tinyfont}{\fontsize{5.1pt}{6.0pt}\selectfont}
+\newcommand{\pinfont}{\fontsize{4.5pt}{4.9pt}\selectfont}
+
+% 顶部通栏索引条 (199mm x 4.0mm)
+\newcommand{\topbanner}[2]{%
+  \noindent\colorbox{navy}{%
+    \parbox[c][3.0mm][c]{\dimexpr199mm-2\fboxsep\relax}{%
+      \color{white}\fontsize{6.3pt}{6.9pt}\selectfont\bfseries #1 \hfill {\fontsize{5.4pt}{6.0pt}\selectfont\normalfont #2}%
+    }%
+  }\par\vspace{1.2mm}%
+}
+
+% 分区标题条
+\newcommand{\secbar}[3]{%
+  \vspace{1.5pt}%
+  \noindent\colorbox{navy}{%
+    \parbox[c][2.8mm][c]{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \color{white}\fontsize{6.1pt}{6.7pt}\selectfont\bfseries #1\ #2 \hfill #3%
+    }%
+  }\par\vspace{1.2pt}%
+}
+
+% 标签徽章
+\newcommand{\must}{\colorbox{maroon}{\color{white}\fontsize{4.8pt}{5.1pt}\selectfont\bfseries ★必考}}
+\newcommand{\trap}{\colorbox{teal}{\color{white}\fontsize{4.8pt}{5.1pt}\selectfont\bfseries ⚠防阴}}
+
+% 小标题与微例题盒
+\newcommand{\subhdr}[1]{\vspace{2.4pt}\noindent{\color{navy}\bfseries #1}\par\vspace{0.8pt}}
+\newtcolorbox{exbox}[1][]{
+  enhanced,
+  colback=tintbg,
+  colframe=navy,
+  boxrule=0.35pt,
+  leftrule=1.5pt,
+  arc=0.8pt,
+  left=2.4pt,right=2.2pt,top=2.0pt,bottom=2.0pt,
+  before skip=2.0pt,after skip=2.0pt,
+  before upper=\raggedright,
+  #1
+}
+
+% Verilog 代码样式（黑白/彩印高对比）
+\lstdefinestyle{verilogstyle}{
+  language=Verilog,
+  basicstyle=\ttfamily\fontsize{4.5pt}{4.9pt}\selectfont\color{black},
+  keywordstyle=\bfseries\color{navy},
+  commentstyle=\color{black!65},
+  backgroundcolor=\color{codebg},
+  frame=leftline,
+  framerule=1.2pt,
+  rulecolor=\color{navy},
+  framesep=1.2pt,
+  xleftmargin=2.0pt,
+  aboveskip=0.3pt,
+  belowskip=0.3pt,
+  showstringspaces=false,
+  breaklines=true,
+  tabsize=2
+}
+
+\newcommand{\ol}[1]{\overline{#1}}
+
+\begin{document}
+\microfont
+
+% ==============================================================================
+%                               PAGE 1 (FRONT)
+% ==============================================================================
+\topbanner{数字电路考场双面A4速查宝典 · 正面（组合逻辑、门特性与MSI器件）}{[A1]数制码制 \quad [A2]逻辑门与卡诺图 \quad [A3]CMOS/OC/冒险 \quad [A4]MSI组合器件}
+
+\noindent
+\begin{minipage}[t][277mm][t]{64.6mm}\raggedright
+% ------------------------------ [A1] ------------------------------
+\secbar{[A1]}{数制、码制与补码溢出}{\must}
+\subhdr{1. 常用编码与进制速查}
+$\bullet$ \textbf{进制转换}：整数除基取余（逆序），小数乘基取整（顺序）；1位十六进制=4位二进制，1位八进制=3位二进制。\\
+$\bullet$ \textbf{8421 BCD}：有权码（8,4,2,1），\texttt{1010}$\sim$\texttt{1111} 为非法码。\\
+$\bullet$ \textbf{5421 BCD}：有权码（5,4,2,1），最高位权 5（$5=$\texttt{1000}，$0\sim 4$ 同 8421）。\\
+$\bullet$ \textbf{余 3 码}：$8421+0011$（无权自补码，对 9 补数按位取反即可）。\\
+$\bullet$ \textbf{格雷码}：相邻仅 1 位变；转法 $G_i = B_i \oplus B_{i+1}$（最高位 $G_{n-1}=B_{n-1}$）；反解 $B_i = B_{i+1} \oplus G_i$。
+
+\subhdr{2. 原/反/补码与双符号位溢出判定（变形补码）}
+$\bullet$ \textbf{转换口诀}：正数三码相同；负数反码=原码数值位取反，补码=反码末位+1。$n$位补码范围：$[-2^{n-1},\; 2^{n-1}-1]$（8位：$[-128,+127]$）。\\
+$\bullet$ \textbf{双符号位规则}：正数符号 \texttt{00}，负数符号 \texttt{11}，相加 $[X+Y]_{双补}=[X]_{双补}+[Y]_{双补}$：\\
+\quad $S_{f1}S_{f2}=00$（正无溢出），$11$（负无溢出），\textbf{\color{warnred}$01$（正溢出）}，\textbf{\color{warnred}$10$（负溢出）}。\\
+$\bullet$ \textbf{单符号位溢出}：同号相加结果异号即溢出（$V = C_s \oplus C_{\text{数值最高位}}$）。
+
+\begin{exbox}
+\textbf{微例题 [A1]}：字长 4 位（1 符号 + 3 数值，范围 $-8\sim+7$），用双符号位计算 $(+5)+(+4)$。\\
+\textbf{解}：$[+5]_{双补}=00,101$，$[+4]_{双补}=00,100$；相加得 $01,001$。因 $S_{f1}S_{f2}=01$（两符号位不同），发生\textbf{正溢出}（$+9>+7$）。
+\end{exbox}
+$\bullet$ \textbf{常用 $2^n$ 速查}：$2^4=16,\; 2^5=32,\; 2^6=64,\; 2^7=128,\; 2^8=256,\; 2^{10}=1024$。\\
+$\bullet$ \textbf{定点小数}：乘 2 取整顺序排；16 进制转 2 进制每位拆 4 位。
+
+% ------------------------------ [A2] ------------------------------
+\secbar{[A2]}{7种逻辑门与卡诺图化简}{\must}
+\subhdr{1. 核心公式与对偶/反演规则}
+$\bullet$ 反演律：$\ol{A+B}=\ol{A}\cdot\ol{B}$，$\ol{AB}=\ol{A}+\ol{B}$；吸收律：$A+\ol{A}B=A+B$；冗余律：$AB+\ol{A}C+BC=AB+\ol{A}C$；最小项与最大项互补：$m_i = \ol{M_i}$。\\
+$\bullet$ \textbf{对偶式 $F^*$ vs 反函数 $\ol{F}$}：均将 $\cdot\leftrightarrow+$、$0\leftrightarrow 1$；\textbf{对偶式原变量不变}，\textbf{反函数原变量取反}（反演时先乘后加顺序不变）。
+
+\subhdr{2. 7种门电路国标（GB）+ 美标（ANSI）双符号}
+\begin{center}
+\begin{tikzpicture}[scale=0.56, every node/.style={font=\tinyfont, inner sep=0.5pt}]
+  \node[font=\tinyfont\bfseries] at (0.7, 4.4) {门类型};
+  \node[font=\tinyfont\bfseries] at (3.2, 4.4) {国标 (GB)};
+  \node[font=\tinyfont\bfseries] at (5.7, 4.4) {美标 (ANSI)};
+  \node[font=\tinyfont\bfseries] at (8.5, 4.4) {逻辑式};
+  \draw[line width=0.4pt] (-0.3, 4.1) -- (10.0, 4.1);
+
+  \node at (0.7, 3.6) {与门};
+  \draw (2.7,3.3) rectangle (3.7,3.9); \node at (3.2,3.6) {\&};
+  \draw (2.4,3.75)--(2.7,3.75) (2.4,3.45)--(2.7,3.45) (3.7,3.6)--(4.0,3.6);
+  \draw (5.2,3.3)--(5.6,3.3) arc(-90:90:0.3) -- (5.2,3.9) -- cycle;
+  \draw (4.9,3.75)--(5.2,3.75) (4.9,3.45)--(5.2,3.45) (5.9,3.6)--(6.2,3.6);
+  \node at (8.5, 3.6) {$Y=AB$};
+
+  \node at (0.7, 2.8) {或门};
+  \draw (2.7,2.5) rectangle (3.7,3.1); \node at (3.2,2.8) {$\ge 1$};
+  \draw (2.4,2.95)--(2.7,2.95) (2.4,2.65)--(2.7,2.65) (3.7,2.8)--(4.0,2.8);
+  \draw (5.15,2.5) .. controls (5.35,2.7) and (5.35,2.9) .. (5.15,3.1) .. controls (5.65,3.1) and (5.85,2.95) .. (6.0,2.8) .. controls (5.85,2.65) and (5.65,2.5) .. (5.15,2.5);
+  \draw (4.9,2.95)--(5.25,2.95) (4.9,2.65)--(5.25,2.65) (6.0,2.8)--(6.2,2.8);
+  \node at (8.5, 2.8) {$Y=A+B$};
+
+  \node at (0.7, 2.0) {非门};
+  \draw (2.7,1.7) rectangle (3.7,2.3); \node at (3.2,2.0) {$1$};
+  \draw (2.4,2.0)--(2.7,2.0) (3.77,2.0) circle(0.07) (3.84,2.0)--(4.05,2.0);
+  \draw (5.2,1.7)--(5.2,2.3)--(5.8,2.0)--cycle; \draw (5.87,2.0) circle(0.07);
+  \draw (4.9,2.0)--(5.2,2.0) (5.94,2.0)--(6.2,2.0);
+  \node at (8.5, 2.0) {$Y=\ol{A}$};
+
+  \node at (0.7, 1.2) {与非门};
+  \draw (2.7,0.9) rectangle (3.7,1.5); \node at (3.2,1.2) {\&};
+  \draw (2.4,1.35)--(2.7,1.35) (2.4,1.05)--(2.7,1.05) (3.77,1.2) circle(0.07) (3.84,1.2)--(4.05,1.2);
+  \draw (5.2,0.9)--(5.6,0.9) arc(-90:90:0.3) -- (5.2,1.5) -- cycle; \draw (5.97,1.2) circle(0.07);
+  \draw (4.9,1.35)--(5.2,1.35) (4.9,1.05)--(5.2,1.05) (6.04,1.2)--(6.25,1.2);
+  \node at (8.5, 1.2) {$Y=\ol{AB}$};
+
+  \node at (0.7, 0.4) {或非门};
+  \draw (2.7,0.1) rectangle (3.7,0.7); \node at (3.2,0.4) {$\ge 1$};
+  \draw (2.4,0.55)--(2.7,0.55) (2.4,0.25)--(2.7,0.25) (3.77,0.4) circle(0.07) (3.84,0.4)--(4.05,0.4);
+  \draw (5.15,0.1) .. controls (5.35,0.3) and (5.35,0.5) .. (5.15,0.7) .. controls (5.65,0.7) and (5.85,0.55) .. (6.0,0.4) .. controls (5.85,0.25) and (5.65,0.1) .. (5.15,0.1);
+  \draw (6.07,0.4) circle(0.07) (4.9,0.55)--(5.25,0.55) (4.9,0.25)--(5.25,0.25) (6.14,0.4)--(6.3,0.4);
+  \node at (8.5, 0.4) {$Y=\ol{A+B}$};
+
+  \node at (0.7, -0.4) {异或门};
+  \draw (2.7,-0.7) rectangle (3.7,-0.1); \node at (3.2,-0.4) {$=1$};
+  \draw (2.4,-0.25)--(2.7,-0.25) (2.4,-0.55)--(2.7,-0.55) (3.7,-0.4)--(4.0,-0.4);
+  \draw (5.05,-0.7) .. controls (5.25,-0.5) and (5.25,-0.3) .. (5.05,-0.1);
+  \draw (5.2,-0.7) .. controls (5.4,-0.5) and (5.4,-0.3) .. (5.2,-0.1) .. controls (5.65,-0.1) and (5.85,-0.25) .. (6.0,-0.4) .. controls (5.85,-0.55) and (5.65,-0.7) .. (5.2,-0.7);
+  \draw (4.9,-0.25)--(5.15,-0.25) (4.9,-0.55)--(5.15,-0.55) (6.0,-0.4)--(6.2,-0.4);
+  \node at (8.5, -0.4) {$Y=A\oplus B$};
+
+  \node at (0.7, -1.2) {同或门};
+  \draw (2.7,-1.5) rectangle (3.7,-0.9); \node at (3.2,-1.2) {$=$};
+  \draw (2.4,-1.05)--(2.7,-1.05) (2.4,-1.35)--(2.7,-1.35) (3.77,-1.2) circle(0.07) (3.84,-1.2)--(4.05,-1.2);
+  \draw (5.05,-1.5) .. controls (5.25,-1.3) and (5.25,-1.1) .. (5.05,-0.9);
+  \draw (5.2,-1.5) .. controls (5.4,-1.3) and (5.4,-1.1) .. (5.2,-0.9) .. controls (5.65,-0.9) and (5.85,-1.05) .. (6.0,-1.2) .. controls (5.85,-1.35) and (5.65,-1.5) .. (5.2,-1.5);
+  \draw (6.07,-1.2) circle(0.07) (4.9,-1.05)--(5.15,-1.05) (4.9,-1.35)--(5.15,-1.35) (6.14,-1.2)--(6.3,-1.2);
+  \node at (8.5, -1.2) {$Y=A\odot B$};
+\end{tikzpicture}
+\end{center}
+
+\subhdr{3. 4变量标准卡诺图（高低位红警）与 5变量对称折叠图}
+{\color{warnred}\bfseries 警：$AB$ 为高位，$CD$ 为低位！切勿填反格雷码 \texttt{11} 与 \texttt{10}！}
+\begin{center}
+\begin{tikzpicture}[scale=0.52, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw[step=0.6] (0,0) grid (2.4,2.4);
+  \draw (0,2.4) -- (-0.65,2.95);
+  \node[color=warnred,font=\pinfont\bfseries,anchor=east] at (-0.42,2.52) {$AB$};
+  \node[color=warnred,font=\pinfont\bfseries,anchor=west] at (-0.25,2.95) {$CD$};
+  \foreach \x/\lbl in {0.3/00, 0.9/01, 1.5/11, 2.1/10} \node at (\x, 2.60) {\lbl};
+  \foreach \y/\lbl in {2.1/00, 1.5/01, 0.9/11, 0.3/10} \node at (-0.30, \y) {\lbl};
+  \node at (0.3,2.1){0};  \node at (0.9,2.1){1};  \node at (1.5,2.1){3};  \node at (2.1,2.1){2};
+  \node at (0.3,1.5){4};  \node at (0.9,1.5){5};  \node at (1.5,1.5){7};  \node at (2.1,1.5){6};
+  \node at (0.3,0.9){12}; \node at (0.9,0.9){13}; \node at (1.5,0.9){15}; \node at (2.1,0.9){14};
+  \node at (0.3,0.3){8};  \node at (0.9,0.3){9};  \node at (1.5,0.3){11}; \node at (2.1,0.3){10};
+
+  \begin{scope}[xshift=4.4cm]
+    \draw[step=0.5] (0,0) grid (4.0,2.0);
+    \draw[line width=1.0pt, color=warnred, dashed] (2.0,-0.15) -- (2.0,2.85);
+    \node[color=warnred,font=\pinfont\bfseries] at (2.0,3.10) {对称轴($A$)};
+    \node at (0.72, 2.58) {$A=0$ (0$\sim$15)};
+    \node at (3.28, 2.58) {$A=1$ (16$\sim$31)};
+    \node[anchor=east] at (-0.1, 2.22) {$BC\backslash DE$};
+    \foreach \x/\lbl in {0.25/00, 0.75/01, 1.25/11, 1.75/10, 2.25/10, 2.75/11, 3.25/01, 3.75/00}
+      \node[font=\fontsize{4.0pt}{4.2pt}\selectfont] at (\x, 2.18) {\lbl};
+    \foreach \y/\lbl in {1.75/00, 1.25/01, 0.75/11, 0.25/10}
+      \node[font=\fontsize{4.0pt}{4.2pt}\selectfont] at (-0.25, \y) {\lbl};
+    \draw[<->, color=teal, line width=0.6pt] (0.75, 0.75) to[bend right=25] (3.25, 0.75);
+    \node[color=teal] at (2.0, -0.35) {左右镜像格可直接合并消去 $A$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subhdr{4. 卡诺图画圈4大铁律与或与式转换}
+① 圈内必须全是 \texttt{1}（或 \texttt{×}），且数目为 $2^k$；② 圈越大越好（少变量），圈数越少越好；③ 至少包含 1 个未被其他圈覆盖的 \texttt{1}（实质蕴含项）；④ 上下/左右边界首尾相连。\\
+$\bullet$ \textbf{求最简或与式}：在卡诺图上圈 \texttt{0}（得 $\ol{F}$ 的最简与或式），再按反演律取反即得 $F$ 的最简或与式。\\
+$\bullet$ \textbf{全与非门变换}：对最简与或式两次求反，如 $F=AB+CD=\ol{\ol{AB}\cdot\ol{CD}}$。\\
+$\bullet$ \textbf{约束/倒序防坑}：约束方程 $f=0 \Rightarrow$ 使 $f=1$ 的格填 $\times$；若题给 $F(D,C,B,A)$ 倒序，行写 $DC$、列写 $BA$！
+
+\begin{exbox}
+\textbf{微例题 [A2]（含约束项化简）}：$F(A,B,C,D)=\sum m(1,5,6,7)$，约束 $AB=1$（即 $\sum d(12,13,14,15)$），求最简与或式。\\
+\textbf{解}：填 \texttt{1} 与无关项 \texttt{×} 后画两圈：$\{m_1,m_5\}\to \ol{A}\ol{C}D$，$\{m_6,m_7,m_{14},m_{15}\}\to BC$，覆盖全部 \texttt{1}，得 \textbf{$F=\ol{A}\ol{C}D + BC$}。
+\begin{center}
+\begin{tikzpicture}[scale=0.52, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw[step=0.6] (0,0) grid (2.4,2.4);
+  \draw (0,2.4) -- (-0.6,2.9);
+  \node[anchor=east] at (-0.38,2.50) {$AB$}; \node[anchor=west] at (-0.22,2.90) {$CD$};
+  \foreach \x/\lbl in {0.3/00, 0.9/01, 1.5/11, 2.1/10} \node at (\x, 2.58) {\lbl};
+  \foreach \y/\lbl in {2.1/00, 1.5/01, 0.9/11, 0.3/10} \node at (-0.28, \y) {\lbl};
+  \node[font=\pinfont\bfseries] at (0.9,2.1){1};
+  \node[font=\pinfont\bfseries] at (0.9,1.5){1}; \node[font=\pinfont\bfseries] at (1.5,1.5){1}; \node[font=\pinfont\bfseries] at (2.1,1.5){1};
+  \node[color=black!65] at (0.3,0.9){$\times$}; \node[color=black!65] at (0.9,0.9){$\times$};
+  \node[color=black!65] at (1.5,0.9){$\times$}; \node[color=black!65] at (2.1,0.9){$\times$};
+  \draw[rounded corners=3pt, color=maroon, line width=0.8pt] (0.68,1.28) rectangle (1.12,2.32);
+  \draw[rounded corners=3pt, color=teal, line width=0.8pt, dashed] (1.28,0.68) rectangle (2.32,1.72);
+  \node[right, color=maroon] at (2.6, 1.8) {$\{m_1,m_5\}\Rightarrow \ol{A}\ol{C}D$};
+  \node[right, color=teal] at (2.6, 1.0) {$\{m_6,m_7,m_{14},m_{15}\}\Rightarrow BC$};
+\end{tikzpicture}
+\end{center}
+\end{exbox}
+
+\end{minipage}\hspace{2.6mm}%
+\begin{minipage}[t][277mm][t]{64.6mm}\raggedright
+% ------------------------------ [A3] ------------------------------
+\secbar{[A3]}{CMOS/OC门、BCD加6与竞争-冒险}{\trap}
+
+\subhdr{1. CMOS 与非门 vs 或非门识图与衬底接法}
+$\bullet$ 管型：P 沟道增强型 \textbf{PMOS} + N 沟道增强型 \textbf{NMOS} 互补对称。\\
+$\bullet$ \textbf{与非门(NAND)}：上拉 PMOS \textbf{并联}，下拉 NMOS \textbf{串联}。\\
+$\bullet$ \textbf{或非门(NOR)}：上拉 PMOS \textbf{串联}，下拉 NMOS \textbf{并联}。\\
+$\bullet$ \textbf{衬底接法}：PMOS 衬底接最高电位 \textbf{$+U_{DD}$}，NMOS 衬底接最低电位 \textbf{GND}（确保 PN 结反偏隔离）。
+\begin{center}
+\begin{tikzpicture}[scale=0.62, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  % 左：CMOS NAND
+  \node[font=\tinyfont\bfseries] at (1.5, 4.15) {CMOS 与非门};
+  \node at (1.5, 3.75) {\tiny (PMOS并 / NMOS串)};
+  \draw (0.3,3.4) -- (2.7,3.4) node[right]{$+U_{DD}$};
+  \draw (0.6,3.4)--(0.6,3.1) (2.4,3.4)--(2.4,3.1);
+  \draw (0.48,3.1)--(0.48,2.6) (0.6,3.1)--(0.6,2.6); \draw (0.38,2.85) circle(0.06) node[left=2pt]{$A$};
+  \draw (2.28,3.1)--(2.28,2.6) (2.4,3.1)--(2.4,2.6); \draw (2.18,2.85) circle(0.06) node[left=2pt]{$B$};
+  \draw[->,color=maroon] (1.50,2.75)--(0.6,2.75); \node[above=1pt,color=maroon] at (1.50,2.78) {\tiny $+U_{DD}$};
+  \draw (0.6,2.6)--(0.6,2.3)--(2.4,2.3)--(2.4,2.6);
+  \draw (1.5,2.3)--(1.5,2.0); \draw (1.5,2.15)--(2.6,2.15) node[right]{$Y$};
+  \draw (1.5,2.0)--(1.5,1.45); \draw (1.35,1.95)--(1.35,1.50); \draw (1.12,1.72)--(1.35,1.72) node[left=2pt]{$A$};
+  \draw (1.5,1.25)--(1.5,0.70); \draw (1.35,1.20)--(1.35,0.75); \draw (1.12,0.98)--(1.35,0.98) node[left=2pt]{$B$};
+  \draw[->,color=teal] (1.5,1.72)--(1.95,1.72); \node[right,color=teal] at (1.98,1.72) {\tiny 衬GND};
+  \draw (1.5,0.70)--(1.5,0.45); \draw (1.2,0.45)--(1.8,0.45); \node[below] at (1.5,0.42){GND};
+
+  % 右：CMOS NOR
+  \begin{scope}[xshift=4.9cm]
+    \node[font=\tinyfont\bfseries] at (1.5, 4.15) {CMOS 或非门};
+    \node at (1.5, 3.75) {\tiny (PMOS串 / NMOS并)};
+    \draw (0.8,3.4) -- (2.2,3.4) node[right]{$+U_{DD}$};
+    \draw (1.5,3.4)--(1.5,2.85); \draw (1.35,3.35)--(1.35,2.90); \draw (1.12,3.12) circle(0.06) node[left=2pt]{$A$};
+    \draw (1.5,2.75)--(1.5,2.25); \draw (1.35,2.70)--(1.35,2.30); \draw (1.12,2.50) circle(0.06) node[left=2pt]{$B$};
+    \draw (1.5,2.25)--(1.5,2.0); \draw (1.5,2.12)--(2.5,2.12) node[right]{$Y$};
+    \draw (0.85,2.0)--(2.15,2.0);
+    \draw (0.85,2.0)--(0.85,1.2); \draw (0.70,1.8)--(0.70,1.35); \draw (0.50,1.58)--(0.70,1.58) node[left=1pt]{$A$};
+    \draw (2.15,2.0)--(2.15,1.2); \draw (2.00,1.8)--(2.00,1.35); \draw (1.80,1.58)--(2.00,1.58) node[left=1pt]{$B$};
+    \draw (0.85,1.2)--(0.85,0.7)--(2.15,0.7)--(2.15,1.2);
+    \draw (1.5,0.7)--(1.5,0.45); \draw (1.2,0.45)--(1.8,0.45); \node[below] at (1.5,0.42){GND};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subhdr{2. 外部特性、噪声容限、三态门与多余端接法}
+$\bullet$ \textbf{\color{warnred}CMOS 输入端严禁悬空！}（悬空感应高电压易击穿或误翻转）。\\
+$\bullet$ \textbf{与 / 与非门}多余端：接高电平（$+U_{DD}$ / 逻辑\texttt{1} / 并联）；\textbf{或 / 或非门}：接低电平（\texttt{GND} / 并联）。TTL 悬空等效\texttt{1}，但抗干扰差不建议。\\
+$\bullet$ \textbf{典型电平($5\text{V}$)}：TTL($V_{OH(\min)}=2.4\sim2.7\text{V}, V_{OL(\max)}=0.4\text{V}, V_{IH(\min)}=2.0\text{V}, V_{IL(\max)}=0.8\text{V}$)；CMOS($V_{IH}\ge 0.7U_{DD}, V_{IL}\le 0.3U_{DD}$)。\\
+$\bullet$ \textbf{噪声容限}：$V_{NH}=V_{OH(\min)}-V_{IH(\min)}$，$V_{NL}=V_{IL(\max)}-V_{OL(\max)}$。\\
+$\bullet$ \textbf{三态门(TSL)}：输出有 \texttt{0}、\texttt{1}、\textbf{高阻态 \texttt{Z}}，用于总线分时复用（同一时刻仅 1 个门使能有效）。
+
+\subhdr{3. OC 门（集电极开路门）与上拉电阻 $R_L$}
+$\bullet$ 必须外接上拉电阻 $R_L$ 才能输出高电平；用途：\textbf{线与}、驱动大电流、\textbf{电平转换}（74LS TTL 驱动 CMOS 时 $V_{OH(\min)}=2.7\text{V}<3.5\text{V}$ 需上拉）。
+{\fontsize{5.2pt}{5.9pt}\selectfont
+$$R_{L(\max)}=\frac{V_{CC}-V_{OH(\min)}}{n I_{OH}+m I_{IH}},\quad R_{L(\min)}=\frac{V_{CC}-V_{OL(\max)}}{I_{OL(\max)}-m I_{IL}}$$
+}
+（$n$：线与 OC 门数；$m$：负载门输入端数）。
+\begin{center}
+\begin{tikzpicture}[scale=0.62, every node/.style={font=\tinyfont, inner sep=0.4pt}]
+  \draw (0,1.2) rectangle (0.9,1.8); \node at (0.45,1.5) {\&}; \draw (0.97,1.5) circle(0.07);
+  \draw (-0.3,1.65)--(0,1.65) (-0.3,1.35)--(0,1.35);
+  \draw (0,0.2) rectangle (0.9,0.8); \node at (0.45,0.5) {\&}; \draw (0.97,0.5) circle(0.07);
+  \draw (-0.3,0.65)--(0,0.65) (-0.3,0.35)--(0,0.35);
+  \draw (1.04,1.5)--(1.8,1.5)--(1.8,0.5)--(1.04,0.5);
+  \fill (1.8,1.0) circle(0.06);
+  \draw (1.8,1.0)--(3.3,1.0) node[right]{$Y=\ol{AB}\cdot\ol{CD}$ (线与)};
+  \draw (2.2,1.0)--(2.2,1.35)--(2.08,1.4)--(2.32,1.5)--(2.08,1.6)--(2.32,1.7)--(2.2,1.75)--(2.2,2.1);
+  \draw (1.85,2.1)--(2.55,2.1) node[right]{$+V_{CC}$};
+  \node[right] at (2.38,1.55) {$R_L$};
+\end{tikzpicture}
+\end{center}
+
+\subhdr{4. 8421 BCD 加 6 修正电路与微例题 [A3-1]}
+修正判据：$C = C'_3 + S'_3 S'_2 + S'_3 S'_1$（当和 $>9$ 或 $C'_3=1$ 时第二级 74LS283 加 \texttt{0110}）。
+\begin{center}
+\begin{tikzpicture}[scale=0.62, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw (0,0.6) rectangle (1.9,1.8); \node[align=center] at (0.95,1.2) {74LS283\\(第1级)};
+  \draw (-0.4,1.5)--(0,1.5) node[midway,above]{$A$};
+  \draw (-0.4,0.9)--(0,0.9) node[midway,above]{$B$};
+  \draw (1.9,1.2)--(5.0,1.2); \node[above=2pt] at (2.75,1.2) {$S'_3\sim S'_0$};
+  \draw (0.95,0.6)--(0.95,-0.15)--(2.5,-0.15); \node[below=1pt] at (1.7,-0.15) {$C'_3$};
+  \draw[fill=tintbg] (2.5,-0.55) rectangle (4.65,0.35);
+  \node[align=center] at (3.58,-0.10) {$C=C'_3+$\\$S'_3S'_2+S'_3S'_1$};
+  \draw (2.25,1.2)--(2.25,0.12)--(2.5,0.12);
+  \draw (5.0,0.6) rectangle (6.9,1.8); \node[align=center] at (5.95,1.2) {74LS283\\(第2级)};
+  \draw (4.65,-0.10)--(4.82,-0.10)--(4.82,0.75)--(5.0,0.75);
+  \node[below=1pt] at (5.95,0.58) {\tiny $CI=0$};
+  \node[left=2pt] at (4.80,0.88) {\tiny $(0,C,C,0)$};
+  \draw (6.9,1.2)--(7.6,1.2) node[right]{$S_{BCD}$};
+  \draw (4.82,-0.10)--(7.6,-0.10) node[right]{进位 $C$};
+\end{tikzpicture}
+\end{center}
+\begin{exbox}
+\textbf{微例题 [A3-1]}：计算 8421 BCD \texttt{0111}(7) + \texttt{1000}(8)（$CI=0$）。\\
+\textbf{解}：第1级得 $1111$（$C'_3=0, S'=15>9$）；$C=0+1\cdot1+1\cdot1=1$；第2级 \texttt{1111+0110 = 1\_0101}，向高位进位 $C=1$，本位 \texttt{0101}(5)，结果为 \textbf{15}。
+\end{exbox}
+
+\subhdr{5. 竞争-冒险（毛刺）判别、消除与卡诺图冗余项}
+$\bullet$ \textbf{判据}：在某变量取特定值时化简为 $F=A\cdot\ol{A}$（静态\texttt{0}出正毛刺，\texttt{0}型冒险）或 $F=A+\ol{A}$（静态\texttt{1}出负毛刺，\texttt{1}型冒险）。\\
+$\bullet$ \textbf{消除}：① \textbf{加冗余项}（卡诺图两相切圈中间补一个冗余圈，如 $AB+\ol{A}C$ 补 $+BC$）；② 并联滤波电容；③ 引入选通脉冲。
+\begin{center}
+\begin{tikzpicture}[scale=0.56, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \node[left=2pt] at (0,1.45) {$A$};
+  \draw (0,1.25)--(1.2,1.25)--(1.2,1.65)--(2.8,1.65)--(2.8,1.25)--(4.0,1.25);
+  \node[left=2pt] at (0,0.85) {$\ol{A}$(延迟)};
+  \draw (0,1.05)--(1.5,1.05)--(1.5,0.65)--(3.1,0.65)--(3.1,1.05)--(4.0,1.05);
+  \node[left=2pt] at (0,0.2) {$F=A\ol{A}$};
+  \draw (0,0.0)--(1.2,0.0)--(1.2,0.4)--(1.5,0.4)--(1.5,0.0)--(4.0,0.0);
+  \draw[color=warnred, thick] (1.2,0.0)--(1.2,0.4)--(1.5,0.4)--(1.5,0.0);
+  \node[right=2pt,color=warnred] at (4.0,0.2) {正尖峰毛刺（\texttt{0}型冒险）};
+\end{tikzpicture}
+\end{center}
+$\bullet$ \textbf{CMOS 传输门(TG)}：PMOS 与 NMOS 并联，控制端互补（$C,\ol{C}$），可双向传输模拟/数字信号，导通电阻小且无阈值损失。\\
+$\bullet$ \textbf{扇出系数 $N_o$}：$N_o=\min\left(\lfloor I_{OH(\max)}/I_{IH}\rfloor,\;\lfloor I_{OL(\max)}/I_{IL}\rfloor\right)$（TTL 典型约 10）。
+\begin{center}
+{\fontsize{4.6pt}{5.1pt}\selectfont\setlength{\tabcolsep}{1.4pt}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{系列} & \textbf{供电} & \textbf{抗干扰(噪声容限)} & \textbf{静态功耗} & \textbf{输入悬空} \\ \hline
+\textbf{74LS TTL} & $+5\text{V}$ & 较低($\sim 0.4\text{V}$) & 较高($\text{mW}$级) & 等效\texttt{1}(不建议) \\ \hline
+\textbf{CMOS(4000/HC)} & $3\sim 18\text{V}$ & 极强($\sim 0.3U_{DD}$) & 极低($\mu\text{W}$级) & \textbf{严禁悬空!} \\ \hline
+\end{tabular}}
+\end{center}
+\begin{exbox}
+\textbf{微例题 [A3-3]（OC 门 $R_L$ 计算）}：$V_{CC}=5\text{V}, V_{OH(\min)}=3.5\text{V}, V_{OL(\max)}=0.4\text{V}, I_{OH}=0.1\text{mA}, I_{IH}=20\mu\text{A}, I_{OL(\max)}=16\text{mA}, I_{IL}=1.6\text{mA}, n=2, m=3$。\\
+\textbf{解}：$R_{L(\max)}=\frac{5-3.5}{2\times 0.1+3\times 0.02}\approx 5.77\text{k}\Omega$，$R_{L(\min)}=\frac{5-0.4}{16-3\times 1.6}\approx 0.41\text{k}\Omega$（取 $1\sim 4.7\text{k}\Omega$）。
+\end{exbox}
+$\bullet$ \textbf{多余端速记}：CMOS 严禁悬空；TTL 与/与非多余端接 $+5\text{V}$（或并联），或/或非接 \texttt{GND}。
+
+\end{minipage}\hspace{2.6mm}%
+\begin{minipage}[t][277mm][t]{64.6mm}\raggedright
+% ------------------------------ [A4] ------------------------------
+\secbar{[A4]}{MSI 组合逻辑器件（符号·引脚·设计）}{\must}
+
+\subhdr{1. 74LS283（加法器）· 74LS85（比较器）· 74LS148（编码器）· 74LS153}
+$\bullet$ \textbf{74LS283}：$A_3\sim A_0, B_3\sim B_0, CI \to S_3\sim S_0, CO$。8421→余3码：$B=0011, CI=0$；可控加减法：$B_i\oplus M, CI=M$。\\
+$\bullet$ \textbf{74LS85}：数据 $A,B$（国标 $P,Q$）；级联 $A>B, A=B, A<B$（单片 $A=B$ 接\texttt{1}，其余接\texttt{0}）；输出 $P>Q, P=Q, P<Q$。\\
+$\bullet$ \textbf{74LS148}：\textbf{全低有效}！使能 $\ol{E}_i$，输入 $\ol{I}_0\sim\ol{I}_7$（$\ol{I}_7$ 最高），输出 $\ol{Y}_2\ol{Y}_1\ol{Y}_0$；$\ol{Y}_{EX}=0$（有线可编）；$\ol{E}_o=0$（无线可编，接低位片 $\ol{E}_i$）。\\
+$\bullet$ \textbf{74LS153（双4选1）}：共用地址 $A_1 A_0$（$A_1$ 高位），独立使能 $\ol{EN}_1, \ol{EN}_2$，数据 $1D_0\sim 1D_3, 2D_0\sim 2D_3 \to 1Y, 2Y$。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.66, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  % Row 1: 74LS283 & 74LS85
+  \draw (0,2.6) rectangle (3.3,4.6);
+  \node[font=\tinyfont\bfseries] at (1.65,4.82) {74LS283};
+  \node[right=2pt] at (0,4.2) {$A_3\sim A_0$};
+  \node[right=2pt] at (0,3.6) {$B_3\sim B_0$};
+  \node[right=2pt] at (0,3.0) {$CI$};
+  \node[left=2pt] at (3.3,3.9) {$S_3\sim S_0$};
+  \node[left=2pt] at (3.3,3.0) {$CO$};
+  \draw (-0.35,4.2)--(0,4.2) (-0.35,3.6)--(0,3.6) (-0.35,3.0)--(0,3.0);
+  \draw (3.3,3.9)--(3.65,3.9) (3.3,3.0)--(3.65,3.0);
+
+  \begin{scope}[xshift=4.6cm]
+    \draw (0,2.6) rectangle (3.4,4.6);
+    \node[font=\tinyfont\bfseries] at (1.7,4.82) {74LS85};
+    \node[right=2pt] at (0,4.30) {$A_3\sim A_0$};
+    \node[right=2pt] at (0,3.90) {$B_3\sim B_0$};
+    \node[right=2pt] at (0,3.42) {$A>B$};
+    \node[right=2pt] at (0,3.10) {$A=B$};
+    \node[right=2pt] at (0,2.78) {$A<B$};
+    \node[left=2pt] at (3.4,4.05) {$P>Q$};
+    \node[left=2pt] at (3.4,3.55) {$P=Q$};
+    \node[left=2pt] at (3.4,3.05) {$P<Q$};
+    \draw (-0.3,4.30)--(0,4.30) (-0.3,3.90)--(0,3.90);
+    \draw (3.4,4.05)--(3.7,4.05) (3.4,3.55)--(3.7,3.55) (3.4,3.05)--(3.7,3.05);
+  \end{scope}
+
+  % Row 2: 74LS148 & 74LS153
+  \draw (0,0) rectangle (3.3,2.0);
+  \node[font=\tinyfont\bfseries] at (1.65,2.22) {74LS148};
+  \node[right=2pt] at (0,1.65) {$\ol{E}_i$};
+  \node[right=2pt] at (0,0.85) {$\ol{I}_0\sim\ol{I}_7$};
+  \node[left=2pt] at (3.3,1.55) {$\ol{Y}_2\ol{Y}_1\ol{Y}_0$};
+  \node[left=2pt] at (3.3,0.92) {$\ol{Y}_{EX}$};
+  \node[left=2pt] at (3.3,0.32) {$\ol{E}_o$};
+  \draw (-0.06,1.65) circle(0.06); \draw (-0.35,1.65)--(-0.12,1.65);
+  \draw (-0.06,0.85) circle(0.06); \draw (-0.35,0.85)--(-0.12,0.85);
+  \draw (3.36,1.55) circle(0.06); \draw (3.42,1.55)--(3.65,1.55);
+  \draw (3.36,0.92) circle(0.06); \draw (3.42,0.92)--(3.65,0.92);
+  \draw (3.36,0.32) circle(0.06); \draw (3.42,0.32)--(3.65,0.32);
+
+  \begin{scope}[xshift=4.6cm]
+    \draw (0,0) rectangle (3.4,2.0);
+    \node[font=\tinyfont\bfseries] at (1.7,2.22) {74LS153 (双4选1)};
+    \node[right=2pt] at (0,1.68) {$\ol{EN}_1, \ol{EN}_2$};
+    \node[right=2pt] at (0,1.22) {$A_1 A_0$};
+    \node[right=2pt] at (0,0.76) {$1D_0\sim 1D_3$};
+    \node[right=2pt] at (0,0.32) {$2D_0\sim 2D_3$};
+    \node[left=2pt] at (3.4,1.35) {$1Y$};
+    \node[left=2pt] at (3.4,0.65) {$2Y$};
+    \draw (-0.3,1.22)--(0,1.22) (-0.3,0.76)--(0,0.76) (-0.3,0.32)--(0,0.32);
+    \draw (3.4,1.35)--(3.7,1.35) (3.4,0.65)--(3.7,0.65);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subhdr{2. 74LS138（3-8 译码器）与函数实现}
+$\bullet$ 使能端：$G_1=1$（高有效），$\ol{G}_{2A}=\ol{G}_{2B}=0$（低有效）；级联扩展 4-16 译码器时，高位 $A_3$ 接第一片 $\ol{G}_{2A}$、第二片 $G_1$。\\
+$\bullet$ \textbf{\color{warnred}地址权重 \texttt{1, 2, 4} 对应 $A_0, A_1, A_2$（$A_2$ 最高位，切勿写反！）}。\\
+$\bullet$ 输出 $\ol{Y}_i=\ol{m}_i$（低有效），实现 $F=\sum m_i = \ol{\prod \ol{Y}_i}$（将对应 $\ol{Y}_i$ 接与非门）。
+
+\begin{exbox}
+\textbf{微例题 [A3-2]}：用 74LS138 + 与非门实现全加器本位和 $F(A,B,C)=\sum m(1,2,4,7)$。\\
+\textbf{解}：$G_1=1$，$\ol{G}_{2A}=\ol{G}_{2B}=0$；$A_2=A, A_1=B, A_0=C$；将 $\ol{Y}_1, \ol{Y}_2, \ol{Y}_4, \ol{Y}_7$ 接入 4 输入与非门即得 $F$。
+\begin{center}
+\begin{tikzpicture}[scale=0.62, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw (0,0) rectangle (2.9,3.2);
+  \node[font=\tinyfont\bfseries] at (1.45, 2.95) {74LS138};
+  \draw (-0.8,2.55)--(0,2.55) node[midway,above=1pt]{\texttt{1}} node[right=2pt] at (0,2.55) {$G_1$};
+  \draw (-0.8,2.15)--(-0.12,2.15); \draw (-0.06,2.15) circle(0.06); \node[right=2pt] at (0,2.15) {$\ol{G}_{2A}$};
+  \draw (-0.8,1.75)--(-0.12,1.75); \draw (-0.06,1.75) circle(0.06); \node[right=2pt] at (0,1.75) {$\ol{G}_{2B}$};
+  \draw (-0.8,2.15)--(-0.8,1.75); \node[left=2pt] at (-0.8,1.95) {\texttt{0}};
+  \draw (-0.8,1.15)--(0,1.15) node[midway,above=1pt]{$C$} node[right=2pt] at (0,1.15) {$A_0$(1)};
+  \draw (-0.8,0.75)--(0,0.75) node[midway,above=1pt]{$B$} node[right=2pt] at (0,0.75) {$A_1$(2)};
+  \draw (-0.8,0.35)--(0,0.35) node[midway,above=1pt]{$A$} node[right=2pt] at (0,0.35) {$A_2$(4)};
+  \foreach \i/\y in {0/2.65, 1/2.30, 2/1.95, 3/1.60, 4/1.25, 5/0.90, 6/0.55, 7/0.20}{
+    \node[left=2pt] at (2.9,\y) {$\ol{Y}_\i$};
+    \draw (2.96,\y) circle(0.05);
+  }
+  \draw (3.01,2.30)--(4.3,2.30)--(4.3,1.65)--(4.7,1.65);
+  \draw (3.01,1.95)--(4.1,1.95)--(4.1,1.45)--(4.7,1.45);
+  \draw (3.01,1.25)--(4.7,1.25);
+  \draw (3.01,0.20)--(4.3,0.20)--(4.3,1.05)--(4.7,1.05);
+  \draw (4.7,0.85) rectangle (5.6,1.85); \node[font=\tinyfont\bfseries] at (5.15,1.35) {\&};
+  \draw (5.67,1.35) circle(0.07); \draw (5.74,1.35)--(6.3,1.35) node[right]{$F$};
+\end{tikzpicture}
+\end{center}
+\end{exbox}
+
+\subhdr{3. 74LS151（8选1 MUX）与降维法设计}
+$\bullet$ 使能 $\ol{S}$（低有效），地址 $A_2 A_1 A_0$（$A_2$ 高位），数据 $D_0\sim D_7$，互补输出 $Y, \ol{Y}$。
+\begin{exbox}
+\textbf{微例题 [A4]（降维法）}：用 74LS151 实现 $F(A,B,C,D)=\sum m(0,2,5,6,7,10,13,15)$。\\
+\textbf{解}：$\ol{S}=0$，$A_2A_1A_0=ABC$，以 $D$ 降维对比相邻最小项 $(m_{2k},m_{2k+1})$：\\
+$000(1,0)\!\to\!\ol{D}$；$001(1,0)\!\to\!\ol{D}$；$010(0,1)\!\to\!D$；$011(1,1)\!\to\!1$；\\
+$100(0,0)\!\to\!0$；$101(1,0)\!\to\!\ol{D}$；$110(0,1)\!\to\!D$；$111(0,1)\!\to\!D$。
+\begin{center}
+\begin{tikzpicture}[scale=0.62, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw (0,0) rectangle (3.0,3.5);
+  \node[font=\tinyfont\bfseries] at (1.5, 3.25) {74LS151};
+  \draw (-1.4,3.05)--(-0.12,3.05) node[midway,above=1pt]{\texttt{0}}; \draw (-0.06,3.05) circle(0.06); \node[right=2pt] at (0,3.05) {$\ol{S}$};
+  \draw (-1.4,2.55)--(0,2.55) node[midway,above=1pt]{$A,B,C$} node[right=2pt] at (0,2.55) {$A_2A_1A_0$};
+  \foreach \i/\y/\val in {0/2.05/\ol{D}, 1/1.78/\ol{D}, 2/1.51/D, 3/1.24/1, 4/0.97/0, 5/0.70/\ol{D}, 6/0.43/D, 7/0.16/D}{
+    \draw (-0.75,\y)--(0,\y) node[left=2pt] at (-0.75,\y) {$\val$};
+    \node[right=2pt] at (0,\y) {$D_\i$};
+  }
+  \draw (3.0,2.0)--(3.8,2.0) node[right]{$Y=F$}; \node[left=2pt] at (3.0,2.0) {$Y$};
+  \draw (3.06,1.1) circle(0.06); \draw (3.12,1.1)--(3.7,1.1); \node[left=2pt] at (3.0,1.1) {$\ol{Y}$};
+\end{tikzpicture}
+\end{center}
+\end{exbox}
+
+\subhdr{4. 组合器件选型速查口诀与可控加减法}
+$\bullet$ \textbf{多路互斥编码} $\to$ 74LS148（16-4 级联：高位 $\ol{E}_o$ 接低位 $\ol{E}_i$）；\textbf{多输出/最小项} $\to$ 74LS138；\textbf{单输出 4 变量} $\to$ 74LS151（降维接 $D,\ol{D},0,1$）；\textbf{双输出 3 变量} $\to$ 74LS153。\\
+$\bullet$ \textbf{74LS283 可控加/减法}：$B_i$ 经异或门接 $B_i\oplus M$，且 $CI=M$：$M=0$ 时作 $A+B$；$M=1$ 时作 $A+\ol{B}+1=A-B$（补码减法）。\\
+$\bullet$ \textbf{74LS138 升维扩展}：4 变量 $F(A_3,A_2,A_1,A_0)$ 可将 $A_3$ 接两片 138 的 $\ol{G}_{2A}$ 与 $G_1$ 组成 4-16 译码器，再接多输入与非门。\\
+$\bullet$ \textbf{74LS85 多片级联}：低位片输出 $P>Q, P=Q, P<Q$ 依次接高位片级联输入 $A>B, A=B, A<B$（最低位片 $A=B$ 接 \texttt{1}，其余接 \texttt{0}）。
+\begin{center}
+\begin{tikzpicture}[scale=0.56, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw (0,0) rectangle (2.4,1.45);
+  \node[font=\pinfont\bfseries] at (1.35,1.22) {低位 138};
+  \node at (1.35,0.50) {($\ol{Y}_0\sim\ol{Y}_7$)};
+  \draw (3.6,0) rectangle (6.0,1.45);
+  \node[font=\pinfont\bfseries] at (4.95,1.22) {高位 138};
+  \node at (4.95,0.50) {($\ol{Y}_8\sim\ol{Y}_{15}$)};
+  \draw (-1.2,0.90)--(0,0.90); \node[left=1pt] at (-1.2,0.90){$A_3$};
+  \draw (-0.55,0.90)--(-0.55,-0.25)--(3.2,-0.25)--(3.2,0.90)--(3.6,0.90);
+  \node[right=1pt] at (0,0.90) {$\ol{G}_{2A}$};
+  \node[right=1pt] at (3.6,0.90) {$G_1$};
+  \draw (-1.2,0.28)--(0,0.28); \node[left=1pt] at (-1.2,0.28){$A_{2\sim 0}$};
+  \draw (2.4,0.28)--(3.6,0.28);
+\end{tikzpicture}
+\end{center}
+$\bullet$ \textbf{74LS151 扩展 16 选 1}：两片 151 的 $A_2A_1A_0$ 并联，$A_3$ 经非门分接两片 $\ol{S}$，输出 $Y_1,Y_2$ 接或门。
+
+\end{minipage}
+
+\clearpage
+
+% ==============================================================================
+%                               PAGE 2 (BACK)
+% ==============================================================================
+\topbanner{数字电路考场双面A4速查宝典 · 背面（时序逻辑、Verilog与数模转换）}{[B1]触发器 \quad [B2]同步时序/FSM \quad [B3]移位/计数器 \quad [B4]Verilog三段式 \quad [B5]脉冲与DAC/ADC}
+
+\noindent
+\begin{minipage}[t][277mm][t]{64.6mm}\raggedright
+% ------------------------------ [B1] ------------------------------
+\secbar{[B1]}{触发器（死记方程与激励表）}{\must}
+{\color{warnred}\bfseries 铁律：考场不给 JK/D 功能表！异步端 $\ol{S}_D$（置1）、$\ol{R}_D$（清0）低有效，正常计数接 \texttt{1}。}
+
+\begin{center}
+{\fontsize{4.5pt}{5.1pt}\selectfont\setlength{\tabcolsep}{1.0pt}
+\begin{tabular}{|c|l|c|c|}
+\hline
+\textbf{类型} & \textbf{特性方程} & \textbf{约束} & \textbf{激励表 ($0\!\to\!0 / 0\!\to\!1 / 1\!\to\!0 / 1\!\to\!1$)} \\ \hline
+\textbf{JK} & $Q^{n+1}=J\ol{Q^n}+\ol{K}Q^n$ & 无 & $0\times \;/\; 1\times \;/\; \times 1 \;/\; \times 0$ \\ \hline
+\textbf{D}  & $Q^{n+1}=D$ & 无 & $0 \;/\; 1 \;/\; 0 \;/\; 1$ \\ \hline
+\textbf{T}  & $Q^{n+1}=T\oplus Q^n$ & 无 & $0 \;/\; 1 \;/\; 1 \;/\; 0$ \\ \hline
+\textbf{T'} & $Q^{n+1}=\ol{Q^n}$ ($T=1$) & 无 & 仅翻转 \\ \hline
+\textbf{SR} & $Q^{n+1}=S+\ol{R}Q^n$ & $SR=0$ & $0\times \;/\; 10 \;/\; 01 \;/\; \times 0$ \\ \hline
+\end{tabular}}
+\end{center}
+$\bullet$ \textbf{JK 功能表}：\texttt{00}$\to Q^n$(保持)，\texttt{01}$\to 0$(置0)，\texttt{10}$\to 1$(置1)，\texttt{11}$\to \ol{Q^n}$(翻转)。\\
+$\bullet$ \textbf{互转}：JK→D($J\!=\!D,K\!=\!\ol{D}$)；JK→T($J\!=\!K\!=\!T$)；D→T($D\!=\!T\!\oplus\! Q^n$)；D→JK($D\!=\!J\ol{Q^n}+\ol{K}Q^n$)。\\
+$\bullet$ \textbf{防空翻}：主从 JK 在 $CP=1$ 期间受干扰易“一次翻转”，现代同步系统均采用\textbf{边沿触发器}（仅 $CP\uparrow$ 或 $CP\downarrow$ 瞬间采样）。\\
+$\bullet$ \textbf{时序约束与最高频率}：有效沿前须满足建立时间 $t_{su}$，沿后须满足保持时间 $t_h$；时钟周期 $T_{\min}\ge t_{pd}+t_{comb}+t_{su}$，$f_{\max}=1/T_{\min}$。
+
+\subhdr{触发器边沿/异步端符号 + 锁存器 vs 上升沿波形对比}
+$\bullet$ \textbf{波形画法铁律}：先标出 $CP$ 有效沿虚线，再看\textbf{沿前瞬间}输入查特性方程画 $Q$；异步端 $\ol{S}_D,\ol{R}_D$ 优先级最高（随时生效）。
+\begin{center}
+\begin{tikzpicture}[scale=0.62, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw (0,0.4) rectangle (1.6,2.2);
+  \draw (-0.4,1.8)--(0,1.8) node[right=2pt]{$D$};
+  \draw (-0.4,1.1)--(0,1.1); \draw (0,1.25)--(0.22,1.1)--(0,0.95); \node[right=6pt] at (0,1.1) {$CP$};
+  \draw (0.8,2.27) circle(0.07); \draw (0.8,2.34)--(0.8,2.65) node[right=2pt]{$\ol{S}_D$};
+  \draw (0.8,0.33) circle(0.07); \draw (0.8,0.26)--(0.8,-0.05) node[right=2pt]{$\ol{R}_D$};
+  \draw (1.6,1.8)--(2.0,1.8) node[left=2pt] at (1.6,1.8) {$Q$};
+  \draw (1.67,0.8) circle(0.07); \draw (1.74,0.8)--(2.0,0.8) node[left=2pt] at (1.6,0.8) {$\ol{Q}$};
+
+  \begin{scope}[xshift=3.4cm]
+    \node[left=2pt] at (0,2.1) {$CP$};
+    \draw (0,1.9)--(0.8,1.9)--(0.8,2.3)--(2.4,2.3)--(2.4,1.9)--(3.6,1.9)--(3.6,2.3)--(4.8,2.3)--(4.8,1.9);
+    \node[left=2pt] at (0,1.4) {$D$};
+    \draw (0,1.2)--(1.2,1.2)--(1.2,1.6)--(2.0,1.6)--(2.0,1.2)--(3.3,1.2)--(3.3,1.6)--(4.8,1.6);
+    \node[left=2pt,color=teal] at (0,0.7) {$Q_{锁存}$};
+    \draw[color=teal,thick] (0,0.5)--(1.2,0.5)--(1.2,0.9)--(2.0,0.9)--(2.0,0.5)--(3.6,0.5)--(3.6,0.9)--(4.8,0.9);
+    \node[left=2pt,color=maroon] at (0,0.0) {$Q_{沿}$};
+    \draw[color=maroon,thick] (0,-0.2)--(3.6,-0.2)--(3.6,0.2)--(4.8,0.2);
+    \draw[dashed,color=black!50] (0.8,2.3)--(0.8,-0.3) (3.6,2.3)--(3.6,-0.3);
+    \node[below,color=teal] at (2.4,-0.38) {锁存高电平穿透；边沿仅 $CP\uparrow$ 采样};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+$\bullet$ \textbf{分频应用}：D 触发器接 $D=\ol{Q}$ 或 JK 接 $J=K=1$ 均可实现二分频（$f_{out}=f_{CP}/2$）。
+
+% ------------------------------ [B2] ------------------------------
+\secbar{[B2]}{同步时序分析、设计与自启动检验}{\must}
+\subhdr{1. Mealy 型 vs Moore 型 FSM 框图对比}
+\begin{center}
+\begin{tikzpicture}[scale=0.50, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \node[font=\tinyfont\bfseries] at (1.9, 1.98) {Moore (仅看现态)};
+  \draw (0,0.8) rectangle (1.1,1.5); \node at (0.55,1.15) {次态};
+  \draw (1.45,0.8) rectangle (2.35,1.5); \node at (1.9,1.15) {FF};
+  \draw (2.7,0.8) rectangle (3.7,1.5); \node at (3.2,1.15) {输出};
+  \draw (-0.5,1.15)--(0,1.15); \node[left=1pt] at (-0.5,1.15){$X$};
+  \draw (1.1,1.15)--(1.45,1.15) (2.35,1.15)--(2.7,1.15) (3.7,1.15)--(4.1,1.15) node[right]{$Z$};
+  \draw (2.52,1.15)--(2.52,0.4)--(0.55,0.4)--(0.55,0.8);
+
+  \begin{scope}[xshift=5.6cm]
+    \node[font=\tinyfont\bfseries] at (1.9, 1.98) {Mealy (现态+输入)};
+    \draw (0,0.8) rectangle (1.1,1.5); \node at (0.55,1.15) {次态};
+    \draw (1.45,0.8) rectangle (2.35,1.5); \node at (1.9,1.15) {FF};
+    \draw (2.7,0.8) rectangle (3.7,1.5); \node at (3.2,1.15) {输出};
+    \draw (-0.5,1.15)--(0,1.15); \node[left=1pt] at (-0.5,1.15){$X$};
+    \draw (1.1,1.15)--(1.45,1.15) (2.35,1.15)--(2.7,1.15) (3.7,1.15)--(4.1,1.15) node[right]{$Z$};
+    \draw (2.52,1.15)--(2.52,0.4)--(0.55,0.4)--(0.55,0.8);
+    \draw[color=maroon] (-0.25,1.15)--(-0.25,1.72)--(3.2,1.72)--(3.2,1.5);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subhdr{2. 分析四步法、设计五步法与 Mealy/Moore 对比}
+$\bullet$ \textbf{分析四步法}：写时钟/驱动/输出方程 $\to$ 代入特性方程得次态方程 $\to$ 列状态转换真值表 $\to$ 画状态图并\textbf{判自启动}。\\
+$\bullet$ \textbf{设计五步法}：状态图/表 $\to$ 化简分配 $\to$ 选 FF 查激励表画卡诺图求驱动方程 $\to$ \textbf{代入无效态检验自启动} $\to$ 画电路图。\\
+$\bullet$ \textbf{选型对比}：Moore 输出仅与现态有关（无输入毛刺，通常多 1 态）；Mealy 输出与现态及输入均有关（同拍响应，省 1 态但输入毛刺易透传）。\\
+$\bullet$ \textbf{\color{warnred}带输入 $X$ 时序铁律}：卡诺图以 $Q_1Q_0$ 为行、$X$ 为列；每格按 $Q^n\to Q^{n+1}$ 查激励表填 $J,K$，切勿把 $X$ 当成 $Q$！
+\begin{exbox}
+\textbf{同步时序 7 步 SOP}：① 建状态图/表 $\to$ ② 化简分配 $\to$ ③ 列激励表 $\to$ ④ 卡诺图求驱动方程 $\to$ ⑤ 求输出方程 $\to$ ⑥ \textbf{无效态自启动检验} $\to$ ⑦ 画电路图。
+\end{exbox}
+
+\begin{exbox}
+\textbf{微例题 [B1]/[B2]（同步模3 + JK激励 + 自启动）}：用两只边沿 JK 触发器设计同步模 3 计数器（$00\!\to\!01\!\to\!10\!\to\!00$），检验无效态 \texttt{11} 自启动。\\
+\textbf{解}：由 JK 激励表填卡诺图（$Q_1\backslash Q_0$，\texttt{11} 为 $\times\times$）得驱动方程：$J_1=Q_0, K_1=1$；$J_0=\ol{Q_1}, K_0=1$。\\
+\begin{center}
+\begin{tikzpicture}[scale=0.52, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  % J1
+  \draw[step=0.55] (0,0) grid (1.1,1.1);
+  \node[above] at (0.55,1.15) {$J_1=Q_0$};
+  \node at (0.275,0.825){0}; \node at (0.825,0.825){1};
+  \node at (0.275,0.275){$\times$}; \node at (0.825,0.275){$\times$};
+  % K1
+  \begin{scope}[xshift=1.8cm]
+    \draw[step=0.55] (0,0) grid (1.1,1.1);
+    \node[above] at (0.55,1.15) {$K_1=1$};
+    \node at (0.275,0.825){$\times$}; \node at (0.825,0.825){$\times$};
+    \node at (0.275,0.275){1}; \node at (0.825,0.275){$\times$};
+  \end{scope}
+  % J0
+  \begin{scope}[xshift=3.6cm]
+    \draw[step=0.55] (0,0) grid (1.1,1.1);
+    \node[above] at (0.55,1.15) {$J_0=\ol{Q_1}$};
+    \node at (0.275,0.825){1}; \node at (0.825,0.825){$\times$};
+    \node at (0.275,0.275){0}; \node at (0.825,0.275){$\times$};
+  \end{scope}
+  % K0
+  \begin{scope}[xshift=5.4cm]
+    \draw[step=0.55] (0,0) grid (1.1,1.1);
+    \node[above] at (0.55,1.15) {$K_0=1$};
+    \node at (0.275,0.825){$\times$}; \node at (0.825,0.825){1};
+    \node at (0.275,0.275){$\times$}; \node at (0.825,0.275){$\times$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\textbf{自启动检验}：代入 $Q_1Q_0=11$ $\Rightarrow$ $J_1=1,K_1=1\to Q_1^{n+1}=0$；$J_0=0,K_0=1\to Q_0^{n+1}=0$，即 \textbf{$11\to 00$}（回到有效循环，能自启动）。\\
+\textbf{电路检查}：两触发器共用 $CP\uparrow$，异步端 $\ol{S}_D,\ol{R}_D$ 均接 \texttt{1}。
+\begin{center}
+\begin{tikzpicture}[scale=0.50, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \node[circle,draw,minimum size=0.48cm] (s0) at (0,0.9) {00};
+  \node[circle,draw,minimum size=0.48cm] (s1) at (2.2,1.4) {01};
+  \node[circle,draw,minimum size=0.48cm] (s2) at (2.2,0.4) {10};
+  \node[circle,draw,dashed,color=maroon,minimum size=0.48cm] (s3) at (-2.2,0.9) {11};
+  \draw[->,thick] (s0) to[bend left=18] (s1);
+  \draw[->,thick] (s1) to[bend left=18] (s2);
+  \draw[->,thick] (s2) to[bend left=18] (s0);
+  \draw[->,dashed,thick,color=maroon] (s3) -- node[above=2pt]{自启动} (s0);
+\end{tikzpicture}
+\end{center}
+\end{exbox}
+\begin{center}
+{\fontsize{4.6pt}{5.1pt}\selectfont\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{结构} & \textbf{触发时机} & \textbf{抗空翻} & \textbf{典型应用} \\ \hline
+\textbf{锁存器} & 电平有效期间 & 无(易穿透) & 数据暂存/地址锁存 \\ \hline
+\textbf{主从 FF} & 沿触发(采样在有效电平) & 弱(一次翻转) & 早期 JK(需防输入抖动) \\ \hline
+\textbf{边沿 FF} & 仅 $CP\uparrow$ 或 $CP\downarrow$ 瞬间 & 极强 & 现代同步计数器/FSM \\ \hline
+\end{tabular}}
+\end{center}
+$\bullet$ \textbf{考场防坑}：若题干为“主从 JK”，$CP=1$ 期间输入跳变会引发一次翻转；若为“边沿 JK/D”，仅看沿前瞬间！\\
+$\bullet$ \textbf{异步端优先}：$\ol{R}_D=0$ 立即清0，$\ol{S}_D=0$ 立即置1，优先级高于 $CP$。
+
+\end{minipage}\hspace{2.6mm}%
+\begin{minipage}[t][277mm][t]{64.6mm}\raggedright
+% ------------------------------ [B3] ------------------------------
+\secbar{[B3]}{移位寄存器与集成计数器}{\must}
+
+\subhdr{1. 74LS194（4位双向移位寄存器）}
+$\bullet$ $\ol{CLR}$ 异步清零（低有效），$CP\uparrow$ 触发；模式 $S_1S_0$：\textbf{\texttt{00}} 保持、\textbf{\texttt{01}} 右移（$Q_A\!\to\!Q_D$，从 $R/D_{SR}$ 串入）、\textbf{\texttt{10}} 左移（$Q_D\!\to\!Q_A$，从 $L/D_{SL}$ 串入）、\textbf{\texttt{11}} 并行置数（$A,B,C,D$）。\\
+$\bullet$ \textbf{移位型计数器}：环形计数器（右移 $D_{SR}=Q_D$，模 4）；扭环形/约翰逊计数器（$D_{SR}=\ol{Q_D}$，模 8，自启动需反馈修正）。
+\begin{center}
+\begin{tikzpicture}[scale=0.64, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw (0,0) rectangle (4.0,2.2);
+  \node[font=\tinyfont\bfseries] at (2.0, 1.95) {74LS194};
+  \draw (-0.5,1.55)--(0,1.55) node[right=2pt]{$S_1S_0$};
+  \draw (-0.5,1.05)--(0,1.05) node[right=2pt]{$D_{SR}/D_{SL}$};
+  \draw (-0.5,0.55)--(0,0.55) node[right=2pt]{$A\sim D$};
+  \draw (1.7,-0.28)--(1.7,0) node[above=2pt]{$CP\uparrow$};
+  \draw (3.1,-0.06) circle(0.06); \draw (3.1,-0.28)--(3.1,-0.12); \node[above=2pt] at (3.1,0) {$\ol{CLR}$};
+  \draw (4.0,1.10)--(4.5,1.10) node[left=2pt] at (4.0,1.10) {$Q_A\sim Q_D$};
+\end{tikzpicture}
+\end{center}
+
+\subhdr{2. 74LS90 / 74LS290（二-五-十进制异步计数器）}
+$\bullet$ $CP_A\downarrow$ 模 2（$Q_A$），$CP_B\downarrow$ 模 5（$Q_DQ_CQ_B$）。\\
+$\bullet$ 异步高有效：清零 $R_{0(1)}, R_{0(2)}$（全\texttt{1}清零）；置9 $R_{9(1)}, R_{9(2)}$（全\texttt{1}置 \texttt{1001}，\textbf{置9优先}）。正常计数均至少一端接\texttt{0}。\\
+$\bullet$ \textbf{8421 BCD}：脉冲接 $CP_A$，$Q_A$ 接 $CP_B$，输出 $Q_DQ_CQ_BQ_A$。\\
+$\bullet$ \textbf{5421 BCD}：脉冲接 $CP_B$，$Q_D$ 接 $CP_A$，输出 \textbf{\color{warnred}$Q_AQ_DQ_CQ_B$（$Q_A$ 权5最高位！）}。
+\begin{center}
+\begin{tikzpicture}[scale=0.64, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw (0,0) rectangle (5.0,1.9);
+  \draw (1.8,0)--(1.8,1.9);
+  \node[font=\tinyfont\bfseries] at (0.9,1.50) {模 2}; \node at (0.9,0.50) {$Q_A$};
+  \node[font=\tinyfont\bfseries] at (3.4,1.50) {模 5}; \node at (3.4,0.50) {$Q_D Q_C Q_B$};
+  \draw (-0.5,1.00)--(-0.07,1.00); \draw (-0.035,1.00) circle(0.05); \node[right=2pt] at (0,1.00) {$CP_A$};
+  \draw (1.8,1.00)--(2.1,1.00); \node[right=2pt] at (2.1,1.00) {$CP_B$};
+  \draw (0.9,1.9)--(0.9,2.25) node[above=1pt]{$R_{0(1)}, R_{0(2)}$};
+  \draw (3.4,1.9)--(3.4,2.25) node[above=1pt]{$R_{9(1)}, R_{9(2)}$};
+\end{tikzpicture}
+\end{center}
+
+\subhdr{3. 74LS161 / 163 / 160（4位同步计数器）与时序对比}
+$\bullet$ 引脚：$\ol{CLR}$(清零低有效)、$\ol{LD}$(置数低有效)、$P,T$(使能高有效)、$CP\uparrow$、$RCO=Q_DQ_CQ_BQ_A\cdot T$（160 为 $Q_DQ_A\cdot T$）。\\
+$\bullet$ \textbf{74LS161}：\textbf{异步清零}（计到 $N$ 瞬态清零）+ \textbf{同步置数}（计到 $N-1$ 等 $CP\uparrow$ 置数）。\\
+$\bullet$ \textbf{74LS163}：\textbf{同步清零}（计到 $N-1$ 清零）+ \textbf{同步置数}。
+\begin{center}
+\begin{tikzpicture}[scale=0.62, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw (0,0.1) rectangle (2.6,2.2);
+  \node[font=\tinyfont\bfseries] at (1.3,1.95) {74LS161/163};
+  \draw (-0.4,1.55)--(0,1.55) node[right=2pt]{$P,T$};
+  \draw (-0.4,1.15)--(0,1.15) node[right=2pt]{$CP\uparrow$};
+  \draw (-0.4,0.75)--(-0.07,0.75); \draw (-0.035,0.75) circle(0.05); \node[right=2pt] at (0,0.75) {$\ol{CLR}$};
+  \draw (-0.4,0.35)--(-0.07,0.35); \draw (-0.035,0.35) circle(0.05); \node[right=2pt] at (0,0.35) {$\ol{LD}$};
+  \draw (2.6,1.4)--(3.0,1.4) node[left=2pt] at (2.6,1.4){$Q$};
+  \draw (2.6,0.6)--(3.0,0.6) node[left=2pt] at (2.6,0.6){$RCO$};
+
+  \begin{scope}[xshift=4.9cm]
+    \node[left=2pt] at (0,1.85) {$CP$};
+    \foreach \x in {0,1.1,2.2,3.3} \draw (\x,1.65)--(\x+0.55,1.65)--(\x+0.55,2.05)--(\x+1.1,2.05)--(\x+1.1,1.65);
+    \node[left=2pt,color=maroon] at (0,1.1) {161异步清};
+    \draw[color=maroon] (0,0.9)--(2.2,0.9) node[midway,above]{\tiny 4$\to$5} --(2.5,0.9);
+    \draw[color=maroon,thick] (2.5,0.9)--(2.5,1.25)--(2.75,1.25)--(2.75,0.9)--(4.4,0.9);
+    \node[right=2pt,color=maroon] at (2.75,1.2) {\tiny 6瞬态清0};
+    \node[left=2pt,color=teal] at (0,0.3) {同步置数};
+    \draw[color=teal] (0,0.1)--(2.2,0.1) node[midway,above]{\tiny 5等$CP\uparrow$} --(3.3,0.1);
+    \draw[color=teal,thick] (3.3,0.1)--(3.3,0.45)--(4.4,0.45) node[midway,above]{\tiny 同步置0};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\subhdr{4. 任意 $N$ 进制与大模数级联铁律（防错对账）}
+$\bullet$ \textbf{异步清零（161/90）}：译码 \textbf{$N$}（全0起），$N$ 为瞬态不计入有效态。\\
+$\bullet$ \textbf{同步清零/置数（161置数 / 163）}：译码 \textbf{$N-1$}（或终点 $D_{end}$），等下一个 $CP\uparrow$ 跳回 $D_0$（$D_3\sim D_0$ 接初态 $D_0$）。\\
+$\bullet$ \textbf{任意起点模 $N$ 口诀}：如用 161 同步置数实现 \texttt{0011}$\sim$\texttt{1100}（模 10），须令 $D_3\sim D_0=$\texttt{0011}，译码 \texttt{1100}（$Q_DQ_C$）接 $\ol{LD}$，切勿多算 1 态！\\
+$\bullet$ \textbf{级联大模数 $M = M_1 \times M_2$}：同步级联（低片 $RCO$ 接高片 $P,T$）；异步级联（低片最高位下降沿接高片 $CP$）；若 $M$ 为素数（如模 29），只能\textbf{整体反馈置数/清零}。
+\begin{center}
+\begin{tikzpicture}[scale=0.58, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw (0,0) rectangle (2.1,1.2); \node[align=center] at (1.05,0.6) {低位片 161\\($P=T=1$)};
+  \draw (4.4,0) rectangle (6.5,1.2); \node[align=center] at (5.45,0.6) {高位片 161\\(模 256 级联)};
+  \draw (2.1,0.6)--(4.4,0.6) node[midway,above=2pt]{$RCO\to P,T$};
+  \draw (-0.4,0.2)--(0,0.2) node[left=1pt] at (-0.4,0.2){$CP$};
+  \draw (0,0.2)--(-0.2,0.2)--(-0.2,-0.3)--(4.1,-0.3)--(4.1,0.2)--(4.4,0.2);
+\end{tikzpicture}
+\end{center}
+$\bullet$ \textbf{74LS90 接线对照}：8421 接法 $\text{CLK}\to CP_A, Q_A\to CP_B$；5421 接法 $\text{CLK}\to CP_B, Q_D\to CP_A$（$Q_A$ 权 5）。\\
+$\bullet$ \textbf{移位序列}：环形(模4) \texttt{1000→0100→0010→0001}；扭环形(模8) \texttt{0000→1000→1100→1110→1111→0111→0011→0001}。
+
+\begin{exbox}
+\textbf{微例题 [B3-1]（74LS161 模6）}：$P=T=1$。① \textbf{异步清零}：$\ol{LD}=1$，计到 \texttt{0110}(6) 瞬态清零，$\ol{CLR}=\ol{Q_C Q_B}$；② \textbf{同步置数}：$\ol{CLR}=1, D=0000$，计到 \texttt{0101}(5) 置数，$\ol{LD}=\ol{Q_C Q_A}$。\\
+\textbf{微例题 [B3-2]（74LS90 模6）}：$R_{9(1)},R_{9(2)}$ 接地。① \textbf{8421}：脉冲→$CP_A$，$Q_A\to CP_B$，到 \texttt{0110}(6) 清零 $\Rightarrow R_{0(1)}=Q_C, R_{0(2)}=Q_B$；② \textbf{5421}：脉冲→$CP_B$，$Q_D\to CP_A$，输出 $Q_AQ_DQ_CQ_B$ 序列为 \texttt{0000,0001,0010,0011,0100,1000}，第6态 \texttt{1001} 瞬态清零 $\Rightarrow R_{0(1)}=Q_A, R_{0(2)}=Q_B$。
+\end{exbox}
+\begin{center}
+{\fontsize{4.6pt}{5.1pt}\selectfont\setlength{\tabcolsep}{1.4pt}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{计数器} & \textbf{清零方式} & \textbf{置数方式} & \textbf{模 $N$ 译码态} \\ \hline
+\textbf{74LS161} & 异步低有效 & 同步低有效 & 清零译 $N$ / 置数译 $N-1$ \\ \hline
+\textbf{74LS163} & 同步低有效 & 同步低有效 & 清零/置数均译 $N-1$ \\ \hline
+\textbf{74LS90} & 异步高有效 & 置9优先($R_9$) & 8421/5421 清零均译 $N$ \\ \hline
+\end{tabular}}
+\end{center}
+\begin{exbox}
+\textbf{微例题 [B3-3]（161 任意起点模 10：\texttt{0011}$\sim$\texttt{1100}）}：\\
+令 $P=T=1, \ol{CLR}=1$；置数端接初态 $D_3D_2D_1D_0=\texttt{0011}$(3)；计到终点 \texttt{1100}(12) 时产生 $\ol{LD}=\ol{Q_D Q_C}$，下个 $CP\uparrow$ 置回 \texttt{0011}，共 $12-3+1=10$ 个有效态。
+\end{exbox}
+$\bullet$ \textbf{进位 $RCO$ 防坑}：$RCO = Q_DQ_CQ_BQ_A\cdot T$（160 为 $Q_DQ_A\cdot T$），仅当 $T=1$ 且计满时才为 \texttt{1}，级联时切勿漏接 $T$！
+
+\end{minipage}\hspace{2.6mm}%
+\begin{minipage}[t][277mm][t]{64.6mm}\raggedright
+% ------------------------------ [B4] ------------------------------
+\secbar{[B4]}{Verilog HDL 与三段式状态机}{\must}
+$\bullet$ \textbf{铁律}：组合 \texttt{always @(*)} 用阻塞 \texttt{=}（\texttt{if} 必配 \texttt{else}，\texttt{case} 必配 \texttt{default}，防 Latch）；时序 \texttt{always @(posedge clk ...)} 用非阻塞 \texttt{<=}。\texttt{case} 并行无优先级；\texttt{if-else} 有优先级（优先编码器必用）。\\
+$\bullet$ \textbf{防扣分清单}：① 禁止同一变量在多个 \texttt{always} 块赋值；② 端口输出若在 \texttt{always} 内赋值必须声明 \texttt{output reg}；③ 复位信号异步用 \texttt{negedge rst\_n}，同步只写 \texttt{posedge clk}；④ 位拼接 \texttt{\{a,b\}}、复制 \texttt{\{4\{a\}\}}、三目 \texttt{?:} 均需位宽匹配。
+\begin{center}
+\begin{tikzpicture}[scale=0.50, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \node[left=2pt] at (0,1.45) {$clk$};
+  \draw (0,1.25)--(0.8,1.25)--(0.8,1.65)--(2.0,1.65)--(2.0,1.25)--(3.2,1.25)--(3.2,1.65)--(4.4,1.65)--(4.4,1.25);
+  \node[left=2pt,color=maroon] at (0,0.80) {\texttt{=}(穿透)};
+  \draw[color=maroon,thick] (0,0.62)--(0.8,0.62)--(0.8,1.02)--(4.4,1.02) node[right=2pt]{\tiny $Q_1,Q_2$ 同拍变};
+  \node[left=2pt,color=teal] at (0,0.18) {\texttt{<=}(移位)};
+  \draw[color=teal,thick] (0,0.0)--(3.2,0.0)--(3.2,0.4)--(4.4,0.4) node[right=2pt]{\tiny $Q_2$ 滞后1拍};
+\end{tikzpicture}
+\end{center}
+
+\subhdr{微例题 [B4]：标准三段式 Moore 101 序列检测器（可重叠）}
+\begin{lstlisting}[style=verilogstyle]
+module seq_101(input clk, rst_n, x, output reg z);
+  localparam S0=4'b0001, S1=4'b0010, S2=4'b0100, S3=4'b1000;
+  reg [3:0] c_state, n_state;
+  // 1. 时序现态 (<=)
+  always @(posedge clk or negedge rst_n)
+    if (!rst_n) c_state <= S0;
+    else        c_state <= n_state;
+  // 2. 组合次态 (=, 必含 default)
+  always @(*) begin
+    case (c_state)
+      S0: n_state = x ? S1 : S0;
+      S1: n_state = x ? S1 : S2;
+      S2: n_state = x ? S3 : S0;
+      S3: n_state = x ? S1 : S2;
+      default: n_state = S0;
+    endcase
+  end
+  // 3. 组合输出 (Moore型只看 c_state)
+  always @(*) begin
+    case (c_state)
+      S3: z = 1'b1;
+      default: z = 1'b0;
+    endcase
+  end
+endmodule
+\end{lstlisting}
+
+\subhdr{Testbench 满分模板}
+\begin{lstlisting}[style=verilogstyle]
+`timescale 1ns/1ps
+module tb_seq_101;
+  reg clk=0, rst_n=0, x=0; wire z;
+  seq_101 uut(.clk(clk), .rst_n(rst_n), .x(x), .z(z));
+  always #5 clk = ~clk;
+  initial begin
+    #12 rst_n = 1;
+    @(negedge clk) x=1; @(negedge clk) x=0; @(negedge clk) x=1;
+    #20 $stop;
+  end
+endmodule
+\end{lstlisting}
+
+\subhdr{优先编码器 (\texttt{if-else})、译码器 (\texttt{case}) 与计数器模板}
+\begin{lstlisting}[style=verilogstyle]
+always @(*) begin // 优先编码: 高位优先, 必配 else 防 Latch
+  if (in[3]) out=2'b11; else if (in[2]) out=2'b10;
+  else if (in[1]) out=2'b01; else out=2'b00;
+end
+always @(posedge clk or negedge rst_n) // 同步计数器模板
+  if (!rst_n) q <= 4'd0; else if (en) q <= q + 1'b1;
+always @(*) case (sel) // 3-8 译码器防 Latch 模板
+  3'b000: y=8'b1111_1110; default: y=8'hff;
+endcase
+\end{lstlisting}
+% ------------------------------ [B5] ------------------------------
+\secbar{[B5]}{脉冲整形、DAC 与 ADC 转换}{\must}
+$\bullet$ \textbf{施密特}：整形/鉴幅，回差 $\Delta U_T = U_{T+}-U_{T-}$；\textbf{555}：2脚($\ol{V}_{TR}\!<\!\frac{1}{3}V_{CC}$)置1、6脚($V_{TH}\!>\!\frac{2}{3}V_{CC}$)置0，单稳态 $t_w\!\approx\!1.1RC$（门电路$0.7RC$），多谐 $T\!\approx\!0.7(R_1+2R_2)C$，占空比 $q\!=\!\frac{R_1+R_2}{R_1+2R_2}$。\\
+$\bullet$ \textbf{DAC}：权电阻 $u_o=-\frac{R_F}{R}V_R\sum D_i 2^i$（4位$R_F=R/16$）；\textbf{倒T型R-2R}：$u_o=-\frac{R_F}{R}\frac{V_R}{2^n}\sum_{i=0}^{n-1}D_i 2^i$（4位$R_F=R$时 $u_o=-\frac{V_R}{16}(8D_3+4D_2+2D_1+D_0)$）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45, every node/.style={font=\pinfont, inner sep=0.4pt}]
+  \draw[->] (-0.2,0)--(3.2,0) node[right]{$u_I$};
+  \draw[->] (0,-0.2)--(0,2.1) node[above]{$u_O$};
+  \draw[thick,color=navy] (0,1.6)--(2.3,1.6)--(2.3,0.25)--(3.0,0.25);
+  \draw[thick,color=maroon] (2.3,0.25)--(1.1,0.25)--(1.1,1.6);
+  \draw[->,color=navy] (1.4,1.6)--(1.7,1.6);
+  \draw[->,color=maroon] (1.7,0.25)--(1.4,0.25);
+  \node[below=2pt] at (1.1,0) {$U_{T-}$};
+  \node[below=2pt] at (2.3,0) {$U_{T+}$};
+  \draw[<->,color=teal] (1.1,0.92)--(2.3,0.92) node[midway,above=1pt]{$\Delta U_T$};
+
+  \begin{scope}[xshift=4.2cm]
+    \draw (0,1.6)--(3.5,1.6);
+    \foreach \x/\lbl in {0.4/D_3, 1.25/D_2, 2.1/D_1, 2.95/D_0}{
+      \draw (\x,1.6)--(\x,0.65) node[below=1pt]{$\lbl$};
+      \node[right=1pt] at (\x,1.12) {$2R$};
+    }
+    \node[above=1pt] at (0.82,1.6){$R$};
+    \node[above=1pt] at (1.67,1.6){$R$};
+    \node[above=1pt] at (2.52,1.6){$R$};
+    \draw (3.5,1.6)--(4.6,1.6)--(4.6,1.30);
+    \draw (4.6,0.75)--(4.6,1.75)--(5.7,1.25)--cycle;
+    \draw (3.9,1.30)--(4.6,1.30); \node[right=1pt] at (4.6,1.30) {\tiny $-$};
+    \draw (4.2,0.90)--(4.6,0.90); \node[right=1pt] at (4.6,0.90) {\tiny $+$};
+    \draw (4.2,0.90)--(4.2,0.65); \draw (4.0,0.65)--(4.4,0.65);
+    \draw (4.3,1.30)--(4.3,2.05)--(5.85,2.05)--(5.85,1.25);
+    \node[above=1pt] at (5.05,2.05) {$R_F=R$};
+    \draw (5.7,1.25)--(6.2,1.25) node[right]{$u_o$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{exbox}
+\textbf{微例题 [B5]}：4位倒 T 型 R-2R DAC，$V_R=5\text{V}, R_F=R$，输入 $D_3D_2D_1D_0=1010$。\\
+\textbf{解}：$1\text{ LSB}=V_R/2^4=5/16=0.3125\text{V}$；$u_o=-\frac{5}{16}(8+2)=\mathbf{-3.125\text{V}}$。
+\end{exbox}
+
+$\bullet$ \textbf{ADC 对比}：\textbf{并联比较型(Flash)}最快($10\text{ns}\sim 1\mu\text{s}$，需$2^n\!-\!1$比较器)；\textbf{逐次逼近(SAR)}较快($n$拍，如ADC0804)；\textbf{双积分型}慢($\text{ms}$级)但抗工频干扰强。\\
+$\bullet$ \textbf{量化误差}：$\Delta = V_{FSR}/2^n$；舍去法最大 $\Delta$，四舍五入法 $\pm\Delta/2$；采样定理 $f_s \ge 2f_{\max}$。\\
+$\bullet$ \textbf{DAC 分辨率}：$n$ 位相对分辨率 $1/(2^n-1)$，电压步长 $1\text{ LSB}=V_{FSR}/2^n$。
+\begin{center}
+{\fontsize{4.5pt}{5.0pt}\selectfont\setlength{\tabcolsep}{1.2pt}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{ADC 类型} & \textbf{转换时间} & \textbf{硬件复杂度} & \textbf{特点/应用} \\ \hline
+\textbf{Flash(并联)} & $10\text{ns}\sim 1\mu\text{s}$ & $2^n-1$ 比较器 & 最快、成本高 \\ \hline
+\textbf{SAR(逐次)} & 几$\mu\text{s}\sim 100\mu\text{s}$ & $n$ 拍完成 & 性价比高(ADC0804) \\ \hline
+\textbf{双积分型} & 几百$\mu\text{s}\sim$几$\text{ms}$ & 积分器+计数器 & 抗工频干扰、高精度 \\ \hline
+\end{tabular}}
+\end{center}
+\begin{exbox}
+\textbf{微例题 [B5-2]（555 多谐振荡）}：$R_1=10\text{k}\Omega, R_2=20\text{k}\Omega, C=0.01\mu\text{F}$。\\
+\textbf{解}：$T\approx 0.7(10+40)\times 10^3\times 10^{-8}=0.35\text{ms}$（$f\approx 2.86\text{kHz}$）；占空比 $q=\frac{10+20}{10+40}=\mathbf{60\%}$。
+\end{exbox}
+
+\end{minipage}
+
+\end{document}

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>考情与命题防坑指南 · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .traffic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 16px 0 22px;
+    }
+    .traffic-card {
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      border: 1px solid var(--border-color);
+      border-top-width: 4px;
+      background: var(--bg-page);
+    }
+    .traffic-green { border-top-color: #16a34a; }
+    .traffic-yellow { border-top-color: #d97706; }
+    .traffic-red { border-top-color: #dc2626; }
+    .traffic-card h4 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .traffic-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.87rem;
+      cursor: pointer;
+    }
+    .check-item input {
+      margin-top: 4px;
+      accent-color: var(--accent);
+    }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.3;
+    }
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+  </style>
+</head>
+<body data-root="." data-page="exam_guide">
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="sidebar-toggle-btn" class="sidebar-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · 复习站</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="global-search-input" class="search-input" type="search" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle-btn" class="theme-toggle" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <!-- 左侧固定全课程导航栏 -->
+    <aside id="site-sidebar" class="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="lec01" data-chapter="lec01" href="chapters/lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec02" data-chapter="lec02" href="chapters/lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec03" data-chapter="lec03" href="chapters/lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec04" data-chapter="lec04" href="chapters/lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec05" data-chapter="lec05" href="chapters/lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec06" data-chapter="lec06" href="chapters/lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec07" data-chapter="lec07" href="chapters/lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec08" data-chapter="lec08" href="chapters/lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec09" data-chapter="lec09" href="chapters/lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec10" data-chapter="lec10" href="chapters/lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec11" data-chapter="lec11" href="chapters/lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec12" data-chapter="lec12" href="chapters/lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec13" data-chapter="lec13" href="chapters/lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec14" data-chapter="lec14" href="chapters/lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">考前情报中心 · 考前重点解码</div>
+          <h1>考情总览、防阴陷阱与全量资料索引</h1>
+          <div class="chapter-meta">
+            <span class="meta-pill">情报源：最后一节复习课录音</span>
+            <span class="meta-pill">考试形式：半开卷（A4 手写纸 1 张）</span>
+            <span class="meta-pill">资料库：14 讲 PPT + 10 次作业 + 实验 1/2</span>
+          </div>
+        </header>
+
+        <!-- 第 1 节 -->
+        <h2 id="sec-overview">1. 考情总览与老师真实意图 <span class="exam-tag badge-high">必读</span></h2>
+        <p>本页情报直接提炼自考前最后一节复习课，结合老师上学期教授模电的命题风格，为你还原最真实的考场画像。</p>
+
+        <div class="stat-strip">
+          <div class="stat-box">
+            <div class="stat-val">期末半开卷</div>
+            <div class="stat-lbl">期末考试时间（支持半开卷一页纸）</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">半开卷</div>
+            <div class="stat-lbl">允许带 1 张手写总结纸</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">~40 分</div>
+            <div class="stat-lbl">选择题等基础客观小题</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">6 题 × 10 分</div>
+            <div class="stat-lbl">主观综合大题（约 60 分）</div>
+          </div>
+        </div>
+
+        <div class="intuition-box">
+          <div class="box-title">🎙️ 老师最后一节课的真实潜台词</div>
+          <p>老师在考前复习课后半段反复提醒：<strong>“你们是不是觉得数电很简单？其实后面有些内容并不简单。平时实验有 Vivado 报错、甚至有 AI 帮忙，但考场没有仿真没有实验全是手写，绕个弯就卡住！”</strong></p>
+          <p>结合老师上学期嫌模电题目太简单的背景，本次命题的显著特征是：<strong>基础题保底（40 分），6 道大题专考“手算规范度 + 芯片引脚细节 + 时序/Verilog 绕弯陷阱”</strong>，不会出偏门死记硬背，但极度惩罚“只背结论不懂原理”的同学。</p>
+        </div>
+
+        <h3>主观大题（6 题 × 10 分）高概率题材锁定</h3>
+        <ol>
+          <li><strong>门电路组合逻辑设计</strong>：卡诺图化简（含约束项/高低位顺序）+ 严格按题目指定门类型（如全用与非门）画出逻辑图。</li>
+          <li><strong>MSI 组合器件应用</strong>：用 <strong>74LS138 译码器</strong>或<strong>数据选择器（MUX）</strong>实现指定逻辑函数，或 <strong>8421 BCD 码加法加 6 修正</strong>。</li>
+          <li><strong>同步时序逻辑电路分析或设计</strong>：列驱动方程、状态方程、状态转换表/图（区分 Mealy/Moore），并完成<strong>自启动检验</strong>。</li>
+          <li><strong>MSI 计数器 / 移位寄存器</strong>：<strong>74LS90</strong>（2+5 分频接法）或 <strong>74LS161</strong>（异步清零法 vs 同步置数法构成任意进制）或 <strong>74LS194</strong>。</li>
+          <li><strong>Verilog HDL 组合逻辑与防 Latch</strong>：<code>always @(*)</code> 补全分支防锁存器，正确区分 <code>case</code>（并行）与 <code>if-else</code>（优先级）。</li>
+          <li><strong>Verilog 三段式状态机（老师原话“肯定考”）</strong>：手写标准三段式 FSM（现态寄存、次态组合、输出逻辑），注意非阻塞 <code>&lt;=</code> 与阻塞 <code>=</code> 严格分离。</li>
+        </ol>
+
+        <!-- 第 2 节 -->
+        <h2 id="sec-onepage">2. 半开卷“一页纸”手写备考策略</h2>
+        <p>学校允许带一张手写总结纸，但老师直言“其实带去的纸没多大用，主要是心理安慰”。想把这张 A4 纸的价值榨干，<strong>千万不要抄教材大段文字</strong>，只抄考场最容易大脑空白的硬核符号、方程与标准骨架！</p>
+
+        <div class="interactive-widget" id="onepage-widget">
+          <div class="box-title">📝 A4 手写“一页纸”浓缩清单（点击勾选，自动记忆进度）</div>
+          <div class="checklist-grid">
+            <label class="check-item"><input type="checkbox" data-key="op1" /><span><strong>触发器特性方程（必抄）</strong>：JK ($Q^{n+1}=J\overline{Q^n}+\overline{K}Q^n$)、D ($Q^{n+1}=D$)、T ($Q^{n+1}=T\oplus Q^n$)，注意 JK 考场<strong>不给功能表</strong>！</span></label>
+            <label class="check-item"><input type="checkbox" data-key="op2" /><span><strong>常见编码规则</strong>：8421 / 5421 / 余3码（+0011）/ 格雷码（$G_i = B_i \oplus B_{i+1}$）及 BCD 加 6（<code>0110</code>）修正条件。</span></label>
+            <label class="check-item"><input type="checkbox" data-key="op3" /><span><strong>MSI 芯片关键引脚</strong>：74LS138 使能端（$S_1\overline{S_2}\overline{S_3}$）与低电平有效输出；74LS90（$\overline{R_{01}R_{02}}$ 清零、$S_{91}S_{92}$ 置9）；74LS161（$\overline{CR}$ 异步清零 vs $\overline{PE}$ 同步置数）。</span></label>
+            <label class="check-item"><input type="checkbox" data-key="op4" /><span><strong>Verilog 三段式状态机模板</strong>：现态 <code>always @(posedge clk or negedge rst_n)</code> + 次态 <code>always @(*)</code> + 输出 <code>always</code>，含 <code>default</code> 防 Latch。</span></label>
+            <label class="check-item"><input type="checkbox" data-key="op5" /><span><strong>卡诺图与逻辑定律速查</strong>：摩根定律、异或/同或展开式、4/5 变量格雷码顺序（00, 01, 11, 10）。</span></label>
+            <label class="check-item"><input type="checkbox" data-key="op6" /><span><strong>DAC / ADC 核心公式</strong>：倒 T 型 R-2R 输出电压公式、分辨率 $1/(2^n-1)$、采样定理与量化误差。</span></label>
+          </div>
+          <div class="widget-output" id="onepage-status" style="margin-top: 10px;">已准备：0 / 6 项</div>
+        </div>
+
+        <!-- 第 3 节 -->
+        <h2 id="sec-map">3. 全课程 14 讲考 / 不考红绿灯地图 <span class="exam-tag badge-high">减负必看</span></h2>
+        <div class="traffic-grid">
+          <div class="traffic-card traffic-green">
+            <h4>🟢 绿灯：必考核心（占 85%+ 分值）</h4>
+            <ul>
+              <li><strong>第 1~3 讲</strong>：原码/反码/补码互转、格雷码与 BCD、<strong>卡诺图化简</strong>（含约束项、高低位顺序、5变量）。</li>
+              <li><strong>第 5~6 讲</strong>：组合电路设计（指定门）、8421 BCD 加 6 修正、<strong>74LS138 / MUX 实现函数</strong>、竞争与冒险。</li>
+              <li><strong>第 7、12 讲</strong>：Verilog 组合逻辑防 Latch、<code>case</code> vs <code>if-else</code>、<strong>三段式状态机</strong>、Testbench 读图。</li>
+              <li><strong>第 8、10、11 讲</strong>：<strong>JK/D 触发器</strong>、同步时序分析/设计 + <strong>自启动检验</strong>、74LS90 / 161 / 194。</li>
+            </ul>
+          </div>
+          <div class="traffic-card traffic-yellow">
+            <h4>🟡 黄灯：选择填空 / 适度防备</h4>
+            <ul>
+              <li><strong>第 4 讲</strong>：门电路外部三要素（噪声容限概念、扇出系数、传输延迟）、<strong>CMOS 与非/或非识图</strong>、TTL 多余端、<strong>OC 门上拉电阻</strong>、三态门。</li>
+              <li><strong>第 13 讲（部分）</strong>：施密特触发器滞回特性与整形应用（选填防冷门）。</li>
+              <li><strong>第 14 讲</strong>：倒 T 型 R-2R DAC、SAR 逐次逼近 / 双积分 ADC 原理与分辨率计算（小题或冷门压轴防备）。</li>
+            </ul>
+          </div>
+          <div class="traffic-card traffic-red">
+            <h4>🔴 红灯：明确不考 / 弱化减负区</h4>
+            <ul>
+              <li><strong>纯逻辑代数公式化简大题</strong>（老师明确不单独出大题）。</li>
+              <li><strong>门电路内部晶体管级推导</strong>（不考内部结构与参数计算）。</li>
+              <li><strong>噪声容限数值计算</strong>（“这次考试不考这个了”）。</li>
+              <li><strong>主从触发器内部原理</strong>（重点只考边沿触发）。</li>
+              <li><strong>74LS121 / 122 / 123 单稳态</strong>（弱化，不一定考）。</li>
+              <li><strong>555 定时器电路</strong>（老师原话：“我反正这次不考”）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 第 4 节 -->
+        <h2 id="sec-traps">4. 老师最爱挖的 7 大“防阴”高危陷阱 <span class="exam-tag badge-trap">陷阱</span></h2>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 陷阱一：基础芯片不给功能表，且可能考国标新符号</div>
+          <p>老师明确表示：<strong>JK 触发器、74LS283、74LS138 等基础器件考场不给功能表</strong>！只会在符号上标出 <code>1, 2, 4</code> 权重、小圆圈低电平有效和使能端。务必死记 <strong>JK 触发器特性方程 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$</strong>，并能看懂国标矩形框符号。</p>
+        </div>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 陷阱二：卡诺图变量高低位倒置 + 约束项方程反推</div>
+          <p>题干可能故意给出 $F(D,C,B,A)$ 或把低位写在前面；若直接套“左边高位、右边低位”的默认习惯，最小项编号会全盘错位！此外，题目常给约束方程（如 $AB=0$）让你自己算出无关项填 <code>×</code>。</p>
+        </div>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 陷阱三：Mealy 状态机把输入 <code>X</code> 和现态 <code>Q</code> 搞混</div>
+          <p>老师在课堂上专门吐槽看状态表容易把外部输入 <code>X</code> 和触发器现态 <code>Q</code> 弄混。画次态卡诺图时，务必先把所有变量按“<strong>现态在前、输入在后</strong>（或严格按题干顺序）”标清再填表。</p>
+        </div>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 陷阱四：非 $2^n$ 进制时序电路忘查“自启动”</div>
+          <p>无论是时序电路设计还是计数器分析（如模 5、模 6），只要有效状态数小于 $2^n$，<strong>必须把每一个未用到的无效状态代入驱动方程算出次态</strong>，画出完整状态图确认能回到有效循环，少验一个状态就扣分。</p>
+        </div>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 陷阱五：手写 Verilog 隐形 Latch 与赋值混用</div>
+          <ul>
+            <li>组合逻辑 <code>always @(*)</code> 内漏写 <code>else</code> 或 <code>default</code> → 意外综合出 <strong>Latch（锁存器）</strong>。</li>
+            <li>需要优先级（如优先编码器）必须用 <code>if-else</code>，无优先级并行译码用 <code>case</code>。</li>
+            <li>三段式状态机：时序块用<strong>非阻塞赋值 <code>&lt;=</code></strong>，组合块用<strong>阻塞赋值 <code>=</code></strong>，切忌混用。</li>
+          </ul>
+        </div>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 陷阱六：74LS90 内部 2 分频与 5 分频倒接（5421 vs 8421）</div>
+          <p>74LS90 内部是独立的 2 进制（<code>CP_A → Q_0</code>）和 5 进制（<code>CP_B → Q_3 Q_2 Q_1</code>）。常规接 <code>Q_0 → CP_B</code> 输出 8421 BCD 码；若题目故意把 <strong>5 进制接在前、2 进制接在后</strong>（<code>Q_3 → CP_A</code>），输出就变成 <strong>5421 BCD 码</strong>，背结论必中招。</p>
+        </div>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 陷阱七：74LS161 异步清零（$N$）vs 同步置数（$N-1$）差一态</div>
+          <p>构造 $N$ 进制计数器（从 <code>0000</code> 起计）：<strong>异步清零端 $\overline{CR}$</strong> 一旦译码出状态 $N$ 就立即闪清为 0（$N$ 是极短毛刺过渡态，不计入有效周期）；而<strong>同步置数端 $\overline{PE}$</strong> 必须等下一个时钟上升沿才置数，因此必须译码状态 <strong>$N-1$</strong>！</p>
+        </div>
+
+        <!-- 第 5 节 -->
+        <h2 id="sec-index">5. 课程资料与知识地图总索引</h2>
+        <p>方便你在复习站与原课程资料（教材、PPT、作业、Vivado 实验）之间快速定位对照。</p>
+
+        <h3>5.1 14 讲 PPT 与 10 次作业（44 题）映射表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>复习站分卷</th>
+                <th>对应课程讲次（PPT）</th>
+                <th>对应作业（题号）</th>
+                <th>教材章节（书页 / PDF页 = 书页+16）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="part1_basics.html">卷 1：基础与卡诺图</a></td>
+                <td>第 1 讲 绪论、第 2 讲 逻辑代数、第 3 讲 化简</td>
+                <td><code>hw02</code>（1.1~1.3, 1.7, 1.13）<br/><code>hw03</code>（5.1, 5.8, 5.9, 5.14）</td>
+                <td>第 1~3、5 章（p.1~37, 71~97 / PDF p.17~53, 87~113）</td>
+              </tr>
+              <tr>
+                <td><a href="part2_comb.html">卷 2：门电路与组合逻辑</a></td>
+                <td>第 4 讲 门电路、第 5~6 讲 组合设计及部件</td>
+                <td><code>hw04</code>（4.5, 4.7, 4.8, 4.11）<br/><code>hw05</code>（6.1, 6.3, 6.5, 6.8, 6.10）<br/><code>hw06</code>（6.12, 6.17, 6.20, 6.22, 6.23, 6.27）</td>
+                <td>第 4、6 章（p.38~70, 98~153 / PDF p.54~86, 114~169）</td>
+              </tr>
+              <tr>
+                <td><a href="part3_seq.html">卷 3：触发器与时序逻辑</a></td>
+                <td>第 8 讲 触发器、第 9 讲 阶段总结、第 10 讲 时序、第 11 讲 寄存器与计数器</td>
+                <td><code>hw08</code>（7.6, 7.11, 7.13, 7.15）<br/><code>hw10</code>（8.2, 8.3, 8.5, 8.25）<br/><code>hw11</code>（8.10, 8.13, 8.15, 8.19, 8.20, 8.22）</td>
+                <td>第 7~8 章（p.154~265 / PDF p.170~281）</td>
+              </tr>
+              <tr>
+                <td><a href="part4_verilog.html">卷 4：Verilog HDL 与实验</a></td>
+                <td>第 7 讲 Verilog(1)、第 12 讲 时序描述与 Testbench</td>
+                <td>实验 1（<code>bool_expr</code>, <code>fulladder4</code>, <code>mux4</code>）<br/>实验 2（<code>led_blink</code>, <code>water_led</code>）</td>
+                <td><code>实验/Vivado实验逐步指引.md</code><br/><code>实验/实验2_Vivado逐步指引.md</code></td>
+              </tr>
+              <tr>
+                <td><a href="part5_wave_adc.html">卷 5：波形整形与 DAC/ADC</a></td>
+                <td>第 13 讲 波形产生与整形、第 14 章 数模与模数转换</td>
+                <td><code>hw13</code>（9.2, 9.3, 9.8, 9.11）<br/><code>hw14</code>（12.2, 12.3）</td>
+                <td>第 9、12 章（p.266~288, 360~380 / PDF p.282~304, 376~396）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5.2 BASYS 3 开发板常用引脚速查（实验 1 & 2 已实测）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>外设名称</th>
+                <th>板载丝印</th>
+                <th>FPGA 引脚</th>
+                <th>典型用途（实验 1 / 实验 2）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>系统时钟</td>
+                <td><code>100MHz CLK</code></td>
+                <td><code>W5</code></td>
+                <td>100 MHz 主时钟（周期 10.00 ns，LVCMOS33）</td>
+              </tr>
+              <tr>
+                <td>按键（中心 / 左 / 右）</td>
+                <td><code>BTNC / BTNL / BTNR</code></td>
+                <td><code>U18 / W19 / T17</code></td>
+                <td>异步高电平复位 <code>rst</code>、流水灯模式按键 <code>btn1/btn2</code></td>
+              </tr>
+              <tr>
+                <td>LED 指示灯</td>
+                <td><code>LD0 ~ LD7</code></td>
+                <td><code>U16, E19, U19, V19, W18, U15, U14, V14</code></td>
+                <td>4 位全加器输出与进位 <code>W18</code>、分频闪烁、双向流水灯</td>
+              </tr>
+              <tr>
+                <td>拨码开关</td>
+                <td><code>SW0 / SW4~SW11</code></td>
+                <td><code>V17 / W15,V15,W14,W13, V2,T3,T2,R3</code></td>
+                <td>4 位全加器 <code>cin</code>、<code>x[3:0]</code>、<code>y[3:0]</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="chapter-footer">
+          <div class="prev-next-grid">
+            <a class="prev-next-card prev-card" href="index.html">
+              <div class="prev-next-label">← 返回</div>
+              <div class="prev-next-title">首页总览</div>
+            </a>
+            <a class="prev-next-card next-card" href="part1_basics.html">
+              <div class="prev-next-label">开始第一卷 →</div>
+              <div class="prev-next-title">卷 1：数制、逻辑代数与卡诺图</div>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <!-- 右侧页内 TOC -->
+      <aside class="toc-aside">
+        <div class="toc-sticky">
+          <div class="toc-title">本页目录</div>
+          <ul id="toc-list" class="toc-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/katex/auto-render.min.js"></script>
+  <script src="assets/search_index.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "dc_onepage_checklist";
+      const widget = document.getElementById("onepage-widget");
+      if (!widget) return;
+      const boxes = Array.from(widget.querySelectorAll('input[type="checkbox"]'));
+      const statusEl = document.getElementById("onepage-status");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (e) {}
+      }
+
+      function refresh() {
+        const checked = boxes.filter(function (b) { return b.checked; }).length;
+        statusEl.textContent = "已准备：" + checked + " / " + boxes.length + " 项" + (checked === boxes.length ? "（A4 小抄核心条目已全部齐备！）" : "");
+      }
+
+      const saved = loadState();
+      boxes.forEach(function (box) {
+        const k = box.getAttribute("data-key");
+        if (saved[k]) box.checked = true;
+        box.addEventListener("change", function () {
+          const st = loadState();
+          st[k] = box.checked;
+          saveState(st);
+          refresh();
+        });
+      });
+      refresh();
+    })();
+  </script>
+</body>
+</html>

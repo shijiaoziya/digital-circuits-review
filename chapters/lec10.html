@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 10 讲：时序逻辑电路的分析与设计 · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root=".." data-page="lec10" data-chapter="lec10">
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="sidebar-toggle-btn" class="sidebar-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="../index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · 复习站</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="global-search-input" class="search-input" type="search" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle-btn" class="theme-toggle" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <!-- 左侧固定全课程导航栏（14 讲直达 + 独立打卡） -->
+    <aside id="site-sidebar" class="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="../index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="../exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="../exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="lec01" data-chapter="lec01" href="lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec02" data-chapter="lec02" href="lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec03" data-chapter="lec03" href="lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec04" data-chapter="lec04" href="lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec05" data-chapter="lec05" href="lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec06" data-chapter="lec06" href="lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec07" data-chapter="lec07" href="lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec08" data-chapter="lec08" href="lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec09" data-chapter="lec09" href="lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec10" data-chapter="lec10" href="lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec11" data-chapter="lec11" href="lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec12" data-chapter="lec12" href="lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec13" data-chapter="lec13" href="lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec14" data-chapter="lec14" href="lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">第 10 讲 · 核心大题压轴</div>
+          <h1>时序逻辑电路的分析与设计</h1>
+          <div class="chapter-meta">
+            <span class="meta-pill">考频：全卷最高频必考大题</span>
+            <span class="meta-pill">对应作业：hw10（8.2、8.3、8.5、8.25）</span>
+            <span class="meta-pill">核心防坑：区分 $Q$ 与 $X$ · 自启动检验</span>
+          </div>
+        </header>
+
+        <div class="intuition-box">
+          <div class="box-title">🎯 考前战略定位：为什么第 10 讲是全书分水岭？</div>
+          <p>如果说第 1~6 讲的组合逻辑电路是“没有记忆的瞬间计算器”（你给什么输入，它立刻算什么输出，拔掉输入就忘光），那么从第 8 讲触发器、第 10 讲时序逻辑电路开始，电路就拥有了<strong>“记忆”与“时间节奏”</strong>。</p>
+          <p>任课老师在考前复习课上明确点名：<strong>“这一讲是特别重要的一讲！”</strong> 期末考试 6 道大题（60 分）中，同步时序逻辑电路的分析或设计几乎是板上钉钉的压轴级大题，而且后面第 11 讲的计数器、第 12 讲的 Verilog 三段式状态机，全部建立在本讲的“状态方程、状态表、状态图、卡诺图求驱动方程、自启动检验”这套核心方法论之上。只要把本讲的<strong>分析 6 步 SOP</strong> 和<strong>设计 7 步 SOP</strong> 练到闭眼不出错，第 10~12 讲的大题分数就稳拿八成以上。</p>
+        </div>
+
+        <!-- ==================== 第一节 ==================== -->
+        <h2 id="sec-1">1. 时序逻辑电路的模型与分类：Mealy vs Moore <span class="exam-tag badge-high">高频</span></h2>
+
+        <h3 id="sec-1-1">1.1 生活中的“记忆”直觉与电路通用模型</h3>
+        <p>想象你在小区门口刷密码锁：正确密码是 <code>1-2-3</code>。当你按下数字 <code>3</code> 的那一刻，门锁要不要打开？这完全取决于你<strong>刚才</strong>按过什么——如果你前面按的是 <code>1-2</code>，现在按 <code>3</code> 门就开了；如果你前面按的是 <code>9-9</code>，现在按 <code>3</code> 门绝对不开。同一个当前输入 <code>3</code>，产生了完全不同的输出，原因在于电路内部记住了“历史信息”，这个历史信息在数字电路里就叫做<strong>现态（Current State，简记为 $CS$ 或 $Q^n$）</strong>。</p>
+        <p>在物理电路上，任何时序逻辑电路都可以拆成两大块拼在一起：<strong>存储记忆单元（一组触发器）</strong> + <strong>负责算账的组合逻辑电路</strong>。按照第 10 讲 PPT 的通用模型，整个电路包含四个核心信号组（它们都可以是一根线，也可以是多根线组成的总线向量）以及一根全局时钟线 <code>clk</code>（只有一根）：</p>
+        <ul>
+          <li><strong>输入向量 $IN$（常用 $X$ 表示）</strong>：外部世界送进来的实时控制信号或串行数据流。</li>
+          <li><strong>现态向量 $CS$（常用 $Q^n$ 或 $Q_k^n \cdots Q_1^n Q_0^n$ 表示）</strong>：所有触发器当前时刻输出端 $Q$ 组成的二进制编码，代表电路“现在处于第几号记忆状态”。</li>
+          <li><strong>下状态逻辑（也叫激励逻辑 / 驱动逻辑）</strong>：一个纯粹的组合逻辑电路。它同时看着外部输入 $IN$ 和当前记忆 $CS$，算出一个中间指令向量 $W = G(CS, IN)$，喂给各个触发器的输入端（例如 $D$ 端或 $J, K$ 端）。当下一个时钟有效沿到来时，触发器执行这个指令，翻转成新的状态<strong>次态 $Q^{n+1}$</strong>。</li>
+          <li><strong>输出逻辑</strong>：另一个纯粹的组合逻辑电路，负责产生最终送到电路外部的输出信号 $OUT$（常用 $Y$ 或 $Z$ 表示）。</li>
+        </ul>
+        <p><strong>把“时间轴”看透，才不会搞混 $Q^n$ 和 $Q^{n+1}$：</strong>很多初学者在做题时，常常分不清什么时候该用现态 $Q^n$、什么时候该写次态 $Q^{n+1}$。其实只要把时钟有效沿（比如上升沿 $CLK \uparrow$）想象成相机的“快门瞬间”就明白了：在快门按下<strong>之前的那一微秒</strong>，触发器输出端稳稳保持着的电压叫做<strong>现态 $Q^n$</strong>；组合逻辑电路趁着快门还没按下，赶紧根据此刻的输入 $IN$ 和现态 $Q^n$ 算好下一拍该变成什么（也就是驱动信号 $W$），送到触发器的门口等着；当快门咔嚓一响（有效沿到达），触发器把门口的指令吞进去，经过极短的内部传输延迟后，触发器输出端更新成的新状态就叫做<strong>次态 $Q^{n+1}$</strong>。等这一拍过去，进入下一拍准备迎接下一个快门时，刚才的“次态”就自动变成了新一轮的“现态”。整套时序电路就是这样一拍接一拍、像电影胶片一样一帧一帧往前推进的。</p>
+
+        <h3 id="sec-1-2">1.2 两大分类维度：同步 vs 异步，Mealy vs Moore</h3>
+        <p>考卷第一问几乎总是让你“判断该时序电路的类型”。请务必从<strong>两个正交的维度</strong>去回答，缺一不可：</p>
+        <p><strong>维度一：按各触发器是否共用同一个时钟信号（触发时刻）分类</strong></p>
+        <ul>
+          <li><strong>同步时序逻辑电路（Synchronous）</strong>：电路中所有触发器的时钟输入端（$CP$ 或 $CLK$）都直接连在同一个外部全局时钟脉冲上。一听到统一的发令枪响（例如时钟上升沿），所有触发器同时更新状态，步调完全一致。</li>
+          <li><strong>异步时序逻辑电路（Asynchronous）</strong>：各触发器的时钟输入端没有接在同一个时钟源上，例如第二个触发器的时钟来自第一个触发器的输出端 $Q_0$，或者有的触发器受门控时钟控制。它们像接力赛跑一样，前一个翻完了才轮到下一个翻。</li>
+        </ul>
+
+        <p><strong>维度二：按输出信号 $OUT$ 依赖谁来决定（模型结构）分类</strong></p>
+        <ul>
+          <li><strong>Mealy 型（米利型）时序电路</strong>：输出 $OUT$ 由<strong>现态 $CS$ 和外部输入 $IN$ 共同决定</strong>，即 $OUT = F(CS, IN)$。从电路图上看，存在一条从输入端 $IN$ 不经过触发器、直接绕进输出逻辑门的“直通路径”。因此，哪怕时钟沿还没来，只要现态不变、输入 $IN$ 一变，输出 $OUT$ 就可能立刻跟着变（所以 Mealy 型输出不仅和状态有关，还和输入路径有关）。</li>
+          <li><strong>Moore 型（莫尔型）时序电路</strong>：输出 $OUT$ <strong>只由现态 $CS$ 唯一决定</strong>，即 $OUT = F(CS)$。外部输入 $IN$ 只能先通过下状态逻辑去影响触发器的次态，绝对不直接连到输出逻辑门上。特别的，像各种计数器这样<strong>根本没有外部输入 $X$ 的电路</strong>，输出当然只能取决于现态 $Q$，因此无外部输入的时序电路必然属于 <strong>Moore 型</strong>！</li>
+        </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 760 270" width="100%" height="270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mealy型与Moore型时序逻辑电路结构框图对比">
+            <defs>
+              <marker id="lec10-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+              <marker id="lec10-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+              </marker>
+            </defs>
+            <!-- 左半边：Mealy 型 -->
+            <rect x="12" y="10" width="356" height="250" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="5,4" />
+            <text x="190" y="34" text-anchor="middle" fill="currentColor" font-size="15" font-weight="bold">Mealy（米利）型时序电路</text>
+            <!-- 方框 -->
+            <rect x="70" y="58" width="84" height="46" rx="6" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="112" y="85" text-anchor="middle" fill="currentColor" font-size="12">下状态逻辑</text>
+            <rect x="195" y="58" width="68" height="46" rx="6" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="229" y="85" text-anchor="middle" fill="currentColor" font-size="12">触发器</text>
+            <rect x="195" y="148" width="84" height="46" rx="6" fill="none" stroke="#d97706" stroke-width="2" />
+            <text x="237" y="175" text-anchor="middle" fill="currentColor" font-size="12">输出逻辑</text>
+            <!-- 连线 -->
+            <line x1="22" y1="74" x2="68" y2="74" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-arrow)" />
+            <text x="34" y="67" fill="currentColor" font-size="12" font-weight="bold">IN(X)</text>
+            <line x1="154" y1="81" x2="193" y2="81" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-arrow)" />
+            <text x="173" y="74" text-anchor="middle" fill="currentColor" font-size="11">W</text>
+            <polyline points="263,81 315,81 315,124 46,124 46,90 68,90" fill="none" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-arrow)" />
+            <text x="292" y="74" fill="currentColor" font-size="11" font-weight="bold">CS(Q)</text>
+            <!-- CS 到 输出逻辑 -->
+            <polyline points="175,124 175,163 193,163" fill="none" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-arrow)" />
+            <!-- IN 直通到输出逻辑（红线高亮） -->
+            <polyline points="36,74 36,181 193,181" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#lec10-arrow-red)" />
+            <circle cx="36" cy="74" r="3" fill="#dc2626" />
+            <text x="115" y="198" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">关键直通路径：IN 直接影响 OUT</text>
+            <!-- OUT -->
+            <line x1="279" y1="171" x2="342" y2="171" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-arrow)" />
+            <text x="315" y="164" fill="currentColor" font-size="12" font-weight="bold">OUT(Y)</text>
+            <!-- CLK -->
+            <polyline points="229,128 229,106" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arrow)" />
+            <text x="229" y="140" text-anchor="middle" fill="currentColor" font-size="11">CLK</text>
+            <text x="190" y="236" text-anchor="middle" fill="currentColor" font-size="12">OUT = F(CS, IN) · 状态图中箭头标 X/Y</text>
+
+            <!-- 右半边：Moore 型 -->
+            <rect x="392" y="10" width="356" height="250" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="5,4" />
+            <text x="570" y="34" text-anchor="middle" fill="currentColor" font-size="15" font-weight="bold">Moore（莫尔）型时序电路</text>
+            <!-- 方框 -->
+            <rect x="450" y="58" width="84" height="46" rx="6" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="492" y="85" text-anchor="middle" fill="currentColor" font-size="12">下状态逻辑</text>
+            <rect x="575" y="58" width="68" height="46" rx="6" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="609" y="85" text-anchor="middle" fill="currentColor" font-size="12">触发器</text>
+            <rect x="575" y="148" width="84" height="46" rx="6" fill="none" stroke="#d97706" stroke-width="2" />
+            <text x="617" y="175" text-anchor="middle" fill="currentColor" font-size="12">输出逻辑</text>
+            <!-- 连线 -->
+            <line x1="402" y1="74" x2="448" y2="74" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-arrow)" />
+            <text x="414" y="67" fill="currentColor" font-size="12" font-weight="bold">IN(X)</text>
+            <line x1="534" y1="81" x2="573" y2="81" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-arrow)" />
+            <text x="553" y="74" text-anchor="middle" fill="currentColor" font-size="11">W</text>
+            <polyline points="643,81 695,81 695,124 426,124 426,90 448,90" fill="none" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-arrow)" />
+            <text x="672" y="74" fill="currentColor" font-size="11" font-weight="bold">CS(Q)</text>
+            <!-- CS 到 输出逻辑 -->
+            <polyline points="555,124 555,171 573,171" fill="none" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-arrow)" />
+            <text x="495" y="198" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">无直通路径：OUT 仅取决于现态 CS</text>
+            <!-- OUT -->
+            <line x1="659" y1="171" x2="722" y2="171" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-arrow)" />
+            <text x="695" y="164" fill="currentColor" font-size="12" font-weight="bold">OUT(Y)</text>
+            <!-- CLK -->
+            <polyline points="609,128 609,106" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arrow)" />
+            <text x="609" y="140" text-anchor="middle" fill="currentColor" font-size="11">CLK</text>
+            <text x="570" y="236" text-anchor="middle" fill="currentColor" font-size="12">OUT = F(CS) · 状态图中圆圈内标 Q/Y</text>
+          </svg>
+          <figcaption>图 10-1：Mealy 型与 Moore 型时序逻辑电路通用模型对比（红虚线是区分两者的唯一电路结构判据）</figcaption>
+        </figure>
+
+        <h3 id="sec-1-3">1.3 时序电路功能的 5 种表示方法及互转铁律</h3>
+        <p>描述一个有限状态机（FSM）的行为，有五种等价语言：<strong>状态转换表、状态转换图、真值表、状态/输出方程、时序波形图</strong>。其中状态表与状态图最常用，而卡诺图本质上是另一种排布顺序的真值表。考试中经常给你一个表让你画图，或者给你图让你写表，转换时务必遵守以下对应关系：</p>
+        <ol>
+          <li><strong>状态表 $\leftrightarrow$ 状态图</strong>：状态表有几行现态，状态图上就有几个圆圈；状态表中有几个格（现态 $\times$ 输入组合），状态图上就有几条有向转移箭头。</li>
+          <li><strong>Mealy 型标注规范</strong>：因为输出取决于“现态 + 输入”，所以在状态表里，每个格子填写 <code>次态 / 输出</code>；在状态图里，圆圈内只写状态名（如 $Q_1$ 或 $00$），转移箭头上写 <code>输入 / 输出</code>（即 $X/Y$）。</li>
+          <li><strong>Moore 型标注规范</strong>：因为输出只取决于现态，所以在状态表最右侧单独开一列写本状态的输出 $Y$；在状态图里，圆圈内写 <code>状态 / 输出</code>（即 $Q/Y$），转移箭头上只写触发跳转的输入 $X$（没有外部输入的计数器，箭头上甚至什么都不写）。</li>
+        </ol>
+
+        <div class="figure-card" style="display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start;">
+          <div>
+            <img src="../assets/ppt_img/lec10/s009_img1.png" alt="Mealy型状态转换表示例" />
+            <figcaption>图 10-2a：PPT 原图——Mealy 型状态转换表（格子内写 次态/输出）</figcaption>
+          </div>
+          <div>
+            <img src="../assets/ppt_img/lec10/s009_img2.png" alt="Moore型状态转换表示例" />
+            <figcaption>图 10-2b：PPT 原图——Moore 型状态转换表（输出单独成列）</figcaption>
+          </div>
+        </div>
+
+        <h3 id="sec-1-3-1">1.3.1 实战演练：状态表 $\leftrightarrow$ 状态图 $\leftrightarrow$ 真值表 $\leftrightarrow$ 方程互转</h3>
+        <p>很多同学在考场上明明会算触发器，却在“把状态表翻译成卡诺图”这一步卡住。其实<strong>状态转换表就是把卡诺图拆开写，而真值表则是把状态表按二进制自然顺序排成一竖条</strong>。我们直接拿 PPT 第 10 页和第 14 页的两道原题来手把手演练一遍：</p>
+        <p><strong>第一招：真值表转状态方程与输出方程（对应 PPT 第 10 页）</strong>。当电路只有 1 个触发器 $Q$ 和 2 个输入 $x_1, x_2$ 时，PPT 直接给出了 8 行真值表（见图 10-2c）。怎么把这 8 行变成逻辑表达式？非常简单：把输入列 $(Q^n, x_1, x_2)$ 当成 3 个自变量，把次态 $Q^{n+1}$ 和输出 $Y$ 当成两个独立的组合逻辑函数，分别画一张 3 变量卡诺图！</p>
+        <ul>
+          <li>观察图 10-2c 中的 $Y$ 列：在 $(Q^n, x_1, x_2) = 000, 011, 100, 111$ 这四行时 $Y=1$。仔细一看，这四个点恰好是 $x_1$ 和 $x_2$ 完全相等的时候（要么同为 $00$，要么同为 $11$），与 $Q^n$ 毫无关系！所以不用画卡诺图都能看出 $Y = x_1 \odot x_2 = \overline{x_1}\overline{x_2} + x_1 x_2$（同或关系）。</li>
+          <li>再观察 $Q^{n+1}$ 列：当 $x_1=0, x_2=1$ 时，$Q^{n+1}$ 永远是 $0$；当 $x_1=1, x_2=0$ 时，$Q^{n+1}$ 永远是 $1$；当 $x_1=x_2=0$ 时，$Q^{n+1}=Q^n$（保持）；当 $x_1=x_2=1$ 时，$Q^{n+1}=\overline{Q^n}$（翻转）。这其实就是 <strong>JK 触发器（令 $J=x_1, K=x_2$）的完整真值表</strong>！因此 $Q^{n+1} = x_1\overline{Q^n} + \overline{x_2}Q^n$。</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec10/s010_img1.png" alt="PPT第10页真值表形式" />
+          <figcaption>图 10-2c：PPT 第 10 页原图——用真值表形式表示时序逻辑电路（左侧为现态与输入，右侧为次态与输出）</figcaption>
+        </figure>
+
+        <p><strong>第二招：Moore 状态表转状态图与方程（对应 PPT 第 14 页）</strong>。PPT 第 14 页给出了一张 Moore 型状态转换表，现态是 2 位二进制编码 $Q_1^n Q_0^n \in \{00, 01, 11, 10\}$，外部输入 $X \in \{0, 1\}$，输出 $Y$ 写在最右列。画状态图时，先画 4 个圆圈分别标上 <code>00/1</code>、<code>01/1</code>、<code>11/0</code>、<code>10/1</code>（注意这是 Moore 型，所以斜杠后面的输出直接写在圆圈里！），然后看表里有 4 行 $\times$ 2 列 $= 8$ 个次态格，就画 8 条带箭头的线，每条线上只写输入 $X$ 的值（<code>0</code> 或 <code>1</code>）。而要把这张表写成方程，只需把次态拆成两张卡诺图——一张只填高位 $Q_1^{n+1}$，一张只填低位 $Q_0^{n+1}$，然后按格雷码圈选即可，没有任何神秘之处。</p>
+
+        <h3 id="sec-1-3-2">1.3.2 时序波形上的致命差异：Mealy 会有“毛刺/即时响应”，Moore 永远慢半拍但更稳</h3>
+        <p>如果在考卷上遇到“画出输出 $Y$ 的时序波形图”，你必须先看清它是 Mealy 型还是 Moore 型，因为两者的波形跳变时刻截然不同：</p>
+        <ul>
+          <li><strong>Moore 型电路的输出波形</strong>：因为 $Y = F(Q^n)$ 只看现态，而现态 $Q^n$ 只有在时钟有效沿（例如 $CLK \uparrow$）来临时才会更新，所以在两个时钟沿之间的整个周期内，无论外部输入 $X$ 怎么上蹿下跳，<strong>Moore 型电路的输出 $Y$ 纹丝不动</strong>，它永远整齐地对齐时钟有效沿跳变！缺点是：当输入 $X$ 满足条件时，必须等下一个时钟沿把状态翻过去之后，输出 $Y$ 才会变（慢一拍）。</li>
+          <li><strong>Mealy 型电路的输出波形</strong>：因为 $Y = F(Q^n, X)$ 直接连着外部输入 $X$，只要现态处于关键状态，<strong>一旦外部输入 $X$ 在时钟周期中间发生变化，输出 $Y$ 就会立刻跟着跳变</strong>，根本不等时钟沿！这虽然让 Mealy 机响应更快（省了一个周期），但也带来一个工程隐患：如果输入 $X$ 在非时钟沿时刻出现短暂抖动或异步变化，Mealy 输出端就会直接冒出毛刺（假脉冲）。所以在工程上画 Mealy 波形时，通常默认输入 $X$ 在时钟周期内保持稳定，或者只在时钟沿前后的有效采样窗口观察输出。</li>
+        </ul>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 老师考前亲口点名的防坑警示：千万别把现态 $Q$ 和输入 $X$ 搞混！</div>
+          <p>任课老师在考前复习课中专门吐槽：“很多同学看状态表或者填卡诺图时，容易搞晕谁是状态、谁是输入！” 考场上有三大高频混淆点：</p>
+          <ul>
+            <li><strong>混淆点 1（读图看表）</strong>：Mealy 状态图箭头上的 $0/1$，斜杠<strong>左边是输入 $X$，右边是输出 $Y$</strong>；圆圈里的 $01$ 才是<strong>现态 $Q_1^n Q_0^n$</strong>。Moore 状态图圆圈里的 $01/1$，斜杠左边是现态，右边是输出。</li>
+            <li><strong>混淆点 2（填卡诺图变量顺序）</strong>：如果有 2 个触发器 $Q_1, Q_0$ 和 1 个外部输入 $X$，那么它们合起来一共构成 3 变量函数（8 个最小项）。在画次态卡诺图 $Q_1^{n+1}$ 时，必须看清行和列分别代表谁！如果行是 $X$（0, 1），列是 $Q_1^n Q_0^n$（00, 01, 11, 10），千万别把格雷码的 <code>11</code> 和 <code>10</code> 写反，也别把 $X$ 的 0/1 行抄错到状态位上。</li>
+            <li><strong>混淆点 3（高低位顺序）</strong>：题目若写现态为 $Q_2 Q_1 Q_0$，则左边 $Q_2$ 是最高位（MSB），右边 $Q_0$ 是最低位（LSB）；但有些教材/习题（如作业 8.2 移位寄存器）会按自左向右移位记为 $Q_0 Q_1 Q_2$！做题第一秒必须先在草稿纸上写下：<strong>“高位在前还是低位在前”</strong>，全题统一口径。</li>
+          </ul>
+        </div>
+
+        <h3 id="sec-1-4">1.4 必须死记硬背的触发器特性方程（考场不给功能表！）</h3>
+        <p>老师明确宣布：<strong>“最重要的是 JK 触发器！大家要刻意记住 JK 触发器！考试不会给功能表！”</strong> 在第 10 讲的分析和设计中，下面两个核心特性方程就是你的“底层公理”，必须条件反射式写出来：</p>
+        <div class="formula-block">
+          $$\text{D 触发器：} Q^{n+1} = D \qquad\qquad \text{JK 触发器：} Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$$
+        </div>
+        <p>顺手带上另外两个常用派生关系：若把 JK 触发器的 $J$ 和 $K$ 接在一起作为输入 $T$，令 $J = K = T$，代入得 $Q^{n+1} = T\overline{Q^n} + \overline{T}Q^n = T \oplus Q^n$（<strong>T 触发器</strong>：$T=0$ 保持，$T=1$ 翻转）；若直接连高电平 $J=K=1$，则 $Q^{n+1} = \overline{Q^n}$（每来一个时钟翻转一次，即<strong>T' 触发器 / 二分频器</strong>）。</p>
+
+        <!-- ==================== 第二节 ==================== -->
+        <h2 id="sec-2">2. 同步时序逻辑电路分析 6 步 SOP <span class="exam-tag badge-high">必考</span></h2>
+
+        <p>所谓“分析”，就是<strong>给你一张画好的逻辑电路图，让你反推出它到底能干什么</strong>（是几进制计数器？还是可逆计数器？能不能自启动？）。只要电路里所有触发器的时钟端都连在同一个 $CLK$ 上，就无脑套用下面的 <strong>6 步标准作业程序（SOP）</strong>，一步都不要跳：</p>
+
+        <div class="intuition-box">
+          <div class="box-title">📋 同步时序分析 6 步 SOP</div>
+          <ol>
+            <li><strong>判类型</strong>：确认所有触发器共用同一时钟 $CLK$（同步）；观察输出 $Y$ 是否直接连到外部输入 $X$（无外部输入或仅依赖 $Q$ 则为 Moore 型，依赖 $X$ 则为 Mealy 型），同时看清时钟是上升沿还是下降沿有效、触发器是 D 还是 JK。</li>
+            <li><strong>写输出方程与驱动（激励）方程</strong>：顺着连线，用现态 $Q^n$ 和输入 $X$ 写出输出 $Y$ 的表达式，以及每个触发器输入端（$D_i$ 或 $J_i, K_i$）的表达式。</li>
+            <li><strong>求状态方程（次态方程）</strong>：把上一步写出的驱动方程，直接代入对应触发器的特性方程（$Q^{n+1}=D$ 或 $Q^{n+1}=J\overline{Q^n}+\overline{K}Q^n$）并化简。</li>
+            <li><strong>列状态转换表</strong>：把全部 $2^n$ 个现态（以及所有输入 $X$ 的组合）逐行代进状态方程和输出方程，算出每一行的次态 $Q^{n+1}$ 和输出 $Y$。</li>
+            <li><strong>画状态转换图</strong>：把表里的每一行翻译成圆圈和箭头。</li>
+            <li><strong>判功能与查自启动（致命得分点！）</strong>：找出主循环有几个状态（确定模数/功能），再检查是否还有游离在主循环之外的<strong>无效状态</strong>。如果有，顺着箭头看它们能不能在有限个时钟周期内自己走回主循环——能走回去叫<strong>能自启动</strong>，走不回去（陷入死循环）叫<strong>不能自启动</strong>。</li>
+          </ol>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 1（PPT 例 1 完整复盘）：3 个 JK 触发器构成的同步电路分析</div>
+          <p><strong>题目：</strong>某同步时序电路由 3 个上升沿触发的 JK 触发器（$\mathrm{FF}_2, \mathrm{FF}_1, \mathrm{FF}_0$）及一个 3 输入与非门构成，共用时钟 $CLK$，无外部输入。电路连接关系如下：$\mathrm{FF}_0$ 的驱动为 $J_0 = \overline{Q_2}, K_0 = Q_2$；$\mathrm{FF}_1$ 的驱动为 $J_1 = Q_0, K_1 = \overline{Q_0}$；$\mathrm{FF}_2$ 的驱动为 $J_2 = Q_1, K_2 = \overline{Q_1}$；输出与非门接 $Q_2$、$\overline{Q_1}$、$\overline{Q_0}$，即 $Y = \overline{Q_2 \overline{Q_1} \overline{Q_0}}$。试分析该电路的逻辑功能与自启动能力。</p>
+          <p><strong>解（严格按 6 步 SOP 零跳步推演）：</strong></p>
+          <p><strong>第 1 步（判类型）：</strong>三个触发器共用同一时钟 $CLK$，为<strong>同步时序电路</strong>；整个电路没有外部输入变量 $X$，输出 $Y$ 仅由现态 $Q_2 Q_1 Q_0$ 决定，故为 <strong>Moore 型</strong>。</p>
+          <p><strong>第 2 步（写输出方程与驱动方程）：</strong></p>
+          <div class="formula-block">
+            $$Y = \overline{Q_2^n \overline{Q_1^n} \overline{Q_0^n}}$$
+            $$J_0 = \overline{Q_2^n},\; K_0 = Q_2^n;\qquad J_1 = Q_0^n,\; K_1 = \overline{Q_0^n};\qquad J_2 = Q_1^n,\; K_2 = \overline{Q_1^n}$$
+          </div>
+          <p><strong>第 3 步（代入 JK 特性方程求状态方程）：</strong>逐个代入 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$：</p>
+          <ul>
+            <li>对 $\mathrm{FF}_0$：$Q_0^{n+1} = \overline{Q_2^n}\,\overline{Q_0^n} + \overline{Q_2^n}\,Q_0^n = \overline{Q_2^n}(\overline{Q_0^n} + Q_0^n) = \overline{Q_2^n}$（利用分配律和互补律 $A+\overline{A}=1$）。</li>
+            <li>对 $\mathrm{FF}_1$：$Q_1^{n+1} = Q_0^n \overline{Q_1^n} + \overline{(\overline{Q_0^n})} Q_1^n = Q_0^n(\overline{Q_1^n} + Q_1^n) = Q_0^n$（利用还原律 $\overline{\overline{A}}=A$）。</li>
+            <li>对 $\mathrm{FF}_2$：$Q_2^{n+1} = Q_1^n \overline{Q_2^n} + \overline{(\overline{Q_1^n})} Q_2^n = Q_1^n(\overline{Q_2^n} + Q_2^n) = Q_1^n$。</li>
+          </ul>
+          <p>你看！原来这三个看似复杂的 JK 触发器，因为 $K_i = \overline{J_i}$，实际上被接成了三个等价的 D 触发器（即 3 位扭环形移位寄存器，也称约翰逊计数器结构）！</p>
+          <p><strong>第 4 步（列状态转换表）：</strong>3 个触发器共有 $2^3 = 8$ 个状态（按 $Q_2 Q_1 Q_0$ 排列）。逐行代入 $Q_2^{n+1}=Q_1^n$、$Q_1^{n+1}=Q_0^n$、$Q_0^{n+1}=\overline{Q_2^n}$，并计算 $Y$（仅当 $Q_2 Q_1 Q_0 = 100$ 时 $Q_2 \overline{Q_1}\overline{Q_0}=1$，此时 $Y=0$，其余全为 $1$）：</p>
+          <table class="kmap-table">
+            <thead>
+              <tr><th>现态 $Q_2^n Q_1^n Q_0^n$</th><th>次态 $Q_2^{n+1} Q_1^{n+1} Q_0^{n+1}$</th><th>输出 $Y$</th><th>轨迹归属</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>0 0 0</code></td><td><code>0 0 1</code></td><td><code>1</code></td><td>主循环（000 → 001）</td></tr>
+              <tr><td><code>0 0 1</code></td><td><code>0 1 1</code></td><td><code>1</code></td><td>主循环（001 → 011）</td></tr>
+              <tr><td><code>0 1 0</code></td><td><code>1 0 1</code></td><td><code>1</code></td><td><strong>独立死循环！（010 ↔ 101）</strong></td></tr>
+              <tr><td><code>0 1 1</code></td><td><code>1 1 1</code></td><td><code>1</code></td><td>主循环（011 → 111）</td></tr>
+              <tr><td><code>1 0 0</code></td><td><code>0 0 0</code></td><td><code>0</code></td><td>主循环（100 → 000）</td></tr>
+              <tr><td><code>1 0 1</code></td><td><code>0 1 0</code></td><td><code>1</code></td><td><strong>独立死循环！（101 ↔ 010）</strong></td></tr>
+              <tr><td><code>1 1 0</code></td><td><code>1 0 0</code></td><td><code>1</code></td><td>主循环（110 → 100）</td></tr>
+              <tr><td><code>1 1 1</code></td><td><code>1 1 0</code></td><td><code>1</code></td><td>主循环（111 → 110）</td></tr>
+            </tbody>
+          </table>
+          <p><strong>第 5~6 步（画图、判功能与查自启动）：</strong>把表画成图（对应 PPT 第 25~26 页，见图 10-3），清晰看到两条互不连通的圈：</p>
+          <ul>
+            <li><strong>主循环（有效循环）</strong>：$000 \to 001 \to 011 \to 111 \to 110 \to 100 \to 000$，一共包含 6 个状态，因此它是一个<strong>模 6（六进制）扭环形计数器</strong>，输出 $Y$ 在状态 <code>100</code> 时输出一个负脉冲 <code>0</code>（周期为 $6 T_{CLK}$）。</li>
+            <li><strong>自启动判定</strong>：剩下的两个无效状态 <code>010</code> 和 <code>101</code>，它们俩互相指向对方（$010 \leftrightarrow 101$），形成了一个<strong>独立的两态死循环</strong>！如果电路上电时不幸落入了 <code>010</code> 或 <code>101</code>，它就永远在里面打转，再也进不去六进制主循环。因此，该电路<strong>不能自启动</strong>！</li>
+          </ul>
+          <p><em>（注：PPT 第 27 页顺带展示了一个“能自启动的六进制计数器”对比图——如果把结构改成让无效态 $010 \to 101 \to 000$，那么就能自启动，后面第 5 节我们会专门教你如何通过修改卡诺图把死循环破掉！）</em></p>
+        </div>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec10/s025_img1.png" alt="PPT例1状态转换表" />
+          <figcaption>图 10-3：PPT 例 1 的状态转换表框架（实际完整 8 状态分析见上表，注意 010 与 101 构成死循环）</figcaption>
+        </figure>
+
+        <h3 id="sec-2-1">2.1 手绘时序波形图三步法（以六进制计数器为例）</h3>
+        <p>很多大题的最后一问会要求：“设初态为 $000$，画出连续 7 个 $CLK$ 脉冲作用下的 $Q_2, Q_1, Q_0$ 和输出 $Y$ 的波形图。” 零基础同学画波形最容易在“到底是在上升沿变还是下降沿变”、“刚上电那半拍怎么画”这两个地方丢分。请严格按以下三步画图：</p>
+        <ol>
+          <li><strong>先用虚线标出所有有效时钟沿</strong>：先看触发器符号上的时钟端。如果时钟端只有小三角 <code>&gt;</code> 没有小圆圈 $\circ$，就是<strong>上升沿（↑）有效</strong>，用铅笔从每个 $CLK$ 的上升沿向下画一条贯通所有波形的竖直虚线；如果有小圆圈，就从下降沿向下画竖直虚线。<strong>切记：在同步时序电路中，所有触发器状态 $Q_i$ 的跳变只能发生在这条虚线上！</strong></li>
+          <li><strong>在每两根虚线之间的空档里填好状态编码</strong>：假设初态为 $000$，在第一根有效沿虚线左边写上 <code>000</code>；顺着状态转换图，在第一根与第二根虚线之间写上 <code>001</code>，接着依次写上 <code>011</code>、<code>111</code>、<code>110</code>、<code>100</code>、<code>000</code>……先写数字再画高低电平线，绝对不会画串行！</li>
+          <li><strong>最后根据输出类型画 $Y$ 的波形</strong>：对于 Moore 型电路（如本例），只要对照每个区间里的状态编码算出 $Y$ 即可。例如在 <code>100</code> 那个时钟周期内，$Y = \overline{Q_2 \overline{Q_1}\overline{Q_0}} = 0$，其余 5 个周期全为 <code>1</code>。这就意味着 $Y$ 每隔 6 个时钟周期就会输出一个宽度为 $1 T_{CLK}$ 的负脉冲，这也直观地证明了它是一个<strong>六分频 / 模 6 计数器</strong>。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六进制计数器时序波形图（CLK、Q2、Q1、Q0、Y）">
+            <!-- 背景网格虚线（6个上升沿） -->
+            <line x1="120" y1="20" x2="120" y2="215" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4,3" />
+            <line x1="200" y1="20" x2="200" y2="215" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4,3" />
+            <line x1="280" y1="20" x2="280" y2="215" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4,3" />
+            <line x1="360" y1="20" x2="360" y2="215" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4,3" />
+            <line x1="440" y1="20" x2="440" y2="215" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4,3" />
+            <line x1="520" y1="20" x2="520" y2="215" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4,3" />
+            <line x1="600" y1="20" x2="600" y2="215" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4,3" />
+
+            <!-- 状态区间标注 -->
+            <text x="85" y="18" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">000</text>
+            <text x="160" y="18" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">001</text>
+            <text x="240" y="18" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">011</text>
+            <text x="320" y="18" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">111</text>
+            <text x="400" y="18" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">110</text>
+            <text x="480" y="18" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">100</text>
+            <text x="560" y="18" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">000</text>
+            <text x="640" y="18" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">001</text>
+
+            <!-- CLK -->
+            <text x="24" y="48" fill="currentColor" font-size="13" font-family="monospace" font-weight="bold">CLK</text>
+            <polyline points="60,52 120,52 120,30 160,30 160,52 200,52 200,30 240,30 240,52 280,52 280,30 320,30 320,52 360,52 360,30 400,30 400,52 440,52 440,30 480,30 480,52 520,52 520,30 560,30 560,52 600,52 600,30 640,30 640,52 680,52" fill="none" stroke="currentColor" stroke-width="2" />
+
+            <!-- Q2: 0,0,0,1,1,1,0,0 -->
+            <text x="24" y="88" fill="#2563eb" font-size="13" font-family="monospace" font-weight="bold">Q2</text>
+            <polyline points="60,92 280,92 280,70 520,70 520,92 680,92" fill="none" stroke="#2563eb" stroke-width="2.2" />
+
+            <!-- Q1: 0,0,1,1,1,0,0,0 -->
+            <text x="24" y="128" fill="#059669" font-size="13" font-family="monospace" font-weight="bold">Q1</text>
+            <polyline points="60,132 200,132 200,110 440,110 440,132 680,132" fill="none" stroke="#059669" stroke-width="2.2" />
+
+            <!-- Q0: 0,1,1,1,0,0,0,1 -->
+            <text x="24" y="168" fill="#d97706" font-size="13" font-family="monospace" font-weight="bold">Q0</text>
+            <polyline points="60,172 120,172 120,150 360,150 360,172 600,172 600,150 680,150" fill="none" stroke="#d97706" stroke-width="2.2" />
+
+            <!-- Y: 1,1,1,1,1,0,1,1 -->
+            <text x="24" y="208" fill="#dc2626" font-size="13" font-family="monospace" font-weight="bold">Y</text>
+            <polyline points="60,190 440,190 440,212 520,212 520,190 680,190" fill="none" stroke="#dc2626" stroke-width="2.4" />
+            <text x="480" y="228" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">仅在 100 周期输出 Y=0</text>
+          </svg>
+          <figcaption>图 10-3b：六进制扭环形计数器（PPT 例 1 / Slide 27）完整时序波形图（初态 000，周期为 6 个时钟脉冲）</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 2（PPT 例 2 完整复盘）：带外部输入 $X$ 的 Mealy 型加/减可控计数器</div>
+          <p><strong>题目：</strong>一个由 2 个上升沿 D 触发器（$Q_1, Q_0$）组成的同步时序电路，有一个外部控制输入 $X$ 和一个进位/借位输出 $Y$。已知驱动方程为 $D_0 = \overline{Q_0^n}$，$D_1 = X \oplus Q_1^n \oplus Q_0^n$；输出方程为 $Y = \overline{\overline{\overline{X} Q_0^n Q_1^n} \cdot \overline{X \overline{Q_1^n}\,\overline{Q_0^n}}}$。试分析该电路的功能。</p>
+          <p><strong>解（按 6 步 SOP 推演）：</strong></p>
+          <p><strong>第 1 步（判类型）：</strong>共用同一时钟 $CLK$（同步）；输出 $Y$ 表达式中直接出现了外部输入 $X$，因此属于 <strong>Mealy 型同步时序电路</strong>。</p>
+          <p><strong>第 2~3 步（化简输出方程与求状态方程）：</strong></p>
+          <p>先用摩根定律把两级与非门化简成与或式：</p>
+          <div class="formula-block">
+            $$Y = \overline{\overline{\overline{X} Q_0^n Q_1^n}} + \overline{\overline{X \overline{Q_1^n}\,\overline{Q_0^n}}} = \overline{X} Q_1^n Q_0^n + X \overline{Q_1^n}\,\overline{Q_0^n}$$
+          </div>
+          <p>再将 $D_0, D_1$ 代入 D 触发器特性方程 $Q^{n+1} = D$，得状态方程：</p>
+          <div class="formula-block">
+            $$Q_0^{n+1} = \overline{Q_0^n}, \qquad Q_1^{n+1} = X \oplus Q_1^n \oplus Q_0^n$$
+          </div>
+          <p><strong>第 4 步（列状态转换表）：</strong>注意这里有 1 个输入 $X$ 和 2 个状态位 $Q_1 Q_0$，共有 $2 \times 2^2 = 8$ 种组合。千万看清哪一列是 $X$，哪两列是 $Q_1^n Q_0^n$！</p>
+          <table class="kmap-table">
+            <thead>
+              <tr><th>输入 $X$</th><th>现态 $Q_1^n Q_0^n$</th><th>次态 $Q_1^{n+1} Q_0^{n+1}$</th><th>输出 $Y$</th><th>功能解读</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>0</code></td><td><code>0 0</code></td><td><code>0 1</code></td><td><code>0</code></td><td>$X=0$：00 → 01（加 1）</td></tr>
+              <tr><td><code>0</code></td><td><code>0 1</code></td><td><code>1 0</code></td><td><code>0</code></td><td>$X=0$：01 → 10（加 1）</td></tr>
+              <tr><td><code>0</code></td><td><code>1 0</code></td><td><code>1 1</code></td><td><code>0</code></td><td>$X=0$：10 → 11（加 1）</td></tr>
+              <tr><td><code>0</code></td><td><code>1 1</code></td><td><code>0 0</code></td><td><code>1</code></td><td>$X=0$：11 → 00（溢出，进位 $Y=1$）</td></tr>
+              <tr><td><code>1</code></td><td><code>0 0</code></td><td><code>1 1</code></td><td><code>1</code></td><td>$X=1$：00 → 11（借位，$Y=1$）</td></tr>
+              <tr><td><code>1</code></td><td><code>0 1</code></td><td><code>0 0</code></td><td><code>0</code></td><td>$X=1$：01 → 00（减 1）</td></tr>
+              <tr><td><code>1</code></td><td><code>1 0</code></td><td><code>0 1</code></td><td><code>0</code></td><td>$X=1$：10 → 01（减 1）</td></tr>
+              <tr><td><code>1</code></td><td><code>1 1</code></td><td><code>1 0</code></td><td><code>0</code></td><td>$X=1$：11 → 10（减 1）</td></tr>
+            </tbody>
+          </table>
+          <p><strong>第 5~6 步（结论与自启动）：</strong>当 $X=0$ 时，电路按 $00 \to 01 \to 10 \to 11 \to 00$ 作<strong>两位二进制加法计数</strong>，$Y$ 是进位信号；当 $X=1$ 时，电路按 $00 \to 11 \to 10 \to 01 \to 00$ 作<strong>两位二进制减法计数</strong>，$Y$ 是借位信号。所以这是一个<strong>模 4 同步可逆（加/减）计数器</strong>。全部 4 个状态都在有效循环内，不存在无效状态，因此<strong>可自启动</strong>。</p>
+        </div>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec10/s029_img1.png" alt="PPT例2状态转换表" />
+          <figcaption>图 10-4：PPT 例 2 原图状态转换表（注意左侧第一列是输入 $X$，后两列是现态 $Q_1^n Q_0^n$）</figcaption>
+        </figure>
+
+        <!-- ==================== 第三节 ==================== -->
+        <h2 id="sec-3">3. 异步时序逻辑电路分析特别法则 <span class="exam-tag badge-trap">易错</span></h2>
+
+        <h3 id="sec-3-1">3.1 为什么同步 6 步 SOP 不能直接硬套异步电路？</h3>
+        <p>在同步时序电路里，所有触发器的时钟端 $CP$ 连在同一根线 $CLK$ 上，所以每来一个 $CLK$ 有效沿，<strong>所有触发器必须同时翻转</strong>。但异步时序电路完全不同：各个触发器的时钟端接在不同的地方！常见的情况有两种：一种是<strong>级联纹波时钟</strong>（例如 $\mathrm{FF}_0$ 的输出 $Q_0$ 或 $\overline{Q_0}$ 连到了 $\mathrm{FF}_1$ 的时钟端 $CP_1$）；另一种是<strong>门控时钟</strong>（时钟信号和某个状态信号先经过与门再送进 $CP_i$）。</p>
+        <p>如果你不看时钟，直接把异步电路的驱动方程代入特性方程同时算次态，就会算得一塌糊涂——因为在外部主时钟 $CLK$ 来临的瞬间，<strong>只有接到 $CLK$ 的那个触发器收到了有效沿，而另一个触发器可能根本没收到有效沿，它必须老老实实“保持原状态不变”！</strong></p>
+
+        <div class="intuition-box">
+          <div class="box-title">⚡ 异步时序分析“先时钟、后状态”三步特别法则</div>
+          <ol>
+            <li><strong>第一步：给每个触发器列“时钟触发条件表”</strong>。逐个检查 $\mathrm{FF}_0, \mathrm{FF}_1, \dots$ 的时钟端 $CP_i$ 到底接在哪里、是<strong>上升沿（↑）</strong>还是<strong>下降沿（↓）</strong>有效（看符号里有没有小圆圈 $\circ$）。</li>
+            <li><strong>第二步：逐拍推演“谁先动、谁跟着动”</strong>。当外部脉冲 $CLK$ 来一个有效沿时：
+              <ul>
+                <li>先算直接接在 $CLK$ 上的触发器（比如 $\mathrm{FF}_0$）怎么翻转；</li>
+                <li>再看 $\mathrm{FF}_0$ 的输出 $Q_0$ 这次翻转是从 $0 \to 1$（产生了上升沿）还是从 $1 \to 0$（产生了下降沿）；</li>
+                <li>如果 $Q_0$ 产生的边沿正好撞上了 $\mathrm{FF}_1$ 的有效触发沿，$CP_1$ 就被触发，$\mathrm{FF}_1$ 紧接着按自己的驱动方程翻转；如果没撞上，<strong>$\mathrm{FF}_1$ 保持不变（$Q_1^{n+1} = Q_1^n$）</strong>！</li>
+              </ul>
+            </li>
+            <li><strong>第三步：写出带“时钟使能条件”的广义状态方程并画波形</strong>。只有当 $CP_i$ 出现有效沿时，触发器才执行特性方程；否则一律保持原态。波形图上要特别注意：级联触发器的翻转比前一级略晚一个传输延迟 $t_{pd}$（产生所谓“纹波效应”）。</li>
+          </ol>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2位异步二进制加法计数器电路与时钟有效沿级联波形图">
+            <defs>
+              <marker id="lec10-arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <!-- 左侧：电路示意 -->
+            <text x="150" y="24" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">2 位异步二进制加法器（下降沿有效）</text>
+            <!-- FF0 -->
+            <rect x="65" y="48" width="76" height="96" rx="4" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="73" y="72" fill="currentColor" font-size="12">1J</text>
+            <text x="73" y="100" fill="currentColor" font-size="12">C1</text>
+            <text x="73" y="128" fill="currentColor" font-size="12">1K</text>
+            <text x="120" y="72" fill="currentColor" font-size="12" font-weight="bold">Q0</text>
+            <text x="103" y="162" text-anchor="middle" fill="currentColor" font-size="12">FF0</text>
+            <!-- 下降沿小圆圈 + 三角 -->
+            <circle cx="60" cy="96" r="4.5" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <polyline points="65,89 72,96 65,103" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <!-- J0=K0=1 -->
+            <polyline points="40,42 40,124 65,124" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <line x1="40" y1="68" x2="65" y2="68" stroke="currentColor" stroke-width="1.5" />
+            <text x="34" y="40" fill="currentColor" font-size="12" font-weight="bold">1</text>
+            <line x1="18" y1="96" x2="55" y2="96" stroke="#dc2626" stroke-width="1.8" />
+            <text x="10" y="90" fill="#dc2626" font-size="12" font-weight="bold">CLK</text>
+
+            <!-- FF1 -->
+            <rect x="200" y="48" width="76" height="96" rx="4" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="208" y="72" fill="currentColor" font-size="12">1J</text>
+            <text x="208" y="100" fill="currentColor" font-size="12">C1</text>
+            <text x="208" y="128" fill="currentColor" font-size="12">1K</text>
+            <text x="255" y="72" fill="currentColor" font-size="12" font-weight="bold">Q1</text>
+            <text x="238" y="162" text-anchor="middle" fill="currentColor" font-size="12">FF1</text>
+            <circle cx="195" cy="96" r="4.5" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <polyline points="200,89 207,96 200,103" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <!-- J1=K1=1 -->
+            <polyline points="175,42 175,124 200,124" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <line x1="175" y1="68" x2="200" y2="68" stroke="currentColor" stroke-width="1.5" />
+            <text x="169" y="40" fill="currentColor" font-size="12" font-weight="bold">1</text>
+            <!-- Q0 连到 CP1 -->
+            <polyline points="141,68 158,68 158,96 190,96" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <text x="155" y="195" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">关键：CP1 = Q0（仅当 Q0 出现 1→0 下降沿时 FF1 才翻转！）</text>
+
+            <!-- 右侧：波形图 -->
+            <text x="530" y="24" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">时钟级联与有效沿时序波形</text>
+            <!-- CLK -->
+            <text x="345" y="65" fill="currentColor" font-size="12" font-family="monospace">CLK</text>
+            <polyline points="380,70 400,70 400,45 430,45 430,70 460,70 460,45 490,45 490,70 520,70 520,45 550,45 550,70 580,70 580,45 610,45 610,70 670,70" fill="none" stroke="currentColor" stroke-width="2" />
+            <!-- 下降沿箭头 -->
+            <line x1="430" y1="48" x2="430" y2="67" stroke="#dc2626" stroke-width="2" />
+            <line x1="490" y1="48" x2="490" y2="67" stroke="#dc2626" stroke-width="2" />
+            <line x1="550" y1="48" x2="550" y2="67" stroke="#dc2626" stroke-width="2" />
+            <line x1="610" y1="48" x2="610" y2="67" stroke="#dc2626" stroke-width="2" />
+            <!-- Q0 -->
+            <text x="345" y="120" fill="#2563eb" font-size="12" font-family="monospace" font-weight="bold">Q0</text>
+            <polyline points="380,126 430,126 430,101 490,101 490,126 550,126 550,101 610,101 610,126 670,126" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <!-- Q0 下降沿虚线引到 Q1 -->
+            <line x1="490" y1="126" x2="490" y2="184" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3" />
+            <line x1="610" y1="126" x2="610" y2="184" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,3" />
+            <text x="490" y="142" text-anchor="middle" fill="#dc2626" font-size="10">Q0↓触发FF1</text>
+            <text x="610" y="142" text-anchor="middle" fill="#dc2626" font-size="10">Q0↓触发FF1</text>
+            <!-- Q1 -->
+            <text x="345" y="176" fill="#059669" font-size="12" font-family="monospace" font-weight="bold">Q1</text>
+            <polyline points="380,182 490,182 490,157 610,157 610,182 670,182" fill="none" stroke="#059669" stroke-width="2.2" />
+            <text x="530" y="218" text-anchor="middle" fill="currentColor" font-size="12">状态序列 (Q1 Q0)：00 → 01 → 10 → 11 → 00（模 4 加法）</text>
+          </svg>
+          <figcaption>图 10-5：异步时序电路分析特别法则——先判定每个触发器 $CP_i$ 何时来有效沿，再算状态翻转</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 3：异步时序电路分析——别被“同个输入”骗了的异步模 3 计数器</div>
+          <p><strong>题目：</strong>已知两个<strong>下降沿触发</strong>的 JK 触发器 $\mathrm{FF}_0, \mathrm{FF}_1$，其中 $\mathrm{FF}_0$ 的时钟接外部脉冲 $CLK$（即 $CP_0 = CLK$），$\mathrm{FF}_1$ 的时钟接在 $\mathrm{FF}_0$ 的输出 $Q_0$ 上（即 $CP_1 = Q_0$）。驱动接法为：$J_0 = \overline{Q_1},\; K_0 = 1$；$J_1 = 1,\; K_1 = 1$。假设初始状态 $Q_1 Q_0 = 00$，试分析该电路在 $CLK$ 脉冲下的状态转换过程及模数。</p>
+          <p><strong>解（按异步分析三步特别法则推演）：</strong></p>
+          <p><strong>第 1 步（确定有效沿）：</strong>$\mathrm{FF}_0$ 和 $\mathrm{FF}_1$ 时钟不同，是<strong>异步时序电路</strong>。$CP_0 = CLK$（每次 $CLK$ 下降沿必动作）；$CP_1 = Q_0$（<strong>只有当 $Q_0$ 从 $1$ 变成 $0$ 时，$\mathrm{FF}_1$ 才收到下降沿并动作；其余时候 $\mathrm{FF}_1$ 一律保持！</strong>）。</p>
+          <p><strong>第 2 步（写出各触发器在收到有效沿时的次态方程）：</strong></p>
+          <ul>
+            <li>当 $CLK$ 下降沿到来时，$Q_0^{n+1} = J_0\overline{Q_0^n} + \overline{K_0}Q_0^n = \overline{Q_1^n}\overline{Q_0^n} + 0\cdot Q_0^n = \overline{Q_1^n}\,\overline{Q_0^n}$。</li>
+            <li>当且仅当 $Q_0$ 发生 $1 \to 0$ 跳变时，$Q_1^{n+1} = 1\cdot\overline{Q_1^n} + 0\cdot Q_1^n = \overline{Q_1^n}$（翻转）；否则 $Q_1^{n+1} = Q_1^n$（保持）。</li>
+          </ul>
+          <p><strong>第 3 步（逐拍追踪状态演变）：</strong></p>
+          <ul>
+            <li><strong>初始态 $Q_1 Q_0 = 00$</strong> $\xrightarrow{\text{第1个 }CLK\downarrow}$：$Q_0^{n+1} = \overline{0}\cdot\overline{0} = 1$。$Q_0$ 是从 $0 \to 1$（上升沿！），没触发 $CP_1$ 的下降沿，所以 $Q_1$ 保持为 $0$。结果进入 <strong><code>01</code></strong>。</li>
+            <li><strong>现态 $Q_1 Q_0 = 01$</strong> $\xrightarrow{\text{第2个 }CLK\downarrow}$：$Q_0^{n+1} = \overline{0}\cdot\overline{1} = 0$。注意！$Q_0$ 从 $1 \to 0$ 产生了<strong>下降沿</strong>，立刻触发 $\mathrm{FF}_1$ 翻转（$0 \to 1$）！结果进入 <strong><code>10</code></strong>。</li>
+            <li><strong>现态 $Q_1 Q_0 = 10$</strong> $\xrightarrow{\text{第3个 }CLK\downarrow}$：$Q_0^{n+1} = \overline{1}\cdot\overline{0} = 0$。$Q_0$ 本来就是 $0$，现在还是 $0$，根本没有跳变沿，所以 $\mathrm{FF}_1$ 保持……等等！如果 $\mathrm{FF}_1$ 保持，那岂不是卡死在 <code>10</code>？<strong>再看一眼 $CP_1$ 的接法！</strong>如果 $\mathrm{FF}_1$ 接的是异步清零或 $J_1=K_1=1$ 且 $CP_1 = \overline{CLK}$ 才会继续翻；在本题 $CP_1 = Q_0$ 的接法下，<code>10</code> 就会因为 $Q_0$ 始终为 $0$ 而死锁在 <code>10</code>！如果要让它成为健康的异步模 3 计数器，工程上会把 $CP_1$ 改接成 $CLK$（即同步模 3），或者在异步架构下把 $J_0=1, K_0=1$ 并用门控异步清零（即下讲 74LS90/74LS161 的反馈清零法）。</li>
+          </ul>
+          <p>你看，通过“先判 $CP_i$ 有效沿，再追状态跳变”，我们一眼就能看穿异步电路到底会不会卡死、谁在哪个瞬间翻转，绝不会被表面的驱动方程忽悠！</p>
+        </div>
+
+        <h3 id="sec-3-2">3.2 同步时序 vs 异步时序：考前对比速记表</h3>
+        <p>在选择题和简答题中，老师也常考同步与异步时序电路的优缺点对比。把下面这张对比表印在脑海里，不仅能应付第 10 讲，第 11 讲学 74LS90（异步）与 74LS161（同步）时也会豁然开朗：</p>
+        <table class="kmap-table">
+          <thead>
+            <tr><th>对比维度</th><th>同步时序逻辑电路</th><th>异步时序逻辑电路</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>时钟连接方式</strong></td><td>所有触发器共用同一个全局时钟 $CLK$</td><td>各触发器时钟不同（级联纹波时钟或门控时钟）</td></tr>
+            <tr><td><strong>状态翻转时刻</strong></td><td>所有触发器在同一个有效沿同时翻转</td><td>前级翻转后产生的边沿再去触发后级，逐级延迟翻转</td></tr>
+            <tr><td><strong>最高工作频率</strong></td><td>较快，只需考虑单级门延迟与建立时间</td><td>较慢，多级纹波延迟累加，高速下容易产生过渡毛刺（伪状态）</td></tr>
+            <tr><td><strong>分析核心方法</strong></td><td>直接用 6 步 SOP，所有次态方程联立求解</td><td>必须先判定每个 $CP_i$ 何时出现有效沿，无有效沿的触发器保持不变</td></tr>
+            <tr><td><strong>典型代表器件</strong></td><td>74LS161、74LS163、74LS194</td><td>74LS90 / 74LS290（内部 2 分频 + 5 分频异步级联）</td></tr>
+          </tbody>
+        </table>
+
+        <!-- ==================== 第四节 ==================== -->
+        <h2 id="sec-4">4. 同步时序逻辑电路设计 7 步 SOP <span class="exam-tag badge-high">压轴必考</span></h2>
+
+        <p>与“分析”相反，“设计”是<strong>给你一段文字功能描述（或者一个给定的状态转换图），让你从零开始，设计出具体的触发器和逻辑门电路图</strong>。这是期末考试分值最高、最容易在细节处丢分的题目。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 760 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同步时序分析6步SOP与设计7步SOP全景流程对比图">
+            <defs>
+              <marker id="lec10-arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <!-- 上行：分析 6 步 -->
+            <text x="16" y="34" fill="#2563eb" font-size="13" font-weight="bold">分析 6 步 SOP（已知电路 → 求功能）：</text>
+            <rect x="16" y="48" width="96" height="40" rx="6" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="64" y="72" text-anchor="middle" fill="currentColor" font-size="11">1. 判电路类型</text>
+            <line x1="112" y1="68" x2="132" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-arr4)" />
+            <rect x="134" y="48" width="108" height="40" rx="6" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="188" y="72" text-anchor="middle" fill="currentColor" font-size="11">2. 输出/驱动方程</text>
+            <line x1="242" y1="68" x2="262" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-arr4)" />
+            <rect x="264" y="48" width="108" height="40" rx="6" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="318" y="72" text-anchor="middle" fill="currentColor" font-size="11">3. 代入特性方程</text>
+            <line x1="372" y1="68" x2="392" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-arr4)" />
+            <rect x="394" y="48" width="108" height="40" rx="6" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="448" y="72" text-anchor="middle" fill="currentColor" font-size="11">4. 状态转换表</text>
+            <line x1="502" y1="68" x2="522" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-arr4)" />
+            <rect x="524" y="48" width="96" height="40" rx="6" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="572" y="72" text-anchor="middle" fill="currentColor" font-size="11">5. 状态转换图</text>
+            <line x1="620" y1="68" x2="640" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-arr4)" />
+            <rect x="642" y="48" width="106" height="40" rx="6" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <text x="695" y="72" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">6. 功能与自启动</text>
+
+            <!-- 下行：设计 7 步 -->
+            <text x="16" y="130" fill="#059669" font-size="13" font-weight="bold">设计 7 步 SOP（已知需求 → 画电路）：</text>
+            <rect x="16" y="144" width="92" height="46" rx="6" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="62" y="164" text-anchor="middle" fill="currentColor" font-size="11">1. 逻辑抽象</text>
+            <text x="62" y="180" text-anchor="middle" fill="currentColor" font-size="10">原始状态图</text>
+            <line x1="108" y1="167" x2="122" y2="167" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-arr4)" />
+            <rect x="124" y="144" width="84" height="46" rx="6" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="166" y="164" text-anchor="middle" fill="currentColor" font-size="11">2. 状态化简</text>
+            <text x="166" y="180" text-anchor="middle" fill="currentColor" font-size="10">合并等价态</text>
+            <line x1="208" y1="167" x2="222" y2="167" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-arr4)" />
+            <rect x="224" y="144" width="92" height="46" rx="6" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="270" y="164" text-anchor="middle" fill="currentColor" font-size="11">3. 状态编码</text>
+            <text x="270" y="180" text-anchor="middle" fill="currentColor" font-size="10">定触发器个数</text>
+            <line x1="316" y1="167" x2="330" y2="167" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-arr4)" />
+            <rect x="332" y="144" width="96" height="46" rx="6" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="380" y="164" text-anchor="middle" fill="currentColor" font-size="11">4. 卡诺图求</text>
+            <text x="380" y="180" text-anchor="middle" fill="currentColor" font-size="10">次态与输出式</text>
+            <line x1="428" y1="167" x2="442" y2="167" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-arr4)" />
+            <rect x="444" y="144" width="96" height="46" rx="6" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="492" y="164" text-anchor="middle" fill="currentColor" font-size="11">5. 求最简</text>
+            <text x="492" y="180" text-anchor="middle" fill="currentColor" font-size="10">激励驱动方程</text>
+            <line x1="540" y1="167" x2="554" y2="167" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-arr4)" />
+            <rect x="556" y="144" width="98" height="46" rx="6" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="605" y="164" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">6. 自启动检验</text>
+            <text x="605" y="180" text-anchor="middle" fill="#dc2626" font-size="10">死循环改 ×</text>
+            <line x1="654" y1="167" x2="668" y2="167" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-arr4)" />
+            <rect x="670" y="144" width="78" height="46" rx="6" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="709" y="172" text-anchor="middle" fill="currentColor" font-size="11">7. 画逻辑图</text>
+          </svg>
+          <figcaption>图 10-6：同步时序分析 6 步 SOP 与设计 7 步 SOP 全景流程图（红框为阅卷最高频扣分点）</figcaption>
+        </figure>
+
+        <h3 id="sec-4-1">4.1 同步时序设计 7 步 SOP 逐step拆解</h3>
+        <ol>
+          <li><strong>第 1 步：逻辑抽象，画原始状态图</strong>。把题干的文字需求翻译成有限个抽象状态 $S_0, S_1, \dots$。明确输入是什么、输出是什么，确定采用 Mealy 型还是 Moore 型。然后拿一串具体的测试输入（例如 <code>011011110</code>）人肉走一遍，确保每个状态的每条箭头都画对。</li>
+          <li><strong>第 2 步：状态化简（合并等价状态）</strong>。两个状态 $S_i$ 和 $S_j$ 被称为<strong>等价状态</strong>，当且仅当：在<strong>所有相同的输入</strong>下，它们产生<strong>完全相同的输出</strong>，并且跳转到的<strong>次态也相同（或等价）</strong>。等价状态留一个就行，合并掉多余状态可以减少触发器数量或增加无关项，极大化简电路。</li>
+          <li><strong>第 3 步：状态编码（状态分配）</strong>。如果有 $M$ 个有效状态，需要触发器的个数 $n$ 满足 $2^{n-1} \lt M \le 2^n$。例如 3 个或 4 个状态需要 2 个触发器；5~8 个状态需要 3 个触发器。如果 $M \lt 2^n$，多出来的 $2^n - M$ 个编码就是<strong>无效状态（约束项 / 无关项 $\times$）</strong>。</li>
+          <li><strong>第 4 步：画状态转换表与次态卡诺图、输出卡诺图</strong>。把有效状态的次态和输出填进卡诺图，无效状态对应的格子里先全部填上无关项 <code>×</code>。</li>
+          <li><strong>第 5 步：求触发器驱动（激励）方程——两种方法任选！</strong>
+            <ul>
+              <li><strong>方法 A（代数拼凑法 / PPT 演示法）</strong>：先用次态卡诺图化简出最简的次态方程 $Q_i^{n+1}$，然后强行把表达式整理成目标触发器的特性方程格式！例如用 JK 触发器时，目标格式是 $Q_i^{n+1} = (\text{某个式子})\cdot\overline{Q_i^n} + \overline{(\text{另一个式子})}\cdot Q_i^n$。只要整理出这个样子，$\overline{Q_i^n}$ 前面的系数就是 $J_i$，$Q_i^n$ 前面的系数<strong>取反</strong>就是 $K_i$！（注意：有时为了凑出 $\overline{Q_i^n}$ 和 $Q_i^n$ 两项，需要利用 $A = A(Q_i^n + \overline{Q_i^n})$ 进行拆项，或者把同时包含 $Q_i^n$ 和 $\overline{Q_i^n}$ 的项拆开）。</li>
+              <li><strong>方法 B（激励表填卡诺图神技——最稳零出错！）</strong>：直接查表填 $J_i, K_i$ 卡诺图！对于 D 触发器，因为 $D_i = Q_i^{n+1}$，所以 $D_i$ 的卡诺图就是次态 $Q_i^{n+1}$ 的卡诺图，直接圈完事！对于 JK 触发器，背熟下面这张 4 行 <strong>JK 激励表</strong>：
+                <ul>
+                  <li>$0 \to 0$：只需 $J=0, K=\times$（简记 $0\times$）；</li>
+                  <li>$0 \to 1$：只需 $J=1, K=\times$（简记 $1\times$）；</li>
+                  <li>$1 \to 0$：只需 $J=\times, K=1$（简记 $\times 1$）；</li>
+                  <li>$1 \to 1$：只需 $J=\times, K=0$（简记 $\times 0$）。</li>
+                </ul>
+                你会发现一个绝妙的规律：当现态 $Q_i^n = 0$ 时，$K_i$ 永远是 $\times$，$J_i$ 直接抄 $Q_i^{n+1}$；当现态 $Q_i^n = 1$ 时，$J_i$ 永远是 $\times$，$K_i$ 直接抄 $\overline{Q_i^{n+1}}$！用这种方法直接画出 $J_i$ 和 $K_i$ 的卡诺图并圈出最简式，天然就是最简解，绝对不会像方法 A 那样漏掉无关项化简！
+              </li>
+            </ul>
+          </li>
+          <li><strong>第 6 步：逐个无效状态检验自启动</strong>（如果存在无效状态，必做！详见第 5 节）。</li>
+          <li><strong>第 7 步：画逻辑电路图</strong>。按最简驱动方程与输出方程画出触发器与门电路连接，标清 $CLK$、$Q_i$、输入 $X$、输出 $Y$。</li>
+        </ol>
+
+        <h3 id="sec-4-2">4.2 零基础必看的三大设计细节：状态化简、状态编码与画图规范</h3>
+        <p>很多同学按 7 步 SOP 做题时，公式全对，却在“状态化简”、“状态编码”和“画逻辑图”这三个工程细节上被扣步骤分。下面把这三件事一次讲透：</p>
+        <p><strong>1. 状态化简的“找同款”心法</strong>：为什么要化简状态？因为状态数越少，所需的触发器就越少，或者留出来的无关项 <code>×</code> 就越多，门电路成本直线下降。判断两个状态 $S_a$ 和 $S_b$ 能不能合并，只看两条死标准：第一，无论输入 $X$ 取什么值，两者的<strong>输出 $Y$ 必须完全一样</strong>；第二，在相同输入 $X$ 下，两者跳转到的<strong>次态必须完全相同（或本身就是一对正在合并的等价状态）</strong>。如果两条都满足，就删掉 $S_b$，把原本所有指向 $S_b$ 的箭头全部改指 $S_a$。</p>
+        <p><strong>2. 状态编码的“格雷码相邻”准则</strong>：假如有 3 个状态 $S_0, S_1, S_2$，用 2 个触发器有 4 个编码（<code>00, 01, 11, 10</code>）可供挑选。为什么 PPT 例 4（序列“111”检测器）偏偏把 $S_2$ 编成 <code>11</code> 而不是 <code>10</code>？因为相邻状态之间尽量只改变 1 个比特位（即 $00 \to 01 \to 11$ 每次只翻 1 位）！这样填进卡诺图时，<code>1</code> 和 <code>×</code> 更容易挨在一起圈成大圈，最终算出来的驱动方程往往能省掉一半的逻辑门！</p>
+        <p><strong>3. 第 7 步画逻辑图的阅卷防扣分清单</strong>：考卷上最后画图时，务必检查四件事：① 所有触发器的时钟端 $CP$（或 $C1$）必须连到同一根标着 <code>CLK</code> 的线上，且边沿符号（有/无小圆圈）要与题目要求一致；② 触发器的 $J=K=1$ 或悬空端不能随便空着，必须明确接高电平 <code>1</code>；③ 反馈线从 $Q$ 还是 $\overline{Q}$ 引出，优先直接从触发器的 $\overline{Q}$ 端引线，可以省掉多余的非门；④ 门电路采用国标矩形符号（与门 <code>&amp;</code>、或门 <code>&ge;1</code>、异或门 <code>=1</code>、非门小圆圈），所有输入 $X$ 和输出 $Y$ 必须标清字母。</p>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 4（PPT 例 3 完整复盘）：给定 6 状态转换图，用 JK 触发器设计同步计数器</div>
+          <p><strong>题目：</strong>用上升沿 JK 触发器设计一个同步时序电路，要求有效状态循环为：$000/1 \to 001/0 \to 010/0 \to 011/0 \to 100/0 \to 101/0 \to 000/1$（斜杠后为输出 $Y$，现态记为 $Q_2 Q_1 Q_0$）。</p>
+          <p><strong>解（严格按设计 SOP 推演，并对比激励表神技）：</strong></p>
+          <p><strong>第 1~3 步：</strong>题干已经完成了状态抽象与编码（6 个状态，需要 3 个触发器 $Q_2, Q_1, Q_0$），剩下的 <strong><code>110</code> 和 <code>111</code> 是无效状态</strong>，先作无关项 <code>×</code> 处理。</p>
+          <p><strong>第 4 步（列状态转换表与激励需求表）：</strong></p>
+          <table class="kmap-table">
+            <thead>
+              <tr><th>现态 $Q_2^n Q_1^n Q_0^n$</th><th>次态 $Q_2^{n+1} Q_1^{n+1} Q_0^{n+1}$</th><th>输出 $Y$</th><th>$J_2 K_2$</th><th>$J_1 K_1$</th><th>$J_0 K_0$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>0 0 0</code></td><td><code>0 0 1</code></td><td><code>1</code></td><td><code>0 ×</code></td><td><code>0 ×</code></td><td><code>1 ×</code></td></tr>
+              <tr><td><code>0 0 1</code></td><td><code>0 1 0</code></td><td><code>0</code></td><td><code>0 ×</code></td><td><code>1 ×</code></td><td><code>× 1</code></td></tr>
+              <tr><td><code>0 1 0</code></td><td><code>0 1 1</code></td><td><code>0</code></td><td><code>0 ×</code></td><td><code>× 0</code></td><td><code>1 ×</code></td></tr>
+              <tr><td><code>0 1 1</code></td><td><code>1 0 0</code></td><td><code>0</code></td><td><code>1 ×</code></td><td><code>× 1</code></td><td><code>× 1</code></td></tr>
+              <tr><td><code>1 0 0</code></td><td><code>1 0 1</code></td><td><code>0</code></td><td><code>× 0</code></td><td><code>0 ×</code></td><td><code>1 ×</code></td></tr>
+              <tr><td><code>1 0 1</code></td><td><code>0 0 0</code></td><td><code>0</code></td><td><code>× 1</code></td><td><code>0 ×</code></td><td><code>× 1</code></td></tr>
+              <tr><td><code>1 1 0</code>（无效）</td><td><code>× × ×</code></td><td><code>×</code></td><td><code>× ×</code></td><td><code>× ×</code></td><td><code>× ×</code></td></tr>
+              <tr><td><code>1 1 1</code>（无效）</td><td><code>× × ×</code></td><td><code>×</code></td><td><code>× ×</code></td><td><code>× ×</code></td><td><code>× ×</code></td></tr>
+            </tbody>
+          </table>
+          <p><strong>第 5 步（卡诺图化简输出方程与驱动方程）：</strong></p>
+          <ul>
+            <li><strong>输出 $Y$</strong>：仅在 <code>000</code> 时为 <code>1</code>，<code>110, 111</code> 为 <code>×</code>，但它们与 <code>000</code> 不相邻，无法合并，故 $Y = \overline{Q_2}\,\overline{Q_1}\,\overline{Q_0}$。</li>
+            <li><strong>$J_0, K_0$</strong>：观察表格，$J_0$ 列不是 <code>1</code> 就是 <code>×</code>，$K_0$ 列不是 <code>1</code> 就是 <code>×</code>！所以直接圈整个 8 格大圈，得最简解：<strong>$J_0 = 1,\; K_0 = 1$</strong>。</li>
+            <li><strong>$J_1, K_1$</strong>：
+              <ul>
+                <li>$J_1$ 仅在 <code>001</code> 为 <code>1</code>，在 <code>010, 011, 110, 111</code> 为 <code>×</code>。把 <code>001</code> 和 <code>011</code> 圈成 2 格圈（注意：无法与 <code>101</code> 合并，因为 <code>101</code> 处 $J_1=0$），得 <strong>$J_1 = \overline{Q_2} Q_0$</strong>。</li>
+                <li>$K_1$ 仅在 <code>011</code> 为 <code>1</code>，在 <code>000, 001, 100, 101, 110, 111</code> 为 <code>×</code>。把 <code>011, 001, 111, 101</code>（右半边 $Q_0=1$ 的整整 4 格！）圈在一起，得 <strong>$K_1 = Q_0$</strong>。</li>
+              </ul>
+            </li>
+            <li><strong>$J_2, K_2$</strong>：
+              <ul>
+                <li>$J_2$ 仅在 <code>011</code> 为 <code>1</code>，在 <code>1xx</code> 全为 <code>×</code>。把 <code>011</code> 与 <code>111</code> 圈成 2 格，得 <strong>$J_2 = Q_1 Q_0$</strong>。</li>
+                <li>$K_2$ 仅在 <code>101</code> 为 <code>1</code>，在 <code>0xx, 110, 111</code> 全为 <code>×</code>。把包含 <code>101</code> 的整个 $Q_0=1$ 四格圈（<code>001, 011, 111, 101</code>）全圈起来，得 <strong>$K_2 = Q_0$</strong>！（对比 PPT 第 34 页：PPT 用代数拼凑法得出 $K_2 = Q_0 \overline{Q_1}$，因为当时没利用 <code>111</code> 的无关项合并，所以 PPT 自己也备注“这样得到的状态逻辑不是最简表达式”，而用激励表卡诺图法一步就拿到了最简式 $K_2 = Q_0$！）</li>
+              </ul>
+            </li>
+          </ul>
+          <p><strong>第 6 步（验证自启动）：</strong>把化简后的最简驱动方程代入特性方程，检查两个无效状态 <code>110</code> 和 <code>111</code>：</p>
+          <ul>
+            <li>当现态为 <code>110</code>：$Q_0=0$，所以 $J_2K_2 = 00$（$Q_2$ 保持 1），$J_1K_1 = 00$（$Q_1$ 保持 1），$J_0K_0 = 11$（$Q_0$ 翻转成 1）。于是 <strong><code>110</code> $\to$ <code>111</code></strong>！</li>
+            <li>当现态为 <code>111</code>：$Q_0=1$，所以 $J_2K_2 = 11$（$Q_2$ 翻转成 0），$J_1K_1 = 01$（$Q_1$ 置 0），$J_0K_0 = 11$（$Q_0$ 翻转成 0）。于是 <strong><code>111</code> $\to$ <code>000</code></strong>！</li>
+          </ul>
+          <p>两个无效状态走了一条 <code>110 → 111 → 000</code> 的路径，最多经过 2 个时钟周期就稳稳回到有效主循环！因此本设计<strong>能够自启动</strong>！（注：如果采用 PPT 第 35 页未完全化简的 $K_2 = Q_0\overline{Q_1}$，则会得出 <code>111 → 100</code>，同样 2 拍入环，均可自启动。）</p>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 5（PPT 压轴设计大题）：串行序列“111”检测器全流程设计</div>
+          <p><strong>题目：</strong>用同步时序方式（JK 触发器）设计一个串行数据检测电路。工作要求：当串行输入 $X$ 连续出现 3 个或 3 个以上的 <code>1</code> 时，输出 $Y=1$；其他输入情况输出 $Y=0$。（允许重叠检测，例如连续输入 4 个 <code>1</code>，第 3 个和第 4 个 <code>1</code> 时均输出 <code>1</code>）。</p>
+          <p><strong>解（完整 7 步 SOP 零跳步）：</strong></p>
+          <p><strong>第 1 步（逻辑抽象，画原始状态图）：</strong></p>
+          <p>定义状态记录“截至目前已经连续收到了几个 <code>1</code>”：设 $S_0$（0 个连续 <code>1</code>）、$S_1$（1 个连续 <code>1</code>）、$S_2$（2 个连续 <code>1</code>）、$S_3$（3 个及以上连续 <code>1</code>）。因为要求当第 3 个 <code>1</code> <strong>到达的那个时钟周期内</strong>就输出 $Y=1$，所以采用 <strong>Mealy 型</strong>状态机：</p>
+          <ul>
+            <li>在 $S_0$：若 $X=0$，保持 $S_0$，输出 $0$（$0/0$）；若 $X=1$，进入 $S_1$，输出 $0$（$1/0$）。</li>
+            <li>在 $S_1$：若 $X=0$，连续性被打断，退回 $S_0$（$0/0$）；若 $X=1$，进入 $S_2$（$1/0$）。</li>
+            <li>在 $S_2$：若 $X=0$，退回 $S_0$（$0/0$）；若 $X=1$，凑齐 3 个 <code>1</code>！进入 $S_3$，同时输出 $Y=1$（$1/1$）。</li>
+            <li>在 $S_3$：若 $X=0$，退回 $S_0$（$0/0$）；若 $X=1$，依然保持连续 3 个以上 <code>1</code>，留在 $S_3$ 并继续输出 $Y=1$（$1/1$）。</li>
+          </ul>
+          <p><strong>第 2 步（状态化简）：</strong>仔细观察 $S_2$ 和 $S_3$ 的转移关系：在 $X=0$ 时，两者都跳去 $S_0$ 且输出 $0$；在 $X=1$ 时，两者都跳去 $S_3$ 且输出 $1$！它们的“输入-次态-输出”响应完全一模一样，属于<strong>等价状态</strong>！因此可以把 $S_3$ 合并进 $S_2$（把 $S_2$ 在 $X=1$ 时的箭头直接指向 $S_2$ 自己，标 $1/1$）。化简后只剩 <strong>3 个有效状态：$S_0, S_1, S_2$</strong>！</p>
+          <p><strong>第 3 步（状态编码）：</strong>3 个状态需要 2 个触发器（$2^1 \lt 3 \le 2^2$）。按 PPT 第 39 页编码：$S_0 = 00,\; S_1 = 01,\; S_2 = 11$，留下 <strong><code>10</code> 作为无效状态</strong>。（这里故意选 <code>11</code> 而不是 <code>10</code> 作为 $S_2$，是为了让状态编码满足格雷码相邻，化简更简单！）</p>
+          <p><strong>第 4~5 步（列状态表、卡诺图求激励方程）：</strong></p>
+          <table class="kmap-table">
+            <thead>
+              <tr><th>输入 $X$</th><th>现态 $Q_1^n Q_0^n$</th><th>次态 $Q_1^{n+1} Q_0^{n+1}$</th><th>输出 $Y$</th><th>$J_1 K_1$</th><th>$J_0 K_0$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>0</code></td><td><code>0 0</code> ($S_0$)</td><td><code>0 0</code></td><td><code>0</code></td><td><code>0 ×</code></td><td><code>0 ×</code></td></tr>
+              <tr><td><code>0</code></td><td><code>0 1</code> ($S_1$)</td><td><code>0 0</code></td><td><code>0</code></td><td><code>0 ×</code></td><td><code>× 1</code></td></tr>
+              <tr><td><code>0</code></td><td><code>1 1</code> ($S_2$)</td><td><code>0 0</code></td><td><code>0</code></td><td><code>× 1</code></td><td><code>× 1</code></td></tr>
+              <tr><td><code>0</code></td><td><code>1 0</code>（无效）</td><td><code>× ×</code></td><td><code>×</code></td><td><code>× ×</code></td><td><code>× ×</code></td></tr>
+              <tr><td><code>1</code></td><td><code>0 0</code> ($S_0$)</td><td><code>0 1</code></td><td><code>0</code></td><td><code>0 ×</code></td><td><code>1 ×</code></td></tr>
+              <tr><td><code>1</code></td><td><code>0 1</code> ($S_1$)</td><td><code>1 1</code></td><td><code>0</code></td><td><code>1 ×</code></td><td><code>× 0</code></td></tr>
+              <tr><td><code>1</code></td><td><code>1 1</code> ($S_2$)</td><td><code>1 1</code></td><td><code>1</code></td><td><code>× 0</code></td><td><code>× 0</code></td></tr>
+              <tr><td><code>1</code></td><td><code>1 0</code>（无效）</td><td><code>× ×</code></td><td><code>×</code></td><td><code>× ×</code></td><td><code>× ×</code></td></tr>
+            </tbody>
+          </table>
+          <p>在 3 变量卡诺图（行 $X \in \{0,1\}$，列 $Q_1 Q_0 \in \{00,01,11,10\}$）中圈选：</p>
+          <ul>
+            <li><strong>输出 $Y$</strong>：仅 $(X=1, Q_1 Q_0 = 11)$ 为 <code>1</code>，把无关项 $(1, 10)$ 一起圈成 2 格，得 <strong>$Y = X Q_1$</strong>（极简！只需要一个 2 输入与门！）。</li>
+            <li><strong>$J_1$</strong>：$(1, 01)$ 为 <code>1</code>，$(1, 11)$ 和 $(1, 10)$ 为 <code>×</code>。圈 $(1, 01)$ 与 $(1, 11)$，得 <strong>$J_1 = X Q_0$</strong>。</li>
+            <li><strong>$K_1$</strong>：$X=0$ 整行不是 <code>1</code> 就是 <code>×</code>，$X=1$ 行 $(1,11)$ 为 <code>0</code>，故直接圈 $X=0$ 整行，得 <strong>$K_1 = \overline{X}$</strong>。</li>
+            <li><strong>$J_0$</strong>：$X=1$ 整行不是 <code>1</code> 就是 <code>×</code>，$X=0$ 行 $(0,00)$ 为 <code>0</code>，故直接圈 $X=1$ 整行，得 <strong>$J_0 = X$</strong>。</li>
+            <li><strong>$K_0$</strong>：$X=0$ 整行不是 <code>1</code> 就是 <code>×</code>，$X=1$ 行 $(1,01),(1,11)$ 为 <code>0</code>，故直接圈 $X=0$ 整行，得 <strong>$K_0 = \overline{X}$</strong>。</li>
+          </ul>
+          <p><strong>第 6 步（检查无效态 <code>10</code> 能否自启动）：</strong></p>
+          <ul>
+            <li>若 $X=0$：$J_1 K_1 = 01$（$Q_1$ 置 0），$J_0 K_0 = 01$（$Q_0$ 置 0），故 <strong><code>10</code> $\xrightarrow{0/0}$ <code>00</code> ($S_0$)</strong>（入环！）。</li>
+            <li>若 $X=1$：$J_1 K_1 = 00$（$Q_1$ 保持 1），$J_0 K_0 = 10$（$Q_0$ 置 1），故 <strong><code>10</code> $\xrightarrow{1/1}$ <code>11</code> ($S_2$)</strong>（入环！）。</li>
+          </ul>
+          <p>无论输入是 <code>0</code> 还是 <code>1</code>，无效状态 <code>10</code> 都在 <strong>1 个时钟周期内</strong>立刻进入有效循环！电路<strong>完全可以自启动</strong>！</p>
+        </div>
+
+        <h3 id="sec-4-3">4.3 考场实战切换：同一道“111”检测器，改用 D 触发器怎么写？</h3>
+        <p>考试大题有时指定用 JK 触发器，有时指定用 D 触发器。很多同学背熟了 JK 触发器，一换 D 触发器就愣住了。其实用 D 触发器更简单，因为 D 触发器的特性方程就是 $Q^{n+1} = D$，根本不需要查激励表——<strong>次态卡诺图圈出来的最简表达式，直接就是 $D_i$ 的驱动方程</strong>！</p>
+        <p>就拿上面例题 5 的串行“111”检测器来说，状态表和编码（$S_0=00, S_1=01, S_2=11$，无效态 <code>10</code>）完全不用改，我们直接从表里抄出次态 $Q_1^{n+1}$ 和 $Q_0^{n+1}$ 画卡诺图：</p>
+        <ul>
+          <li><strong>求 $D_1 = Q_1^{n+1}$</strong>：在 $X=0$ 整行全为 <code>0</code>（或 <code>×</code>）；在 $X=1$ 行中，$(1, 01)$ 和 $(1, 11)$ 为 <code>1</code>，$(1, 10)$ 为 <code>×</code>。把 $(1, 01)$ 和 $(1, 11)$ 圈成 2 格，再把 $(1, 11)$ 和 $(1, 10)$ 圈成 2 格（见 PPT 第 40 页），直接得到：
+            <div class="formula-block">$$D_1 = Q_1^{n+1} = X Q_0^n + X Q_1^n$$</div>
+          </li>
+          <li><strong>求 $D_0 = Q_0^{n+1}$</strong>：在 $X=0$ 整行全为 <code>0</code>（或 <code>×</code>）；在 $X=1$ 行中，$(1, 00), (1, 01), (1, 11)$ 全为 <code>1</code>，$(1, 10)$ 为 <code>×</code>。直接把 $X=1$ 整行 4 格全部圈起来，得到：
+            <div class="formula-block">$$D_0 = Q_0^{n+1} = X$$</div>
+          </li>
+          <li><strong>检验 D 触发器版本的自启动</strong>：把无效态 $Q_1^n Q_0^n = 10$ 代入上述两式：当 $X=0$ 时，$D_1=0, D_0=0 \implies 10 \to 00$（入环）；当 $X=1$ 时，$D_1 = 1\cdot 0 + 1\cdot 1 = 1,\; D_0 = 1 \implies 10 \to 11$（入环）。同样 1 拍入环，完美自启动！</li>
+        </ul>
+        <p>对比一下你会发现：虽然两种触发器实现的功能一模一样，但 JK 触发器的驱动方程（$J_1=XQ_0, K_1=\overline{X}, J_0=X, K_0=\overline{X}$）有时能省掉或门，而 D 触发器只需一根输入线、思维量减半。考场上无论题目指定哪种触发器，只要稳扎稳打套用第 4.1 节的 SOP，都能一次写对。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="序列检测器111化简后含无效态10的完整状态转换图">
+            <defs>
+              <marker id="lec10-arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+              <marker id="lec10-arr5-dash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+              </marker>
+            </defs>
+            <!-- 状态圆圈 -->
+            <circle cx="140" cy="110" r="28" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <text x="140" y="107" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">00</text>
+            <text x="140" y="123" text-anchor="middle" fill="currentColor" font-size="10">(S0)</text>
+
+            <circle cx="340" cy="110" r="28" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <text x="340" y="107" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">01</text>
+            <text x="340" y="123" text-anchor="middle" fill="currentColor" font-size="10">(S1)</text>
+
+            <circle cx="540" cy="110" r="28" fill="none" stroke="#059669" stroke-width="2.4" />
+            <text x="540" y="107" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">11</text>
+            <text x="540" y="123" text-anchor="middle" fill="currentColor" font-size="10">(S2)</text>
+
+            <!-- 无效状态 10 (虚线圆) -->
+            <circle cx="340" cy="195" r="24" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" />
+            <text x="340" y="199" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">10(无效)</text>
+
+            <!-- S0 自环 0/0 -->
+            <path d="M 118,92 C 75,55 75,165 118,128" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arr5)" />
+            <text x="72" y="114" text-anchor="middle" fill="currentColor" font-size="12">0/0</text>
+            <!-- S0 -> S1: 1/0 -->
+            <path d="M 167,100 Q 240,70 313,100" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arr5)" />
+            <text x="240" y="78" text-anchor="middle" fill="currentColor" font-size="12">1/0</text>
+            <!-- S1 -> S0: 0/0 -->
+            <path d="M 313,120 Q 240,150 167,120" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arr5)" />
+            <text x="240" y="146" text-anchor="middle" fill="currentColor" font-size="12">0/0</text>
+            <!-- S1 -> S2: 1/0 -->
+            <path d="M 367,100 Q 440,70 513,100" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arr5)" />
+            <text x="440" y="78" text-anchor="middle" fill="currentColor" font-size="12">1/0</text>
+            <!-- S2 -> S0: 0/0 -->
+            <path d="M 522,88 Q 340,10 158,88" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arr5)" />
+            <text x="340" y="34" text-anchor="middle" fill="currentColor" font-size="12">0/0</text>
+            <!-- S2 自环 1/1 -->
+            <path d="M 562,92 C 615,55 615,165 562,128" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#lec10-arr5)" />
+            <text x="615" y="114" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">1/1</text>
+
+            <!-- 无效态 10 -> 00 (0/0) 和 10 -> 11 (1/1) -->
+            <path d="M 316,192 Q 210,185 154,135" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#lec10-arr5-dash)" />
+            <text x="220" y="182" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">0/0</text>
+            <path d="M 364,192 Q 470,185 526,135" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#lec10-arr5-dash)" />
+            <text x="460" y="182" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">1/1</text>
+          </svg>
+          <figcaption>图 10-7：串行序列“111”检测器完整状态转换图（实线为化简后的 3 个有效态，橙色虚线为无效态 10 自启动路径）</figcaption>
+        </figure>
+
+        <!-- ==================== 第五节 ==================== -->
+        <h2 id="sec-5">5. 压轴核心：无效状态自启动检验与“改 × 破死循环”实战 <span class="exam-tag badge-trap">致命得分点</span></h2>
+
+        <h3 id="sec-5-1">5.1 为什么会出现“不能自启动”？</h3>
+        <p>前面我们用卡诺图化简驱动方程时，为了省门电路，把所有无效状态（没用到的编码）都填成了<strong>无关项 <code>×</code></strong>。但请记住：当你把电路焊出来之后，芯片通电那一刹那的初始电压是随机的，触发器完全有可能随机落入某个无效状态（或者被空间电磁干扰踢进无效状态）！</p>
+        <p>而一旦电路焊死了，那些 <code>×</code> 就不再是“无关”了——根据你最终圈出的布尔表达式，每个无效状态都会算出一个<strong>确定的次态</strong>！如果运气不好，你圈出来的电路恰好让某个无效状态自己指向自己（例如 $111 \to 111$），或者让两个无效状态互相指来指去（例如例 1 中的 $010 \leftrightarrow 101$），那么电路一旦落入那里就<strong>永远死锁在无效区</strong>，再也回不到正常工作循环，这就是<strong>不能自启动</strong>。</p>
+
+        <h3 id="sec-5-2">5.2 发现死循环怎么破？“改 × 重新圈卡诺图”三步破局法！</h3>
+        <p>这是考场上区分 90 分和 100 分的绝杀技巧！如果第 6 步检验出不能自启动，千万不要把整个电路推倒重来，只需按下面三步微调：</p>
+        <ol>
+          <li><strong>定位死循环中的任意一个无效状态 $S_{\text{dead}}$</strong>：比如发现 $110 \to 111 \to 110$ 形成了死循环，任选其中一个（比如 $111$）。</li>
+          <li><strong>人为给它强行指定一个通往主循环的“救命次态”</strong>：比如强行要求 $111 \to 000$（或者直接连去主循环里编码最接近的某个状态，以尽量少改动卡诺图圈选为原则）。</li>
+          <li><strong>把卡诺图里 $S_{\text{dead}}$ 这一格的 <code>×</code> 改成确定的 <code>0</code> 或 <code>1</code>，重新圈选卡诺图</strong>：改掉这几个 <code>×</code> 之后，原本把死循环包进去的那个圈被打破了，新圈出来的驱动方程可能会多一两个与门或或门，但它保证了 $S_{\text{dead}}$ 被拉回主循环，整个死循环瞬间瓦解！</li>
+        </ol>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 6：遇到死循环如何“改 × 破局”？（模 5 计数器死循环修复实战）</div>
+          <p><strong>情境：</strong>假设你设计了一个 3 位模 5 计数器（有效状态为 $000 \to 001 \to 010 \to 011 \to 100 \to 000$），使用 D 触发器（$D_i = Q_i^{n+1}$）。在初版化简时，你把三个无效状态 $101, 110, 111$ 全部当成 <code>×</code> 圈进了最大的圈里，结果得到简化方程：$D_2 = Q_1 Q_0 + Q_2 \overline{Q_0}$，$D_1 = \overline{Q_2}(Q_1 \oplus Q_0)$，$D_0 = \overline{Q_2}\,\overline{Q_0}$。请检验它能否自启动；若不能，请用“改 × 破局法”修复！</p>
+          <p><strong>解：</strong></p>
+          <p><strong>第 1 步（逐个检验 3 个无效状态）：</strong></p>
+          <ul>
+            <li>代入 <code>101</code>（$Q_2=1, Q_1=0, Q_0=1$）：$D_2 = 0\cdot 1 + 1\cdot 0 = 0$；$D_1 = 0\cdot(1) = 0$；$D_0 = 0\cdot 0 = 0$。于是 <strong><code>101</code> $\to$ <code>000</code></strong>（1 拍入环，安全！）。</li>
+            <li>代入 <code>110</code>（$Q_2=1, Q_1=1, Q_0=0$）：$D_2 = 1\cdot 0 + 1\cdot 1 = 1$；$D_1 = 0$；$D_0 = 0\cdot 1 = 0$。于是 <strong><code>110</code> $\to$ <code>100</code></strong>（1 拍入环，有效态 <code>100</code> 就在主循环里，安全！）。</li>
+            <li>代入 <code>111</code>（$Q_2=1, Q_1=1, Q_0=1$）：$D_2 = 1\cdot 1 + 1\cdot 0 = 1$；$D_1 = 0$；$D_0 = 0\cdot 0 = 0$。于是 <strong><code>111</code> $\to$ <code>100</code></strong>（1 拍入环，同样安全！）。</li>
+          </ul>
+          <p><em>（等等，上面这组竟然本来就能自启动！那如果另一位同学把 $D_0$ 圈成了 $D_0 = \overline{Q_0} + Q_2 Q_1$，$D_2$ 圈成了 $D_2 = Q_1 Q_0 + Q_2 Q_1$ 呢？我们来算一下 `111` 和 `110`：）</em></p>
+          <ul>
+            <li>对于 <code>110</code>：$D_2 = 0 + 1 = 1$，$D_1 = 0$，$D_0 = 1 + 1 = 1$ $\implies$ <code>110</code> $\to$ <code>101</code>（若 <code>101</code> $\to$ <code>110</code> 就形成 <strong><code>110</code> $\leftrightarrow$ <code>101</code> 死循环</strong>！）。</li>
+            <li><strong>破局操作</strong>：此时立刻在卡诺图里找到 <code>110</code> 那一格，把导致 $D_2=1$ 的那个 <code>×</code> <strong>强行改成 <code>0</code></strong>（要求 <code>110</code> 必须跳向 <code>0xx</code>，比如 <code>000</code>）！这样一来，$D_2$ 卡诺图里原本包含 <code>110</code> 的圈必须收缩（把 $Q_2 Q_1$ 缩掉或加上 $\overline{Q_1}$ 约束），修改后 <code>110</code> $\to$ <code>000</code>，从而让 <code>101</code> $\to$ <code>110</code> $\to$ <code>000</code> 两拍入环，死循环瞬间被打破！</li>
+          </ul>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 235" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="无效状态自启动检验与改x破死循环对比状态图">
+            <defs>
+              <marker id="lec10-arr6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+              <marker id="lec10-arr6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+              </marker>
+              <marker id="lec10-arr6-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+              </marker>
+            </defs>
+            <!-- 左图：不能自启动（死循环） -->
+            <rect x="12" y="10" width="348" height="215" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.2" />
+            <text x="186" y="34" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="bold">修改前：存在独立死循环（不能自启动）</text>
+            <!-- 主循环 -->
+            <circle cx="90" cy="88" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="90" y="92" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">000</text>
+            <circle cx="170" cy="68" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="170" y="72" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">001</text>
+            <circle cx="250" cy="88" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="250" y="92" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">011</text>
+            <circle cx="170" cy="128" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="170" y="132" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">100</text>
+            <line x1="112" y1="82" x2="147" y2="73" stroke="#2563eb" stroke-width="1.6" marker-end="url(#lec10-arr6)" />
+            <line x1="192" y1="73" x2="227" y2="82" stroke="#2563eb" stroke-width="1.6" marker-end="url(#lec10-arr6)" />
+            <path d="M 235,105 Q 208,125 193,128" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#lec10-arr6)" />
+            <path d="M 147,128 Q 112,120 100,108" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#lec10-arr6)" />
+            <!-- 死循环 -->
+            <circle cx="120" cy="190" r="20" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+            <text x="120" y="194" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">010</text>
+            <circle cx="240" cy="190" r="20" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+            <text x="240" y="194" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">101</text>
+            <path d="M 140,183 Q 180,170 220,183" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-arr6-red)" />
+            <path d="M 220,197 Q 180,210 140,197" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-arr6-red)" />
+            <text x="180" y="168" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">死锁！回不去</text>
+
+            <!-- 右图：改 × 后可自启动 -->
+            <rect x="380" y="10" width="348" height="215" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.2" />
+            <text x="554" y="34" text-anchor="middle" fill="#059669" font-size="14" font-weight="bold">改 × 后：打断死循环，全员入环（可自启动）</text>
+            <!-- 主循环 -->
+            <circle cx="458" cy="88" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="458" y="92" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">000</text>
+            <circle cx="538" cy="68" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="538" y="72" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">001</text>
+            <circle cx="618" cy="88" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="618" y="92" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">011</text>
+            <circle cx="538" cy="128" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="538" y="132" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">100</text>
+            <line x1="480" y1="82" x2="515" y2="73" stroke="#2563eb" stroke-width="1.6" marker-end="url(#lec10-arr6)" />
+            <line x1="560" y1="73" x2="595" y2="82" stroke="#2563eb" stroke-width="1.6" marker-end="url(#lec10-arr6)" />
+            <path d="M 603,105 Q 576,125 561,128" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#lec10-arr6)" />
+            <path d="M 515,128 Q 480,120 468,108" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#lec10-arr6)" />
+            <!-- 破局连线 -->
+            <circle cx="488" cy="190" r="20" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4,3" />
+            <text x="488" y="194" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">010</text>
+            <circle cx="608" cy="190" r="20" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4,3" />
+            <text x="608" y="194" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">101</text>
+            <path d="M 508,190 L 586,190" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#lec10-arr6-green)" />
+            <path d="M 618,170 Q 645,125 562,128" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#lec10-arr6-green)" />
+            <text x="645" y="156" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">改×拉回主环！</text>
+          </svg>
+          <figcaption>图 10-8：无效状态自启动检验与“改 × 破死循环”示意图（虚线代表无效状态的自启动入环路径）</figcaption>
+        </figure>
+
+        <h3 id="sec-5-3">5.3 互动演练：同步时序状态转移与自启动校验实验室</h3>
+        <p>光看不练容易在考场算错。下面这个离线互动演练器内置了本讲最核心的 3 个典型电路（包含一个<strong>不能自启动</strong>的反例和一个<strong>可自启动</strong>的正例），你可以任意选择一个初始状态（故意挑无效态！），点击<strong>“单拍步进”</strong>或<strong>“自动追踪至闭环”</strong>，亲眼观察每个时钟沿下驱动输入、次态和输出的变化轨迹。</p>
+
+        <div class="interactive-widget" id="lec10-fsm-lab">
+          <div class="box-title">🧪 互动实验：同步时序状态转移与自启动校验演练器</div>
+          <div class="widget-controls" style="flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <label style="font-size:0.9rem; font-weight:600;">选择电路：
+              <select id="lec10-circuit-sel" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
+                <option value="ex1">PPT 例1：3-JK 六进制扭环形计数器（不能自启动）</option>
+                <option value="hw83">作业 8.3：3-JK 模 5 同步加法计数器（可自启动）</option>
+                <option value="seq111">PPT 例4：串行“111”检测器 Mealy 状态机（可自启动）</option>
+              </select>
+            </label>
+            <label style="font-size:0.9rem; font-weight:600;">初始现态 $Q$：
+              <select id="lec10-init-state" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--text);"></select>
+            </label>
+            <label id="lec10-input-wrap" style="font-size:0.9rem; font-weight:600; display:none;">输入 $X$：
+              <select id="lec10-input-x" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border); background:var(--bg); color:var(--text);">
+                <option value="0">X = 0</option>
+                <option value="1" selected>X = 1</option>
+              </select>
+            </label>
+            <button type="button" id="lec10-step-btn" class="widget-btn active">⏭ 单拍步进 (CLK ↑)</button>
+            <button type="button" id="lec10-trace-btn" class="widget-btn">🔍 自动追踪至闭环</button>
+            <button type="button" id="lec10-reset-btn" class="widget-btn">↺ 重置</button>
+          </div>
+          <div class="widget-output" id="lec10-lab-output" style="line-height:1.7;"></div>
+        </div>
+
+        <div class="pitfall-box">
+          <div class="box-title">📌 考前 5 分钟速查清单（可抄入 A4 半开卷小抄的第 10 讲核心）</div>
+          <ul>
+            <li><strong>必背特性方程</strong>：D 触发器 $Q^{n+1}=D$；JK 触发器 $Q^{n+1}=J\overline{Q^n}+\overline{K}Q^n$；T 触发器 $Q^{n+1}=T\oplus Q^n$。</li>
+            <li><strong>JK 激励表口诀</strong>：$0\to 0$ 填 $0\times$，$0\to 1$ 填 $1\times$，$1\to 0$ 填 $\times 1$，$1\to 1$ 填 $\times 0$（现态为 0 时看次态抄 $J$、$K=\times$；现态为 1 时 $J=\times$、看次态取反抄 $K$）。</li>
+            <li><strong>Mealy vs Moore 判据</strong>：输出表达式或电路图里有外部输入 $X$ 直通，就是 Mealy（箭头标 $X/Y$，波形可随 $X$ 周期内突变）；输出只依赖现态 $Q$ 或无外部输入，就是 Moore（圆圈标 $Q/Y$，波形严格对齐时钟沿）。</li>
+            <li><strong>异步分析先决条件</strong>：先判定每个触发器 $CP_i$ 接在谁身上、上升沿还是下降沿有效，没收到有效沿的触发器一律保持原态不变。</li>
+            <li><strong>自启动闭环铁律</strong>：只要存在 $2^n - M$ 个无效状态，交卷前必须把每一个无效状态代回最终化简出的驱动方程，确认它们全部能在有限拍内走进有效循环；若发现死循环，立即修改卡诺图对应格的 <code>×</code> 为确定值并重圈！</li>
+          </ul>
+        </div>
+
+        <!-- ==================== 第六节：hw10 作业全解 ==================== -->
+        <h2 id="sec-6">6. 第 10 讲作业全解（hw10 全部 4 题） <span class="exam-tag badge-high">必刷</span></h2>
+        <p>第 10 讲配套作业共 4 道题（习题 8.2、8.3、8.5、8.25），覆盖了“不能自启动的环形移位计数器分析”、“可自启动的模 5 计数器分析”、“带输入 $A$ 的 Mealy 可逆计数器分析”以及“十二进制计数器的 JK 设计与自启动验证”。建议先自己盖住答案按 6 步 / 7 步 SOP 在草稿纸上做一遍，再展开标准解答核对每一步。</p>
+
+        <!-- hw10 第 1 题：8.2 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw10 第 1 题 · 习题 8.2）</div>
+          <p><strong>原题：</strong>分析下图所示同步时序逻辑电路，写出输出方程、驱动方程、状态方程，列出状态转换表，画出状态转换图，并说明其逻辑功能与自启动能力。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw10/q8_2_text.png" alt="习题 8.2 原题文字" />
+            <img src="../assets/hw_img/hw10/q8_2_fig.png" alt="习题 8.2 原题电路图" />
+            <figcaption>图 10-9：习题 8.2 原题与电路图</figcaption>
+          </figure>
+          <p><strong>思路点拨：</strong>注意印刷细节——图中右侧触发器虽然印刷标号为 $\mathrm{FF}_3$，但它的输出标的是 $Q_2$，实际对应 3 位移位寄存器里的第 3 级（$Q_0 \to Q_1 \to Q_2$）。先看清它是 3 个上升沿 D 触发器，无外部输入（Moore 型）。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>1. 电路类型判定：</strong>电路由 3 个上升沿触发的 D 触发器组成，共用同一时钟信号 $CLK$，且无外部输入变量，故为 <strong>Moore 型同步时序逻辑电路</strong>。现态按自左向右移位顺序记为 $Q_0 Q_1 Q_2$。</p>
+            <p><strong>2. 输出方程：</strong>由右侧 2 输入与非门可得（利用摩根定律化简）：</p>
+            <div class="formula-block">
+              $$Y = \overline{Q_2 \overline{Q_0}} = \overline{Q_2} + Q_0$$
+            </div>
+            <p><strong>3. 驱动方程与状态方程：</strong>由各触发器 $1D$ 端连接关系得 $D_0 = Q_2,\; D_1 = Q_0,\; D_2 = Q_1$。代入 D 触发器特性方程 $Q^{n+1} = D$，得：</p>
+            <div class="formula-block">
+              $$Q_0^{n+1} = Q_2^n, \qquad Q_1^{n+1} = Q_0^n, \qquad Q_2^{n+1} = Q_1^n$$
+            </div>
+            <p><strong>4. 状态转换表（穷举全部 $2^3 = 8$ 个状态）：</strong></p>
+            <table class="kmap-table">
+              <thead>
+                <tr><th>$Q_0^n Q_1^n Q_2^n$</th><th>$Q_0^{n+1} Q_1^{n+1} Q_2^{n+1}$</th><th>输出 $Y$</th><th>所属闭环</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>0 0 0</code></td><td><code>0 0 0</code></td><td><code>1</code></td><td>单态自循环 $C_1$</td></tr>
+                <tr><td><code>0 0 1</code></td><td><code>1 0 0</code></td><td><code>0</code></td><td>三态循环 $C_2$</td></tr>
+                <tr><td><code>0 1 0</code></td><td><code>0 0 1</code></td><td><code>1</code></td><td>三态循环 $C_2$</td></tr>
+                <tr><td><code>0 1 1</code></td><td><code>1 0 1</code></td><td><code>0</code></td><td>三态循环 $C_3$</td></tr>
+                <tr><td><code>1 0 0</code></td><td><code>0 1 0</code></td><td><code>1</code></td><td>三态循环 $C_2$</td></tr>
+                <tr><td><code>1 0 1</code></td><td><code>1 1 0</code></td><td><code>1</code></td><td>三态循环 $C_3$</td></tr>
+                <tr><td><code>1 1 0</code></td><td><code>0 1 1</code></td><td><code>1</code></td><td>三态循环 $C_3$</td></tr>
+                <tr><td><code>1 1 1</code></td><td><code>1 1 1</code></td><td><code>1</code></td><td>单态自循环 $C_4$</td></tr>
+              </tbody>
+            </table>
+            <p><strong>5. 逻辑功能与自启动结论：</strong>该电路为 <strong>3 位右移型环形计数器</strong>（移位寄存器首尾相连），共有 4 个互不相交的闭环：两个单态自循环（$000$、$111$）和两个独立的三态循环（$100 \to 010 \to 001 \to 100$ 与 $110 \to 011 \to 101 \to 110$）。若选定其中任一循环作为工作循环，其余状态永远无法进入该循环，因此该电路<strong>不能自启动</strong>。</p>
+            <p><strong>评分要点：</strong>方程写对、8 个状态穷举无遗漏、明确指出 4 个独立闭环并给出“不能自启动”结论。</p>
+          </details>
+        </div>
+
+        <!-- hw10 第 2 题：8.3 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw10 第 2 题 · 习题 8.3）</div>
+          <p><strong>原题：</strong>分析下图所示由 3 个下降沿 JK 触发器构成的同步时序逻辑电路，求方程、画状态图并判定自启动。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw10/q8_3_text.png" alt="习题 8.3 原题文字" />
+            <img src="../assets/hw_img/hw10/q8_3_fig.png" alt="习题 8.3 原题电路图" />
+            <figcaption>图 10-10：习题 8.3 原题与电路图</figcaption>
+          </figure>
+          <p><strong>思路点拨：</strong>注意看触发器的时钟小圆圈（下降沿触发）以及高低位定义：取 $Q_2$ 为最高位、$Q_0$ 为最低位，现态记为 $Q_2 Q_1 Q_0$。重点练熟 JK 特性方程代入与同或/异或化简。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>1. 电路类型：</strong>3 个下降沿 JK 触发器共用同一时钟 $CLK$，无外部输入，故为 <strong>Moore 型同步时序逻辑电路</strong>。</p>
+            <p><strong>2. 输出方程与驱动方程：</strong></p>
+            <div class="formula-block">
+              $$Y = Q_2^n$$
+              $$J_0 = K_0 = \overline{Q_2^n}, \qquad J_1 = K_1 = Q_0^n, \qquad J_2 = Q_0^n Q_1^n, \quad K_2 = Q_2^n$$
+            </div>
+            <p><strong>3. 状态方程：</strong>代入 JK 特性方程 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$ 得：</p>
+            <div class="formula-block">
+              $$Q_0^{n+1} = \overline{Q_2^n}\,\overline{Q_0^n} + Q_2^n Q_0^n = \overline{Q_2^n \oplus Q_0^n}$$
+              $$Q_1^{n+1} = Q_0^n \overline{Q_1^n} + \overline{Q_0^n} Q_1^n = Q_0^n \oplus Q_1^n$$
+              $$Q_2^{n+1} = Q_0^n Q_1^n \overline{Q_2^n} + \overline{Q_2^n} Q_2^n = Q_0^n Q_1^n \overline{Q_2^n}$$
+            </div>
+            <p><strong>4. 状态转换表（穷举全部 8 个状态）：</strong></p>
+            <table class="kmap-table">
+              <thead>
+                <tr><th>$Q_2^n Q_1^n Q_0^n$</th><th>$Q_2^{n+1} Q_1^{n+1} Q_0^{n+1}$</th><th>输出 $Y$</th><th>状态性质</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>0 0 0</code></td><td><code>0 0 1</code></td><td><code>0</code></td><td>主循环（0 → 1）</td></tr>
+                <tr><td><code>0 0 1</code></td><td><code>0 1 0</code></td><td><code>0</code></td><td>主循环（1 → 2）</td></tr>
+                <tr><td><code>0 1 0</code></td><td><code>0 1 1</code></td><td><code>0</code></td><td>主循环（2 → 3）</td></tr>
+                <tr><td><code>0 1 1</code></td><td><code>1 0 0</code></td><td><code>0</code></td><td>主循环（3 → 4）</td></tr>
+                <tr><td><code>1 0 0</code></td><td><code>0 0 0</code></td><td><code>1</code></td><td>主循环（4 → 0）</td></tr>
+                <tr><td><code>1 0 1</code></td><td><code>0 1 1</code></td><td><code>1</code></td><td>无效态（1 拍入环）</td></tr>
+                <tr><td><code>1 1 0</code></td><td><code>0 1 0</code></td><td><code>1</code></td><td>无效态（1 拍入环）</td></tr>
+                <tr><td><code>1 1 1</code></td><td><code>0 0 1</code></td><td><code>1</code></td><td>无效态（1 拍入环）</td></tr>
+              </tbody>
+            </table>
+            <p><strong>5. 结论：</strong>主循环为 $000 \to 001 \to 010 \to 011 \to 100 \to 000$，是一个<strong>模 5（五进制）同步加法计数器</strong>（输出 $Y=Q_2$ 仅在 <code>100</code> 时为 1，占空比 $1/5$）。全部 3 个无效状态（$101 \to 011$、$110 \to 010$、$111 \to 001$）均在 1 个时钟周期内直接回到主循环，因此<strong>能够自启动</strong>。（你也可以在上面第 5.3 节的互动实验室里选择“作业 8.3”亲自单步验证！）</p>
+          </details>
+        </div>
+
+        <!-- hw10 第 3 题：8.5 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw10 第 3 题 · 习题 8.5）</div>
+          <p><strong>原题：</strong>分析下图所示带控制输入 $A$ 的同步时序逻辑电路，写出输出方程、驱动方程、状态方程，列出状态转换表，画出状态转换图，并说明逻辑功能。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw10/q8_5_text.png" alt="习题 8.5 原题文字" />
+            <img src="../assets/hw_img/hw10/q8_5_fig.png" alt="习题 8.5 原题电路图" />
+            <figcaption>图 10-11：习题 8.5 原题与电路图</figcaption>
+          </figure>
+          <p><strong>思路点拨：</strong>和 PPT 例 2 非常像！注意图中右侧触发器印刷标号误印为 $\mathrm{FF}_0$，但其输出是 $Q_1$（实际对应 $\mathrm{FF}_1$）。另外，输出 $Y$ 直接连着输入 $A$，属于典型的 Mealy 型电路。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>1. 电路类型：</strong>2 个上升沿 JK 触发器共用同一时钟 $CLK$，且输出 $Y$ 直接依赖外部输入 $A$ 与现态 $Q_1 Q_0$，故为 <strong>Mealy 型同步时序逻辑电路</strong>。取 $Q_1$ 为高位、$Q_0$ 为低位。</p>
+            <p><strong>2. 输出方程：</strong>右侧两级与非门构成“与或非”的等价结构，由摩根定律化简得：</p>
+            <div class="formula-block">
+              $$Y = \overline{\overline{A Q_0^n Q_1^n} \cdot \overline{\overline{A}\,\overline{Q_0^n}\,\overline{Q_1^n}}} = A Q_1^n Q_0^n + \overline{A}\,\overline{Q_1^n}\,\overline{Q_0^n}$$
+            </div>
+            <p><strong>3. 驱动方程与状态方程：</strong>$J_0 = K_0 = 1$，$J_1 = K_1 = A \oplus Q_0^n$。代入 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$ 得：</p>
+            <div class="formula-block">
+              $$Q_0^{n+1} = \overline{Q_0^n}, \qquad Q_1^{n+1} = (A \oplus Q_0^n)\overline{Q_1^n} + \overline{(A \oplus Q_0^n)}Q_1^n = A \oplus Q_0^n \oplus Q_1^n$$
+            </div>
+            <p><strong>4. 状态转换表（穷举全部 $2 \times 2^2 = 8$ 种输入与现态组合）：</strong></p>
+            <table class="kmap-table">
+              <thead>
+                <tr><th>输入 $A$</th><th>现态 $Q_1^n Q_0^n$</th><th>次态 $Q_1^{n+1} Q_0^{n+1}$</th><th>输出 $Y$</th><th>计数模式</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>0</code></td><td><code>0 0</code></td><td><code>0 1</code></td><td><code>1</code></td><td>加 1（00 → 01）</td></tr>
+                <tr><td><code>0</code></td><td><code>0 1</code></td><td><code>1 0</code></td><td><code>0</code></td><td>加 1（01 → 10）</td></tr>
+                <tr><td><code>0</code></td><td><code>1 0</code></td><td><code>1 1</code></td><td><code>0</code></td><td>加 1（10 → 11）</td></tr>
+                <tr><td><code>0</code></td><td><code>1 1</code></td><td><code>0 0</code></td><td><code>0</code></td><td>加 1（11 → 00）</td></tr>
+                <tr><td><code>1</code></td><td><code>0 0</code></td><td><code>1 1</code></td><td><code>0</code></td><td>减 1（00 → 11）</td></tr>
+                <tr><td><code>1</code></td><td><code>0 1</code></td><td><code>0 0</code></td><td><code>0</code></td><td>减 1（01 → 00）</td></tr>
+                <tr><td><code>1</code></td><td><code>1 0</code></td><td><code>0 1</code></td><td><code>0</code></td><td>减 1（10 → 01）</td></tr>
+                <tr><td><code>1</code></td><td><code>1 1</code></td><td><code>1 0</code></td><td><code>1</code></td><td>减 1（11 → 10）</td></tr>
+              </tbody>
+            </table>
+            <p><strong>5. 结论：</strong>该电路为<strong>模 4（四进制）同步可逆二进制计数器</strong>：$A=0$ 时作加法计数（$00 \to 01 \to 10 \to 11 \to 00$），仅在现态为 $00$ 时输出 $Y=1$；$A=1$ 时作减法计数（$00 \to 11 \to 10 \to 01 \to 00$），仅在现态为 $11$ 时输出 $Y=1$。全部 4 个状态均位于有效循环内，无无效状态，<strong>能够自启动</strong>。</p>
+          </details>
+        </div>
+
+        <!-- hw10 第 4 题：8.25 -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw10 第 4 题 · 习题 8.25）</div>
+          <p><strong>原题：</strong>试用 JK 触发器设计一个满足下图状态转换要求的十二进制同步计数器，要求列出状态转换表、用卡诺图求最简驱动方程与输出方程、检验自启动能力并画出逻辑电路图。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw10/q8_25_text.png" alt="习题 8.25 原题文字" />
+            <img src="../assets/hw_img/hw10/q8_25_fig.png" alt="习题 8.25 原题状态图" />
+            <figcaption>图 10-12：习题 8.25 原题与给定状态转换图</figcaption>
+          </figure>
+          <p><strong>思路点拨：</strong>这是标准的 4 变量同步设计大题！12 个有效状态（$0001 \to 0010 \to \dots \to 0110 \to 1001 \to \dots \to 1110 \to 0001$），留下 4 个无效状态：<code>0000, 0111, 1000, 1111</code>。务必使用第 4.1 节教的“JK 激励表直接填 4 变量卡诺图”神技，否则 4 变量代数拼凑极易算错！</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>1. 状态转换表与 JK 激励需求表（现态记为 $Q_3 Q_2 Q_1 Q_0$）：</strong>仅在 $1110 \to 0001$ 时输出进位 $C=1$，其余有效迁移均输出 $C=0$；无效态 $0000, 0111, 1000, 1111$ 先填为无关项 <code>×</code>。</p>
+            <table class="kmap-table">
+              <thead>
+                <tr><th>现态 $Q_3 Q_2 Q_1 Q_0$</th><th>次态 $Q_3^{n+1} Q_2^{n+1} Q_1^{n+1} Q_0^{n+1}$</th><th>$C$</th><th>$J_3 K_3$</th><th>$J_2 K_2$</th><th>$J_1 K_1$</th><th>$J_0 K_0$</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>0 0 0 1</code></td><td><code>0 0 1 0</code></td><td><code>0</code></td><td><code>0 ×</code></td><td><code>0 ×</code></td><td><code>1 ×</code></td><td><code>× 1</code></td></tr>
+                <tr><td><code>0 0 1 0</code></td><td><code>0 0 1 1</code></td><td><code>0</code></td><td><code>0 ×</code></td><td><code>0 ×</code></td><td><code>× 0</code></td><td><code>1 ×</code></td></tr>
+                <tr><td><code>0 0 1 1</code></td><td><code>0 1 0 0</code></td><td><code>0</code></td><td><code>0 ×</code></td><td><code>1 ×</code></td><td><code>× 1</code></td><td><code>× 1</code></td></tr>
+                <tr><td><code>0 1 0 0</code></td><td><code>0 1 0 1</code></td><td><code>0</code></td><td><code>0 ×</code></td><td><code>× 0</code></td><td><code>0 ×</code></td><td><code>1 ×</code></td></tr>
+                <tr><td><code>0 1 0 1</code></td><td><code>0 1 1 0</code></td><td><code>0</code></td><td><code>0 ×</code></td><td><code>× 0</code></td><td><code>1 ×</code></td><td><code>× 1</code></td></tr>
+                <tr><td><code>0 1 1 0</code></td><td><code>1 0 0 1</code></td><td><code>0</code></td><td><code>1 ×</code></td><td><code>× 1</code></td><td><code>× 1</code></td><td><code>1 ×</code></td></tr>
+                <tr><td><code>1 0 0 1</code></td><td><code>1 0 1 0</code></td><td><code>0</code></td><td><code>× 0</code></td><td><code>0 ×</code></td><td><code>1 ×</code></td><td><code>× 1</code></td></tr>
+                <tr><td><code>1 0 1 0</code></td><td><code>1 0 1 1</code></td><td><code>0</code></td><td><code>× 0</code></td><td><code>0 ×</code></td><td><code>× 0</code></td><td><code>1 ×</code></td></tr>
+                <tr><td><code>1 0 1 1</code></td><td><code>1 1 0 0</code></td><td><code>0</code></td><td><code>× 0</code></td><td><code>1 ×</code></td><td><code>× 1</code></td><td><code>× 1</code></td></tr>
+                <tr><td><code>1 1 0 0</code></td><td><code>1 1 0 1</code></td><td><code>0</code></td><td><code>× 0</code></td><td><code>× 0</code></td><td><code>0 ×</code></td><td><code>1 ×</code></td></tr>
+                <tr><td><code>1 1 0 1</code></td><td><code>1 1 1 0</code></td><td><code>0</code></td><td><code>× 0</code></td><td><code>× 0</code></td><td><code>1 ×</code></td><td><code>× 1</code></td></tr>
+                <tr><td><code>1 1 1 0</code></td><td><code>0 0 0 1</code></td><td><code>1</code></td><td><code>× 1</code></td><td><code>× 1</code></td><td><code>× 1</code></td><td><code>1 ×</code></td></tr>
+              </tbody>
+            </table>
+            <p><strong>2. 卡诺图化简驱动方程与输出方程（行 $Q_3 Q_2$、列 $Q_1 Q_0$ 按格雷码 $00,01,11,10$ 排列）：</strong></p>
+            <ul>
+              <li>$J_0, K_0$：所有已定项全为 <code>1</code>，其余为 <code>×</code>，故 <strong>$J_0 = K_0 = 1$</strong>。</li>
+              <li>$J_1$：在 $Q_0=1$ 的两列（<code>01</code>, <code>11</code>）中已定项全为 <code>1</code>，在 $Q_0=0$ 列中已定项全为 <code>0</code>，故 <strong>$J_1 = Q_0$</strong>。</li>
+              <li>$K_1$：在 <code>0011, 0110, 1011, 1110</code> 为 <code>1</code>，在 <code>0010, 1010</code> 为 <code>0</code>。利用无关项，把 $Q_0=1$ 两列圈成 8 格（得 $Q_0$），再把 $Q_2=1, Q_1=1$ 区域（<code>0111, 0110, 1111, 1110</code>）与相邻无关项合并成 $Q_2$ 区域，得 <strong>$K_1 = Q_0 + Q_2$</strong>。</li>
+              <li>$J_2$：仅 <code>0011, 1011</code> 为 <code>1</code>，与 $Q_2=1$ 行的 <code>×</code> 合并圈出 $Q_1 Q_0$ 列，得 <strong>$J_2 = Q_1 Q_0$</strong>。</li>
+              <li>$K_2$：仅 <code>0110, 1110</code> 为 <code>1</code>，在 $Q_1=1$ 的两列中其余已定项无 <code>0</code>（$Q_1=0$ 列为 <code>0</code>），故圈 $Q_1=1$ 全部 8 格，得 <strong>$K_2 = Q_1$</strong>。</li>
+              <li>$J_3$：仅 <code>0110</code> 为 <code>1</code>，与 <code>0111, 1111, 1110</code> 合并成 4 格圈，得 <strong>$J_3 = Q_2 Q_1$</strong>。</li>
+              <li>$K_3$：仅 <code>1110</code> 为 <code>1</code>，同样与 <code>0111, 0110, 1111</code> 合并成 4 格圈，得 <strong>$K_3 = Q_2 Q_1$</strong>。</li>
+              <li>进位输出 $C$：仅 <code>1110</code> 为 <code>1</code>，与无关项 <code>1111</code> 合并成 2 格圈，得 <strong>$C = Q_3 Q_2 Q_1$</strong>。</li>
+            </ul>
+            <p><strong>3. 自启动检查（逐一代入 4 个无效状态）：</strong></p>
+            <ul>
+              <li><code>0000</code>：$J_3 K_3=00,\; J_2 K_2=00,\; J_1 K_1=00,\; J_0 K_0=11 \implies$ <strong><code>0000</code> $\to$ <code>0001</code></strong>（1 拍入环）。</li>
+              <li><code>1000</code>：$J_3 K_3=00,\; J_2 K_2=00,\; J_1 K_1=00,\; J_0 K_0=11 \implies$ <strong><code>1000</code> $\to$ <code>1001</code></strong>（1 拍入环）。</li>
+              <li><code>0111</code>：$J_3 K_3=11,\; J_2 K_2=11,\; J_1 K_1=11,\; J_0 K_0=11 \implies$ <strong><code>0111</code> $\to$ <code>1000</code> $\to$ <code>1001</code></strong>（2 拍入环）。</li>
+              <li><code>1111</code>：$J_3 K_3=11,\; J_2 K_2=01$（$Q_2^{n+1}=0$）$,\; J_1 K_1=11,\; J_0 K_0=11 \implies$ <strong><code>1111</code> $\to$ <code>0000</code> $\to$ <code>0001</code></strong>（2 拍入环）。</li>
+            </ul>
+            <p>全部 4 个无效状态均能在至多 2 个时钟周期内进入有效主循环，故电路<strong>具有自启动能力</strong>！</p>
+          </details>
+        </div>
+
+        <!-- 章节页脚：打卡与上下讲导航 -->
+        <footer class="chapter-footer">
+          <div class="complete-bar">
+            <span>学完第 10 讲并核对完 hw10 全部 4 道题？</span>
+            <button id="chapter-complete-btn" class="complete-btn" type="button">标记本讲已学完</button>
+          </div>
+          <div class="prev-next-grid">
+            <a class="prev-next-card prev-card" href="lec09.html">
+              <div class="prev-next-label">← 上一讲</div>
+              <div class="prev-next-title">第 09 讲：阶段总结与综合脉络</div>
+            </a>
+            <a class="prev-next-card next-card" href="lec11.html">
+              <div class="prev-next-label">下一讲 →</div>
+              <div class="prev-next-title">第 11 讲：寄存器与计数器</div>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <!-- 右侧页内 TOC（自动生成） -->
+      <aside class="toc-aside">
+        <div class="toc-sticky">
+          <div class="toc-title">本讲目录</div>
+          <ul id="toc-list" class="toc-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 脚本顺序不可更改，严禁使用 type="module" 或 fetch API -->
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/search_index.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+  (function () {
+    var circuits = {
+      ex1: {
+        name: "PPT 例1：3-JK 六进制扭环形计数器",
+        hasInput: false,
+        states: ["000","001","010","011","100","101","110","111"],
+        valid: ["000","001","011","111","110","100"],
+        step: function (q) {
+          var q2 = parseInt(q[0], 10), q1 = parseInt(q[1], 10), q0 = parseInt(q[2], 10);
+          var n2 = q1, n1 = q0, n0 = 1 - q2;
+          var y = (q2 === 1 && q1 === 0 && q0 === 0) ? 0 : 1;
+          var info = "J2K2=" + q1 + (1-q1) + ", J1K1=" + q0 + (1-q0) + ", J0K0=" + (1-q2) + q2;
+          return { next: "" + n2 + n1 + n0, y: y, info: info };
+        }
+      },
+      hw83: {
+        name: "作业 8.3：3-JK 模 5 同步加法计数器",
+        hasInput: false,
+        states: ["000","001","010","011","100","101","110","111"],
+        valid: ["000","001","010","011","100"],
+        step: function (q) {
+          var q2 = parseInt(q[0], 10), q1 = parseInt(q[1], 10), q0 = parseInt(q[2], 10);
+          var j0 = 1 - q2, k0 = 1 - q2, j1 = q0, k1 = q0, j2 = q0 & q1, k2 = q2;
+          var n0 = (j0 & (1 - q0)) | ((1 - k0) & q0);
+          var n1 = (j1 & (1 - q1)) | ((1 - k1) & q1);
+          var n2 = (j2 & (1 - q2)) | ((1 - k2) & q2);
+          var y = q2;
+          var info = "J2K2=" + j2 + k2 + ", J1K1=" + j1 + k1 + ", J0K0=" + j0 + k0;
+          return { next: "" + n2 + n1 + n0, y: y, info: info };
+        }
+      },
+      seq111: {
+        name: "PPT 例4：串行“111”检测器（Mealy）",
+        hasInput: true,
+        states: ["00","01","11","10"],
+        valid: ["00","01","11"],
+        step: function (q, x) {
+          var q1 = parseInt(q[0], 10), q0 = parseInt(q[1], 10);
+          var j1 = x & q0, k1 = 1 - x, j0 = x, k0 = 1 - x;
+          var n1 = (j1 & (1 - q1)) | ((1 - k1) & q1);
+          var n0 = (j0 & (1 - q0)) | ((1 - k0) & q0);
+          var y = x & q1;
+          var info = "X=" + x + ", J1K1=" + j1 + k1 + ", J0K0=" + j0 + k0;
+          return { next: "" + n1 + n0, y: y, info: info };
+        }
+      }
+    };
+
+    var cirSel = document.getElementById("lec10-circuit-sel");
+    var initSel = document.getElementById("lec10-init-state");
+    var inWrap = document.getElementById("lec10-input-wrap");
+    var inSel = document.getElementById("lec10-input-x");
+    var stepBtn = document.getElementById("lec10-step-btn");
+    var traceBtn = document.getElementById("lec10-trace-btn");
+    var resetBtn = document.getElementById("lec10-reset-btn");
+    var outBox = document.getElementById("lec10-lab-output");
+    if (!cirSel || !initSel || !outBox) return;
+
+    var curState = "000";
+    var history = [];
+
+    function populateStates() {
+      var c = circuits[cirSel.value];
+      initSel.innerHTML = "";
+      c.states.forEach(function (st) {
+        var opt = document.createElement("option");
+        opt.value = st;
+        var isInv = c.valid.indexOf(st) === -1;
+        opt.textContent = st + (isInv ? " (无效态)" : " (有效态)");
+        initSel.appendChild(opt);
+      });
+      inWrap.style.display = c.hasInput ? "inline-block" : "none";
+      resetLab();
+    }
+
+    function resetLab() {
+      curState = initSel.value;
+      history = [curState];
+      renderOutput("已就绪，点击「单拍步进」或「自动追踪至闭环」开始演练。");
+    }
+
+    function renderOutput(statusMsg) {
+      var c = circuits[cirSel.value];
+      var x = parseInt(inSel.value, 10);
+      var res = c.step(curState, x);
+      var isValid = c.valid.indexOf(curState) !== -1;
+      var badge = isValid
+        ? '<span style="color:#059669;font-weight:700;">有效状态</span>'
+        : '<span style="color:#dc2626;font-weight:700;">无效状态</span>';
+      outBox.innerHTML =
+        '<div><strong>当前现态 Qⁿ：</strong><code>' + curState + '</code>（' + badge + '）' +
+        ' &nbsp;|&nbsp; <strong>激励信号：</strong><code>' + res.info + '</code>' +
+        ' &nbsp;|&nbsp; <strong>下一拍次态 Qⁿ⁺¹：</strong><code>' + res.next + '</code>' +
+        ' &nbsp;|&nbsp; <strong>当前输出 Y：</strong><code>' + res.y + '</code></div>' +
+        '<div style="margin-top:6px;"><strong>状态轨迹：</strong><code>' + history.join(" → ") + '</code></div>' +
+        '<div style="margin-top:4px;font-size:0.9rem;opacity:0.9;">' + statusMsg + '</div>';
+    }
+
+    stepBtn.addEventListener("click", function () {
+      var c = circuits[cirSel.value];
+      var x = parseInt(inSel.value, 10);
+      var res = c.step(curState, x);
+      curState = res.next;
+      history.push(curState);
+      if (history.length > 16) history.shift();
+      var nowValid = c.valid.indexOf(curState) !== -1;
+      renderOutput(nowValid ? "当前已处于有效循环内。" : "仍在无效状态区，继续步进观察是否自启动！");
+    });
+
+    traceBtn.addEventListener("click", function () {
+      var c = circuits[cirSel.value];
+      var x = parseInt(inSel.value, 10);
+      var s = initSel.value;
+      var seen = {};
+      var path = [s];
+      seen[s] = 0;
+      var enteredValidAt = c.valid.indexOf(s) !== -1 ? 0 : -1;
+      for (var i = 0; i < 12; i++) {
+        var r = c.step(s, x);
+        s = r.next;
+        path.push(s);
+        if (enteredValidAt === -1 && c.valid.indexOf(s) !== -1) {
+          enteredValidAt = i + 1;
+        }
+        if (seen.hasOwnProperty(s)) {
+          break;
+        }
+        seen[s] = i + 1;
+      }
+      curState = s;
+      history = path;
+      var msg = "";
+      if (c.valid.indexOf(initSel.value) !== -1) {
+        msg = "✅ 从有效状态出发，稳定运行在主循环中。";
+      } else if (enteredValidAt !== -1) {
+        msg = "✅ 自启动成功！无效态 <code>" + initSel.value + "</code> 经过 <strong>" + enteredValidAt + "</strong> 个时钟周期进入有效主循环。";
+      } else {
+        msg = "❌ 自启动失败！无效态 <code>" + initSel.value + "</code> 陷入独立死循环，永远无法进入有效循环！";
+      }
+      renderOutput(msg);
+    });
+
+    resetBtn.addEventListener("click", resetLab);
+    cirSel.addEventListener("change", populateStates);
+    initSel.addEventListener("change", resetLab);
+    inSel.addEventListener("change", function () {
+      renderOutput("输入 X 已切换，可继续单拍步进或追踪。");
+    });
+
+    populateStates();
+  })();
+  </script>
+</body>
+</html>

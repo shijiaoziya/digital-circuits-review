@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卷 1 · 数制、逻辑代数与卡诺图（第 1~3 讲枢纽） · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .volume-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 18px 0 26px; }
+    .volume-card { display: flex; flex-direction: column; justify-content: space-between; padding: 16px 18px; background: var(--bg-page); border: 1px solid var(--border-color); border-radius: var(--radius); color: var(--text-primary); transition: transform 0.14s ease, border-color 0.14s ease; }
+    .volume-card:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+    .volume-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .volume-badge { font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+    .volume-status { font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--bg-elevated); color: var(--text-muted); }
+    .volume-status.done { background: rgba(22, 163, 74, 0.15); color: #16a34a; }
+    .volume-title { font-size: 1.02rem; font-weight: 750; margin-bottom: 6px; color: var(--text-primary); }
+    .volume-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 10px; }
+    .volume-meta { font-size: 0.76rem; color: var(--text-muted); border-top: 1px dashed var(--border-color); padding-top: 8px; }
+  </style>
+</head>
+<body data-root="." data-page="part1_basics">
+  <header class="site-header">
+    <div class="header-left">
+      <button id="sidebar-toggle-btn" class="sidebar-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · 复习站</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="global-search-input" class="search-input" type="search" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle-btn" class="theme-toggle" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <aside id="site-sidebar" class="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="lec01" data-chapter="lec01" href="chapters/lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec02" data-chapter="lec02" href="chapters/lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec03" data-chapter="lec03" href="chapters/lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec04" data-chapter="lec04" href="chapters/lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec05" data-chapter="lec05" href="chapters/lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec06" data-chapter="lec06" href="chapters/lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec07" data-chapter="lec07" href="chapters/lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec08" data-chapter="lec08" href="chapters/lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec09" data-chapter="lec09" href="chapters/lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec10" data-chapter="lec10" href="chapters/lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec11" data-chapter="lec11" href="chapters/lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec12" data-chapter="lec12" href="chapters/lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec13" data-chapter="lec13" href="chapters/lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec14" data-chapter="lec14" href="chapters/lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <main class="main-container">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">第 1 卷 · 基础底座 · 2.0 分卷枢纽</div>
+          <h1>数制、逻辑代数与卡诺图化简</h1>
+        </header>
+
+        <div class="intuition-box">
+          <div class="box-title">🚀 本卷已升级为 14 讲零基础保姆级独立精讲</div>
+          <p>本卷已升级为 3 个零基础保姆级独立精讲页面（含 hw02 + hw03 共 9 道作业原题图与折叠详解）。 请点击下方卡片直达对应讲次，或通过左侧导航栏逐讲打卡学习。</p>
+        </div>
+
+        <h2 id="sec-hub">本卷对应精讲列表</h2>
+        <div class="volume-grid">
+          <a class="volume-card" href="chapters/lec01.html">
+            <div>
+              <div class="volume-top">
+                <span class="volume-badge">LEC01</span>
+                <span class="volume-status" data-vol-status="lec01">进入精讲 →</span>
+              </div>
+              <div class="volume-title">第 01 讲 · 绪论与数制码制</div>
+              <div class="volume-desc">二/八/十/十六进制互转、原码/反码/补码溢出判别、8421/余3/格雷码转换与 2 个交互演算器。</div>
+            </div>
+            <div class="volume-meta">无书面作业 · 7 道例题</div>
+          </a>
+          <a class="volume-card" href="chapters/lec02.html">
+            <div>
+              <div class="volume-top">
+                <span class="volume-badge">LEC02</span>
+                <span class="volume-status" data-vol-status="lec02">进入精讲 →</span>
+              </div>
+              <div class="volume-title">第 02 讲 · 逻辑代数与运算规则</div>
+              <div class="volume-desc">基本公理定理、代入/反演/对偶规则、最小项与最大项标准式、全与非/全或非变换。</div>
+            </div>
+            <div class="volume-meta">含 hw02 (5题) · 逻辑演算实验</div>
+          </a>
+          <a class="volume-card" href="chapters/lec03.html">
+            <div>
+              <div class="volume-top">
+                <span class="volume-badge">LEC03</span>
+                <span class="volume-status" data-vol-status="lec03">进入精讲 →</span>
+              </div>
+              <div class="volume-title">第 03 讲 · 逻辑函数化简与卡诺图</div>
+              <div class="volume-desc">公式法消元、3/4/5 变量卡诺图画圈、含约束项化简与倒序变量防坑。</div>
+            </div>
+            <div class="volume-meta">含 hw03 (4题) · 4 变量卡诺图实验室</div>
+          </a>
+        </div>
+
+        <footer class="chapter-footer">
+          <div class="prev-next-grid">
+            <a class="prev-next-card prev-card" href="index.html">
+              <div class="prev-next-label">← 上一页</div>
+              <div class="prev-next-title">首页总览</div>
+            </a>
+            <a class="prev-next-card next-card" href="part2_comb.html">
+              <div class="prev-next-label">下一页 →</div>
+              <div class="prev-next-title">卷 2 · 门电路与组合逻辑</div>
+            </a>
+          </div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/katex/auto-render.min.js"></script>
+  <script src="assets/search_index.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      try {
+        var prog = JSON.parse(localStorage.getItem("dc_review_progress") || "{}");
+        ["lec01", "lec02", "lec03"].forEach(function (id) {
+          var el = document.querySelector('[data-vol-status="' + id + '"]');
+          if (el && prog[id]) {
+            el.textContent = "已学完 ✓";
+            el.classList.add("done");
+          }
+        });
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

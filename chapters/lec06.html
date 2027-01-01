@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 06 讲：组合逻辑部件(2) · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="../assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body data-root=".." data-page="lec06" data-chapter="lec06">
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="sidebar-toggle-btn" class="sidebar-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="../index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · 复习站</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="global-search-input" class="search-input" type="search" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle-btn" class="theme-toggle" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <!-- 左侧固定全课程导航栏（14 讲直达 + 独立打卡） -->
+    <aside id="site-sidebar" class="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="../index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="../exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="../exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="lec01" data-chapter="lec01" href="lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec02" data-chapter="lec02" href="lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec03" data-chapter="lec03" href="lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec04" data-chapter="lec04" href="lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec05" data-chapter="lec05" href="lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec06" data-chapter="lec06" href="lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec07" data-chapter="lec07" href="lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec08" data-chapter="lec08" href="lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec09" data-chapter="lec09" href="lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec10" data-chapter="lec10" href="lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec11" data-chapter="lec11" href="lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec12" data-chapter="lec12" href="lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec13" data-chapter="lec13" href="lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec14" data-chapter="lec14" href="lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">第 06 讲 · 核心讲义</div>
+          <h1>组合逻辑部件(2)：中规模集成（MSI）器件与函数实现</h1>
+          <div class="chapter-meta">
+            <span class="meta-pill">考频：全卷压轴级必考</span>
+            <span class="meta-pill">对应作业：hw06（6 题）</span>
+            <span class="meta-pill">核心芯片：74LS283 / 85 / 148 / 138 / 151 / 153</span>
+          </div>
+        </header>
+
+        <div class="intuition-box">
+          <div class="box-title">🎯 考前情报直击：这一讲为什么是整张卷子的“必拿分阵地”？</div>
+          <p>在上一讲我们已经学会了用“与非门、或非门”这类小规模门电路从零搭出组合逻辑。但到了真实工程和期末考场，如果让你用基本门电路去搭一个 4 位加法器、一个 8 路优先裁判器，或者一个 4 变量复杂控制函数，画几百个门电路不仅费时，而且极易出错。于是人们把最常用的组合逻辑功能提前做成了<strong>中规模集成电路（MSI, Medium Scale Integration）</strong>——也就是今天这一讲的主角们：<strong>加法器（74LS283）、数值比较器（74LS85）、编码器（74LS148 / 74LS147）、译码器（74LS139 / 74LS138 / 74LS48 / 74LS49）、数据选择器（74LS151 / 74LS153）与奇偶校验器（74180）</strong>。</p>
+          <p>根据老师考前复习课划定的核心重点，本讲有三大<strong>明确必考方向</strong>：第一，<strong>8421 BCD 码加法的“加 6 修正”电路与进位公式</strong>；第二，<strong>用 74LS138 译码器 + 与非门</strong> 或 <strong>数据选择器（74LS151 / 74LS153）</strong> 实现指定的组合逻辑函数；第三，<strong>看懂国标逻辑符号（如 <code>1, 2, 4</code> 权重标注、<code>HPRI/BIN</code>、<code>BIN/OCT</code>、小圆圈低有效以及多使能端的与逻辑）</strong>，因为考场不会给 74LS138 和 74LS283 这种基础芯片的功能表！</p>
+        </div>
+
+        <!-- 小节 1：加法器应用与 8421-BCD 修正 -->
+        <h2 id="sec-1">1. 四位加法器 74LS283 的实战应用与 BCD 加 6 修正 <span class="exam-tag badge-high">高频必考</span></h2>
+
+        <p>在第 5 讲中，我们已经推导过 1 位全加器（FA）以及 4 位超前进位加法器 <strong>74LS283</strong> 的内部原理：它能瞬间同时算出两个 4 位无符号二进制数 $A = A_3A_2A_1A_0$ 和 $B = B_3B_2B_1B_0$ 以及低位进位输入 $CI$ 的和，输出 4 位本位和 $S_3S_2S_1S_0$ 以及向高位的进位输出 $CO$，满足精确的算术关系：</p>
+
+        <div class="formula-block">
+          $$(CO\,S_3S_2S_1S_0)_2 = (A_3A_2A_1A_0)_2 + (B_3B_2B_1B_0)_2 + CI$$
+        </div>
+
+        <p>很多同学以为加法器就只能拿来做普通的二进制加法，其实在数字系统中，只要遇到“给一个 4 位数加上某个常数”或者“两个十进制数字相加”，都可以直接把 74LS283 当成现成的“积木”来用。下面我们先看 PPT 上最经典的第一道代码转换例题，再彻底攻克老师点名的 8421-BCD 码加法修正。</p>
+
+        <h3>1.1 74LS283 引脚与国标符号识别</h3>
+        <p>在国标（GB/T）矩形框逻辑符号中，加法器的限定符是一个大写的求和符号 $\Sigma$。框内左侧是输入端口：两组 4 位加数端分别标有权重或位序号（如 $P_0\sim P_3$ 和 $Q_0\sim Q_3$，或者 $A_0\sim A_3$ 和 $B_0\sim B_3$），以及进位输入端 $CI$（Carry In）；右侧是输出端口：4 位和数输出 $S_0\sim S_3$（有时也记为 $\Sigma_0\sim \Sigma_3$）和进位输出端 $CO$（Carry Out）。</p>
+        <p>使用 74LS283 时最容易忽略的一个细节是<strong>空闲进位输入端 $CI$ 绝对不能悬空</strong>！如果不需要低位进位（例如只算 $A+B$），必须把 $CI$ 明确接到低电平 $0$（接地 GND）。这是因为在 TTL 器件中，输入端悬空等效于接高电平 $1$，一旦忘了把 $CI$ 接地，算出来的和就会莫名其妙地多加了 $1$。</p>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 1（PPT 第 3 页）：用 74LS283 将 8421-BCD 码转换成余 3 码</div>
+          <p><strong>题目：</strong>试用一片 4 位二进制全加器 74LS283，设计一个代码转换电路，将输入的 1 位 8421-BCD 码转换为对应的余 3 码（Excess-3 Code）输出。</p>
+          <p><strong>思路分析：</strong></p>
+          <p>回忆第 1 讲学过的码制定义：余 3 码是一种无权码，它与 8421-BCD 码之间的数学关系极其简单——对于任意十进制数字 $D \in \{0, 1, \dots, 9\}$，它的余 3 码就是把对应的 8421-BCD 码在二进制数值上直接加上 $3$（即 $0011_2$）。例如：十进制 $0$ 的 8421 码是 $0000$，加上 $0011$ 就变成 $0011$；十进制 $9$ 的 8421 码是 $1001$，加上 $0011$ 就变成 $1100$。</p>
+          <p><strong>分步接线方案：</strong></p>
+          <ol>
+            <li><strong>分配 $A$ 组输入端：</strong>将待转换的 4 位 8421-BCD 码（设高位到低位为 $B_3B_2B_1B_0$）依次接入 74LS283 的第一组加数端 $A_3A_2A_1A_0$。</li>
+            <li><strong>固定 $B$ 组输入端为常数 $3$：</strong>我们需要加上的常数是 $(3)_{10} = (0011)_2$，因此令第二组加数端 $B_3 = 0$（接地）、$B_2 = 0$（接地）、$B_1 = 1$（接高电平 $+5\text{V}$）、$B_0 = 1$（接高电平 $+5\text{V}$）。</li>
+            <li><strong>处理进位端：</strong>低位进位输入 $CI = 0$（接地）；由于输入 $A$ 最大为 $9$（$1001$），加上 $3$ 后最大为 $12$（$1100$），不会超出 4 位二进制的表示范围（$15$），因此进位输出 $CO$ 恒为 $0$，悬空不用即可。</li>
+            <li><strong>读取输出：</strong>74LS283 的输出端 $S_3S_2S_1S_0$ 即为转换后的 4 位余 3 码。</li>
+          </ol>
+          <p><strong>结果校验：</strong>当输入 $8421$ 码为 $0101$（代表十进制 $5$）时，电路计算 $0101 + 0011 + 0 = 1000$，查表可知 $1000$ 正是十进制 $5$ 的余 3 码，完全正确。</p>
+        </div>
+
+        <h3>1.2 8421-BCD 码加法为什么要“加 6 修正”？</h3>
+        <p>理解了单个代码加常数，我们再来看更重要的一类问题：<strong>用二进制加法器直接算两个十进制数（8421-BCD 码）相加</strong>。为什么不能直接用 74LS283 算完就完事呢？</p>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：16 进制表盘与 10 进制表盘的“6 格错位”</div>
+          <p>4 位二进制数一共有 $2^4 = 16$ 个状态，从 $0000$（0）一直数到 $1111$（15），到了第 16 个数才会满溢归零并产生进位（逢 16 进 1）。但是 8421-BCD 码只使用了前 10 个编码（$0000\sim 1001$，代表 $0\sim 9$），把后面的 6 个编码（$1010\sim 1111$，即十进制的 $10\sim 15$）全部跳过去了（逢 10 进 1）。</p>
+          <p>这就好比一块只有 10 个刻度的十进制时钟，你却拿了一块 16 个刻度的二进制时钟去走步数：只要总步数没超过 9，两块表走到的刻度一模一样；一旦总步数达到或超过 10，二进制表还要在 $10\sim 15$ 那 6 个“无效空档”里逛一圈才会进位！为了把那 6 个无效空档直接跨过去，我们必须在二进制和数的基础上<strong>强行再往前拨 6 格（加上 $0110_2 = 6$）</strong>，这样既把本位拨回了正确的个位数，又顺便逼出了向高位的十进制进位 $1$！</p>
+        </div>
+
+        <p>让我们用 PPT 第 4 页的两个具体数值来手算验证这个神奇的规律：</p>
+        <ul>
+          <li><strong>情况 A：二进制和落在非法区 $1010\sim 1111$（即 $10\sim 15$，此时 $CO'=0$ 但和数大于 $9$）。</strong><br />
+            计算 $6 + 8$：二进制直接相加 $0110 + 1000 = 1110_2$（十进制 $14$）。虽然十进制已经满十需要进位了，但 4 位二进制加法器觉得 $14 \lt 16$，所以它既没有产生进位（$C'_3=0$），还输出了一个非法的 BCD 码 $1110$。此时我们给它加上修正项 $0110_2$（6）：$1110_2 + 0110_2 = 1\,0100_2$。看结果：向高位的进位变成了 $1$，本位和变成了 $0100_2$（4），合起来正是十进制的 $14$！</li>
+          <li><strong>情况 B：二进制和已经产生了向高位的进位（即总和在 $16\sim 19$ 之间，此时 $C'_3=1$）。</strong><br />
+            计算 $9 + 7$：二进制直接相加 $1001 + 0111 = 1\,0000_2$（进位 $C'_3=1$，本位和 $0000$）。看似本位和 $0000$ 是个合法 BCD 码，但结果表示成了 $10$ 而不是 $16$——为什么少了 6？因为二进制表盘跨过 16 进 1 时，把本来属于十进制的 6 个无效状态算进了本位！因此<strong>只要产生了二进制进位 $C'_3=1$，无论本位和看起来多合法，也必须加 $0110_2$（6）修正</strong>：$0000_2 + 0110_2 = 0110_2$（6），连同原来的进位 $1$，合起来正是十进制的 $16$！</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec06/s004_img1.png" alt="8421 BCD 加法加 6 修正数值示例" />
+          <figcaption>图 6-1：8421-BCD 码相加大于 9 或产生进位时需加 0110 修正（来源：第 6 讲 PPT 第 4 页）</figcaption>
+        </figure>
+
+        <h3>1.3 修正信号与十进制进位公式的零跳步推导</h3>
+        <p>把上面两种需要修正的情况合并成一句话：<strong>当且仅当第一次二进制相加的 5 位和 $(C'_3\,S'_3S'_2S'_1S'_0)_2 \ge 10$（最大可能为 $9+9+1=19$）时，需要产生十进制进位 $CO=1$ 并执行加 $6$ 修正。</strong></p>
+        <p>我们来推导十进制进位输出信号 $CO$（同时也是控制是否加 $6$ 的修正信号）的最简逻辑表达式：</p>
+        <ol>
+          <li>当总和为 $16\sim 19$ 时，5 位和的最高位（进位位）$C'_3 = 1$。这 4 种情况直接由 $C'_3$ 一项覆盖。</li>
+          <li>当总和为 $10\sim 15$ 时，$C'_3 = 0$，此时只需看低 4 位 $S'_3S'_2S'_1S'_0$ 是否 $\ge 10$（即 $1010\sim 1111$）。画出这 4 个变量 $S'_3, S'_2, S'_1, S'_0$ 的卡诺图（其中 $1010, 1011, 1100, 1101, 1110, 1111$ 共 6 个格子填 $1$，其余 $0000\sim 1001$ 填 $0$）：</li>
+          <li>在 $S'_3=1$ 的那两行中，$1100, 1101, 1111, 1110$ 四个格子构成一个 $2\times 2$ 的四方格，对应化简项为 $S'_3 S'_2$（对应 $12\sim 15$）；</li>
+          <li>$1011, 1010, 1111, 1110$ 四个格子构成另一个四方格，对应化简项为 $S'_3 S'_1$（覆盖了 $10, 11$ 以及与上面重叠的 $14, 15$）。</li>
+        </ol>
+        <p>综合以上两部分，就得到了考试必须倒背如流的 <strong>8421-BCD 加法十进制进位与加 6 修正判别公式</strong>：</p>
+
+        <div class="formula-block">
+          $$CO = C'_3 + S'_3 S'_2 + S'_3 S'_1 = C'_3 + S'_3(S'_2 + S'_1)$$
+        </div>
+
+        <p>有了 $CO$ 之后，加 $6$ 电路的做法非常巧妙：拿来<strong>第二片 74LS283（U2）</strong>，把第一片输出的 $S'_3S'_2S'_1S'_0$ 接到 U2 的 $A$ 组输入端；U2 的 $B$ 组输入端则接成 $(B_3, B_2, B_1, B_0) = (0, CO, CO, 0)$，同时把 U2 的 $CI$ 接地（$0$）。</p>
+        <ul>
+          <li>当 $CO = 0$ 时，$B = 0000_2 = 0$，U2 输出原封不动的 $S'_3S'_2S'_1S'_0$；</li>
+          <li>当 $CO = 1$ 时，$B = 0110_2 = 6$，U2 自动完成“加 6 修正”，输出最终正确的 BCD 码本位和 $S_3S_2S_1S_0$（注意：U2 产生的二进制进位输出 $CO_2$ 悬空不用，向高位的十进制进位必须取前面算出的 $CO$！）。</li>
+        </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 280" width="100%" height="280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两片74LS283构成一位8421-BCD加法器原理框图">
+            <rect x="0" y="0" width="680" height="280" fill="none" />
+            <!-- U1 -->
+            <rect x="40" y="45" width="190" height="90" rx="6" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="135" y="85" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">74LS283 (U1)</text>
+            <text x="135" y="106" text-anchor="middle" fill="currentColor" font-size="11">二进制初步求和</text>
+            <!-- U1 Inputs -->
+            <line x1="90" y1="15" x2="90" y2="45" stroke="#2563eb" stroke-width="2" />
+            <text x="90" y="12" text-anchor="middle" fill="#2563eb" font-size="12">A3~A0</text>
+            <line x1="180" y1="15" x2="180" y2="45" stroke="#2563eb" stroke-width="2" />
+            <text x="180" y="12" text-anchor="middle" fill="#2563eb" font-size="12">B3~B0</text>
+            <line x1="10" y1="90" x2="40" y2="90" stroke="#2563eb" stroke-width="2" />
+            <text x="8" y="85" text-anchor="start" fill="#2563eb" font-size="11">CI</text>
+            <!-- U1 Outputs -->
+            <line x1="230" y1="70" x2="310" y2="70" stroke="#dc2626" stroke-width="2" />
+            <text x="242" y="64" fill="#dc2626" font-size="11">C'3</text>
+            <line x1="135" y1="135" x2="135" y2="175" stroke="#059669" stroke-width="2" />
+            <text x="145" y="158" fill="#059669" font-size="12">S'3 S'2 S'1 S'0</text>
+            <!-- Correction Logic Box -->
+            <rect x="310" y="50" width="210" height="75" rx="6" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" />
+            <text x="415" y="80" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">加 6 判别门电路</text>
+            <text x="415" y="102" text-anchor="middle" fill="currentColor" font-size="12">CO = C'3 + S'3(S'2 + S'1)</text>
+            <polyline points="135,155 280,155 280,105 310,105" fill="none" stroke="#059669" stroke-width="1.8" />
+            <!-- CO out -->
+            <line x1="520" y1="88" x2="640" y2="88" stroke="#dc2626" stroke-width="2.5" />
+            <text x="645" y="92" fill="#dc2626" font-size="13" font-weight="bold">CO (进位)</text>
+            <!-- CO feedback to U2 B2, B1 -->
+            <polyline points="560,88 560,215 470,215" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="515" y="208" text-anchor="middle" fill="#dc2626" font-size="11">B=(0, CO, CO, 0)</text>
+            <!-- U2 -->
+            <rect x="260" y="175" width="210" height="80" rx="6" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="365" y="210" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">74LS283 (U2)</text>
+            <text x="365" y="230" text-anchor="middle" fill="currentColor" font-size="11">加 6 (0110) 修正级 (CI=0)</text>
+            <polyline points="135,175 260,175" fill="none" stroke="#059669" stroke-width="2" />
+            <line x1="365" y1="255" x2="365" y2="275" stroke="#059669" stroke-width="2.5" />
+            <text x="380" y="272" fill="#059669" font-size="12" font-weight="bold">S3 S2 S1 S0 (正确BCD和)</text>
+          </svg>
+          <figcaption>图 6-2：两片 74LS283 构成的 1 位 8421-BCD 码全加器原理框图（修正信号 CO 同时作为向高位的十进制进位）</figcaption>
+        </figure>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 防坑警示：BCD 加法器的两个致命细节</div>
+          <ul>
+            <li><strong>进位输出端不要接错：</strong>多位十进制数级联时，第 1 位向第 2 位传递的进位 $CO$ 必须来自<strong>门电路算出的 $CO = C'_3 + S'_3(S'_2 + S'_1)$</strong>，绝不能取第二片 74LS283（U2）的 $CO$ 端！因为当 $6+8=14$ 时，U2 加上 $0110$ 确实会产生二进制进位，但如果只是单单用 $9+7=16$，二进制进位早在 U1 就产生过了（$C'_3=1$），U2 加 $0110$ 时反而不会产生进位（$0000+0110=0110$，U2 的 $CO$ 为 0）！</li>
+            <li><strong>U2 的 $CI$ 必须接地（接 0）：</strong>U2 只负责加 $0000$ 或 $0110$，低位来的十进制进位 $C_{-1}$ 已经送给 U1 的 $CI$ 了，如果 U2 的 $CI$ 也悬空，结果就会多加 1。</li>
+          </ul>
+        </div>
+
+        <!-- 小节 2：数值比较器 -->
+        <h2 id="sec-2">2. 数值比较器：从 1 位比较到 74LS85 级联扩展 <span class="exam-tag badge-mid">中高频</span></h2>
+
+        <p>在计算机和数字控制系统中，我们经常需要判断两个数字谁大谁小（比如恒温箱要判断当前温度 $A$ 是否高于设定温度 $B$）。用来比较两个二进制数大小关系（$A \gt B$、$A \lt B$、$A = B$）的组合逻辑电路，叫做<strong>数值比较器（Magnitude Comparator）</strong>。</p>
+
+        <h3>2.1 一位数值比较器：一切比较的起点</h3>
+        <p>先看最简单的情况：比较两个 1 位二进制数 $A$ 和 $B$。因为每个数只有 $0$ 和 $1$ 两种取值，一共只有 $2 \times 2 = 4$ 种输入组合，我们直接把真值表列出来，逻辑表达式一目了然：</p>
+        <ul>
+          <li><strong>$A \gt B$：</strong>只有在 $A=1$ 且 $B=0$ 时才成立，所以 $F_{A\gt B} = A\overline{B}$。</li>
+          <li><strong>$A \lt B$：</strong>只有在 $A=0$ 且 $B=1$ 时才成立，所以 $F_{A\lt B} = \overline{A}B$。</li>
+          <li><strong>$A = B$：</strong>在 $A=B=0$ 或 $A=B=1$ 时成立，正好就是<strong>同或</strong>逻辑：$F_{A=B} = AB + \overline{A}\,\overline{B} = A \odot B = \overline{A \oplus B}$。</li>
+        </ul>
+        <p>注意观察一个非常巧妙的电路优化：因为 $F_{A\gt B}$、$F_{A\lt B}$、$F_{A=B}$ 三者是互斥完备的（任何时刻有且仅有一个为 $1$），所以 $F_{A=B}$ 也可以直接写成 $\overline{F_{A\gt B} + F_{A\lt B}}$，用一个或非门就能代替同或门！在国标符号中，比较器的限定符是 <code>COMP</code>（Comparator）。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec06/s008_img1.png" alt="一位数值比较器功能表" />
+          <figcaption>图 6-3：一位数值比较器真值表（来源：第 6 讲 PPT 第 8 页）</figcaption>
+        </figure>
+
+        <h3>2.2 四位二进制数值比较器 74LS85（串联扩展的灵魂）</h3>
+        <p>如果是两个 4 位二进制数 $A = A_3A_2A_1A_0$ 和 $B = B_3B_2B_1B_0$ 比较大小，该怎么比？回想一下我们在小学学过的“多位数比大小”法则：<strong>从最高位开始比起，只要最高位分出了胜负，低位根本不用看；只有当高位完全相等时，才轮到次高位做决定；如果所有高位都相等，才看最低位。</strong></p>
+        <p>集成芯片 <strong>74LS85</strong> 内部就是严格按照“高位优先、逐位向下传递”的规则设计的。它除了两组 4 位数据输入端 $A_3\sim A_0$、$B_3\sim B_0$ 和三个比较结果输出端 $F_{A\gt B}$、$F_{A=B}$、$F_{A\lt B}$ 外，还有三个非常关键的<strong>级联扩展输入端</strong>：$I_{A\gt B}$、$I_{A=B}$、$I_{A\lt B}$（芯片图上常简写为 $A\gt B$、$A=B$、$A\lt B$ 或 $P\gt Q$、$P=Q$、$P\lt Q$）。</p>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 直觉原理：为什么 74LS85 的级联输入只在 $A_3A_2A_1A_0 = B_3B_2B_1B_0$ 时才起作用？</div>
+          <p>你可以把 74LS85 想象成一个“公司部门汇报系统”：芯片内部自带的 4 位比较器是<strong>“高管（高位 $A_3\sim A_0$ vs $B_3\sim B_0$）”</strong>，而外部的 3 个级联输入端 $I_{A\gt B}, I_{A=B}, I_{A\lt B}$ 是<strong>“下属（低位片送来的汇报结果）”</strong>。</p>
+          <ul>
+            <li>只要高管自己就能分出胜负（例如 $A_3\sim A_0 \gt B_3\sim B_0$），高管直接拍板输出 $F_{A\gt B}=1$，<strong>完全无视下属的汇报</strong>（级联输入全为无关项 $\times$）；</li>
+            <li>只有当高管的 4 位完全打成平手（$A_3A_2A_1A_0 = B_3B_2B_1B_0$）时，高管才会转头采纳下属的汇报结果，把级联输入端的状态原封不动地送到输出端！</li>
+          </ul>
+          <p>由此立刻推导出一个极其重要的结论：<strong>当你只用一片 74LS85 独立比较两个 4 位数（没有下属）时，如果 4 位恰好全相等，你想让它输出什么？当然是 $F_{A=B}=1$！所以单片使用时，级联输入端必须接成：$I_{A=B}=1$（接高电平 $+5\text{V}$），$I_{A\gt B}=0$、$I_{A\lt B}=0$（接地）。</strong></p>
+        </div>
+
+        <h3>2.3 8 位二进制比较器的串联扩展与三数比较综合例题</h3>
+        <p>利用 74LS85 的级联端，我们可以把多片 74LS85 像接力棒一样串联起来，比较 8 位、12 位甚至 16 位二进制数。以 PPT 第 11 页的 <strong>8 位串联扩展</strong>为例：</p>
+        <ol>
+          <li><strong>低位片（U1）：</strong>输入低 4 位 $A_3\sim A_0$ 与 $B_3\sim B_0$；因为它没有更低位的片子了，所以它的级联输入端接 $I_{A=B}=1$，$I_{A\gt B}=I_{A\lt B}=0$。</li>
+          <li><strong>高位片（U2）：</strong>输入高 4 位 $A_7\sim A_4$ 与 $B_7\sim B_4$；把低位片 U1 的三个输出端 $F_{A\gt B}, F_{A=B}, F_{A\lt B}$ 对应接到高位片 U2 的级联输入端 $I_{A\gt B}, I_{A=B}, I_{A\lt B}$。</li>
+          <li><strong>最终输出：</strong>高位片 U2 的三个输出端就是整个 8 位数的最终比较结果。如果高 4 位分出胜负，U2 直接拍板；如果高 4 位相等，U2 就把 U1（低 4 位）的结果转发出来。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 260" width="100%" height="260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两片74LS85串联扩展为8位比较器以及三数比较电路">
+            <rect x="0" y="0" width="680" height="260" fill="none" />
+            <!-- Left: 8-bit serial -->
+            <text x="165" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">（a）8 位串联比较器（低位输出接高位级联端）</text>
+            <!-- U2 High -->
+            <rect x="30" y="60" width="110" height="120" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="85" y="105" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">74LS85 (高4位)</text>
+            <text x="85" y="125" text-anchor="middle" fill="#2563eb" font-size="11">A7~A4, B7~B4</text>
+            <!-- U1 Low -->
+            <rect x="190" y="60" width="110" height="120" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="245" y="105" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">74LS85 (低4位)</text>
+            <text x="245" y="125" text-anchor="middle" fill="#2563eb" font-size="11">A3~A0, B3~B0</text>
+            <!-- Cascade links U1 -> U2 -->
+            <line x1="190" y1="85" x2="140" y2="85" stroke="#059669" stroke-width="1.8" />
+            <line x1="190" y1="120" x2="140" y2="120" stroke="#059669" stroke-width="1.8" />
+            <line x1="190" y1="155" x2="140" y2="155" stroke="#059669" stroke-width="1.8" />
+            <!-- U1 right inputs -->
+            <line x1="300" y1="85" x2="335" y2="85" stroke="currentColor" stroke-width="1.5" />
+            <text x="338" y="89" fill="currentColor" font-size="10">0</text>
+            <line x1="300" y1="120" x2="335" y2="120" stroke="#dc2626" stroke-width="1.5" />
+            <text x="338" y="124" fill="#dc2626" font-size="10">1 (+5V)</text>
+            <line x1="300" y1="155" x2="335" y2="155" stroke="currentColor" stroke-width="1.5" />
+            <text x="338" y="159" fill="currentColor" font-size="10">0</text>
+            <!-- U2 final outputs -->
+            <line x1="30" y1="85" x2="5" y2="85" stroke="#dc2626" stroke-width="2" />
+            <line x1="30" y1="120" x2="5" y2="120" stroke="#dc2626" stroke-width="2" />
+            <line x1="30" y1="155" x2="5" y2="155" stroke="#dc2626" stroke-width="2" />
+            <text x="17" y="78" text-anchor="middle" fill="#dc2626" font-size="10">&gt;</text>
+            <text x="17" y="113" text-anchor="middle" fill="#dc2626" font-size="10">=</text>
+            <text x="17" y="148" text-anchor="middle" fill="#dc2626" font-size="10">&lt;</text>
+
+            <!-- Divider -->
+            <line x1="365" y1="15" x2="365" y2="245" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.4" />
+
+            <!-- Right: 3-number compare -->
+            <text x="520" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">（b）三数 A,B,C 比较综合电路</text>
+            <!-- U1 A vs B -->
+            <rect x="385" y="45" width="110" height="80" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="440" y="75" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">74LS85 (U1)</text>
+            <text x="440" y="95" text-anchor="middle" fill="#2563eb" font-size="11">比较 A 与 B</text>
+            <text x="440" y="112" text-anchor="middle" fill="currentColor" font-size="10">(级联端: I_eq=1)</text>
+            <!-- U2 A vs C -->
+            <rect x="385" y="150" width="110" height="80" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="440" y="180" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">74LS85 (U2)</text>
+            <text x="440" y="200" text-anchor="middle" fill="#2563eb" font-size="11">比较 A 与 C</text>
+            <text x="440" y="217" text-anchor="middle" fill="currentColor" font-size="10">(级联端: I_eq=1)</text>
+            <!-- 3 AND gates -->
+            <rect x="555" y="48" width="44" height="36" rx="4" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="577" y="71" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">&amp;</text>
+            <line x1="599" y1="66" x2="630" y2="66" stroke="#059669" stroke-width="2" />
+            <text x="634" y="70" fill="#059669" font-size="11" font-weight="bold">A最大</text>
+
+            <rect x="555" y="115" width="44" height="36" rx="4" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="577" y="138" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">&amp;</text>
+            <line x1="599" y1="133" x2="630" y2="133" stroke="#2563eb" stroke-width="2" />
+            <text x="634" y="137" fill="#2563eb" font-size="11" font-weight="bold">三数相等</text>
+
+            <rect x="555" y="182" width="44" height="36" rx="4" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="577" y="205" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">&amp;</text>
+            <line x1="599" y1="200" x2="630" y2="200" stroke="#dc2626" stroke-width="2" />
+            <text x="634" y="204" fill="#dc2626" font-size="11" font-weight="bold">A最小</text>
+
+            <!-- Wiring -->
+            <polyline points="495,60 555,60" fill="none" stroke="#059669" stroke-width="1.5" />
+            <polyline points="495,165 520,165 520,74 555,74" fill="none" stroke="#059669" stroke-width="1.5" />
+
+            <polyline points="495,85 532,85 532,126 555,126" fill="none" stroke="#2563eb" stroke-width="1.5" />
+            <polyline points="495,190 532,190 532,140 555,140" fill="none" stroke="#2563eb" stroke-width="1.5" />
+
+            <polyline points="495,110 544,110 544,193 555,193" fill="none" stroke="#dc2626" stroke-width="1.5" />
+            <polyline points="495,215 544,215 544,207 555,207" fill="none" stroke="#dc2626" stroke-width="1.5" />
+          </svg>
+          <figcaption>图 6-4：74LS85 串联扩展为 8 位比较器（左）与三数比较综合电路（右）</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 2（PPT 第 12~13 页）：三数比较综合电路设计</div>
+          <p><strong>题目：</strong>用四位数值比较器 74LS85 设计一个三数比较电路，可以对三个 4 位二进制数 $A, B, C$ 进行比较，要求能判断：（1）三个数是否相等；（2）若不相等，$A$ 数是最大还是最小。</p>
+          <p><strong>思路分析：</strong></p>
+          <p>题目并没有要求把 $A, B, C$ 从大到小排个序，它只关心两个核心问题：三者全等，以及 $A$ 的相对地位（最大或最小）。根据传递性，我们只需要把 $A$ 分别和 $B$、$C$ 各比一次即可：</p>
+          <ul>
+            <li>如果 $A = B$ <strong>且</strong> $A = C$，那么必然有 $A = B = C$（三数相等）；</li>
+            <li>如果 $A \gt B$ <strong>且</strong> $A \gt C$，那么 $A$ 严格大于另外两个数（$A$ 最大）；</li>
+            <li>如果 $A \lt B$ <strong>且</strong> $A \lt C$，那么 $A$ 严格小于另外两个数（$A$ 最小）。</li>
+          </ul>
+          <p><strong>分步实现：</strong></p>
+          <ol>
+            <li>取两片 74LS85（U1 和 U2），每片都独立做 4 位比较，因此两片的级联输入端都接成 $I_{A=B}=1$（接 $+5\text{V}$）、$I_{A\gt B}=I_{A\lt B}=0$（接地）。</li>
+            <li>U1 的 $P, Q$ 端分别接 $A$ 和 $B$，输出 $(A\gt B)_1$、$(A=B)_1$、$(A\lt B)_1$；U2 的 $P, Q$ 端分别接 $A$ 和 $C$，输出 $(A\gt C)_2$、$(A=C)_2$、$(A\lt C)_2$。</li>
+            <li>外接 3 个二输入与门（`&amp;`）：
+              <ul>
+                <li>$F_{\text{相等}} = (A=B)_1 \cdot (A=C)_2$</li>
+                <li>$F_{A\text{最大}} = (A\gt B)_1 \cdot (A\gt C)_2$</li>
+                <li>$F_{A\text{最小}} = (A\lt B)_1 \cdot (A\lt C)_2$</li>
+              </ul>
+            </li>
+          </ol>
+          <p><strong>思考延伸：</strong>如果题目改成“$A$ 最大（允许和 $B$ 或 $C$ 并列最大）”怎么办？只需把条件放宽为 $(A\ge B) \cdot (A\ge C)$ 即可，即 $[(A\gt B)_1 + (A=B)_1] \cdot [(A\gt C)_2 + (A=C)_2]$，或者直接用 $\overline{(A\lt B)_1} \cdot \overline{(A\lt C)_2}$（只要 $A$ 既不比 $B$ 小、又不比 $C$ 小，它就是并列或严格最大）！</p>
+        </div>
+
+        <!-- 小节 3：编码器 -->
+        <h2 id="sec-3">3. 编码器：从普通编码到优先编码器 74LS148 / 74LS147 <span class="exam-tag badge-high">高频</span></h2>
+
+        <p>在日常使用键盘时，键盘上有 10 个数字键（0~9）或者几十个按键，但通往 CPU 的电线不可能拉 100 根，而是通过几根二进制线就把按下的键号传进去了。这种<strong>把 $2^n$ 根独立的状态信号线“压缩打包”成 $n$ 位二进制代码</strong>的电路，就叫做<strong>编码器（Encoder）</strong>。</p>
+
+        <h3>3.1 普通二进制编码器的局限与“优先权”的诞生</h3>
+        <p>以 8 线-3 线普通编码器为例，它有 8 个输入端 $I_0\sim I_7$，分别代表 8 个独立的请求信号（每次只允许有一个信号有效），输出 3 位二进制代码 $Y_2Y_1Y_0$。如果把每个输出位写成输入端的逻辑“或”关系，例如 $Y_2 = I_4 + I_5 + I_6 + I_7$、$Y_1 = I_2 + I_3 + I_6 + I_7$、$Y_0 = I_1 + I_3 + I_5 + I_7$，看起来好像很完美——但是，<strong>万一两个按键同时按下怎么办？</strong></p>
+        <p>假设操作员不小心同时按下了 $I_3$（$011$）和 $I_4$（$100$），普通编码器会把两者的“1”全部或起来，输出 $Y_2Y_1Y_0 = 111$，变成了一个莫名其妙的 $I_7$ 编码！为了彻底消除这种歧义，工程上几乎全部使用<strong>优先编码器（Priority Encoder）</strong>：提前给所有输入端排好“尊卑顺序”（通常是下标越大优先级越高，即 $I_7 \gt I_6 \gt \dots \gt I_0$）。一旦有多个输入同时有效，电路<strong>只对优先级最高的那个输入进行编码</strong>，彻底无视比它优先级低的输入！</p>
+
+        <h3>3.2 8 线-3 线优先编码器 74LS148：全低有效逻辑与三大控制端</h3>
+        <p>正如 PPT 第 17 页特别强调的，市面上最经典、考试最常考的 8 线-3 线二进制优先编码器只有一种：<strong>74LS148</strong>。初次接触 74LS148 的同学最容易懵圈的地方在于：<strong>它的所有输入端、编码输出端、甚至控制端，几乎清一色全都是“低电平有效”（引脚上全部带有小圆圈或上划线）！</strong></p>
+        <p>为什么 TTL 中规模芯片这么喜欢低电平有效？因为早期的机械按键按下时是直接把引脚接到地（GND，即 $0$ 电平），松开时靠上拉电阻维持高电平（$1$ 电平），所以“按下等于 $0$”非常符合硬件直觉。</p>
+        <p>我们逐一拆解 74LS148 国标符号（限定符 <code>HPRI/BIN</code>，即 High Priority / Binary，高位优先二进制编码器）上的每一个引脚：</p>
+        <ul>
+          <li><strong>8 个数据输入端 $\overline{I}_0\sim \overline{I}_7$（低电平有效）：</strong>平时没信号时接 $1$；哪个信号请求编码，就把它拉成 $0$。优先级顺序：$\overline{I}_7$ 最高，$\overline{I}_0$ 最低。</li>
+          <li><strong>3 个编码输出端 $\overline{Y}_2\overline{Y}_1\overline{Y}_0$（低电平有效，反码输出！）：</strong>当 $\overline{I}_7=0$ 时，对应十进制 $7$（原码 $111$），因为低有效反相输出，芯片引脚实际输出 $\overline{Y}_2\overline{Y}_1\overline{Y}_0 = 000$；当 $\overline{I}_5=0$（且 $\overline{I}_7=\overline{I}_6=1$）时，对应十进制 $5$（原码 $101$），芯片实际输出 $010$。记住口诀：<strong>把芯片输出的 0 和 1 全部取反，才是真正的二进制编码值！</strong></li>
+          <li><strong>使能输入端 $\overline{E}_i$（或记为 $\overline{S}$，低电平有效）：</strong>芯片的“总开关”。只有当 $\overline{E}_i = 0$ 时，芯片才允许工作；一旦 $\overline{E}_i = 1$，芯片被彻底禁止，所有输出端 $\overline{Y}_2\overline{Y}_1\overline{Y}_0$、$\overline{Y}_{EX}$、$\overline{E}_o$ 全部输出高电平 $1$。</li>
+          <li><strong>选通输出端 $\overline{Y}_{EX}$（或记为 $\overline{GS}$，低电平有效，“有线可编”标志）：</strong>这个引脚极其关键！如果 $\overline{E}_i=0$ 且全部 8 个输入端都是 $1$（没有任何按键按下），芯片虽然输出 $\overline{Y}_2\overline{Y}_1\overline{Y}_0 = 111$，但这和 $\overline{I}_0=0$ 时的输出也是 $111$ 岂不是撞车了？靠的就是 $\overline{Y}_{EX}$ 来区分！<strong>只要有任意一个输入端有效（有线可编），$\overline{Y}_{EX} = 0$；如果所有输入端全为 $1$（无人按键），$\overline{Y}_{EX} = 1$。</strong></li>
+          <li><strong>使能输出端 $\overline{E}_o$（或记为 $\overline{Y}_S$，低电平有效，“无线可编/向下传递允许”标志）：</strong>当芯片工作（$\overline{E}_i=0$）但自己这 8 根线全都是 $1$（没有编码请求）时，它输出 $\overline{E}_o = 0$，用来通知下一片低优先级芯片“我这里没人用，你们低位片可以开始工作了”；反之，只要自己这里有线可编（$\overline{Y}_{EX}=0$），它就输出 $\overline{E}_o = 1$，把低位片锁死！</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec06/s018_img2.png" alt="74LS148优先编码器功能表" />
+          <figcaption>图 6-5：74LS148 优先编码器完整真值表，注意 $\overline{Y}_{EX}$ 与 $\overline{E}_o$ 在“全 1”与“$\overline{I}_0=0$”两行的区别（来源：第 6 讲 PPT 第 18 页）</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 3（PPT 第 20 页）：74LS148 用于风向/方向传感器编码</div>
+          <p><strong>题目：</strong>如图 6-6 所示，一个机械风向标/方向传感器的圆盘上有 8 个导电触点，分别对应北、东北、东、东南、南、西南、西、西北 8 个方向，接入 74LS148 的 $\overline{I}_0\sim \overline{I}_7$。指针金属片接地（$0$ 电平），其余未接通的方向通过上拉电阻保持高电平（$1$ 电平）。试分析电路如何将指针方向变成 3 位二进制数字编码。</p>
+          <p><strong>解析：</strong></p>
+          <ol>
+            <li>使能输入端 $\overline{E}_i$ 必须接地（$\overline{E}_i = 0$），让 74LS148 始终处于工作状态。</li>
+            <li>例如当指针指向“北”（接在 $\overline{I}_0$）时，$\overline{I}_0 = 0$，其余 $\overline{I}_1\sim \overline{I}_7 = 1$。查表可知 74LS148 输出 $\overline{Y}_2\overline{Y}_1\overline{Y}_0 = 111$，同时 $\overline{Y}_{EX} = 0$（表示有效编码）。</li>
+            <li>若指针指向“东南”（接在 $\overline{I}_3$）时，$\overline{I}_3 = 0$，其余为 $1$，74LS148 输出 $\overline{Y}_2\overline{Y}_1\overline{Y}_0 = 100$（即 $011$ 的反码）。</li>
+            <li>为了给后端单片机或显示电路提供正逻辑的 3 位原码 $A_2A_1A_0$（$000\sim 111$），只需在 $\overline{Y}_2, \overline{Y}_1, \overline{Y}_0$ 后面各接一个反相器即可；而 $\overline{Y}_{EX}$ 取反后可作为“传感器接触有效”指示信号。</li>
+          </ol>
+        </div>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec06/s020_img1.png" alt="74LS148方向传感器编码应用图" />
+          <figcaption>图 6-6：74LS148 方向传感器编码应用电路（来源：第 6 讲 PPT 第 20 页）</figcaption>
+        </figure>
+
+        <h3>3.3 两片 74LS148 扩展为 16 线-4 线优先编码器</h3>
+        <p>如果系统有 16 路输入信号（$\overline{I}_0\sim \overline{I}_{15}$），一片 74LS148 不够用怎么办？PPT 第 21 页给出了标准的两片级联扩展方案，其核心巧妙地利用了 $\overline{E}_o$ 与 $\overline{E}_i$：</p>
+        <ol>
+          <li><strong>划分高/低位片：</strong>用芯片 (2) 作为高位片，负责 $\overline{I}_8\sim \overline{I}_{15}$；用芯片 (1) 作为低位片，负责 $\overline{I}_0\sim \overline{I}_7$。总使能端 $\overline{E}_i$ 接在高位片 (2) 的 $\overline{E}_i$ 上。</li>
+          <li><strong>级联封锁线：</strong>把高位片 (2) 的使能输出 $\overline{E}_{o(2)}$ 直接连到低位片 (1) 的使能输入 $\overline{E}_{i(1)}$ 上！逻辑是：只要高位片（8~15）有任何一个按键按下，$\overline{E}_{o(2)}=1$，立刻把低位片 (1) 关掉，低位片所有输出强制变为 $111$；只有高位片全都不按（全 $1$）时，$\overline{E}_{o(2)}=0$ 才会唤醒低位片工作。</li>
+          <li><strong>合并 4 位编码输出（与非门合并）：</strong>
+            <ul>
+              <li><strong>最高位 $Z_3$（高电平有效）：</strong>只要高位片 (2) 有键按下（即 $\overline{Y}_{EX(2)} = 0$），输出的 4 位编码就应该落在 $8\sim 15$（$Z_3=1$）；反之 $Z_3=0$。所以 $Z_3 = \overline{\overline{Y}_{EX(2)}}$（或用非门/直接取反码 $\overline{Z}_3 = \overline{E}_{o(2)}$）。</li>
+              <li><strong>低三位 $Z_2, Z_1, Z_0$（正逻辑原码）：</strong>因为未工作的那一片输出端恒为 $1$，而工作那一片输出的是反码 $\overline{Y}_k$，我们希望把两片合并成正逻辑原码 $Z_k = \overline{\overline{Y}_{k(1)} \cdot \overline{Y}_{k(2)}}$——正好用<strong>3 个二输入与非门</strong>分别将两片的 $\overline{Y}_2$、$\overline{Y}_1$、$\overline{Y}_0$ 两两“与非”即可！例如高位片按下 $10$（二进制 $1010$，低三位反码 $101$），低位片被封锁输出 $111$，经过与非门 $\overline{101 \cdot 111} = 010$，再加上 $Z_3=1$，最终输出正逻辑 $1010$！</li>
+            </ul>
+          </li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 265" width="100%" height="265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两片74LS148扩展为16线-4线优先编码器">
+            <rect x="0" y="0" width="680" height="265" fill="none" />
+            <!-- Chip 2 High -->
+            <rect x="65" y="25" width="180" height="100" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="155" y="55" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">74LS148 (2) 高位片</text>
+            <text x="155" y="75" text-anchor="middle" fill="#2563eb" font-size="11">输入: I8' ~ I15' (高优先级)</text>
+            <text x="155" y="95" text-anchor="middle" fill="currentColor" font-size="10">Ei'=0(总使能) | Eo' 接片(1) Ei'</text>
+            <!-- Chip 1 Low -->
+            <rect x="65" y="150" width="180" height="100" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="155" y="180" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">74LS148 (1) 低位片</text>
+            <text x="155" y="200" text-anchor="middle" fill="#2563eb" font-size="11">输入: I0' ~ I7' (低优先级)</text>
+            <text x="155" y="220" text-anchor="middle" fill="currentColor" font-size="10">Ei' 受片(2) Eo' 控制</text>
+
+            <!-- Cascade Eo(2) -> Ei(1) -->
+            <polyline points="245,108 275,108 275,138 40,138 40,218 65,218" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="155" y="133" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">级联封锁线 Eo'(2) → Ei'(1)</text>
+
+            <!-- Y_EX(2) -> Inverter -> Z3 -->
+            <line x1="245" y1="88" x2="365" y2="88" stroke="#059669" stroke-width="2" />
+            <rect x="365" y="72" width="38" height="32" rx="4" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="384" y="93" text-anchor="middle" fill="#059669" font-size="13">1</text>
+            <circle cx="408" cy="88" r="4" fill="none" stroke="#059669" stroke-width="2" />
+            <line x1="412" y1="88" x2="545" y2="88" stroke="#059669" stroke-width="2" />
+            <text x="552" y="92" fill="#059669" font-size="12" font-weight="bold">Z3 (最高位原码)</text>
+            <text x="305" y="82" text-anchor="middle" fill="#059669" font-size="10">Y_EX'(2)</text>
+
+            <!-- NAND gates for Z2, Z1, Z0 -->
+            <rect x="365" y="128" width="46" height="34" rx="4" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="388" y="150" text-anchor="middle" fill="#2563eb" font-size="13">&amp;</text>
+            <circle cx="416" cy="145" r="4" fill="none" stroke="#2563eb" stroke-width="2" />
+            <line x1="420" y1="145" x2="545" y2="145" stroke="#2563eb" stroke-width="2" />
+            <text x="552" y="149" fill="#2563eb" font-size="12" font-weight="bold">Z2, Z1, Z0 (×3个与非门)</text>
+
+            <polyline points="245,55 320,55 320,136 365,136" fill="none" stroke="#2563eb" stroke-width="1.6" />
+            <text x="305" y="50" text-anchor="middle" fill="#2563eb" font-size="10">Y2~Y0'(2)</text>
+            <polyline points="245,180 320,180 320,154 365,154" fill="none" stroke="#2563eb" stroke-width="1.6" />
+            <text x="305" y="175" text-anchor="middle" fill="#2563eb" font-size="10">Y2~Y0'(1)</text>
+
+            <!-- Overall GS -->
+            <rect x="365" y="195" width="46" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="388" y="217" text-anchor="middle" fill="currentColor" font-size="13">&amp;</text>
+            <line x1="411" y1="212" x2="545" y2="212" stroke="currentColor" stroke-width="1.8" />
+            <text x="552" y="216" fill="currentColor" font-size="11">总选通 Y_EX' (低有效)</text>
+            <polyline points="290,88 290,204 365,204" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3,2" />
+            <polyline points="245,220 365,220" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3,2" />
+          </svg>
+          <figcaption>图 6-7：两片 74LS148 级联扩展为 16 线-4 线优先编码器逻辑图</figcaption>
+        </figure>
+
+        <h3>3.4 十进制 BCD 优先编码器 74LS147（9 线-4 线）</h3>
+        <p>如果我们要做的不是 0~7 的八进制编码，而是面向人类数字键盘的 <strong>0~9 十进制 BCD 编码</strong>，就需要用到 <strong>74LS147</strong>（国标限定符 <code>HPRI/BCD</code>）。</p>
+        <p>74LS147 被称为“10 线-4 线优先编码器”，但你仔细数一数它的输入引脚会发现一个有趣的事：它只有 $\overline{I}_1\sim \overline{I}_9$ 共 <strong>9 根输入线</strong>，根本没有 $\overline{I}_0$ 引脚！这是为什么？因为设计者认为“既然 $1\sim 9$ 号键都没按下（$\overline{I}_1\sim \overline{I}_9$ 全为 $1$），那就默认对应十进制 $0$”，于是输出直接给出 0 的 8421 BCD 码的反码 $1111$。同样地，74LS147 的输入和输出全部都是低电平有效，$\overline{I}_9$ 优先级最高，输出是 8421 BCD 码的反码（例如按下 $9$ 键，$\overline{I}_9=0$，输出 $\overline{Y}_3\overline{Y}_2\overline{Y}_1\overline{Y}_0 = 0110$，取反即为 $1001_2 = 9$）。</p>
+        <p>在实际的 <strong>BCD 键盘接口电路</strong>（PPT 第 24 页）中，0~9 十个机械按键一端全部接地（GND）：$1\sim 9$ 号按键的另一端分别通过上拉电阻接到 $+5\text{V}$（即 $U_{DD}$），同时直接连到 74LS147 的 $\overline{I}_1\sim \overline{I}_9$ 引脚。平时不按键时，上拉电阻把输入端拉成高电平 $1$；一旦按下某个键（比如 5 号键），该引脚立刻被短接到地变成低电平 $0$，芯片立即输出 5 的反码 $1010$。至于键盘上的“0”号键，在电路上甚至可以悬空不接进编码器——因为只要 $1\sim 9$ 都没被拉低，74LS147 默认输出的就是 $1111$（取反即为 $0000$，代表数字 0）！当然，如果你需要知道“到底有没有人按 0 键”，只需在 0 键上单独接一根按键检测线即可。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec06/s023_img1.png" alt="74LS147 BCD优先编码器功能表" />
+          <figcaption>图 6-8：74LS147（10 线-4 线 BCD 优先编码器）功能表与符号（来源：第 6 讲 PPT 第 23 页）</figcaption>
+        </figure>
+
+        <!-- 小节 4：译码器与显示译码器 -->
+        <h2 id="sec-4">4. 译码器 74LS139 / 74LS138 与显示译码器 <span class="exam-tag badge-high">全卷重中之重</span></h2>
+
+        <p>如果说编码器是“把多根线压缩成二进制密码”，那么<strong>译码器（Decoder）</strong>就是编码器的严格逆过程——<strong>把一个 $n$ 位二进制代码“翻译”回对应的 $2^n$ 个独立状态（$n$ 线-$2^n$ 线译码器）</strong>，每次让且仅让对应编号的那一根输出线有效。</p>
+
+        <h3>4.1 2-4 线译码器 74LS139 与分时总线采样</h3>
+        <p>我们先从简单的双 2-4 线译码器 <strong>74LS139</strong> 入手。它内部封装了两个完全独立的 2-4 线译码器，每组有 2 个地址输入端 $A_1, A_0$（国标符号标为权重 <code>1, 2</code>，限定符 <code>X/Y</code>）、1 个低电平有效使能端 $\overline{EN}$（也记作 $\overline{G}$）以及 4 个低电平有效输出端 $\overline{Y}_0\sim \overline{Y}_3$。</p>
+        <p>当 $\overline{EN}=0$ 时，输入 $A_1A_0$ 取 $00, 01, 10, 11$ 中的哪一个，对应的那一根输出线 $\overline{Y}_i$ 就变为 $0$，其余三根全部保持为 $1$。换用最小项的语言来表达，就是<strong>每一个低电平有效输出端，恰好等于输入变量对应最小项的“反”</strong>：</p>
+
+        <div class="formula-block">
+          $$\overline{Y}_i = \overline{m_i} \quad (i = 0, 1, 2, 3)$$
+        </div>
+
+        <p>除了做逻辑运算，译码器在计算机总线中有一个极经典的应用（PPT 第 31~32 页）：<strong>将 4 路采样数据（A, B, C, D）分时送入同一根数据总线</strong>。做法是把 4 路数据分别经过 4 个低电平使能的三态门（TS 门）接到总线上，再用 74LS139 的 4 个低有效输出 $\overline{Y}_0\sim \overline{Y}_3$ 分别去控制这 4 个三态门的使能端。由于任何时刻 $\overline{Y}_0\sim \overline{Y}_3$ 中最多只有 1 个为 $0$，所以任何时刻绝对只有一个三态门导通、其余三个呈现高阻态（脱离总线），完美避免了“总线冲突”！</p>
+        <p>此外，如果手头只有两片 2-4 线译码器，也能拼出一个 3-8 线译码器（PPT 第 33 页）：把低两位地址 $A_1, A_0$ 同时并联接给两片 74LS139，最高位 $A_2$ 直接接第一片的 $\overline{EN}_1$（当 $A_2=0$ 时选通片 1，输出 $\overline{Y}_0\sim \overline{Y}_3$），再把 $A_2$ 经过一个反相器接到第二片的 $\overline{EN}_2$（当 $A_2=1$ 时选通片 2，输出 $\overline{Y}_4\sim \overline{Y}_7$）。</p>
+
+        <h3>4.2 3-8 线译码器 74LS138：国标符号、使能与扩展 4-16 线</h3>
+        <p><strong>74LS138</strong> 是本讲当之无愧的“一号男主角”，考前情报中老师点名强调：<strong>考场不会给 74LS138 功能表，必须自己看懂国标符号的 <code>1, 2, 4</code> 权重和 3 个使能端！</strong></p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec06/s034_img1.png" alt="74LS138国标符号与真值表" />
+          <figcaption>图 6-9：74LS138 3-8 线译码器符号与工作真值表（来源：第 6 讲 PPT 第 34 页）</figcaption>
+        </figure>
+
+        <p>我们把 74LS138 的全部引脚和国标规则一次性刻进脑子里：</p>
+        <ul>
+          <li><strong>3 个地址输入端（权重 <code>1, 2, 4</code>）：</strong>在国标矩形框内，地址输入端分别标注了二进制权重 <code>1</code>、<code>2</code>、<code>4</code>。记住：<strong>标 <code>1</code> 的是最低位 $A_0$（权重 $2^0=1$），标 <code>2</code> 的是中间位 $A_1$（权重 $2^1=2$），标 <code>4</code> 的是最高位 $A_2$（权重 $2^2=4$）！</strong>考试时如果题干给出的符号顺序反了，千万要顺着权重 <code>4, 2, 1</code> 对应高位到低位，绝不能按位置上下盲猜！</li>
+          <li><strong>3 个使能控制端（1 个高有效 + 2 个低有效）：</strong>分别是 $G_1$（或 $S_1$，无小圆圈，高有效）、$\overline{G}_{2A}$（或 $\overline{S}_2$，有小圆圈，低有效）、$\overline{G}_{2B}$（或 $\overline{S}_3$，有小圆圈，低有效）。框内它们共同组成一个“与”门使能条件：
+            <div class="formula-block">$$E = G_1 \cdot \overline{G}_{2A} \cdot \overline{G}_{2B}$$</div>
+            也就是说，<strong>只有同时满足 $G_1 = 1$、$\overline{G}_{2A} = 0$、$\overline{G}_{2B} = 0$ 这唯一一种组合时，74LS138 才正常工作；只要有任何一个使能端不满足条件，所有 8 个输出 $\overline{Y}_0\sim \overline{Y}_7$ 全部被封锁在高电平 $1$！</strong></li>
+          <li><strong>8 个输出端 $\overline{Y}_0\sim \overline{Y}_7$（全低电平有效）：</strong>当 $E=1$ 时，输入 $(A_2A_1A_0)_2 = i$（$i \in \{0,1,\dots,7\}$），则 $\overline{Y}_i = 0$，其余 7 个输出均为 $1$，即 $\overline{Y}_i = \overline{m_i}$。</li>
+        </ul>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 为什么 74LS138 要设计 1 个高有效 + 2 个低有效总共 3 个使能端？</div>
+          <p>答案就藏在<strong>多片扩展</strong>里！用两片 74LS138 扩展成 <strong>4-16 线译码器</strong>时，根本不需要外加任何反相器！你只需要把低 3 位地址 $A_2A_1A_0$ 同时并联接两片 74LS138；然后把第 4 位地址 $A_3$ 同时接向第一片（0~7）的 $\overline{G}_{2A}$ 和第二片（8~15）的 $G_1$，其余空闲使能端接好有效电平（片 1 的 $G_1=1, \overline{G}_{2B}=0$；片 2 的 $\overline{G}_{2A}=\overline{G}_{2B}=0$）。</p>
+          <p>这样一来，当 $A_3=0$ 时，片 1 被选中（输出 $0\sim 7$）而片 2 被封锁；当 $A_3=1$ 时，片 2 被选中（输出 $8\sim 15$）而片 1 被封锁，一分钱反相器都不用多花！</p>
+        </div>
+
+        <h3>4.3 【必考大题核心】用 74LS138 + 与非门实现组合逻辑函数</h3>
+        <p>老师在考前复习课中明确敲黑板：<strong>“用译码器（如 74LS138）实现指定的组合逻辑函数，咱们这边也考！”</strong>。为什么 74LS138 加上一个与非门就能实现任意 3 变量逻辑函数？我们用摩根定律一步不跳地推给你看：</p>
+        <p>任何 3 变量逻辑函数 $F(A, B, C)$ 都可以写成若干个最小项之和的形式，假设 $F = \sum m(i_1, i_2, \dots, i_k)$。对它连续求两次反（双重否定律 $\overline{\overline{X}} = X$），再用一次摩根定律（反演律）：</p>
+
+        <div class="formula-block">
+          $$F = m_{i_1} + m_{i_2} + \dots + m_{i_k} = \overline{\overline{m_{i_1} + m_{i_2} + \dots + m_{i_k}}} = \overline{\overline{m_{i_1}} \cdot \overline{m_{i_2}} \cdot \dots \cdot \overline{m_{i_k}}}$$
+        </div>
+
+        <p>而 74LS138 在使能有效、且令 $(A_2, A_1, A_0) = (A, B, C)$ 时，它的第 $i$ 个输出端恰恰就是 $\overline{Y}_i = \overline{m_i}$！把上式中的 $\overline{m_i}$ 直接替换成 $\overline{Y}_i$，立刻得到黄金结论：</p>
+
+        <div class="formula-block">
+          $$F = \overline{\overline{Y}_{i_1} \cdot \overline{Y}_{i_2} \cdot \dots \cdot \overline{Y}_{i_k}}$$
+        </div>
+
+        <p>这句话翻译成电路动作只有一句话：<strong>把函数 $F$ 表达式里包含的那些最小项编号所对应的 74LS138 输出引脚 $\overline{Y}_i$，全部拉出来送进同一个“与非门（NAND）”，门的输出就是 $F$！</strong></p>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 防坑警示：4 个高频失分细节</div>
+          <ul>
+            <li><strong>特殊情况 1（只有 1 个最小项）：</strong>如果 $F$ 只有一个最小项（比如 $F = m_3$），不需要找“1 输入与非门”，直接用一个反相器接 $\overline{Y}_3$ 即可：$F = \overline{\overline{Y}_3}$。</li>
+            <li><strong>特殊情况 2（最小项超过 4 个，用反函数省引脚）：</strong>假如 $F$ 有 6 个最小项（比如 $\sum m(0,1,2,3,5,7)$），如果直接与非需要 6 输入与非门。我们可以反过来找 $F=0$ 的那 2 个最小项 $\overline{F} = m_4 + m_6$，两边取反得 $F = \overline{m_4} \cdot \overline{m_6} = \overline{Y}_4 \cdot \overline{Y}_6$——只需要一个 <strong>2 输入与门（AND）</strong> 就能搞定！</li>
+            <li><strong>高低位顺序必须对齐：</strong>若题干函数写的是 $F(A, B, C) = \sum m(1, 3, 6)$，默认最左边的 $A$ 是高位，必须接到 74LS138 权重为 <code>4</code> 的 $A_2$ 端，$B$ 接权重 <code>2</code> 的 $A_1$ 端，$C$ 接权重 <code>1</code> 的 $A_0$ 端！一旦接反，最小项编号全乱。</li>
+            <li><strong>别忘了接好使能端：</strong>画图时务必把 $G_1$ 接 $+5\text{V}$（$1$），$\overline{G}_{2A}$ 和 $\overline{G}_{2B}$ 接地（$0$），否则芯片根本不工作！</li>
+          </ul>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 4（3 变量与非门实战）：用 74LS138 实现全加器与自定义函数</div>
+          <p><strong>题目：</strong>用一片 74LS138 和若干与非门，设计一个能实现如下两个 3 变量函数的组合逻辑电路：</p>
+          <p>$$F_1(A, B, C) = AB + \overline{A}C, \qquad F_2(A, B, C) = \sum m(0, 2, 4, 5, 6, 7)$$</p>
+          <p><strong>分步手算：</strong></p>
+          <ol>
+            <li><strong>化为标准最小项之和：</strong>
+              <ul>
+                <li>对于 $F_1 = AB + \overline{A}C$，先补全缺失变量：
+                  $AB(C+\overline{C}) + \overline{A}(B+\overline{B})C = ABC + AB\overline{C} + \overline{A}BC + \overline{A}\,\overline{B}C = m_7 + m_6 + m_3 + m_1 = \sum m(1, 3, 6, 7)$。</li>
+                <li>由反演律得：$F_1 = \overline{\overline{Y}_1 \cdot \overline{Y}_3 \cdot \overline{Y}_6 \cdot \overline{Y}_7}$（接一个 4 输入与非门）。</li>
+              </ul>
+            </li>
+            <li><strong>巧用反函数化简 $F_2$：</strong>
+              <ul>
+                <li>$F_2$ 包含了 6 个最小项，未包含的只有 $m_1$ 和 $m_3$，所以 $\overline{F_2} = m_1 + m_3$。</li>
+                <li>两边取反：$F_2 = \overline{m_1 + m_3} = \overline{m_1} \cdot \overline{m_3} = \overline{Y}_1 \cdot \overline{Y}_3$。如果题目限定只能用与非门，则在 2 输入与非门 $\overline{\overline{Y}_1 \cdot \overline{Y}_3}$ 后再串一个反相器（或将 $\overline{Y}_1, \overline{Y}_3$ 接与门）。</li>
+              </ul>
+            </li>
+            <li><strong>引脚接线：</strong>令 $(A_2, A_1, A_0) = (A, B, C)$，使能端接 $G_1 = 1, \overline{G}_{2A} = \overline{G}_{2B} = 0$，按上述公式连接门电路即可。</li>
+          </ol>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 5（4 变量降维高阶考法）：用一片 74LS138 实现 4 变量逻辑函数</div>
+          <p><strong>题目：</strong>已知 4 变量函数 $F(A, B, C, D) = \sum m(1, 2, 4, 6, 9, 10, 13, 15)$，试用<strong>仅一片</strong> 74LS138 和少量门电路实现该函数。</p>
+          <p><strong>思路分析：</strong></p>
+          <p>74LS138 只有 3 个地址端，但函数有 4 个变量怎么办？关键是<strong>把第 4 个变量（比如 $A$ 或 $D$）请进使能端，或者在输出端与 $D$ 做逻辑运算</strong>！最直观的方法是把高 3 位 $(A, B, C)$ 接 74LS138 的地址端 $(A_2, A_1, A_0)$，把最低位 $D$ 留下来分别讨论。</p>
+          <p><strong>分步推导（按 $ABC$ 的 8 种取值分组看 $D$）：</strong></p>
+          <ol>
+            <li>$ABC = 000$（对应 $\overline{Y}_0$，$m_0, m_1$）：只包含 $m_1$（$D=1$），故此分支要求 $D$；</li>
+            <li>$ABC = 001$（对应 $\overline{Y}_1$，$m_2, m_3$）：只包含 $m_2$（$D=0$），故此分支要求 $\overline{D}$；</li>
+            <li>$ABC = 010$（对应 $\overline{Y}_2$，$m_4, m_5$）：只包含 $m_4$（$D=0$），故此分支要求 $\overline{D}$；</li>
+            <li>$ABC = 011$（对应 $\overline{Y}_3$，$m_6, m_7$）：只包含 $m_6$（$D=0$），故此分支要求 $\overline{D}$；</li>
+            <li>$ABC = 100$（对应 $\overline{Y}_4$，$m_8, m_9$）：只包含 $m_9$（$D=1$），故此分支要求 $D$；</li>
+            <li>$ABC = 101$（对应 $\overline{Y}_5$，$m_{10}, m_{11}$）：只包含 $m_{10}$（$D=0$），故此分支要求 $\overline{D}$；</li>
+            <li>$ABC = 110$（对应 $\overline{Y}_6$，$m_{12}, m_{13}$）：只包含 $m_{13}$（$D=1$），故此分支要求 $D$；</li>
+            <li>$ABC = 111$（对应 $\overline{Y}_7$，$m_{14}, m_{15}$）：只包含 $m_{15}$（$D=1$），故此分支要求 $D$。</li>
+          </ol>
+          <p>于是按 $D$ 和 $\overline{D}$ 合并同类项：
+            $$F = D \cdot (m_0' + m_4' + m_6' + m_7') + \overline{D} \cdot (m_1' + m_2' + m_3' + m_5')$$
+            （其中 $m'_k$ 表示关于 $A,B,C$ 的 3 变量最小项）。<br />
+            用 74LS138 的输出表示：$m'_0+m'_4+m'_6+m'_7 = \overline{\overline{Y}_0 \overline{Y}_4 \overline{Y}_6 \overline{Y}_7}$，其余四项同理；再配门电路与 $D, \overline{D}$ 组合即可（实际上，当只剩 1 个残余变量时，后面会学到用 8 选 1 数据选择器 74LS151 实现 4 变量函数往往比 74LS138 更省门！）。</p>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 250" width="100%" height="250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS138国标符号与4-16线扩展及组合逻辑实现">
+            <rect x="0" y="0" width="680" height="250" fill="none" />
+            <!-- Left: 74LS138 + NAND -->
+            <text x="165" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">（a）74LS138 国标符号与实现 F1=Σm(1,3,6,7)</text>
+            <rect x="80" y="40" width="115" height="175" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="137" y="60" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">BIN/OCT</text>
+            <!-- Address pins with weights 1, 2, 4 -->
+            <line x1="35" y1="78" x2="80" y2="78" stroke="#2563eb" stroke-width="1.8" />
+            <text x="28" y="82" text-anchor="end" fill="#2563eb" font-size="11">C</text>
+            <text x="86" y="82" fill="currentColor" font-size="11">1 (A0)</text>
+
+            <line x1="35" y1="100" x2="80" y2="100" stroke="#2563eb" stroke-width="1.8" />
+            <text x="28" y="104" text-anchor="end" fill="#2563eb" font-size="11">B</text>
+            <text x="86" y="104" fill="currentColor" font-size="11">2 (A1)</text>
+
+            <line x1="35" y1="122" x2="80" y2="122" stroke="#2563eb" stroke-width="1.8" />
+            <text x="28" y="126" text-anchor="end" fill="#2563eb" font-size="11">A</text>
+            <text x="86" y="126" fill="currentColor" font-size="11">4 (A2)</text>
+
+            <!-- Enable pins -->
+            <line x1="35" y1="158" x2="80" y2="158" stroke="#059669" stroke-width="1.8" />
+            <text x="28" y="162" text-anchor="end" fill="#059669" font-size="10">+5V</text>
+            <text x="86" y="162" fill="currentColor" font-size="10">G1</text>
+
+            <line x1="35" y1="178" x2="72" y2="178" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="76" cy="178" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="28" y="182" text-anchor="end" fill="currentColor" font-size="10">0</text>
+            <text x="86" y="182" fill="currentColor" font-size="10">G2A'</text>
+
+            <line x1="35" y1="198" x2="72" y2="198" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="76" cy="198" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="28" y="202" text-anchor="end" fill="currentColor" font-size="10">0</text>
+            <text x="86" y="202" fill="currentColor" font-size="10">G2B'</text>
+
+            <!-- Outputs Y0'..Y7' -->
+            <text x="180" y="75" text-anchor="end" fill="currentColor" font-size="9">0</text>
+            <circle cx="199" cy="72" r="3" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <text x="180" y="93" text-anchor="end" fill="#dc2626" font-size="9" font-weight="bold">1</text>
+            <circle cx="199" cy="90" r="3" fill="none" stroke="#dc2626" stroke-width="1.5" />
+            <text x="180" y="111" text-anchor="end" fill="currentColor" font-size="9">2</text>
+            <circle cx="199" cy="108" r="3" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <text x="180" y="129" text-anchor="end" fill="#dc2626" font-size="9" font-weight="bold">3</text>
+            <circle cx="199" cy="126" r="3" fill="none" stroke="#dc2626" stroke-width="1.5" />
+            <text x="180" y="147" text-anchor="end" fill="currentColor" font-size="9">4</text>
+            <circle cx="199" cy="144" r="3" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <text x="180" y="165" text-anchor="end" fill="currentColor" font-size="9">5</text>
+            <circle cx="199" cy="162" r="3" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <text x="180" y="183" text-anchor="end" fill="#dc2626" font-size="9" font-weight="bold">6</text>
+            <circle cx="199" cy="180" r="3" fill="none" stroke="#dc2626" stroke-width="1.5" />
+            <text x="180" y="201" text-anchor="end" fill="#dc2626" font-size="9" font-weight="bold">7</text>
+            <circle cx="199" cy="198" r="3" fill="none" stroke="#dc2626" stroke-width="1.5" />
+
+            <!-- NAND gate -->
+            <rect x="255" y="102" width="44" height="72" rx="4" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="277" y="143" text-anchor="middle" fill="#dc2626" font-size="16" font-weight="bold">&amp;</text>
+            <circle cx="303" cy="138" r="4" fill="none" stroke="#dc2626" stroke-width="2" />
+            <line x1="307" y1="138" x2="340" y2="138" stroke="#dc2626" stroke-width="2" />
+            <text x="344" y="142" fill="#dc2626" font-size="12" font-weight="bold">F1</text>
+
+            <polyline points="202,90 232,90 232,114 255,114" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <polyline points="202,126 255,126" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <polyline points="202,180 232,180 232,148 255,148" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <polyline points="202,198 242,198 242,162 255,162" fill="none" stroke="#dc2626" stroke-width="1.6" />
+
+            <!-- Divider -->
+            <line x1="375" y1="15" x2="375" y2="235" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.4" />
+
+            <!-- Right: 4-to-16 expansion -->
+            <text x="525" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">（b）两片 74LS138 扩展 4-16 线（无非门）</text>
+            <rect x="445" y="42" width="145" height="82" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="517" y="65" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">片 1 (输出 Y0'~Y7')</text>
+            <text x="517" y="85" text-anchor="middle" fill="currentColor" font-size="10">G1=1, G2B'=0, G2A' 接 A3</text>
+            <text x="517" y="103" text-anchor="middle" fill="#059669" font-size="10">A3=0 时工作</text>
+
+            <rect x="445" y="145" width="145" height="82" rx="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="517" y="168" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">片 2 (输出 Y8'~Y15')</text>
+            <text x="517" y="188" text-anchor="middle" fill="currentColor" font-size="10">G2A'=0, G2B'=0, G1 接 A3</text>
+            <text x="517" y="206" text-anchor="middle" fill="#2563eb" font-size="10">A3=1 时工作</text>
+
+            <!-- A3 line -->
+            <line x1="395" y1="134" x2="425" y2="134" stroke="#dc2626" stroke-width="2" />
+            <text x="392" y="138" text-anchor="end" fill="#dc2626" font-size="12" font-weight="bold">A3</text>
+            <polyline points="425,134 425,95 445,95" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <polyline points="425,134 425,195 445,195" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <text x="600" y="85" fill="currentColor" font-size="10">→ Y0'~Y7'</text>
+            <text x="600" y="188" fill="currentColor" font-size="10">→ Y8'~Y15'</text>
+          </svg>
+          <figcaption>图 6-10：74LS138 国标符号、实现三变量函数（左）与无需反相器扩展 4-16 线译码器（右）</figcaption>
+        </figure>
+
+        <h3>4.4 七段显示译码器与数码管（74LS48 / 74LS49 / CD4511）</h3>
+        <p>二进制译码器输出给电路看，而人眼想看到的是“0~9”的十进制数字，这就需要<strong>七段显示译码器</strong>去驱动七段数码管（7 个发光二极管 LED 组成“日”字形，顺时针编号 $a, b, c, d, e, f$，中间一横是 $g$）。</p>
+        <p>数码管有两种内部接法（PPT 第 38 页）：</p>
+        <ul>
+          <li><strong>共阳极（Common Anode）：</strong>7 个 LED 的正极全部连在一起接 $+V_{CC}$，负极独立引出。因此译码器必须输出<strong>低电平 $0$</strong> 才能让对应字段点亮（如 74LS47 驱动共阳极）。</li>
+          <li><strong>共阴极（Common Cathode）：</strong>7 个 LED 的负极全部连在一起接地（GND），正极独立引出。因此译码器必须输出<strong>高电平 $1$</strong> 才能点亮对应字段（如 <strong>74LS48、74LS49、CD4511</strong> 均为高电平有效输出，驱动共阴极）。</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec06/s042_img1.png" alt="74LS48驱动共阴极数码管" />
+          <figcaption>图 6-11：74LS48 内置无源上拉电阻直接驱动共阴极七段数码管（来源：第 6 讲 PPT 第 42 页）</figcaption>
+        </figure>
+
+        <p>考试时关于显示译码器有三个高频细节必须牢记：</p>
+        <ol>
+          <li><strong>74LS48 的三个特殊控制端（PPT 第 40~41 页）：</strong>
+            <ul>
+              <li>$\overline{LT}$（Lamp Test，灯测试，低有效）：$\overline{LT}=0$ 且 $\overline{BI}=1$ 时，7 段全亮显示“8”，用于检查数码管有没有坏段；</li>
+              <li>$\overline{BI}/\overline{RBO}$（Blanking Input / Ripple Blanking Output，消隐输入/灭零输出，低有效）：强制输入 $\overline{BI}=0$ 时，无论输入什么码，数码管全灭；</li>
+              <li>$\overline{RBI}$（Ripple Blanking Input，灭零输入，低有效）：当 $\overline{RBI}=0$ 且输入 BCD 码为 $0000$ 时，本位熄灭且把 $\overline{RBO}$ 拉低传给下一位。多位数码管按 PPT 第 41 页接法（高位 $\overline{RBO}$ 接次高位 $\overline{RBI}$），即可实现优雅的<strong>“整数部分前导零熄灭，小数点后保留末尾零”</strong>（如把 <code>00567.9900</code> 显示为 <code>567.9900</code> 或仅灭整数前零）。</li>
+            </ul>
+          </li>
+          <li><strong>74LS49（OC 集电极开路输出）必须外接上拉电阻！（考前重点提醒）：</strong>74LS48 内部自带了无源上拉电阻（Passive-pullup），可以直接连数码管；而 <strong>74LS49 为了提高灵活性把输出级做成了 OC 门（集电极开路）</strong>，没有内部上拉电阻！根据第 4 讲学过的 OC 门铁律，使用 74LS49 时<strong>每个输出端 $a\sim g$ 必须外接上拉电阻到 $+5\text{V}$</strong>，否则永远无法输出高电平，数码管一段都亮不了！</li>
+          <li><strong>CD4511（CMOS 译码器）：</strong>自带锁存控制端 <code>LE</code>（Latch Enable）：<code>LE=0</code> 时正常透传译码；<code>LE=1</code> 时把当前显示的数值锁存保持住，输入怎么变都不影响显示。</li>
+        </ol>
+
+        <!-- 小节 5：数据选择器与数据分配器 -->
+        <h2 id="sec-5">5. 数据选择器（MUX）与数据分配器（DEMUX） <span class="exam-tag badge-high">全卷压轴级</span></h2>
+
+        <p>在物理世界里，老式音响上常有一个多档旋钮开关：拧到 1 档播放收音机，拧到 2 档播放 CD，拧到 3 档播放磁带，最终都从同一对音箱发声。数字电路里的<strong>数据选择器（Multiplexer，简称 MUX，多工器）</strong>干的正是这件事——它从 $2^n$ 路输入数据（$D_0\sim D_{2^n-1}$）中，根据 $n$ 位地址选择信号（$A_{n-1}\sim A_0$）的指示，精准挑出其中 1 路送到唯一的输出端 $Y$ 上。</p>
+
+        <h3>5.1 特征方程与常用芯片（74LS157 / 74LS153 / 74LS151）</h3>
+        <p>对于一个具有 $n$ 个地址控制端、$2^n$ 个数据输入端的数据选择器，在使能端有效（$\overline{S}=0$ 或 $\overline{EN}=0$）的前提下，它的输出与输入之间永远满足一条极其优美的<strong>MUX 特征方程</strong>：</p>
+
+        <div class="formula-block">
+          $$Y = \sum_{i=0}^{2^n-1} m_i D_i$$
+        </div>
+
+        <p>其中 $m_i$ 是 $n$ 个地址变量组成的第 $i$ 个最小项。这条公式的意思一目了然：当地址码等于 $i$ 时，只有 $m_i=1$，其余最小项全为 $0$，于是 $Y = D_i$！</p>
+        <p>教材与考场最常出现的 3 颗 MUX 芯片各有分工：</p>
+        <ul>
+          <li><strong>74LS157（四 2 选 1 数据选择器）：</strong>把 4 个独立的 2 选 1 开关做在同一块芯片里，共用 1 个选择端 $A$ 和 1 个使能端 $\overline{G}$（适合在两组 4 位总线之间切换）。</li>
+          <li><strong>74LS153（双 4 选 1 数据选择器）：</strong>内部含两个 4 选 1 MUX，<strong>共用地址端 $A_1, A_0$</strong>，但各自拥有<strong>独立的低电平有效使能端 $\overline{EN}_1, \overline{EN}_2$</strong>（或 $\overline{S}_1, \overline{S}_2$）。每路的逻辑表达式为：
+            $$Y = \overline{A}_1\overline{A}_0 D_0 + \overline{A}_1 A_0 D_1 + A_1\overline{A}_0 D_2 + A_1 A_0 D_3 \quad (\overline{EN}=0\text{ 时})$$</li>
+          <li><strong>74LS151（8 选 1 数据选择器）：</strong>有 3 个地址端 $A_2, A_1, A_0$（国标权重 <code>4, 2, 1</code>）、8 个数据端 $D_0\sim D_7$、1 个低有效选通端 $\overline{S}$；同时提供<strong>原码输出 $Y$</strong> 和<strong>反码输出 $W$（即 $\overline{Y}$）</strong>，当 $\overline{S}=1$ 时，$Y=0, \overline{Y}=1$。</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec06/s048_img1.png" alt="双4选1数据选择器74LS153符号与功能表" />
+          <figcaption>图 6-12：双 4 选 1 数据选择器 74LS153 的国标符号、常用符号与功能表（来源：第 6 讲 PPT 第 48 页）</figcaption>
+        </figure>
+
+        <h3>5.2 数据选择器的位数扩展（4 选 1 → 8 选 1；8 选 1 → 16 选 1）</h3>
+        <p>怎样用现有的一片 74LS153（两个 4 选 1）拼成一个 8 选 1 数据选择器？或者用两片 74LS151 拼成一个 16 选 1？思路几乎一模一样，核心在于<strong>“高地址位控制使能端 + 后端或门合并输出”</strong>：</p>
+        <ol>
+          <li><strong>一片 74LS153 扩展为 8 选 1（PPT 第 49 页）：</strong>
+            <ul>
+              <li>将低两位地址 $A_1, A_0$ 接到 74LS153 的共用地址端；</li>
+              <li>将第 3 位（最高位）地址 $A_2$ 直接接到第 1 路的使能端 $\overline{EN}_1$，再把 $A_2$ <strong>取反</strong>接到第 2 路的使能端 $\overline{EN}_2$（注意：当 $A_2=0$ 时，$\overline{EN}_1=0$ 第 1 路工作、第 2 路被禁止输出 $0$；当 $A_2=1$ 时，$\overline{EN}_2=0$ 第 2 路工作、第 1 路被禁止输出 $0$）；</li>
+              <li>最后用一个<strong>二输入或门（$\ge 1$）</strong>将 $1Y$ 和 $2Y$ 合并成最终输出 $Y = 1Y + 2Y$。因为任何时刻必有一路输出为 $0$，所以或门完美透传出工作那一路的数据！</li>
+            </ul>
+          </li>
+          <li><strong>两片 74LS151 扩展为 16 选 1：</strong>
+            <ul>
+              <li>两片共用低 3 位地址 $A_2, A_1, A_0$；</li>
+              <li>最高位 $A_3$ 直接接片 1 的 $\overline{S}_1$（$A_3=0$ 时片 1 选通 $D_0\sim D_7$），$A_3$ 经反相器接片 2 的 $\overline{S}_2$（$A_3=1$ 时片 2 选通 $D_8\sim D_{15}$）；</li>
+              <li>两片的原码输出 $Y_1, Y_2$ 接入一个二输入或门即可（如果采用两片的反码输出 $\overline{Y}_1, \overline{Y}_2$，因为禁止时反码输出恒为 $1$，所以此时要用一个二输入与非门 $\overline{\overline{Y}_1 \cdot \overline{Y}_2} = Y_1 + Y_2$ 来合并，连或门都省了！）。</li>
+            </ul>
+          </li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS153扩展8选1与74LS139实现数据分配器">
+            <rect x="0" y="0" width="680" height="230" fill="none" />
+            <!-- Left: 74LS153 -> 8-to-1 -->
+            <text x="165" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">（a）一片 74LS153 + 或门扩展为 8 选 1</text>
+            <rect x="85" y="42" width="135" height="150" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="152" y="65" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">74LS153</text>
+            <line x1="85" y1="117" x2="220" y2="117" stroke="currentColor" stroke-width="1" stroke-dasharray="3,2" />
+            <text x="152" y="92" text-anchor="middle" fill="#2563eb" font-size="11">MUX 1 (1D0~1D3)</text>
+            <text x="152" y="155" text-anchor="middle" fill="#059669" font-size="11">MUX 2 (2D0~2D3)</text>
+
+            <!-- Address A1, A0 -->
+            <line x1="35" y1="60" x2="85" y2="60" stroke="currentColor" stroke-width="1.6" />
+            <text x="28" y="64" text-anchor="end" fill="currentColor" font-size="11">A1, A0</text>
+            <!-- A2 to EN1' and ~A2 to EN2' -->
+            <line x1="35" y1="102" x2="77" y2="102" stroke="#dc2626" stroke-width="1.8" />
+            <circle cx="81" cy="102" r="3.5" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <text x="28" y="106" text-anchor="end" fill="#dc2626" font-size="11" font-weight="bold">A2</text>
+            <text x="103" y="106" fill="currentColor" font-size="10">EN1'</text>
+
+            <!-- Inverter on A2 -> EN2' -->
+            <polyline points="50,102 50,172 56,172" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <rect x="56" y="160" width="18" height="22" rx="2" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <text x="65" y="175" text-anchor="middle" fill="#dc2626" font-size="10">1</text>
+            <circle cx="77" cy="172" r="3" fill="none" stroke="#dc2626" stroke-width="1.5" />
+            <circle cx="82" cy="172" r="3" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <text x="105" y="176" fill="currentColor" font-size="10">EN2'</text>
+
+            <!-- OR gate -->
+            <rect x="265" y="96" width="42" height="44" rx="4" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="286" y="123" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">&gt;=1</text>
+            <polyline points="220,84 245,84 245,108 265,108" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="234" y="78" text-anchor="middle" fill="#2563eb" font-size="10">1Y</text>
+            <polyline points="220,150 245,150 245,128 265,128" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="234" y="144" text-anchor="middle" fill="#059669" font-size="10">2Y</text>
+            <line x1="307" y1="118" x2="345" y2="118" stroke="#dc2626" stroke-width="2" />
+            <text x="348" y="122" fill="#dc2626" font-size="12" font-weight="bold">Y</text>
+
+            <!-- Divider -->
+            <line x1="380" y1="15" x2="380" y2="215" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.4" />
+
+            <!-- Right: 74LS139 as 1-to-4 DEMUX -->
+            <text x="530" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">（b）用 74LS139 构成 1 路-4 路数据分配器</text>
+            <rect x="465" y="48" width="120" height="140" rx="5" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="525" y="75" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">1/2 74LS139</text>
+            <text x="525" y="95" text-anchor="middle" fill="currentColor" font-size="10">(作 DEMUX 用)</text>
+            <line x1="410" y1="80" x2="465" y2="80" stroke="#2563eb" stroke-width="1.8" />
+            <text x="405" y="84" text-anchor="end" fill="#2563eb" font-size="11">A1, A0</text>
+            <line x1="410" y1="145" x2="457" y2="145" stroke="#dc2626" stroke-width="2" />
+            <circle cx="461" cy="145" r="3.5" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <text x="405" y="149" text-anchor="end" fill="#dc2626" font-size="11" font-weight="bold">输入数据 W</text>
+            <text x="488" y="149" fill="#dc2626" font-size="10">EN'</text>
+
+            <text x="605" y="78" fill="#059669" font-size="11">Y0' = W (当A1A0=00)</text>
+            <text x="605" y="108" fill="currentColor" font-size="11">Y1' = 1</text>
+            <text x="605" y="138" fill="currentColor" font-size="11">Y2' = 1</text>
+            <text x="605" y="168" fill="currentColor" font-size="11">Y3' = 1</text>
+            <circle cx="589" cy="74" r="3" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="592" y1="74" x2="602" y2="74" stroke="#059669" stroke-width="1.8" />
+            <circle cx="589" cy="104" r="3" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="592" y1="104" x2="602" y2="104" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="589" cy="134" r="3" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="592" y1="134" x2="602" y2="134" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="589" cy="164" r="3" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <line x1="592" y1="164" x2="602" y2="164" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <figcaption>图 6-13：74LS153 扩展为 8 选 1 MUX（左）及 74LS139 巧改 1 路-4 路数据分配器（右）</figcaption>
+        </figure>
+
+        <h3>5.3 【必考压轴核心】用 MUX 实现任意组合逻辑函数（代数比较法 + 卡诺图降维速填法）</h3>
+        <p>在考前情报中，老师把“用数据选择器（MUX）实现组合逻辑函数”列为和 74LS138 同等级别的<strong>必考大题</strong>。为什么 MUX 在工程上比 74LS138 更受青睐？因为它不需要后面再挂一堆多输入与非门——<strong>MUX 本身就是一个现成的“硬件查表器”</strong>！</p>
+        <p>面对一道 MUX 实现逻辑函数的考题，请严格按<strong>“变量数对比”</strong>选择以下两种情况之一：</p>
+        <ol>
+          <li><strong>情况一：函数变量数 $k$ 等于 MUX 地址端数 $n$（$k = n$，最简单）</strong><br />
+            例如用 8 选 1 数据选择器（74LS151，3 个地址端）实现 3 变量函数 $F(A, B, C) = \sum m(1, 2, 5, 7)$。只需把 $(A, B, C)$ 直接接在 $(A_2, A_1, A_0)$ 上，对照最小项编号：包含在 $\sum m$ 里的 $D_i$ 接 $1$（$+5\text{V}$），不包含的 $D_i$ 接 $0$（接地）即可，连一个额外门电路都不用！</li>
+          <li><strong>情况二：函数变量数 $k = n + 1$（$k$ 比地址端多 1 个，考试最高频！）</strong><br />
+            例如用 8 选 1（74LS151）实现 4 变量函数 $F(A, B, C, D)$，或者用 4 选 1（74LS153）实现 3 变量函数 $F(A, B, C)$。此时有 1 个变量接不进地址端，怎么办？用<strong>降维法（把高 $n$ 位接地址端，把剩下的 1 个变量“塞进”数据输入端 $D_i$）</strong>！<br />
+            下面教大家一个考场上<strong>10 秒出答案、绝对不会算错的“卡诺图降维速填法”</strong>：
+            <ul>
+              <li>第一步：把高 $n$ 位变量（如 $A, B, C$）接给 MUX 地址端 $(A_2, A_1, A_0)$，把最低位变量 $D$ 留作残余变量。</li>
+              <li>第二步：把 4 变量函数 $F(A, B, C, D)$ 展开成关于 $A, B, C$ 的 8 个“小房间”（即 $(A,B,C)$ 固定取 $000\sim 111$ 中的某一组，每个小房间里只剩下 $D=0$（偶最小项 $m_{2i}$）和 $D=1$（奇最小项 $m_{2i+1}$）这两个位置）。</li>
+              <li>第三步：在每个小房间 $i$ 里看 $F$ 的取值，只有 4 种可能（“四选一法则”）：
+                <ul>
+                  <li>$m_{2i}$ 和 $m_{2i+1}$ <strong>全为 0</strong> $\implies D_i = 0$；</li>
+                  <li>$m_{2i}$ 和 $m_{2i+1}$ <strong>全为 1</strong> $\implies D_i = 1$；</li>
+                  <li>只有 $m_{2i+1}=1$（即 $D=1$ 时为 1，$D=0$ 时为 0）$\implies D_i = D$；</li>
+                  <li>只有 $m_{2i}=1$（即 $D=0$ 时为 1，$D=1$ 时为 0）$\implies D_i = \overline{D}$。</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 6（4 变量 MUX 降维速算）：用 74LS151 实现 4 变量逻辑函数</div>
+          <p><strong>题目：</strong>试用一片 8 选 1 数据选择器 74LS151 和必要的反相器，实现逻辑函数：</p>
+          <p>$$F(A, B, C, D) = \sum m(0, 1, 3, 4, 7, 8, 11, 12, 14, 15)$$</p>
+          <p><strong>保姆级手算过程（配对速查法）：</strong></p>
+          <ol>
+            <li><strong>分配地址端与使能端：</strong>令 $(A_2, A_1, A_0) = (A, B, C)$，低有效选通端 $\overline{S} = 0$（接地）。</li>
+            <li><strong>将 $0\sim 15$ 号最小项两两配对（每对对应一个 $D_i$）：</strong>
+              <ul>
+                <li>$D_0$（对应 $ABC=000$，包含 $m_0, m_1$）：题目里 $0, 1$ <strong>全有</strong> $\implies D_0 = 1$；</li>
+                <li>$D_1$（对应 $ABC=001$，包含 $m_2, m_3$）：只有 $m_3$（$D=1$）$\implies D_1 = D$；</li>
+                <li>$D_2$（对应 $ABC=010$，包含 $m_4, m_5$）：只有 $m_4$（$D=0$）$\implies D_2 = \overline{D}$；</li>
+                <li>$D_3$（对应 $ABC=011$，包含 $m_6, m_7$）：只有 $m_7$（$D=1$）$\implies D_3 = D$；</li>
+                <li>$D_4$（对应 $ABC=100$，包含 $m_8, m_9$）：只有 $m_8$（$D=0$）$\implies D_4 = \overline{D}$；</li>
+                <li>$D_5$（对应 $ABC=101$，包含 $m_{10}, m_{11}$）：只有 $m_{11}$（$D=1$）$\implies D_5 = D$；</li>
+                <li>$D_6$（对应 $ABC=110$，包含 $m_{12}, m_{13}$）：只有 $m_{12}$（$D=0$）$\implies D_6 = \overline{D}$；</li>
+                <li>$D_7$（对应 $ABC=111$，包含 $m_{14}, m_{15}$）：题目里 $14, 15$ <strong>全有</strong> $\implies D_7 = 1$。</li>
+              </ul>
+            </li>
+            <li><strong>结论：</strong>仅用 1 片 74LS151 和 1 个非门（产生 $\overline{D}$），按 $D_0=D_7=1$，$D_1=D_3=D_5=D$，$D_2=D_4=D_6=\overline{D}$ 接线即可，输出端 $Y = F$！</li>
+          </ol>
+          <p><strong>代数法验算第 $D_2$ 项：</strong>当 $A=0, B=1, C=0$ 时，$F = \overline{A}B\overline{C}(\overline{D}+0) = \overline{A}B\overline{C}\overline{D} = m_4$，与特征方程中 $m'_2 \cdot D_2 = \overline{A}B\overline{C} \cdot \overline{D}$ 严丝合缝！</p>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 7（5 变量高阶拓展）：用 74LS151 实现 5 变量逻辑函数</div>
+          <p><strong>题目：</strong>如果考试碰到一道硬核压轴题：要求用一片 74LS151（8 选 1）配合少量门电路实现 5 变量函数 $F(A, B, C, D, E) = \overline{A}\,\overline{B}CD + ABC\overline{E} + \overline{C}DE + AB\overline{C}\,\overline{D}$，该怎么办？</p>
+          <p><strong>思路分析：</strong></p>
+          <p>地址端依然只有 3 个（令 $(A_2, A_1, A_0) = (A, B, C)$），此时剩下的两个变量 $D, E$ 就是数据端 $D_0\sim D_7$ 可以接入的“二元函数”。不要用最小项硬数 32 个数字，直接把 $(A, B, C)$ 的 8 种取值（$000\sim 111$）逐一代入原表达式，一秒写出每个 $D_i$ 关于 $D, E$ 的最简式：</p>
+          <ol>
+            <li>$ABC = 000$：代入原式得 $D_0 = DE$（因为只有 $\overline{C}DE$ 一项在 $ABC=000$ 时系数为 $1$）；</li>
+            <li>$ABC = 001$：代入原式，只有 $\overline{A}\,\overline{B}CD$ 生效 $\implies D_1 = D$；</li>
+            <li>$ABC = 010$：代入原式，只有 $\overline{C}DE$ 生效 $\implies D_2 = DE$；</li>
+            <li>$ABC = 011$：代入原式，4 项系数全为 $0 \implies D_3 = 0$；</li>
+            <li>$ABC = 100$：代入原式，只有 $\overline{C}DE$ 生效 $\implies D_4 = DE$；</li>
+            <li>$ABC = 101$：代入原式，4 项系数全为 $0 \implies D_5 = 0$；</li>
+            <li>$ABC = 110$：代入原式，$\overline{C}DE$ 和 $AB\overline{C}\,\overline{D}$ 均生效 $\implies D_6 = DE + \overline{D} = \overline{D} + E$（吸收律）；</li>
+            <li>$ABC = 111$：代入原式，只有 $ABC\overline{E}$ 生效 $\implies D_7 = \overline{E}$。</li>
+          </ol>
+          <p>看！只要 1 片 74LS151，外加 1 个与门（做 $DE$）、1 个非门（做 $\overline{D}$）、1 个非门（做 $\overline{E}$）和 1 个或门（做 $\overline{D}+E$），就把看似吓人的 5 变量逻辑函数轻松拿下了！</p>
+
+        <div class="intuition-box">
+          <div class="box-title">💡 卡诺图“两两配对”速填 74LS151 的终极技巧</div>
+          <p>如果你在考场上拿到的不是 $\sum m(\dots)$ 列表，而是一张已经填好 $0$ 和 $1$ 的 4 变量卡诺图 $F(A,B,C,D)$，怎么不列代数式、直接 5 秒钟填出 74LS151 的 $D_0\sim D_7$？</p>
+          <p>把 $(A,B,C)$ 接 $(A_2,A_1,A_0)$ 时，每个 $D_i$ 对应的正好是卡诺图上 $D=0$ 和 $D=1$ 的那<strong>一对相邻格子</strong>！比如在标准 $AB$ 为行、$CD$ 为列的 4 变量卡诺图中，第 1 列（$CD=00$）与第 2 列（$CD=01$）构成 $C=0$ 的 4 对格子（对应 $D_0, D_2, D_4, D_6$）；第 4 列（$CD=10$）与第 3 列（$CD=11$）构成 $C=1$ 的 4 对格子（对应 $D_1, D_3, D_5, D_7$）。你只要用眼睛扫一遍每一对格子：两个都是 0 就写 $0$；两个都是 1 就写 $1$；$D=0$ 格为 0 且 $D=1$ 格为 1 就写 $D$；$D=0$ 格为 1 且 $D=1$ 格为 0 就写 $\overline{D}$。全程零代数展开，既快又不容易算错！</p>
+        </div>
+        </div>
+
+        <h3>5.4 数据分配器（DEMUX）：用译码器 74LS139 轻松客串</h3>
+        <p>数据选择器（MUX）是“多路进、一路出”，它的逆过程叫做<strong>数据分配器（Demultiplexer，简称 DEMUX）</strong>——<strong>“一路进、多路出”</strong>，根据地址码把一路串行输入数据 $W$ 精准派发到多个输出端中的指定某一路上去，常用于串-并转换（PPT 第 52~53 页）。</p>
+        <p>市场上有专用的数据分配器芯片吗？<strong>没有必要做专用芯片，因为任何带使能端的译码器（如 74LS139、74LS138）本身就是天然的数据分配器！</strong>做法是把需要分配的串行数据 $W$（如果要求反相输出就直接接，原码输出则在末端/前端加非门）接到 74LS139 的低电平有效使能端 $\overline{EN}$ 上，地址线 $A_1A_0$ 选择通道号 $i$：</p>
+        <ul>
+          <li>当 $A_1A_0 = 00$ 时，只有 $\overline{Y}_0$ 这条通道被选通（$\overline{Y}_0 = W$，因为 $W=0$ 时使能有效令 $\overline{Y}_0=0$；$W=1$ 时使能禁止令 $\overline{Y}_0=1$），而其余通道 $\overline{Y}_1, \overline{Y}_2, \overline{Y}_3$ 全部被封锁在静默状态 $1$！</li>
+        </ul>
+
+        <!-- 小节 6：奇偶产生/校验器 -->
+        <h2 id="sec-6">6. 奇偶产生与校验器 74180 <span class="exam-tag badge-low">了解原理</span></h2>
+
+        <p>数据在长距离总线或无线信道里传输时，万一受到电磁干扰导致某个比特从 $0$ 翻转成 $1$（或者从 $1$ 翻转成 $0$），接收端怎么知道收错了？最经济的方法就是加 1 位<strong>奇偶校验位（Parity Bit）</strong>。以<strong>偶校验</strong>为例：发送端统计 8 位数据里一共有多少个 $1$，通过附加 1 位校验位 $P$，强行凑成“这 9 个比特中 $1$ 的总个数为偶数”。接收端收到这 9 个比特后重新数一遍 $1$ 的个数：如果还是偶数，大概率没错；如果变成了奇数，说明传输过程中一定发生了奇数个比特错误！</p>
+        <p>集成芯片 <strong>74180</strong> 就是一个 8 位奇偶产生/校验器（PPT 第 55~56 页）。它有 8 个数据输入端 $I_0\sim I_7$、两个控制输入端（偶输入 $P_E$ 和奇输入 $P_O$），以及两个互补输出端（偶输出 $\Sigma_E$ 和奇输出 $\Sigma_O$）：</p>
+        <ul>
+          <li><strong>发端产生偶校验位：</strong>把 8 位数据接 $I_0\sim I_7$，令 $P_E=1, P_O=0$。若数据中有奇数个 $1$，则偶校验输出 $\Sigma_E=0$、奇校验输出 $\Sigma_O=1$（将 $\Sigma_O$ 作为偶校验位随数据一起发出，正好把 $1$ 的总数凑成偶数！）。</li>
+          <li><strong>收端进行偶校验：</strong>接收端把收到的 8 位数据接 $I_0\sim I_7$，把收到的校验位接入 $P_E$（同时令 $P_O = \overline{P_E}$）。若 9 位里依然是偶数个 $1$，校验结果端输出正常状态；一旦发生单比特错变成奇数个 $1$，校验结果端立刻翻转报警！</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec06/s055_img1.png" alt="74180奇偶产生校验器功能表与符号" />
+          <figcaption>图 6-14：奇偶产生/校验器 74180 功能表与逻辑符号（来源：第 6 讲 PPT 第 55 页）</figcaption>
+        </figure>
+
+        <h3>6.2 第 6 讲核心 MSI 芯片考场速查总表</h3>
+        <p>为了帮大家在考前最后一遍快速建立全局视野（也方便整理进半开卷手写总结纸），下面把第 6 讲全部核心中规模集成器件的国标限定符、有效电平与高频陷阱汇总成一张速查表：</p>
+        <ul>
+          <li><strong>74LS283（4 位超前进位加法器，$\Sigma$）：</strong>高电平有效；空闲进位端 $CI$ 必须接地（$0$）；用于 8421 BCD 加法时，当二进制和 $\ge 10$（即 $CO = C'_3 + S'_3(S'_2+S'_1)=1$）必须加 $0110_2$（$6$）修正，且进位输出取门电路算出的 $CO$。</li>
+          <li><strong>74LS85（4 位数值比较器，<code>COMP</code>）：</strong>高电平有效；高位优先比较，低位仅在高位全等时由级联输入端决定；单片使用时级联输入端必须接 $I_{A=B}=1, I_{A\gt B}=I_{A\lt B}=0$。</li>
+          <li><strong>74LS148（8 线-3 线优先编码器，<code>HPRI/BIN</code>）：</strong>全低电平有效，输出为原码的反码；$\overline{I}_7$ 优先级最高；$\overline{E}_i=0$ 工作，$\overline{Y}_{EX}=0$ 表示“有线可编”，$\overline{E}_o=0$ 表示“自己无线可编、放行低位片”。</li>
+          <li><strong>74LS147（10 线-4 线 BCD 优先编码器，<code>HPRI/BCD</code>）：</strong>全低电平有效，输出为 8421 BCD 码的反码；实际仅 9 根输入线（$\overline{I}_1\sim \overline{I}_9$），全 $1$ 时默认输出 $1111$（代表 $0$）。</li>
+          <li><strong>74LS139 / 74LS138（2-4 线 / 3-8 线译码器，<code>X/Y</code> / <code>BIN/OCT</code>）：</strong>地址端权重为 <code>1, 2, 4</code>（对应 $A_0, A_1, A_2$）；74LS138 使能条件为 $G_1=1, \overline{G}_{2A}=\overline{G}_{2B}=0$；输出低有效 $\overline{Y}_i = \overline{m_i}$，与非门汇总即实现最小项之和。</li>
+          <li><strong>74LS48 / 74LS49 / CD4511（七段显示译码器，<code>BIN/7SEG</code>）：</strong>均输出高电平驱动共阴极数码管；74LS48 内置上拉且带 $\overline{LT}/\overline{BI}/\overline{RBI}$；<strong>74LS49 为 OC 门输出，必须外接上拉电阻</strong>；CD4511 带 <code>LE</code> 锁存端。</li>
+          <li><strong>74LS153 / 74LS151（双 4 选 1 / 8 选 1 MUX，<code>MUX</code>）：</strong>特征方程 $Y = \sum m_i D_i$（选通端 $\overline{S}=0$）；实现 $k=n+1$ 变量函数时高 $n$ 位接地址端，残余变量用配对降维法接入 $D_i$。</li>
+          <li><strong>74180（8 位奇偶产生/校验器）：</strong>配合 $P_E, P_O$ 控制端在发端产生校验位、收端检测奇数个比特传输错误。</li>
+        </ul>
+
+        <!-- 小节 7：互动小实验室 -->
+        <h2 id="sec-7">7. 互动小实验室：74LS138 / 74LS151 逻辑映射模拟器</h2>
+        <p>在考场上，如果题目没有强行指定用译码器还是数据选择器实现一个 3 变量或 4 变量函数，应该怎么选？经验法则是：<strong>3 变量且最小项较少时，用 74LS138 + 与非门或 74LS151 都极快；一旦遇到 4 变量函数，优先选用 74LS151（8 选 1 数据选择器）配合降维法，因为只需要 1 片芯片和最多 1 个非门，无需额外多输入与非门！</strong>自己动手试一试考场最核心的两个“用 MSI 实现组合逻辑函数”神器！点击下方按钮切换芯片模式，自由勾选最小项 $m_0\sim m_7$，系统会实时为你画出接线表达式与对应输出。</p>
+
+        <div class="interactive-widget" id="lec06-msi-sim">
+          <div class="box-title">🧪 互动小实验：74LS138 译码器 vs 74LS151 数据选择器 逻辑映射台</div>
+          <div class="widget-controls" style="flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+            <button type="button" class="widget-btn active" id="lec06-mode-138">74LS138 (3-8译码器 + 与非门)</button>
+            <button type="button" class="widget-btn" id="lec06-mode-151">74LS151 (8选1数据选择器)</button>
+            <button type="button" class="widget-btn" id="lec06-preset-xor">预设：3变量奇校验 (1,2,4,7)</button>
+            <button type="button" class="widget-btn" id="lec06-preset-maj">预设：多数表决 (3,5,6,7)</button>
+            <button type="button" class="widget-btn" id="lec06-clear-btn">清空全选</button>
+          </div>
+          <div style="margin-bottom: 10px;">
+            <strong>勾选函数 $F(A, B, C)$ 包含的最小项：</strong>
+            <div id="lec06-minterm-checks" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;"></div>
+          </div>
+          <div class="widget-output" id="lec06-sim-output" style="line-height: 1.8;"></div>
+        </div>
+
+        <!-- 小节 8：第 6 讲全部作业精讲（hw06 共 6 题） -->
+        <h2 id="sec-8">8. 第 6 讲作业全量精讲（hw06 共 6 题） <span class="exam-tag badge-high">必刷真题</span></h2>
+        <p>以下完整收录第 6 讲课后作业 <strong>hw06</strong> 的全部 6 道习题（对应教材习题 6.12、6.17、6.20、6.22、6.23、6.27），每道题均附原题截图、解题思路拆解与可折叠标准解答（所有方案均已通过 Python 穷举行为仿真验证）。</p>
+
+        <!-- hw06 第 1 题（6.12） -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw06 第 1 题 · 教材习题 6.12）</div>
+          <p><strong>原题：</strong>试用 4 位数值比较器 74LS85 扩展设计 16 位二进制数值比较器（给出串行级联与并行两级级联方案）。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw06/q6_12_text.png" alt="习题 6.12 原题图" />
+            <figcaption>图 6-15：hw06 第 1 题（习题 6.12）原题截图</figcaption>
+          </figure>
+          <p><strong>解题思路：</strong>将 16 位无符号二进制数 $A_{15\sim 0}$ 与 $B_{15\sim 0}$ 按每 4 位一段拆成 4 段：第 0 段（最低位 $3\sim 0$）、第 1 段（$7\sim 4$）、第 2 段（$11\sim 8$）、第 3 段（最高位 $15\sim 12$）。既可以像多米诺骨牌一样把 4 片 74LS85 从低到高串起来（4 片方案），也可以先用 4 片并行比出 4 段的胜负，再用第 5 片 74LS85 把 4 段结果汇总（5 片两级高速方案）。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p><strong>方案一：串行级联方式（需 4 片 74LS85）</strong></p>
+            <ul>
+              <li>将低位片的输出端 $F_{A\gt B}$、$F_{A=B}$、$F_{A\lt B}$ 依次接至相邻高位片的级联输入端 $I_{A\gt B}$、$I_{A=B}$、$I_{A\lt B}$。</li>
+              <li>最低位片（U1，比较 $A_{3\sim 0}$ 与 $B_{3\sim 0}$）的级联输入端必须接固定工作电平：$(I_{A=B}) = 1$（接 $+5\text{V}$），$(I_{A\gt B}) = 0$、$(I_{A\lt B}) = 0$（接地）。</li>
+              <li>最高位片（U4，比较 $A_{15\sim 12}$ 与 $B_{15\sim 12}$）的三个输出端即为整个 16 位数值比较器的最终输出 $F_{A\gt B}$、$F_{A=B}$、$F_{A\lt B}$。</li>
+            </ul>
+            <p><strong>方案二：并行两级级联方式（需 5 片 74LS85，延迟更小）</strong></p>
+            <ul>
+              <li><strong>第一级（U1~U4 并行）：</strong>4 片 74LS85 同时分别比较 $A_{3\sim 0}$ 与 $B_{3\sim 0}$、$A_{7\sim 4}$ 与 $B_{7\sim 4}$、$A_{11\sim 8}$ 与 $B_{11\sim 8}$、$A_{15\sim 12}$ 与 $B_{15\sim 12}$，各片的级联输入端均固定为 $(I_{A=B})=1$、$(I_{A\gt B})=(I_{A\lt B})=0$。</li>
+              <li><strong>第二级（U5 汇总）：</strong>对第 $i$ 段（$i=0,1,2,3$），将第一级输出的 $(F_{A\gt B})_i$ 接至 U5 的 $A_i$ 端，将 $(F_{A\lt B})_i$ 接至 U5 的 $B_i$ 端：
+                <ul>
+                  <li>若第 $i$ 段 $A \gt B$，则 $A_i=1, B_i=0$（即 $A_i \gt B_i$）；</li>
+                  <li>若第 $i$ 段 $A \lt B$，则 $A_i=0, B_i=1$（即 $A_i \lt B_i$）；</li>
+                  <li>若第 $i$ 段 $A = B$，则 $A_i=0, B_i=0$（即 $A_i = B_i$）。</li>
+                </ul>
+                U5 的级联输入端接 $(I_{A=B})=1$、$(I_{A\gt B})=(I_{A\lt B})=0$，U5 的三个输出即为 16 位最终比较结果。</li>
+            </ul>
+            <p><strong>评分要点：</strong>最低位片（及并行方案所有芯片）的级联输入 $I_{A=B}=1, I_{A\gt B}=I_{A\lt B}=0$ 不可漏画；串行方案连线方向必须由低位片输出指向高位片级联输入。</p>
+          </details>
+        </div>
+
+        <!-- hw06 第 2 题（6.17） -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw06 第 2 题 · 教材习题 6.17）</div>
+          <p><strong>原题：</strong>用 4-16 线译码器 74LS154 和与非门实现多输出组合逻辑函数 $F_1, F_2, F_3$。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw06/q6_17_text.png" alt="习题 6.17 原题图" />
+            <figcaption>图 6-16：hw06 第 2 题（习题 6.17）原题截图</figcaption>
+          </figure>
+          <p><strong>解题思路：</strong>74LS154 是 4-16 线译码器（与两片 74LS138 扩展后的功能完全一致），低电平有效输出 $\overline{Y}_i = \overline{m_i}$（$i=0\sim 15$）。将 $F_1, F_2, F_3$ 分别展开成 4 变量标准最小项之和，再用摩根定律改写为低电平有效输出的“与非”形式即可。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p>取地址输入端 $(A_3, A_2, A_1, A_0) = (A, B, C, D)$，使能端 $\overline{S}_1 = \overline{S}_2 = 0$（接地），则 $\overline{Y}_i = \overline{m_i}$（$i=0,1,\dots,15$）。</p>
+            <ol>
+              <li>$F_1 = \overline{A}C = \overline{A}(B+\overline{B})C(D+\overline{D}) = \sum m(2, 3, 6, 7)$，由反演律得：
+                $$F_1 = \overline{\overline{Y}_2 \cdot \overline{Y}_3 \cdot \overline{Y}_6 \cdot \overline{Y}_7}$$</li>
+              <li>$F_2 = \overline{A}B\overline{C} + ABD + \overline{A}\,\overline{B}\,\overline{C}D + \overline{A}B\overline{C}\,\overline{D} = \sum m(4,5) + \sum m(13,15) + m_1 + m_4 = \sum m(1, 4, 5, 13, 15)$（注意 $m_4$ 出现两次合并为一个），故：
+                $$F_2 = \overline{\overline{Y}_1 \cdot \overline{Y}_4 \cdot \overline{Y}_5 \cdot \overline{Y}_{13} \cdot \overline{Y}_{15}}$$</li>
+              <li>$F_3 = \overline{A}\,\overline{B}\,\overline{C}D + A\overline{B}\,\overline{C}D + AB\overline{C}D + ABCD = \sum m(1, 9, 13, 15)$，故：
+                $$F_3 = \overline{\overline{Y}_1 \cdot \overline{Y}_9 \cdot \overline{Y}_{13} \cdot \overline{Y}_{15}}$$</li>
+            </ol>
+            <p><strong>硬件实现：</strong>选用 1 片 74LS154 和 3 个与非门（两个 4 输入与非门分别接出 $F_1, F_3$，一个 5 输入与非门接出 $F_2$），使能端 $\overline{S}_1, \overline{S}_2$ 接地，其余未用译码输出端悬空。</p>
+            <p><strong>评分要点：</strong>注意 $F_2$ 中 $\overline{A}B\overline{C}$ 已经包含了 $m_4$ 和 $m_5$，不要重复列项；必须明确标注使能端 $\overline{S}_1 = \overline{S}_2 = 0$。</p>
+          </details>
+        </div>
+
+        <!-- hw06 第 3 题（6.20） -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw06 第 3 题 · 教材习题 6.20）</div>
+          <p><strong>原题：</strong>用 3-8 线译码器 74LS138 和门电路设计一个实现分段算术关系（当 $X=0,1$ 时 $Y=X$；当 $2\le X\le 5$ 时 $Y=X+1$；当 $X=6,7$ 时 $Y=X-3$）的组合逻辑电路。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw06/q6_20_text.png" alt="习题 6.20 原题图" />
+            <figcaption>图 6-17：hw06 第 3 题（习题 6.20）原题截图</figcaption>
+          </figure>
+          <p><strong>解题思路：</strong>先根据文字描述列出 3 位输入 $X_2X_1X_0$ 到 3 位输出 $Y_2Y_1Y_0$ 的完整真值表，分别读出 $Y_2, Y_1, Y_0$ 各自的最小项集合，再用 1 片 74LS138 + 3 个与非门一次搞定。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p>设 3 位二进制输入为 $X = X_2 X_1 X_0$，输出为 $Y = Y_2 Y_1 Y_0$，真值表如下：</p>
+            <ul>
+              <li>$X = 0\ (000) \implies Y = X = 0\ (000)$</li>
+              <li>$X = 1\ (001) \implies Y = X = 1\ (001)$</li>
+              <li>$X = 2\ (010) \implies Y = X+1 = 3\ (011)$</li>
+              <li>$X = 3\ (011) \implies Y = X+1 = 4\ (100)$</li>
+              <li>$X = 4\ (100) \implies Y = X+1 = 5\ (101)$</li>
+              <li>$X = 5\ (101) \implies Y = X+1 = 6\ (110)$</li>
+              <li>$X = 6\ (110) \implies Y = X-3 = 3\ (011)$</li>
+              <li>$X = 7\ (111) \implies Y = X-3 = 4\ (100)$</li>
+            </ul>
+            <p>将 74LS138 的地址端接为 $(A_2, A_1, A_0) = (X_2, X_1, X_0)$，控制端接 $S_1 = 1$（$+5\text{V}$）、$\overline{S}_2 = \overline{S}_3 = 0$（接地），则 $\overline{Y}_i = \overline{m_i}$。从真值表逐列读出各输出位为 $1$ 的行号：</p>
+            <div class="formula-block">
+              $$Y_2 = \sum m(3, 4, 5, 7) = \overline{\overline{Y}_3 \cdot \overline{Y}_4 \cdot \overline{Y}_5 \cdot \overline{Y}_7}$$
+              $$Y_1 = \sum m(2, 5, 6) = \overline{\overline{Y}_2 \cdot \overline{Y}_5 \cdot \overline{Y}_6}$$
+              $$Y_0 = \sum m(1, 2, 4, 6) = \overline{\overline{Y}_1 \cdot \overline{Y}_2 \cdot \overline{Y}_4 \cdot \overline{Y}_6}$$
+            </div>
+            <p><strong>评分要点：</strong>注意 74LS138 符号中输出端字母也常用 $\overline{Y}_i$，为了避免与题目输出 $Y_2Y_1Y_0$ 混淆，书写时建议明确区分译码器输出引脚编号与最终电路输出端口。</p>
+          </details>
+        </div>
+
+        <!-- hw06 第 4 题（6.22） -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw06 第 4 题 · 教材习题 6.22）</div>
+          <p><strong>原题：</strong>用 4 选 1 数据选择器（1/2 片 74LS153）和少量门电路实现 4 变量逻辑函数 $F = BC + A\overline{C}D + B\overline{C}\,\overline{D} + \overline{A}\,\overline{B}CD$。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw06/q6_22_text.png" alt="习题 6.22 原题图" />
+            <figcaption>图 6-18：hw06 第 4 题（习题 6.22）原题截图</figcaption>
+          </figure>
+          <p><strong>解题思路：</strong>4 选 1 MUX 只有 2 个地址端，而函数有 4 个变量，因此采用“2 变量降维法”：挑选出现次数最多或最容易化简的两个变量（例如 $C, D$）接至地址端 $(A_1, A_0)$，然后把 $CD = 00, 01, 10, 11$ 依次代入原式求出 $D_{10}\sim D_{13}$ 即可。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p>选用 1/2 片 74LS153，令其低有效选通端 $\overline{S}_1 = 0$（接地），输出表达式为：</p>
+            <div class="formula-block">
+              $$Y_1 = \overline{A}_1\overline{A}_0 D_{10} + \overline{A}_1 A_0 D_{11} + A_1\overline{A}_0 D_{12} + A_1 A_0 D_{13}$$
+            </div>
+            <p>选取变量 $C, D$ 接入地址输入端，即令 $A_1 = C,\; A_0 = D$。将 $C, D$ 的 4 组取值逐一代入 $F = BC + A\overline{C}D + B\overline{C}\,\overline{D} + \overline{A}\,\overline{B}CD$：</p>
+            <ul>
+              <li>$CD = 00$（对应 $D_{10}$）：$F|_{C=0,D=0} = 0 + 0 + B\cdot 1\cdot 1 + 0 = B \implies D_{10} = B$；</li>
+              <li>$CD = 01$（对应 $D_{11}$）：$F|_{C=0,D=1} = 0 + A\cdot 1\cdot 1 + 0 + 0 = A \implies D_{11} = A$；</li>
+              <li>$CD = 10$（对应 $D_{12}$）：$F|_{C=1,D=0} = B\cdot 1 + 0 + 0 + 0 = B \implies D_{12} = B$；</li>
+              <li>$CD = 11$（对应 $D_{13}$）：$F|_{C=1,D=1} = B + \overline{A}\,\overline{B} = \overline{A} + B$（利用吸收律 $X + \overline{X}Y = X + Y$）$\implies D_{13} = \overline{A} + B$。</li>
+            </ul>
+            <p><strong>结论：</strong>仅需 1/2 片 74LS153，外加 1 个非门和 1 个或门产生 $\overline{A}+B$ 接到 $D_{13}$，即可实现该 4 变量函数。（注：选 $A, B$ 接地址端同样可行，但选 $C, D$ 化简后所需外部门最少。）</p>
+          </details>
+        </div>
+
+        <!-- hw06 第 5 题（6.23） -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw06 第 5 题 · 教材习题 6.23）</div>
+          <p><strong>原题：</strong>用 8 选 1 数据选择器 74LS151 实现表 T6-23 所示的多功能逻辑单元（根据选择端 $S_1, S_0$ 输出 $A\cdot B$、$A+B$、$A\oplus B$、$A$）。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw06/q6_23_text.png" alt="习题 6.23 原题文字图" />
+            <figcaption>图 6-19：hw06 第 5 题（习题 6.23）原题文字截图</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw06/q6_23_table.png" alt="习题 6.23 表T6-23" />
+            <figcaption>图 6-20：习题 6.23 功能表 T6-23</figcaption>
+          </figure>
+          <p><strong>解题思路：</strong>共有 4 个输入变量 $S_1, S_0, A, B$，而 74LS151 有 3 个地址端。将 $(S_1, S_0, A)$ 接至 $(A_2, A_1, A_0)$，用剩下来的变量 $B$ 来给 $D_0\sim D_7$ 赋值，恰好是一个标准的 4 变量降维问题！</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <p>令 $A_2 = S_1,\; A_1 = S_0,\; A_0 = A$，且低电平有效选通端 $\overline{S} = 0$（接地）。逐项代入 $(S_1, S_0, A)$ 的 8 种组合，计算对应的功能关于 $B$ 的表达式：</p>
+            <ul>
+              <li>$000\ (S_1S_0=00, A=0)$：功能为 $A \cdot B = 0 \cdot B = 0 \implies D_0 = 0$；</li>
+              <li>$001\ (S_1S_0=00, A=1)$：功能为 $A \cdot B = 1 \cdot B = B \implies D_1 = B$；</li>
+              <li>$010\ (S_1S_0=01, A=0)$：功能为 $A + B = 0 + B = B \implies D_2 = B$；</li>
+              <li>$011\ (S_1S_0=01, A=1)$：功能为 $A + B = 1 + B = 1 \implies D_3 = 1$；</li>
+              <li>$100\ (S_1S_0=10, A=0)$：功能为 $A \oplus B = 0 \oplus B = B \implies D_4 = B$；</li>
+              <li>$101\ (S_1S_0=10, A=1)$：功能为 $A \oplus B = 1 \oplus B = \overline{B} \implies D_5 = \overline{B}$；</li>
+              <li>$110\ (S_1S_0=11, A=0)$：功能为 $A = 0 \implies D_6 = 0$；</li>
+              <li>$111\ (S_1S_0=11, A=1)$：功能为 $A = 1 \implies D_7 = 1$。</li>
+            </ul>
+            <p><strong>结论：</strong>只需 1 片 74LS151 和 1 个反相器（产生 $\overline{B}$ 接到 $D_5$），原码输出端 $Y$ 即为所求逻辑函数 $F$（反码输出 $\overline{Y}$ 悬空不用）。</p>
+          </details>
+        </div>
+
+        <!-- hw06 第 6 题（6.27） -->
+        <div class="homework-box">
+          <div class="box-title">📚 作业精讲（hw06 第 6 题 · 教材习题 6.27）</div>
+          <p><strong>原题：</strong>用两片 4 位二进制加法器 74LS283 和必要的门电路，设计一个 1 位 8421-BCD 码全加器（含来自低位的进位输入 $C_{-1}$ 和向高位的进位输出 $CO$）。</p>
+          <figure class="figure-card">
+            <img src="../assets/hw_img/hw06/q6_27_text.png" alt="习题 6.27 原题图" />
+            <figcaption>图 6-21：hw06 第 6 题（习题 6.27）原题截图</figcaption>
+          </figure>
+          <p><strong>解题思路：</strong>这正是本讲第 1 节推导的核心经典电路！第一片 74LS283（U1）先算 $A + B + C_{-1}$，门电路判断是否大于 $9$ 或产生进位（$CO = C'_3 + S'_3(S'_2 + S'_1)$），第二片 74LS283（U2）根据 $CO$ 的值决定加 $0110_2$（6）还是 $0000_2$（0）。</p>
+          <details class="hw-answer">
+            <summary>点击展开标准解答与评分要点</summary>
+            <ol>
+              <li><strong>第一级二进制相加（U1）：</strong>将两个 1 位 8421-BCD 加数 $A_{3\sim 0}, B_{3\sim 0}$ 分别接 U1 的两组输入端，低位来的十进制进位 $C_{-1}$ 接 U1 的 $CI$ 端，得到 5 位初步和 $(C'_3, S'_3S'_2S'_1S'_0) \in [0, 19]$。</li>
+              <li><strong>加 6 修正与十进制进位判别电路：</strong>当总和 $\ge 10$ 时需要向高位进位 $CO = 1$ 并加 $6$ 修正：
+                <ul>
+                  <li>总和在 $16\sim 19$ 时，$C'_3 = 1$；</li>
+                  <li>总和在 $12\sim 15$ 时，$C'_3=0$ 且 $S'_3 S'_2 = 1$；</li>
+                  <li>总和在 $10\sim 11$ 时，$C'_3=0$ 且 $S'_3 S'_1 = 1$。</li>
+                </ul>
+                故十进制进位输出公式为：
+                $$CO = C'_3 + S'_3 S'_2 + S'_3 S'_1 = C'_3 + S'_3(S'_2 + S'_1)$$
+                （用 1 个 2 输入或门求 $S'_2 + S'_1$，再接 1 个 2 输入与门乘以 $S'_3$，最后接 1 个 2 输入或门与 $C'_3$ 相或即可）。</li>
+              <li><strong>第二级加 6 修正（U2）：</strong>将 U1 的 $S'_3S'_2S'_1S'_0$ 接至 U2 的 $A_3A_2A_1A_0$ 端；U2 的 $B$ 组输入接为 $B_3 = 0,\; B_2 = CO,\; B_1 = CO,\; B_0 = 0$，进位输入 $CI = 0$（接地）。U2 的和输出 $S_3S_2S_1S_0$ 即为最终 8421-BCD 码和（U2 的 $CO$ 悬空不用）。</li>
+            </ol>
+            <p><strong>评分要点：</strong>必须写出 $CO = C'_3 + S'_3(S'_2 + S'_1)$ 的表达式，明确 U2 的 $B=(0, CO, CO, 0)$ 与 $CI=0$，且向高位的进位端引自门电路的 $CO$（不能引自 U2 的 $CO$）。</p>
+          </details>
+        </div>
+
+        <!-- 章节页脚：打卡与上下讲导航 -->
+        <footer class="chapter-footer">
+          <div class="complete-bar">
+            <span>学完本讲并核对完 hw06 全部 6 道作业题？</span>
+            <button id="chapter-complete-btn" class="complete-btn" type="button">标记本讲已学完</button>
+          </div>
+          <div class="prev-next-grid">
+            <a class="prev-next-card prev-card" href="lec05.html">
+              <div class="prev-next-label">← 上一讲</div>
+              <div class="prev-next-title">第 05 讲：组合逻辑设计及部件(1)</div>
+            </a>
+            <a class="prev-next-card next-card" href="lec07.html">
+              <div class="prev-next-label">下一讲 →</div>
+              <div class="prev-next-title">第 07 讲：Verilog HDL 基础(1)</div>
+            </a>
+          </div>
+        </footer>
+      </article>
+
+      <!-- 右侧页内 TOC（自动生成） -->
+      <aside class="toc-aside">
+        <div class="toc-sticky">
+          <div class="toc-title">本讲目录</div>
+          <ul id="toc-list" class="toc-list"></ul>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 脚本顺序不可更改，严禁使用 type="module" 或远程请求 -->
+  <script src="../assets/katex/katex.min.js"></script>
+  <script src="../assets/katex/auto-render.min.js"></script>
+  <script src="../assets/search_index.js"></script>
+  <script src="../assets/app.js"></script>
+  <script>
+    (function () {
+      var mode = "138";
+      var minterms = [false, true, true, false, true, false, false, true]; // 默认 m(1,2,4,7)
+      var btn138 = document.getElementById("lec06-mode-138");
+      var btn151 = document.getElementById("lec06-mode-151");
+      var btnXor = document.getElementById("lec06-preset-xor");
+      var btnMaj = document.getElementById("lec06-preset-maj");
+      var btnClr = document.getElementById("lec06-clear-btn");
+      var checksWrap = document.getElementById("lec06-minterm-checks");
+      var outputEl = document.getElementById("lec06-sim-output");
+      if (!btn138 || !checksWrap || !outputEl) return;
+
+      function renderChecks() {
+        checksWrap.innerHTML = "";
+        for (var i = 0; i < 8; i++) {
+          (function (idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "widget-btn" + (minterms[idx] ? " active" : "");
+            btn.textContent = "m" + idx + " (" + idx.toString(2).padStart(3, "0") + ")";
+            btn.addEventListener("click", function () {
+              minterms[idx] = !minterms[idx];
+              renderChecks();
+              renderOutput();
+            });
+            checksWrap.appendChild(btn);
+          })(i);
+        }
+      }
+
+      function renderOutput() {
+        var onList = [];
+        var offList = [];
+        for (var i = 0; i < 8; i++) {
+          if (minterms[i]) onList.push(i);
+          else offList.push(i);
+        }
+        var sumStr = onList.length ? "Σm(" + onList.join(", ") + ")" : "0 (空集)";
+        if (mode === "138") {
+          var expr = "";
+          if (onList.length === 0) {
+            expr = "F = 0（直接接地，无需与非门）";
+          } else if (onList.length === 8) {
+            expr = "F = 1（直接接 +5V）";
+          } else if (onList.length === 1) {
+            expr = "F = NOT(Y" + onList[0] + "')（接 1 个反相器即可）";
+          } else {
+            var pins = onList.map(function (x) { return "Y" + x + "'"; }).join(" · ");
+            expr = "F = NAND(" + pins + ")（" + onList.length + " 输入与非门）";
+            if (onList.length > 4 && offList.length >= 2) {
+              var offPins = offList.map(function (x) { return "Y" + x + "'"; }).join(" · ");
+              expr += "<br>💡 <strong>省引脚技巧（反函数法）：</strong>F = AND(" + offPins + ")（仅需 " + offList.length + " 输入与门！）";
+            }
+          }
+          outputEl.innerHTML =
+            "<div><strong>当前目标函数：</strong>F(A, B, C) = " + sumStr + "</div>" +
+            "<div><strong>74LS138 接线：</strong>A2=A, A1=B, A0=C；使能端 G1=1, G2A'=0, G2B'=0</div>" +
+            "<div><strong>门电路实现：</strong>" + expr + "</div>";
+        } else {
+          var dLines = [];
+          for (var k = 0; k < 8; k++) {
+            dLines.push("D" + k + "=" + (minterms[k] ? "1" : "0"));
+          }
+          outputEl.innerHTML =
+            "<div><strong>当前目标函数：</strong>F(A, B, C) = " + sumStr + "</div>" +
+            "<div><strong>74LS151 接线：</strong>A2=A, A1=B, A0=C；选通端 S'=0（接地）；输出 Y=F</div>" +
+            "<div><strong>数据端连接：</strong>" + dLines.join(" | ") + "（无需任何外接门电路！）</div>";
+        }
+      }
+
+      btn138.addEventListener("click", function () {
+        mode = "138";
+        btn138.classList.add("active");
+        btn151.classList.remove("active");
+        renderOutput();
+      });
+      btn151.addEventListener("click", function () {
+        mode = "151";
+        btn151.classList.add("active");
+        btn138.classList.remove("active");
+        renderOutput();
+      });
+      btnXor.addEventListener("click", function () {
+        minterms = [false, true, true, false, true, false, false, true];
+        renderChecks();
+        renderOutput();
+      });
+      btnMaj.addEventListener("click", function () {
+        minterms = [false, false, false, true, false, true, true, true];
+        renderChecks();
+        renderOutput();
+      });
+      btnClr.addEventListener("click", function () {
+        minterms = [false, false, false, false, false, false, false, false];
+        renderChecks();
+        renderOutput();
+      });
+
+      renderChecks();
+      renderOutput();
+    })();
+  </script>
+</body>
+</html>

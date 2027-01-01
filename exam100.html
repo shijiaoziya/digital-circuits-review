@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>期末 100 题冲刺题库 · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .exam-article {
+      max-width: 960px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.25;
+    }
+    .stat-num.trap-color { color: #dc2626; }
+    .stat-num.ok-color { color: #16a34a; }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Mode Switch & Toolbar */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-tab {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 650;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .mock-timer-box {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--pitfall-title);
+    }
+    .mock-timer-box.active {
+      display: flex;
+    }
+
+    /* Filter Panel */
+    .filter-panel {
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .filter-row:last-child { margin-bottom: 0; }
+    .filter-select, .filter-search {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+    .filter-search {
+      flex: 1;
+      min-width: 180px;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .filter-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-chip.trap-chip.active {
+      background: var(--pitfall-bg);
+      border-color: var(--pitfall-border);
+      color: var(--pitfall-title);
+    }
+
+    /* Question Cards */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .q-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .q-card.is-trap {
+      border-left: 4px solid var(--pitfall-border);
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .q-id {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .q-tag {
+      font-size: 0.75rem;
+      font-weight: 650;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+    .q-tag.diff-hard { background: #fee2e2; color: #b91c1c; border-color: transparent; }
+    .q-tag.diff-medium { background: #fef3c7; color: #b45309; border-color: transparent; }
+    .q-tag.diff-basic { background: #dcfce7; color: #15803d; border-color: transparent; }
+    .q-tag.trap-tag { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+
+    [data-theme="dark"] .q-tag.diff-hard { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    [data-theme="dark"] .q-tag.diff-medium { background: rgba(245,158,11,0.2); color: #fcd34d; }
+    [data-theme="dark"] .q-tag.diff-basic { background: rgba(34,197,94,0.2); color: #86efac; }
+    [data-theme="dark"] .q-tag.trap-tag { background: rgba(139,92,246,0.25); color: #c4b5fd; }
+
+    .q-body {
+      font-size: 0.96rem;
+      margin-bottom: 12px;
+    }
+    .q-body pre {
+      background: var(--verilog-bg);
+      color: var(--verilog-fg);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      overflow-x: auto;
+      font-size: 0.86rem;
+    }
+
+    .q-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .q-opt-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+    .q-opt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .q-opt-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    .q-opt-btn.correct {
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.14);
+      color: var(--text-primary);
+      font-weight: 650;
+    }
+    .q-opt-btn.wrong {
+      border-color: #dc2626;
+      background: rgba(220, 38, 38, 0.13);
+      color: var(--text-primary);
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .act-btn {
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .act-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .act-btn.bookmarked {
+      background: var(--pitfall-bg);
+      border-color: var(--pitfall-border);
+      color: var(--pitfall-title);
+    }
+    .act-btn.mastered {
+      background: rgba(22, 163, 74, 0.14);
+      border-color: #16a34a;
+      color: #15803d;
+    }
+    [data-theme="dark"] .act-btn.mastered {
+      color: #86efac;
+    }
+
+    .q-hint-box, .q-analysis-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.91rem;
+    }
+    .q-hint-box.open, .q-analysis-box.open {
+      display: block;
+    }
+    .q-hint-box {
+      background: var(--intuition-bg);
+      border: 1px solid rgba(2, 132, 199, 0.28);
+      border-left: 4px solid var(--intuition-border);
+    }
+    .q-analysis-box {
+      background: var(--homework-bg);
+      border: 1px solid rgba(21, 128, 61, 0.28);
+      border-left: 4px solid var(--homework-border);
+    }
+    .q-answer-banner {
+      font-weight: 750;
+      margin-bottom: 8px;
+      color: var(--homework-title);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 42px 20px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body data-root="." data-page="exam100">
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="header-left">
+      <button id="sidebar-toggle-btn" class="sidebar-toggle" type="button" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · 复习站</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="global-search-input" class="search-input" type="search" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button id="theme-toggle-btn" class="theme-toggle" type="button">🌙 深色</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <!-- 左侧固定全课程导航栏 -->
+    <aside id="site-sidebar" class="sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="lec01" data-chapter="lec01" href="chapters/lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec02" data-chapter="lec02" href="chapters/lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec03" data-chapter="lec03" href="chapters/lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec04" data-chapter="lec04" href="chapters/lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec05" data-chapter="lec05" href="chapters/lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec06" data-chapter="lec06" href="chapters/lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec07" data-chapter="lec07" href="chapters/lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec08" data-chapter="lec08" href="chapters/lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec09" data-chapter="lec09" href="chapters/lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec10" data-chapter="lec10" href="chapters/lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec11" data-chapter="lec11" href="chapters/lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec12" data-chapter="lec12" href="chapters/lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec13" data-chapter="lec13" href="chapters/lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-page="lec14" data-chapter="lec14" href="chapters/lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-container">
+      <article class="chapter-article exam-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">百题实战演练中心 · 本地离线持久化</div>
+          <h1>期末 100 题冲刺题库与全真模考</h1>
+          <div class="chapter-meta">
+            <span class="meta-pill">涵盖：概念防阴 + 计算化简 + Verilog + 跨章大综合</span>
+            <span class="meta-pill">支持：刷题模式 / 10+6 模拟考试 / 错题本</span>
+          </div>
+        </header>
+
+        <!-- 顶部统计卡 -->
+        <section class="stats-grid" aria-label="刷题统计">
+          <div class="stat-card">
+            <div class="stat-num" id="stat-total">0</div>
+            <div class="stat-label">题库总题数</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-done">0</div>
+            <div class="stat-label">已作答 / 自评</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num ok-color" id="stat-rate">0%</div>
+            <div class="stat-label">正确 / 掌握率</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num trap-color" id="stat-wrong">0</div>
+            <div class="stat-label">错题本收藏</div>
+          </div>
+        </section>
+
+        <!-- 模式切换条 -->
+        <div class="mode-bar">
+          <div class="mode-tabs">
+            <button type="button" class="mode-tab active" id="btn-mode-list">📚 刷题列表模式</button>
+            <button type="button" class="mode-tab" id="btn-mode-mock">⏱️ 模拟考试模式（10小题 + 6大题）</button>
+            <button type="button" class="act-btn" id="btn-reset-records" title="清空刷题记录与错题本">清空记录</button>
+          </div>
+          <div class="mock-timer-box" id="mock-timer-box">
+            <span id="mock-timer-text">120:00</span>
+            <button type="button" class="act-btn" id="btn-mock-submit">交卷批改</button>
+            <button type="button" class="act-btn" id="btn-mock-reroll">重新抽卷</button>
+          </div>
+        </div>
+
+        <div id="mock-score-banner" class="intuition-box" style="display:none;"></div>
+
+        <!-- 多维筛选栏（列表模式可见） -->
+        <section class="filter-panel" id="filter-panel">
+          <div class="filter-row">
+            <select id="filter-part" class="filter-select" aria-label="按分卷筛选">
+              <option value="all">全部分卷</option>
+              <option value="part1">卷1：数制、逻辑代数与卡诺图</option>
+              <option value="part2">卷2：门电路与组合逻辑</option>
+              <option value="part3">卷3：触发器与时序逻辑</option>
+              <option value="part4">卷4：Verilog HDL 与实验</option>
+              <option value="part5">卷5：波形整形与 DAC/ADC</option>
+              <option value="comprehensive">跨章压轴大综合</option>
+            </select>
+            <select id="filter-type" class="filter-select" aria-label="按题型筛选">
+              <option value="all">全部题型</option>
+              <option value="choice">选择题</option>
+              <option value="fill">填空题</option>
+              <option value="short">简答/分析题</option>
+              <option value="design">电路设计题</option>
+              <option value="verilog">Verilog 编程题</option>
+              <option value="comprehensive">综合压轴题</option>
+            </select>
+            <select id="filter-diff" class="filter-select" aria-label="按难度筛选">
+              <option value="all">全部难度</option>
+              <option value="basic">基础（Basic）</option>
+              <option value="medium">中等（Medium）</option>
+              <option value="hard">拔高（Hard）</option>
+            </select>
+            <input id="filter-keyword" class="filter-search" type="search" placeholder="筛选题号或关键词（如 161, Latch, 补码）..." />
+          </div>
+          <div class="filter-row">
+            <button type="button" class="filter-chip trap-chip" id="chip-trap">⚠️ 仅看防阴压轴题</button>
+            <button type="button" class="filter-chip" id="chip-wrong">📕 仅看错题本</button>
+            <button type="button" class="filter-chip" id="chip-undone">🆕 仅看未做题</button>
+            <span id="filter-count-hint" style="font-size:0.82rem; color:var(--text-muted); margin-left:auto;"></span>
+          </div>
+        </section>
+
+        <!-- 题目列表容器 -->
+        <section id="question-container" class="q-list"></section>
+      </article>
+    </main>
+  </div>
+
+  <!-- 题库数据与离线引擎 -->
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/katex/auto-render.min.js"></script>
+  <script src="assets/search_index.js"></script>
+  <script src="assets/exam_data_a.js"></script>
+  <script src="assets/exam_data_b.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const STORE_STATE = "dc_exam100_state_v1";
+      const DATA_A = Array.isArray(window.EXAM_DATA_A) ? window.EXAM_DATA_A : [];
+      const DATA_B = Array.isArray(window.EXAM_DATA_B) ? window.EXAM_DATA_B : [];
+      const ALL_QUESTIONS = DATA_A.concat(DATA_B);
+
+      const PART_LABELS = {
+        part1: "卷1·基础与卡诺图",
+        part2: "卷2·门电路与组合",
+        part3: "卷3·触发器与时序",
+        part4: "卷4·Verilog",
+        part5: "卷5·波形与ADC/DAC",
+        comprehensive: "跨章压轴综合"
+      };
+      const TYPE_LABELS = {
+        choice: "选择题",
+        fill: "填空题",
+        short: "简答/分析",
+        design: "电路设计",
+        verilog: "Verilog",
+        comprehensive: "大综合"
+      };
+      const DIFF_LABELS = {
+        basic: "基础",
+        medium: "中等",
+        hard: "拔高"
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_STATE);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return {
+            answers: parsed.answers || {},     // { Q001: "A" | "mastered" | "review" }
+            correctMap: parsed.correctMap || {}, // { Q001: true/false }
+            wrongBook: parsed.wrongBook || {}    // { Q001: true }
+          };
+        } catch (e) {
+          return { answers: {}, correctMap: {}, wrongBook: {} };
+        }
+      }
+
+      function saveState(st) {
+        try {
+          localStorage.setItem(STORE_STATE, JSON.stringify(st));
+        } catch (e) {}
+      }
+
+      let state = loadState();
+      let mode = "list"; // "list" | "mock"
+      let mockQuestions = [];
+      let mockSubmitted = false;
+      let mockSeconds = 120 * 60;
+      let mockTimerId = null;
+
+      const filterState = {
+        part: "all",
+        type: "all",
+        diff: "all",
+        keyword: "",
+        onlyTrap: false,
+        onlyWrong: false,
+        onlyUndone: false
+      };
+
+      function renderMathIn(el) {
+        if (typeof window.renderMathInElement === "function" && el) {
+          try {
+            window.renderMathInElement(el, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false },
+                { left: "\\(", right: "\\)", display: false },
+                { left: "\\[", right: "\\]", display: true }
+              ],
+              throwOnError: false,
+              ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+            });
+          } catch (e) {}
+        }
+      }
+
+      function updateStats() {
+        const total = ALL_QUESTIONS.length;
+        const doneIds = Object.keys(state.answers);
+        const done = doneIds.length;
+        const okCount = doneIds.filter(function (id) { return state.correctMap[id] === true; }).length;
+        const wrongCount = Object.keys(state.wrongBook).filter(function (id) { return state.wrongBook[id]; }).length;
+        const rate = done > 0 ? Math.round((okCount / done) * 100) : 0;
+
+        document.getElementById("stat-total").textContent = total;
+        document.getElementById("stat-done").textContent = done;
+        document.getElementById("stat-rate").textContent = rate + "%";
+        document.getElementById("stat-wrong").textContent = wrongCount;
+      }
+
+      function getFilteredQuestions() {
+        const kw = filterState.keyword.trim().toLowerCase();
+        return ALL_QUESTIONS.filter(function (q) {
+          if (filterState.part !== "all" && q.part !== filterState.part) return false;
+          if (filterState.type !== "all" && q.type !== filterState.type) return false;
+          if (filterState.diff !== "all" && q.difficulty !== filterState.diff) return false;
+          if (filterState.onlyTrap && !q.isTrap) return false;
+          if (filterState.onlyWrong && !state.wrongBook[q.id]) return false;
+          if (filterState.onlyUndone && state.answers[q.id] !== undefined) return false;
+          if (kw) {
+            const hay = (q.id + " " + (q.topic || "") + " " + (q.questionHtml || "")).toLowerCase();
+            if (hay.indexOf(kw) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function normalizeAnswerLetter(ans) {
+        const s = String(ans || "").trim().toUpperCase();
+        const m = s.match(/^([A-D])(?:\b|[\.\、\s:：])/);
+        return m ? m[1] : (s.length === 1 && "ABCD".indexOf(s) !== -1 ? s : "");
+      }
+
+      function renderQuestionList(list) {
+        const container = document.getElementById("question-container");
+        const hintEl = document.getElementById("filter-count-hint");
+        if (hintEl && mode === "list") {
+          hintEl.textContent = "当前显示 " + list.length + " / " + ALL_QUESTIONS.length + " 题";
+        }
+
+        if (ALL_QUESTIONS.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state">' +
+            "<h3>题库数据尚未就绪</h3>" +
+            "<p>正在等待命题专员生成 <code>assets/exam_data_a.js</code>（Q001~Q050）与 <code>assets/exam_data_b.js</code>（Q051~Q100）。<br/>生成完成后刷新本页即可立即开始刷题！</p>" +
+            "</div>";
+          return;
+        }
+
+        if (list.length === 0) {
+          container.innerHTML =
+            '<div class="empty-state"><p>没有符合当前筛选条件的题目，请放宽筛选条件试试。</p></div>';
+          return;
+        }
+
+        container.innerHTML = "";
+        const frag = document.createDocumentFragment();
+
+        list.forEach(function (q, index) {
+          const card = document.createElement("div");
+          card.className = "q-card" + (q.isTrap ? " is-trap" : "");
+          card.id = "card-" + q.id;
+
+          const userAns = state.answers[q.id];
+          const isWrongBook = !!state.wrongBook[q.id];
+          const correctLetter = normalizeAnswerLetter(q.answer);
+
+          let optionsHtml = "";
+          if (q.type === "choice" && Array.isArray(q.options) && q.options.length > 0) {
+            optionsHtml = '<div class="q-options">' +
+              q.options.map(function (opt, oi) {
+                const letter = String.fromCharCode(65 + oi);
+                const hasPrefix = /^[A-D][\.\、\s:：]/i.test(String(opt).trim());
+                const label = hasPrefix ? opt : (letter + ". " + opt);
+                let cls = "q-opt-btn";
+                if (mode === "list" && userAns) {
+                  if (letter === correctLetter) cls += " correct";
+                  else if (userAns === letter && letter !== correctLetter) cls += " wrong";
+                } else if (mode === "mock") {
+                  if (mockSubmitted) {
+                    if (letter === correctLetter) cls += " correct";
+                    else if (userAns === letter && letter !== correctLetter) cls += " wrong";
+                  } else if (userAns === letter) {
+                    cls += " selected";
+                  }
+                }
+                return '<button type="button" class="' + cls + '" data-opt="' + letter + '">' + label + "</button>";
+              }).join("") +
+              "</div>";
+          }
+
+          const diffClass = "diff-" + (q.difficulty || "medium");
+          const trapBadge = q.isTrap ? '<span class="q-tag trap-tag">⚠️ 防阴压轴</span>' : "";
+          const prefixNum = mode === "mock" ? ("第 " + (index + 1) + " 题 · ") : "";
+
+          let selfEvalHtml = "";
+          if (q.type !== "choice") {
+            selfEvalHtml =
+              '<button type="button" class="act-btn btn-master' + (userAns === "mastered" ? " mastered" : "") + '">✓ 已掌握</button>' +
+              '<button type="button" class="act-btn btn-review' + (userAns === "review" ? " bookmarked" : "") + '">✗ 需再看</button>';
+          }
+
+          card.innerHTML =
+            '<div class="q-header">' +
+              '<div class="q-badges">' +
+                '<span class="q-id">' + prefixNum + q.id + "</span>" +
+                '<span class="q-tag">' + (PART_LABELS[q.part] || q.part) + "</span>" +
+                '<span class="q-tag">' + (TYPE_LABELS[q.type] || q.type) + "</span>" +
+                '<span class="q-tag ' + diffClass + '">' + (DIFF_LABELS[q.difficulty] || q.difficulty) + "</span>" +
+                trapBadge +
+                (q.topic ? '<span class="q-tag">' + q.topic + "</span>" : "") +
+              "</div>" +
+            "</div>" +
+            '<div class="q-body">' + (q.questionHtml || "") + "</div>" +
+            optionsHtml +
+            '<div class="q-actions">' +
+              '<button type="button" class="act-btn btn-hint">💡 查看思路提示</button>' +
+              '<button type="button" class="act-btn btn-analysis">📖 展开标准答案与防阴详解</button>' +
+              selfEvalHtml +
+              '<button type="button" class="act-btn btn-wrongbook' + (isWrongBook ? " bookmarked" : "") + '">' +
+                (isWrongBook ? "📕 移出错题本" : "📕 加入错题本") +
+              "</button>" +
+            "</div>" +
+            '<div class="q-hint-box"><strong>思路提示：</strong>' + (q.hint || "暂无提示") + "</div>" +
+            '<div class="q-analysis-box">' +
+              '<div class="q-answer-banner">标准答案：' + (q.answer || "") + "</div>" +
+              '<div class="q-analysis-body">' + (q.analysisHtml || "") + "</div>" +
+            "</div>";
+
+          // Bind option clicks
+          card.querySelectorAll(".q-opt-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              if (mode === "mock" && mockSubmitted) return;
+              const picked = btn.getAttribute("data-opt");
+              state.answers[q.id] = picked;
+              if (mode === "list") {
+                const isOk = picked === correctLetter;
+                state.correctMap[q.id] = isOk;
+                if (!isOk) state.wrongBook[q.id] = true;
+                saveState(state);
+                updateStats();
+                // Update button states in place
+                card.querySelectorAll(".q-opt-btn").forEach(function (b) {
+                  const l = b.getAttribute("data-opt");
+                  b.classList.remove("selected", "correct", "wrong");
+                  if (l === correctLetter) b.classList.add("correct");
+                  else if (l === picked && !isOk) b.classList.add("wrong");
+                });
+                const wbBtn = card.querySelector(".btn-wrongbook");
+                if (wbBtn && !isOk) {
+                  wbBtn.classList.add("bookmarked");
+                  wbBtn.textContent = "📕 移出错题本";
+                }
+                const anaBox = card.querySelector(".q-analysis-box");
+                if (!isOk && anaBox && !anaBox.classList.contains("open")) {
+                  anaBox.classList.add("open");
+                  renderMathIn(anaBox);
+                }
+              } else {
+                // Mock mode before submit: just mark selected
+                saveState(state);
+                card.querySelectorAll(".q-opt-btn").forEach(function (b) {
+                  b.classList.toggle("selected", b === btn);
+                });
+              }
+            });
+          });
+
+          // Hint toggle
+          const hintBtn = card.querySelector(".btn-hint");
+          const hintBox = card.querySelector(".q-hint-box");
+          hintBtn.addEventListener("click", function () {
+            const opening = !hintBox.classList.contains("open");
+            hintBox.classList.toggle("open", opening);
+            hintBtn.textContent = opening ? "💡 收起思路提示" : "💡 查看思路提示";
+            if (opening) renderMathIn(hintBox);
+          });
+
+          // Analysis toggle
+          const anaBtn = card.querySelector(".btn-analysis");
+          const anaBox = card.querySelector(".q-analysis-box");
+          anaBtn.addEventListener("click", function () {
+            const opening = !anaBox.classList.contains("open");
+            anaBox.classList.toggle("open", opening);
+            anaBtn.textContent = opening ? "📖 收起答案与详解" : "📖 展开标准答案与防阴详解";
+            if (opening) renderMathIn(anaBox);
+          });
+
+          // Self eval for subjective
+          const masterBtn = card.querySelector(".btn-master");
+          const reviewBtn = card.querySelector(".btn-review");
+          if (masterBtn && reviewBtn) {
+            masterBtn.addEventListener("click", function () {
+              state.answers[q.id] = "mastered";
+              state.correctMap[q.id] = true;
+              saveState(state);
+              updateStats();
+              masterBtn.classList.add("mastered");
+              reviewBtn.classList.remove("bookmarked");
+            });
+            reviewBtn.addEventListener("click", function () {
+              state.answers[q.id] = "review";
+              state.correctMap[q.id] = false;
+              state.wrongBook[q.id] = true;
+              saveState(state);
+              updateStats();
+              reviewBtn.classList.add("bookmarked");
+              masterBtn.classList.remove("mastered");
+              const wbBtn = card.querySelector(".btn-wrongbook");
+              if (wbBtn) {
+                wbBtn.classList.add("bookmarked");
+                wbBtn.textContent = "📕 移出错题本";
+              }
+            });
+          }
+
+          // Wrongbook toggle
+          const wbBtn = card.querySelector(".btn-wrongbook");
+          wbBtn.addEventListener("click", function () {
+            const next = !state.wrongBook[q.id];
+            if (next) state.wrongBook[q.id] = true;
+            else delete state.wrongBook[q.id];
+            saveState(state);
+            updateStats();
+            wbBtn.classList.toggle("bookmarked", next);
+            wbBtn.textContent = next ? "📕 移出错题本" : "📕 加入错题本";
+          });
+
+          frag.appendChild(card);
+        });
+
+        container.appendChild(frag);
+        renderMathIn(container);
+      }
+
+      /* ---------- Mock Exam Mode (10 Objective + 6 Subjective) ---------- */
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function stopMockTimer() {
+        if (mockTimerId) {
+          clearInterval(mockTimerId);
+          mockTimerId = null;
+        }
+      }
+
+      function startMockExam() {
+        stopMockTimer();
+        mockSubmitted = false;
+        mockSeconds = 120 * 60;
+        document.getElementById("mock-score-banner").style.display = "none";
+        document.getElementById("mock-timer-text").textContent = formatTime(mockSeconds);
+
+        const smallPool = shuffle(ALL_QUESTIONS.filter(function (q) {
+          return q.type === "choice" || q.type === "fill";
+        })).slice(0, 10);
+        const bigPool = shuffle(ALL_QUESTIONS.filter(function (q) {
+          return q.type !== "choice" && q.type !== "fill";
+        })).slice(0, 6);
+
+        mockQuestions = smallPool.concat(bigPool);
+        renderQuestionList(mockQuestions);
+
+        mockTimerId = setInterval(function () {
+          if (mockSeconds > 0) {
+            mockSeconds -= 1;
+            document.getElementById("mock-timer-text").textContent = formatTime(mockSeconds);
+          } else {
+            submitMockExam();
+          }
+        }, 1000);
+      }
+
+      function submitMockExam() {
+        stopMockTimer();
+        mockSubmitted = true;
+        let objTotal = 0;
+        let objRight = 0;
+
+        mockQuestions.forEach(function (q) {
+          if (q.type === "choice") {
+            objTotal += 1;
+            const picked = state.answers[q.id];
+            const ok = picked && picked === normalizeAnswerLetter(q.answer);
+            state.correctMap[q.id] = !!ok;
+            if (!ok) state.wrongBook[q.id] = true;
+            if (ok) objRight += 1;
+          }
+        });
+        saveState(state);
+        updateStats();
+        renderQuestionList(mockQuestions);
+
+        // Open all analyses in mock mode after submit
+        document.querySelectorAll("#question-container .q-analysis-box").forEach(function (box) {
+          box.classList.add("open");
+          renderMathIn(box);
+        });
+
+        const banner = document.getElementById("mock-score-banner");
+        banner.innerHTML =
+          '<div class="box-title">📊 模拟交卷结果</div>' +
+          "<p>选择题自动批改：答对 <strong>" + objRight + " / " + objTotal + "</strong> 题。其余填空与 6 道综合大题已全部展开标准答案与防阴详解，请对照步骤自评并一键收藏错题！</p>";
+        banner.style.display = "block";
+      }
+
+      /* ---------- Bind Controls ---------- */
+      document.getElementById("filter-part").addEventListener("change", function (e) {
+        filterState.part = e.target.value;
+        renderQuestionList(getFilteredQuestions());
+      });
+      document.getElementById("filter-type").addEventListener("change", function (e) {
+        filterState.type = e.target.value;
+        renderQuestionList(getFilteredQuestions());
+      });
+      document.getElementById("filter-diff").addEventListener("change", function (e) {
+        filterState.diff = e.target.value;
+        renderQuestionList(getFilteredQuestions());
+      });
+      document.getElementById("filter-keyword").addEventListener("input", function (e) {
+        filterState.keyword = e.target.value;
+        renderQuestionList(getFilteredQuestions());
+      });
+
+      document.getElementById("chip-trap").addEventListener("click", function () {
+        filterState.onlyTrap = !filterState.onlyTrap;
+        this.classList.toggle("active", filterState.onlyTrap);
+        renderQuestionList(getFilteredQuestions());
+      });
+      document.getElementById("chip-wrong").addEventListener("click", function () {
+        filterState.onlyWrong = !filterState.onlyWrong;
+        this.classList.toggle("active", filterState.onlyWrong);
+        renderQuestionList(getFilteredQuestions());
+      });
+      document.getElementById("chip-undone").addEventListener("click", function () {
+        filterState.onlyUndone = !filterState.onlyUndone;
+        this.classList.toggle("active", filterState.onlyUndone);
+        renderQuestionList(getFilteredQuestions());
+      });
+
+      document.getElementById("btn-mode-list").addEventListener("click", function () {
+        mode = "list";
+        stopMockTimer();
+        this.classList.add("active");
+        document.getElementById("btn-mode-mock").classList.remove("active");
+        document.getElementById("mock-timer-box").classList.remove("active");
+        document.getElementById("filter-panel").style.display = "block";
+        document.getElementById("mock-score-banner").style.display = "none";
+        renderQuestionList(getFilteredQuestions());
+      });
+
+      document.getElementById("btn-mode-mock").addEventListener("click", function () {
+        mode = "mock";
+        this.classList.add("active");
+        document.getElementById("btn-mode-list").classList.remove("active");
+        document.getElementById("mock-timer-box").classList.add("active");
+        document.getElementById("filter-panel").style.display = "none";
+        startMockExam();
+      });
+
+      document.getElementById("btn-mock-submit").addEventListener("click", submitMockExam);
+      document.getElementById("btn-mock-reroll").addEventListener("click", startMockExam);
+
+      document.getElementById("btn-reset-records").addEventListener("click", function () {
+        if (window.confirm("确定要清空全部刷题记录、正确率统计与错题本吗？")) {
+          state = { answers: {}, correctMap: {}, wrongBook: {} };
+          saveState(state);
+          updateStats();
+          renderQuestionList(mode === "list" ? getFilteredQuestions() : mockQuestions);
+        }
+      });
+
+      updateStats();
+      renderQuestionList(getFilteredQuestions());
+    })();
+  </script>
+</body>
+</html>
