@@ -1670,6 +1670,11 @@ svg [data-sym] {
   opacity: 0.2;
 }
 
+[data-step].anim-swap.anim-dim {
+  opacity: 0;
+  pointer-events: none;
+}
+
 [data-step].anim-active {
   opacity: 1;
 }
