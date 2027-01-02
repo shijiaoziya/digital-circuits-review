@@ -239,6 +239,16 @@
           </ul>
         </div>
 
+        <h3 id="sec-1-3-3">1.3.3 Mealy 状态机转 Moore 状态机的“状态拆分法”</h3>
+        <p>在工程与考题中，有时需要把一个响应快但容易出毛刺的 <strong>Mealy 状态机</strong>，改造成输出只看现态、抗干扰能力更强的 <strong>Moore 状态机</strong>。怎么改？千万别推倒重来，只需掌握一招<strong>“状态拆分法（State Splitting）”</strong>：</p>
+        <p>核心矛盾在于：Moore 状态机要求每个状态圆圈内部只能写出<strong>唯一一个固定输出值</strong>（$S_k / Y$）；而 Mealy 状态机允许同一个状态在不同入边上输出不同的 $Y$（有的箭头进来时标 $X/0$，有的箭头进来时标 $X/1$）。因此，转换法则只有三步：</p>
+        <ol>
+          <li><strong>逐个检查入边输出：</strong>查看 Mealy 图中每个状态 $S_k$ 的所有进入箭头（包括自环箭头）。如果所有入边标的输出 $Y$ 全都相同（例如全是 $0$），那么该状态无需拆分，直接保留为 Moore 状态 $S_k / 0$。</li>
+          <li><strong>遇到冲突就“一分为二”：</strong>如果某个状态 $S_k$ 既有输出为 $0$ 的入边，又有输出为 $1$ 的入边，就必须把它拆成两个独立的 Moore 状态——<strong>$S_{k0} / 0$</strong> 和 <strong>$S_{k1} / 1$</strong>！把原来所有带 $/0$ 的入边改指 $S_{k0}$，把所有带 $/1$ 的入边改指 $S_{k1}$。</li>
+          <li><strong>出边完全继承：</strong>拆分出来的 $S_{k0}$ 和 $S_{k1}$ 代表相同的历史记忆，只是“上一步的输出不同”，因此它们对未来输入 $X$ 的跳转去向<strong>完全复制原 $S_k$ 的出边规律</strong>。</li>
+        </ol>
+        <p><strong>为什么 Moore 状态数通常比 Mealy 多？</strong>答案就在第 2 步！只要原 Mealy 机中有一个状态在不同入边上输出不同值，Moore 机就必须为它多裂变出一个状态。以“11”序列检测器（检测到连续两个 <code>1</code> 输出 <code>1</code>）为例：Mealy 机只需 2 个状态（$S_0$ 无 <code>1</code>，$S_1$ 已有 <code>1</code>，在 $S_1$ 收到 <code>1</code> 时一边输出 <code>1</code> 一边跳回 $S_1$）；而转成 Moore 机时，$S_1$ 既有来自 $S_0$ 的 <code>1/0</code> 入边，又有来自自身的 <code>1/1</code> 入边，于是 $S_1$ 被迫拆成 $S_{1a}/0$ 和 $S_{1b}/1$，总状态数从 2 个变成 3 个（且输出比 Mealy 晚一拍稳定）。</p>
+
         <h3 id="sec-1-4">1.4 必须死记硬背的触发器特性方程（考场不给功能表！）</h3>
         <p>老师明确宣布：<strong>“最重要的是 JK 触发器！大家要刻意记住 JK 触发器！考试不会给功能表！”</strong> 在第 10 讲的分析和设计中，下面两个核心特性方程就是你的“底层公理”，必须条件反射式写出来：</p>
         <div class="formula-block">
@@ -619,6 +629,48 @@
         <p><strong>2. 状态编码的“格雷码相邻”准则</strong>：假如有 3 个状态 $S_0, S_1, S_2$，用 2 个触发器有 4 个编码（<code>00, 01, 11, 10</code>）可供挑选。为什么 PPT 例 4（序列“111”检测器）偏偏把 $S_2$ 编成 <code>11</code> 而不是 <code>10</code>？因为相邻状态之间尽量只改变 1 个比特位（即 $00 \to 01 \to 11$ 每次只翻 1 位）！这样填进卡诺图时，<code>1</code> 和 <code>×</code> 更容易挨在一起圈成大圈，最终算出来的驱动方程往往能省掉一半的逻辑门！</p>
         <p><strong>3. 第 7 步画逻辑图的阅卷防扣分清单</strong>：考卷上最后画图时，务必检查四件事：① 所有触发器的时钟端 $CP$（或 $C1$）必须连到同一根标着 <code>CLK</code> 的线上，且边沿符号（有/无小圆圈）要与题目要求一致；② 触发器的 $J=K=1$ 或悬空端不能随便空着，必须明确接高电平 <code>1</code>；③ 反馈线从 $Q$ 还是 $\overline{Q}$ 引出，优先直接从触发器的 $\overline{Q}$ 端引线，可以省掉多余的非门；④ 门电路采用国标矩形符号（与门 <code>&amp;</code>、或门 <code>&ge;1</code>、异或门 <code>=1</code>、非门小圆圈），所有输入 $X$ 和输出 $Y$ 必须标清字母。</p>
 
+        <h3 id="sec-4-2-1">4.2.1 进阶杀手锏：隐含表（Implication Table）状态化简手把手步进演练</h3>
+        <p>遇到 3~4 个状态时，“找同款”心法一眼就能看穿；但考试一旦给出 <strong>5~7 个状态</strong>，很多状态是否等价取决于“它们的次态是否也等价”（套娃依赖），光靠肉眼极易看漏！此时必须祭出教科书标准工具——<strong>隐含表（Implication Table）</strong>，机械化三步走就能 100% 找出所有等价状态。</p>
+        <div class="example-box">
+          <div class="box-title">📝 步进演练：用隐含表化简下面这个 6 状态 Mealy 状态表</div>
+          <p>给定原始状态表（现态 $A\sim F$，输入 $X\in\{0,1\}$，表中格式为“次态/输出”）：</p>
+          <table class="kmap-table">
+            <thead>
+              <tr><th>现态</th><th>$X=0$（次态/输出）</th><th>$X=1$（次态/输出）</th><th>输出特征 $(Y_0, Y_1)$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>$A$</strong></td><td><code>D / 0</code></td><td><code>A / 1</code></td><td><code>(0, 1)</code></td></tr>
+              <tr><td><strong>$B$</strong></td><td><code>D / 0</code></td><td><code>E / 0</code></td><td><code>(0, 0)</code></td></tr>
+              <tr><td><strong>$C$</strong></td><td><code>F / 0</code></td><td><code>E / 0</code></td><td><code>(0, 0)</code></td></tr>
+              <tr><td><strong>$D$</strong></td><td><code>C / 0</code></td><td><code>D / 1</code></td><td><code>(0, 1)</code></td></tr>
+              <tr><td><strong>$E$</strong></td><td><code>A / 1</code></td><td><code>D / 0</code></td><td><code>(1, 0)</code></td></tr>
+              <tr><td><strong>$F$</strong></td><td><code>B / 0</code></td><td><code>F / 1</code></td><td><code>(0, 1)</code></td></tr>
+            </tbody>
+          </table>
+          <ol>
+            <li><strong>第 1 步（画左下三角格，输出不同直接打 <code>×</code>）：</strong>
+              列为 $A, B, C, D, E$，行为 $B, C, D, E, F$。逐格对比两个状态在 $X=0$ 和 $X=1$ 下的输出特征：
+              <ul>
+                <li>$E$ 的输出是 <code>(1,0)</code>，与谁都不同，所以第 $E$ 行/列全部直接打 <code>×</code>；</li>
+                <li>$\{A, D, F\}$ 输出均为 <code>(0,1)</code>，$\{B, C\}$ 输出均为 <code>(0,0)</code>，两组之间跨组配对全部打 <code>×</code>；</li>
+                <li>剩下的“同输出格”填入它们的<strong>隐含次态对</strong>（相同状态或自身对可省略）：
+                  格子 $(A, D)$ 填 <code>C-D</code>；格子 $(A, F)$ 填 <code>B-D</code>；格子 $(B, C)$ 填 <code>D-F</code>；格子 $(D, F)$ 填 <code>B-C</code>。</li>
+              </ul>
+            </li>
+            <li><strong>第 2 步（迭代打叉，多米诺骨牌效应）：</strong>
+              检查第 1 步没打叉的格子，只要它里面写的“隐含对”在表中已经被打叉了，这个格子也必须打叉！
+              <ul>
+                <li>查 $(A, D)$ 里的 <code>C-D</code>：$(C, D)$ 输出不同，在第 1 步已被打叉 $\Rightarrow$ <strong>$(A, D)$ 打叉 <code>×</code>！</strong></li>
+                <li>查 $(A, F)$ 里的 <code>B-D</code>：$(B, D)$ 输出不同，在第 1 步已被打叉 $\Rightarrow$ <strong>$(A, F)$ 打叉 <code>×</code>！</strong></li>
+                <li>查 $(B, C)$ 里的 <code>D-F</code>：$(D, F)$ 没被打叉，<strong>保留</strong>！</li>
+                <li>查 $(D, F)$ 里的 <code>B-C</code>：$(B, C)$ 没被打叉，<strong>保留</strong>！</li>
+              </ul>
+            </li>
+            <li><strong>第 3 步（再查一轮，收敛合并等价类）：</strong>
+              再扫一轮，剩下的 $(B, C)$ 和 $(D, F)$ 互相依赖且均未被叉掉，过程收敛！结论：<strong>$B \equiv C$</strong>（合并为 $B$，删去 $C$）、<strong>$D \equiv F$</strong>（合并为 $D$，删去 $F$），原 6 状态电路成功化简为 4 状态 $\{A, B, D, E\}$！</li>
+          </ol>
+        </div>
+
         <div class="example-box">
           <div class="box-title">📝 经典例题 4（PPT 例 3 完整复盘）：给定 6 状态转换图，用 JK 触发器设计同步计数器</div>
           <p><strong>题目：</strong>用上升沿 JK 触发器设计一个同步时序电路，要求有效状态循环为：$000/1 \to 001/0 \to 010/0 \to 011/0 \to 100/0 \to 101/0 \to 000/1$（斜杠后为输出 $Y$，现态记为 $Q_2 Q_1 Q_0$）。</p>
@@ -779,6 +831,105 @@
           </svg>
           <figcaption>图 10-7：串行序列“111”检测器完整状态转换图（实线为化简后的 3 个有效态，橙色虚线为无效态 10 自启动路径）</figcaption>
         </figure>
+
+        <h3 id="sec-4-4">4.4 考场最高频坑：重叠检测 vs 非重叠检测（以 <code>1011</code> 序列检测器为例）</h3>
+        <p>做序列检测器设计题时，审题第一眼必须死盯括号里的一句话：<strong>“允许重叠检测”还是“不允许重叠检测（非重叠）”？</strong>一字之差，状态图只差一根箭头，但输出序列完全不同！我们以考场最经典的 <strong><code>1011</code> 序列检测器（Mealy 型）</strong>为例，把两种电路的状态图画在一起逐拍追踪。</p>
+        <p>定义 4 个状态：$S_0$（初始/无有效前缀）、$S_1$（已收到 <code>1</code>）、$S_2$（已收到 <code>10</code>）、$S_3$（已收到 <code>101</code>）。在 $S_0, S_1, S_2$ 时，两种检测器完全一样；<strong>唯一的分水岭发生在 $S_3$ 收到最后一个 <code>1</code>（即凑齐 <code>1011</code>，输出 $Y=1$）的那一瞬间：</strong></p>
+        <ul>
+          <li><strong>重叠检测（Overlapping）：</strong>刚凑齐的 <code>1011</code> 最后那个 <code>1</code>，可以同时兼职充当下一个 <code>1011</code> 的开头第一个 <code>1</code>！因此 $S_3 \xrightarrow{1/1} S_1$（保留 <code>1</code> 的记忆）。</li>
+          <li><strong>非重叠检测（Non-overlapping）：</strong>一旦成功检测到一个完整 <code>1011</code>，前面的数据全部作废清零，必须从头再凑！因此 $S_3 \xrightarrow{1/1} S_0$（直接复位回起点）。（⚠️ <strong>防坑注意：</strong>如果 $S_3$ 收到的是 <code>0</code>，即序列变成 <code>1010</code>，并未成功触发检测，那么后缀 <code>10</code> 依然有效，两种电路均跳回 $S_2$！）</li>
+        </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 760 270" width="100%" height="270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1011序列检测器重叠检测与非重叠检测双状态图对比">
+            <defs>
+              <marker id="lec10-arr-ov" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+              <marker id="lec10-arr-diff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="760" height="270" fill="none" />
+            <!-- 中间分隔线 -->
+            <line x1="380" y1="15" x2="380" y2="255" stroke="#cbd5e1" stroke-dasharray="5 4" stroke-width="1.5" />
+
+            <!-- 左侧：重叠检测 -->
+            <text x="190" y="25" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">① 重叠检测 (S3 收到 1/1 → S1)</text>
+            <circle cx="55" cy="145" r="22" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="55" y="150" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">S0</text>
+            <circle cx="145" cy="145" r="22" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="145" y="150" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">S1</text>
+            <circle cx="235" cy="145" r="22" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="235" y="150" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">S2</text>
+            <circle cx="325" cy="145" r="22" fill="none" stroke="#059669" stroke-width="2.2" />
+            <text x="325" y="150" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">S3</text>
+            <!-- S0->S1, S1->S2, S2->S3 -->
+            <line x1="77" y1="145" x2="121" y2="145" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arr-ov)" />
+            <text x="99" y="138" text-anchor="middle" fill="currentColor" font-size="11">1/0</text>
+            <line x1="167" y1="145" x2="211" y2="145" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arr-ov)" />
+            <text x="189" y="138" text-anchor="middle" fill="currentColor" font-size="11">0/0</text>
+            <line x1="257" y1="145" x2="301" y2="145" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arr-ov)" />
+            <text x="279" y="138" text-anchor="middle" fill="currentColor" font-size="11">1/0</text>
+            <!-- 自环 S0(0/0), S1(1/0) -->
+            <path d="M 43,126 C 30,90 80,90 67,126" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#lec10-arr-ov)" />
+            <text x="55" y="92" text-anchor="middle" fill="currentColor" font-size="11">0/0</text>
+            <path d="M 133,126 C 120,90 170,90 157,126" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#lec10-arr-ov)" />
+            <text x="145" y="92" text-anchor="middle" fill="currentColor" font-size="11">1/0</text>
+            <!-- S2 -> S0 (0/0), S3 -> S2 (0/0) -->
+            <path d="M 225,165 Q 145,215 65,165" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#lec10-arr-ov)" />
+            <text x="145" y="205" text-anchor="middle" fill="currentColor" font-size="11">0/0</text>
+            <path d="M 312,126 Q 280,95 248,126" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#lec10-arr-ov)" />
+            <text x="280" y="102" text-anchor="middle" fill="currentColor" font-size="11">0/0</text>
+            <!-- 核心区别：S3 -> S1 (1/1) -->
+            <path d="M 325,167 Q 235,248 148,167" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#lec10-arr-diff)" />
+            <text x="242" y="232" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">1/1（复用末尾 1 → 回 S1）</text>
+
+            <!-- 右侧：非重叠检测 -->
+            <text x="570" y="25" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">② 非重叠检测 (S3 收到 1/1 → S0)</text>
+            <circle cx="435" cy="145" r="22" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="435" y="150" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">S0</text>
+            <circle cx="525" cy="145" r="22" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="525" y="150" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">S1</text>
+            <circle cx="615" cy="145" r="22" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="615" y="150" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">S2</text>
+            <circle cx="705" cy="145" r="22" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <text x="705" y="150" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">S3</text>
+            <!-- S0->S1, S1->S2, S2->S3 -->
+            <line x1="457" y1="145" x2="501" y2="145" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arr-ov)" />
+            <text x="479" y="138" text-anchor="middle" fill="currentColor" font-size="11">1/0</text>
+            <line x1="547" y1="145" x2="591" y2="145" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arr-ov)" />
+            <text x="569" y="138" text-anchor="middle" fill="currentColor" font-size="11">0/0</text>
+            <line x1="637" y1="145" x2="681" y2="145" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-arr-ov)" />
+            <text x="659" y="138" text-anchor="middle" fill="currentColor" font-size="11">1/0</text>
+            <!-- 自环 S0(0/0), S1(1/0) -->
+            <path d="M 423,126 C 410,90 460,90 447,126" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#lec10-arr-ov)" />
+            <text x="435" y="92" text-anchor="middle" fill="currentColor" font-size="11">0/0</text>
+            <path d="M 513,126 C 500,90 550,90 537,126" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#lec10-arr-ov)" />
+            <text x="525" y="92" text-anchor="middle" fill="currentColor" font-size="11">1/0</text>
+            <!-- S2 -> S0 (0/0), S3 -> S2 (0/0) -->
+            <path d="M 605,165 Q 525,212 445,165" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#lec10-arr-ov)" />
+            <text x="525" y="198" text-anchor="middle" fill="currentColor" font-size="11">0/0</text>
+            <path d="M 692,126 Q 660,95 628,126" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#lec10-arr-ov)" />
+            <text x="660" y="102" text-anchor="middle" fill="currentColor" font-size="11">0/0</text>
+            <!-- 核心区别：S3 -> S0 (1/1) -->
+            <path d="M 705,167 Q 570,256 435,167" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#lec10-arr-diff)" />
+            <text x="570" y="242" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">1/1（彻底清零 → 回 S0）</text>
+          </svg>
+          <figcaption>图 10-7b：<code>1011</code> 序列检测器“重叠检测”与“非重叠检测”双状态图对比（红色箭头为唯一差异）</figcaption>
+        </figure>
+
+        <p><strong>输入流 <code>X = 1 0 1 1 0 1 1</code> 逐拍对比追踪表：</strong></p>
+        <table class="kmap-table">
+          <thead>
+            <tr><th>时钟拍数 &amp; 输入 $X$</th><th>第 1 拍 (<code>1</code>)</th><th>第 2 拍 (<code>0</code>)</th><th>第 3 拍 (<code>1</code>)</th><th>第 4 拍 (<code>1</code>)</th><th>第 5 拍 (<code>0</code>)</th><th>第 6 拍 (<code>1</code>)</th><th>第 7 拍 (<code>1</code>)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>重叠检测（次态 / $Y$）</strong></td><td>$S_1$ / <code>0</code></td><td>$S_2$ / <code>0</code></td><td>$S_3$ / <code>0</code></td><td><strong>$S_1$ / <code>1</code></strong></td><td>$S_2$ / <code>0</code></td><td>$S_3$ / <code>0</code></td><td><strong>$S_1$ / <code>1</code></strong></td></tr>
+            <tr><td><strong>非重叠检测（次态 / $Y$）</strong></td><td>$S_1$ / <code>0</code></td><td>$S_2$ / <code>0</code></td><td>$S_3$ / <code>0</code></td><td><strong>$S_0$ / <code>1</code></strong></td><td>$S_0$ / <code>0</code></td><td>$S_1$ / <code>0</code></td><td>$S_1$ / <code>0</code></td></tr>
+          </tbody>
+        </table>
+        <p>一目了然：面对 7 位序列 <code>1011011</code>，重叠检测成功捕获到<strong>两次</strong> <code>1011</code>（第 4 拍和第 7 拍均输出 <code>1</code>），而非重叠检测在第 4 拍输出 <code>1</code> 后直接归零，导致第 5~7 拍只剩下 <code>011</code>，第 7 拍只能输出 <code>0</code>！</p>
 
         <!-- ==================== 第五节 ==================== -->
         <h2 id="sec-5">5. 压轴核心：无效状态自启动检验与“改 × 破死循环”实战 <span class="exam-tag badge-trap">致命得分点</span></h2>

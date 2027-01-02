@@ -695,6 +695,47 @@
           <li><strong>CD4511（CMOS 译码器）：</strong>自带锁存控制端 <code>LE</code>（Latch Enable）：<code>LE=0</code> 时正常透传译码；<code>LE=1</code> 时把当前显示的数值锁存保持住，输入怎么变都不影响显示。</li>
         </ol>
 
+        <div class="tip-box">
+          <div class="box-title">💡 深度拆解：74LS48/47 的 $\overline{LT}$、$\overline{BI}/\overline{RBO}$、$\overline{RBI}$ 三端优先级与协同机制</div>
+          <p>很多同学虽然背过这三个引脚的名字，但一旦把它们同时放在真值表里就分不清谁听谁的。其实 74LS48/47 内部对这三个控制端设置了极其严格的<strong>三级优先权（从高到低）</strong>：</p>
+          <ol>
+            <li><strong>第一优先级（最高）：$\overline{BI}/\overline{RBO}$（灭灯输入 / 动态灭零输出，低有效）</strong>。只要外部强行把 $\overline{BI}/\overline{RBO}$ 拉低到 <code>0</code>，相当于拉下了总电闸——无论 $\overline{LT}$、$\overline{RBI}$ 和输入 BCD 码是什么，数码管<strong>7 段全部熄灭</strong>！<em>（注意：它是一个双向复用引脚，外部强制灌入 <code>0</code> 时充当 $\overline{BI}$ 灭灯输入；平时不强拉时，由芯片内部向下一位输出 $\overline{RBO}$ 灭零信号。）</em></li>
+            <li><strong>第二优先级：$\overline{LT}$（Lamp Test，灯测试，低有效）</strong>。在 $\overline{BI}=1$（总闸未关闭）的前提下，只要 $\overline{LT}=0$，无论 $\overline{RBI}$ 和 BCD 码输入什么，7 段 <code>a~g</code> <strong>全部点亮显示数字“8”</strong>，专门用来排查数码管有没有断笔划。</li>
+            <li><strong>第三优先级（正常译码与动态灭零）：$\overline{RBI}$（Ripple Blanking Input，动态灭零输入，低有效）</strong>。只有当 $\overline{BI}=1$ 且 $\overline{LT}=1$ 时，芯片才真正看 BCD 输入 $DCBA$ 和 $\overline{RBI}$：
+              <ul>
+                <li><strong>触发灭零</strong>：当 $\overline{RBI}=0$ <strong>且</strong> 本位输入 BCD 码为 $0000$ 时，本位数码管熄灭，同时芯片内部把 $\overline{RBO}$ 拉低为 <code>0</code>，相当于给下一位递话筒：“我是前导 0，我已经灭了，你如果也是 0 就跟着一起灭！”</li>
+                <li><strong>终止灭零</strong>：只要本位输入的不是 $0000$（哪怕是 `1`~`9`），或者本位收到的 $\overline{RBI}=1$，本位就<strong>正常译码点亮</strong>，并且把 $\overline{RBO}$ 抬高为 <code>1</code>，告诉后面所有低位：“我已经亮了，从我往后的 0 都是有效数字，绝对不许再灭！”</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 5b：4 位数码管级联自动熄灭前导无效零（如把 <code>0025</code> 显示为 <code>  25</code>，个位保留 <code>0</code>）</div>
+          <p><strong>题目：</strong>现有 4 片 74LS48 驱动 4 个共阴极数码管（从左到右依次为千位、百位、十位、个位）。要求实现：当输入为 <code>0025</code> 时显示 <code>  25</code>（自动熄灭前导无效零）；当输入为 <code>0000</code> 时显示 <code>   0</code>（全零时个位必须保留显示 <code>0</code>，不能全部黑屏）。请写出 $\overline{LT}$、$\overline{RBI}$ 与 $\overline{RBO}$ 的具体级联接法，并逐位推演 <code>0025</code> 的信号流动过程。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>级联接线方案（核心口诀：高位 $\overline{RBO}$ 接次高位 $\overline{RBI}$，个位 $\overline{RBI}$ 接高电平 `1`）：</strong>
+              <ul>
+                <li><strong>$\overline{LT}$ 端</strong>：4 片 74LS48 的 $\overline{LT}$ 全部并联接高电平 <code>+5V</code>（正常工作模式，不测试）。</li>
+                <li><strong>千位（最高位）</strong>：$\overline{RBI}$ 直接接地（<code>0</code>），表示“最高位只要输入 <code>0000</code> 就允许灭零”；千位的 $\overline{RBO}$ 连到<strong>百位</strong>的 $\overline{RBI}$。</li>
+                <li><strong>百位</strong>：$\overline{RBO}$ 连到<strong>十位</strong>的 $\overline{RBI}$。</li>
+                <li><strong>十位</strong>：$\overline{RBO}$ <strong>悬空不接</strong>（因为个位不能跟着灭！）。</li>
+                <li><strong>个位（最低位）</strong>：$\overline{RBI}$ 必须直接接高电平 <code>+5V</code>（<code>1</code>），强制禁止个位灭零！这样即使千、百、十位全是 `0` 而熄灭，个位依然会稳稳点亮显示 `0`。</li>
+              </ul>
+            </li>
+            <li><strong>逐位信号推演（输入 <code>0025</code>）：</strong>
+              <ul>
+                <li><strong>千位</strong>：输入 <code>0000</code>，且 $\overline{RBI}=0$ $\rightarrow$ 满足灭零条件，<strong>千位熄灭</strong>，输出 $\overline{RBO}=0$ 传给百位；</li>
+                <li><strong>百位</strong>：输入 <code>0000</code>，收到 $\overline{RBI}=0$ $\rightarrow$ 满足灭零条件，<strong>百位熄灭</strong>，输出 $\overline{RBO}=0$ 传给十位；</li>
+                <li><strong>十位</strong>：输入 <code>0010</code>（数字 2 $\ne 0$），尽管收到 $\overline{RBI}=0$，但因为不是 `0000`，<strong>十位正常点亮显示 <code>2</code></strong>（若后面还有小数位，其 $\overline{RBO}$ 也会输出 <code>1</code> 阻断后续灭零）；</li>
+                <li><strong>个位</strong>：输入 <code>0101</code>（数字 5），且 $\overline{RBI}=1$ $\rightarrow$ <strong>个位正常点亮显示 <code>5</code></strong>。</li>
+              </ul>
+              最终 4 位数码管完美呈现 <strong><code>  25</code></strong>！而若输入 <code>0000</code>，千、百、十位依次熄灭，个位因 $\overline{RBI}=1$ 强制亮出 <code>0</code>，呈现 <strong><code>   0</code></strong>。
+            </li>
+          </ol>
+        </div>
+
         <!-- 小节 5：数据选择器与数据分配器 -->
         <h2 id="sec-5">5. 数据选择器（MUX）与数据分配器（DEMUX） <span class="exam-tag badge-high">全卷压轴级</span></h2>
 

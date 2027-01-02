@@ -377,6 +377,40 @@
           <p><strong>结论：</strong>总电流 $0.5\text{ mA}$，输入 $1010$ 时输出 $-3.125\text{ V}$，1 LSB 步长为 $0.3125\text{ V}$。</p>
         </div>
 
+        <h3 id="sec-3-4">3.4 双极性输出 DAC：偏移二进制码实现 $\pm V_{\text{REF}}$ 正负对称输出</h3>
+        <p>前面推出来的倒 $T$ 型 DAC 只能输出单极性电压（比如 $0 \sim +V_{REF}$ 或 $0 \sim -V_{REF}$）。但在音频放大、电机正反转控制和函数信号发生器里，模拟信号往往需要<strong>有正有负、关于 $0\text{ V}$ 对称</strong>（例如 $-5\text{ V} \sim +5\text{ V}$）。怎么在单极性倒 $T$ 型 DAC 的基础上，零成本改出双极性输出呢？工程上的绝招叫做<strong>偏移二进制码（Offset Binary）+ 偏置电流平移</strong>！</p>
+        <p>以 4 位倒 $T$ 型 DAC 为例，原本 $D = 0000 \sim 1111$（十进制 $0 \sim 15$）对应 16 个台阶。如果我们想让正中间的编码 <strong>`1000`（十进制 8）恰好输出 $0\text{ V}$</strong>，而 `0000` 输出负满偏 $-V_{REF}$、`1111` 输出正满偏，只需做两步简单的模拟加法运算：</p>
+        <ol>
+          <li><strong>把整个量程放大 2 倍</strong>：将运放反馈电阻从 $R$ 翻倍为 $R_F = 2R$（或者在后级接 2 倍放大器），使总跨度从 $V_{REF}$ 变成 $2V_{REF}$，每 $1\text{ LSB}$ 步长变为 $\frac{2V_{REF}}{2^n} = \frac{V_{REF}}{2^{n-1}}$。</li>
+          <li><strong>在求和点叠加上一个大小正好等于半满量程（$-V_{REF}/2$ 对应的偏置电流 $I_{\text{bias}} = \frac{V_{REF}}{2R}$）的反向恒定电流</strong>：相当于把整个输出曲线向下（或向正方向）硬生生平移了半个量程！这样一来：
+            $$u_{o,\text{bipolar}} = \frac{V_{REF}}{2^{n-1}}\sum_{i=0}^{n-1} D_i 2^i - V_{REF} = V_{REF}\left(\frac{D}{2^{n-1}} - 1\right) \tag{14-13}$$
+          </li>
+        </ol>
+        <p>代几个关键数字进去立刻豁然开朗（以 $n=4$ 为例，$2^{n-1} = 8$）：</p>
+        <ul>
+          <li>当输入 `0000`（$D = 0$）时：$u_o = V_{REF}(0 - 1) = \mathbf{-V_{REF}}$（<strong>负满偏</strong>）；</li>
+          <li>当输入 `1000`（$D = 8$）时：$u_o = V_{REF}(8/8 - 1) = \mathbf{0\text{ V}}$（<strong>零电平中心</strong>）；</li>
+          <li>当输入 `1111`（$D = 15$）时：$u_o = V_{REF}(15/8 - 1) = \mathbf{+\frac{7}{8}V_{REF} = +V_{REF} - 1\text{ LSB}}$（<strong>正满偏</strong>，与单极性最高只到 $V_{REF} - 1\text{ LSB}$ 同理）。</li>
+        </ul>
+
+        <div class="example-box">
+          <div class="box-title">📝 增补例题：4 位双极性偏移二进制码 DAC 数值计算</div>
+          <p><strong>题目：</strong>已知某 4 位双极性 DAC 采用偏移二进制码编码，参考电压 $V_{REF} = 8\text{ V}$，满足式 (14-13) $u_o = V_{REF}\left(\frac{D}{8} - 1\right)$。求：（1）最小分辨率 $1\text{ LSB}$ 电压值；（2）输入分别为 `0000`、`0100`、`1000`、`1101`、`1111` 时的输出模拟电压。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>$1\text{ LSB}$ 步长：</strong>总跨度约 $16\text{ V}$（$-8\text{ V} \sim +7\text{ V}$），共 $2^4 = 16$ 个台阶，因此 $1\text{ LSB} = \frac{2V_{REF}}{16} = \frac{16\text{ V}}{16} = \mathbf{1\text{ V}}$。</li>
+            <li><strong>各编码对应输出电压：</strong>
+              <ul>
+                <li>`0000`（$D=0$）：$u_o = 8 \times (0/8 - 1) = \mathbf{-8\text{ V}}$（负满偏）；</li>
+                <li>`0100`（$D=4$）：$u_o = 8 \times (4/8 - 1) = \mathbf{-4\text{ V}}$；</li>
+                <li>`1000`（$D=8$）：$u_o = 8 \times (8/8 - 1) = \mathbf{0\text{ V}}$（零点）；</li>
+                <li>`1101`（$D=13$）：$u_o = 8 \times (13/8 - 1) = \mathbf{+5\text{ V}}$；</li>
+                <li>`1111`（$D=15$）：$u_o = 8 \times (15/8 - 1) = \mathbf{+7\text{ V}}$（正满偏 $= +V_{REF} - 1\text{ LSB}$）。</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
         <!-- ==================== 第 4 节 ==================== -->
         <h2 id="sec-4">4. 集成芯片 DAC0832 双缓冲原理与微机接口 <span class="exam-tag badge-mid">应用</span></h2>
 
@@ -507,6 +541,23 @@
           <p><strong>结论：</strong>只舍不入法输出分别为 `010` 和 `101`（最大误差 $1\text{ V}$）；四舍五入法对 $2.8\text{ V}$ 输出 `011`（最大误差 $\pm 0.5\text{ V}$）。</p>
         </div>
 
+        <h3 id="sec-5-4">5.4 量化信噪比直觉推导：$SNR \approx 6.02n + 1.76\text{ dB}$</h3>
+        <p>买音频芯片或示波器时，参数表里常写着“12 位 ADC 理论信噪比约 $74\text{ dB}$”，或者老师直接甩出一句口诀：<strong>“ADC 每多 1 bit，动态范围和信噪比就提升约 $6\text{ dB}$！”</strong> 这个著名的 $SNR \approx 6.02n + 1.76\text{ dB}$ 公式究竟是怎么来的？其实不需要高深数学，用初中比例和物理直觉就能一眼看穿：</p>
+        <ol>
+          <li><strong>信号有多大？</strong>设满量程输入是一个峰-峰值正好撑满 $2^n$ 个台阶的正弦波，即峰-峰值 $V_{pp} = 2^n \Delta$，振幅 $A = 2^{n-1}\Delta$。正弦波的有效值（RMS）是振幅除以 $\sqrt{2}$，因此信号有效值电压为：
+            $$V_{S,\text{rms}} = \frac{2^{n-1}\Delta}{\sqrt{2}}$$
+          </li>
+          <li><strong>量化噪声有多大？</strong>四舍五入量化时，误差 $e_q$ 在 $[-\frac{\Delta}{2}, +\frac{\Delta}{2}]$ 之间均匀分布。均匀分布的方差（均方噪声功率）是一个经典结论 $\overline{e_q^2} = \frac{\Delta^2}{12}$，开根号即得量化噪声的有效值电压：
+            $$V_{N,\text{rms}} = \frac{\Delta}{\sqrt{12}}$$
+          </li>
+          <li><strong>一除取对数，答案秒出！</strong>把信号有效值除以噪声有效值，台阶 $\Delta$ 刚好约掉：
+            $$\frac{V_{S,\text{rms}}}{V_{N,\text{rms}}} = \frac{2^{n-1}\Delta / \sqrt{2}}{\Delta / \sqrt{12}} = 2^{n-1}\sqrt{6} = 2^n \sqrt{1.5}$$
+            换算成工程常用的分贝（$\text{dB} = 20\log_{10}(\text{电压比})$）：
+            $$SNR_{\text{dB}} = 20\log_{10}(2^n) + 20\log_{10}\sqrt{1.5} = 20n \times 0.30103 + 1.76 \approx \mathbf{6.02n + 1.76\text{ dB}} \tag{14-14}$$
+          </li>
+        </ol>
+        <p><strong>直觉记忆法</strong>：为什么每增加 $1\text{ bit}$ 提升约 $6\text{ dB}$？因为位数 $n$ 每 $+1$，把同一段电压切分的份数就翻倍，<strong>量化台阶 $\Delta$ 就减半</strong>，于是量化噪声电压跟着减半，信噪电压比就<strong>翻了 2 倍</strong>；而在分贝的世界里，电压翻 2 倍恰好就是 $20\log_{10}(2) \approx 6.02\text{ dB}$！（例如：8 位约 $49.9\text{ dB}$，12 位约 $74.0\text{ dB}$，16 位 CD 音质约 $98.1\text{ dB}$）。</p>
+
         <!-- ==================== 第 6 节 ==================== -->
         <h2 id="sec-6">6. 三大经典 ADC 电路深度剖析与集成芯片 ADC0804 <span class="exam-tag badge-high">高频</span></h2>
         <p>理解了采样、保持、量化与编码的通用流程后，接下来要回答的核心电路问题是：工程上究竟用什么硬件架构把“连续电压归并到离散数字码”？根据工作机制的差异，ADC 分为<strong>直接 A/D 转换电路</strong>（包括并联比较型和逐次逼近型）和<strong>间接 A/D 转换电路</strong>（典型代表为双积分型）两大阵营。这三种经典架构恰好分别代表了“极致速度”“均衡性价比”和“极致抗干扰高精度”三条截然不同的工程路线。</p>
@@ -617,6 +668,56 @@
           </ol>
           <p><strong>结论：</strong>经过 4 拍转换，最终输出二进制数字量为 <strong>`1010`</strong>（对应十进制 $10$，代表电压 $5.0\text{ V}$，量化误差 $-0.3\text{ V}$，在 $1\text{ LSB} = 0.5\text{ V}$ 允许范围内）。</p>
         </div>
+
+        <p>除了单通道的 ADC0804，教材与微机接口考题中还常考一款经典的 8 通道 8 位逐次逼近型芯片——<strong>ADC0809</strong>。它内部集成了一个 8 选 1 模拟开关（由 3 位地址线 $ADDC, ADDB, ADDA$ 选择 $IN_0 \sim IN_7$ 哪一路输入），以及一套极其规范的四线控制握手信号：<strong><code>ALE</code>、<code>START</code>、<code>EOC</code>、<code>OE</code></strong>。</p>
+        <ul>
+          <li><strong><code>ALE</code>（地址锁存允许，上升沿有效）</strong>：先把通道号放到 $ADDC \sim ADDA$ 上，给 <code>ALE</code> 一个正脉冲，把通道地址锁存进内部译码器；</li>
+          <li><strong><code>START</code>（启动转换，正脉冲有效）</strong>：常与 <code>ALE</code> 并联。<code>START</code> 上升沿清除内部 SAR 寄存器，<strong>下降沿</strong>正式启动逐次逼近转换；</li>
+          <li><strong><code>EOC</code>（转换结束信号，高电平有效）</strong>：转换启动后 <code>EOC</code> 立刻拉低（表示“正在忙着转换”），经过约 $100\ \mu\text{s}$（64 个时钟周期）转换完成后，<code>EOC</code> 跳回<strong>高电平</strong>通知单片机“数据已就绪”；</li>
+          <li><strong><code>OE</code>（输出允许，高电平有效）</strong>：单片机检测到 <code>EOC = 1</code> 后，把 <code>OE</code> 拉高，打开内部三态输出缓冲器，把 8 位结果 $D_7 \sim D_0$ 读走。</li>
+        </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ADC0809转换握手时序图">
+            <rect x="0" y="0" width="680" height="230" fill="none" />
+            <text x="340" y="18" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">ADC0809 四线转换握手时序图（ALE / START / EOC / OE / D7~D0）</text>
+            <text x="15" y="52" fill="#2563eb" font-size="11" font-weight="bold">ADD[C:A]</text>
+            <text x="15" y="88" fill="#059669" font-size="11" font-weight="bold">ALE/START</text>
+            <text x="15" y="126" fill="#dc2626" font-size="11" font-weight="bold">EOC</text>
+            <text x="15" y="164" fill="#d97706" font-size="11" font-weight="bold">OE</text>
+            <text x="15" y="202" fill="currentColor" font-size="11" font-weight="bold">D7~D0</text>
+
+            <!-- ADD[C:A] -->
+            <polygon points="105,48 120,38 220,38 235,48 220,58 120,58" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="170" y="52" text-anchor="middle" fill="#2563eb" font-size="10">通道地址稳定</text>
+
+            <!-- ALE/START pulse -->
+            <polyline points="95,92 145,92 145,70 195,70 195,92 645,92" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="170" y="65" text-anchor="middle" fill="#059669" font-size="9">正脉冲启动</text>
+
+            <!-- EOC: drops at 195, rises at 440 -->
+            <polyline points="95,112 195,112 195,132 440,132 440,112 645,112" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="317" y="125" text-anchor="middle" fill="#dc2626" font-size="10">低电平：正在逐次逼近转换 (~100us)</text>
+            <text x="515" y="106" text-anchor="middle" fill="#dc2626" font-size="10">EOC=1 转换完成</text>
+
+            <!-- OE: high from 475 to 600 -->
+            <polyline points="95,168 475,168 475,146 600,146 600,168 645,168" fill="none" stroke="#d97706" stroke-width="2" />
+            <text x="537" y="141" text-anchor="middle" fill="#d97706" font-size="9">OE=1 允许输出</text>
+
+            <!-- D7~D0: Hi-Z except 475..600 -->
+            <line x1="95" y1="198" x2="475" y2="198" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,3" />
+            <text x="285" y="193" text-anchor="middle" fill="currentColor" font-size="10" opacity="0.7">高阻态 (Hi-Z)</text>
+            <polygon points="475,198 488,186 587,186 600,198 587,210 488,210" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="537" y="202" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">有效输出数据</text>
+            <line x1="600" y1="198" x2="645" y2="198" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,3" />
+
+            <!-- 关键虚线 -->
+            <line x1="145" y1="38" x2="145" y2="95" stroke="#059669" stroke-opacity="0.4" stroke-dasharray="3,3" />
+            <line x1="195" y1="70" x2="195" y2="135" stroke="#dc2626" stroke-opacity="0.4" stroke-dasharray="3,3" />
+            <line x1="475" y1="146" x2="475" y2="210" stroke="#d97706" stroke-opacity="0.4" stroke-dasharray="3,3" />
+          </svg>
+          <figcaption>图 14-9：ADC0809 地址锁存、启动转换、状态查询与三态读出完整握手时序图（原创 SVG）</figcaption>
+        </figure>
 
         <h3 id="sec-6-3">6.3 双积分型 ADC：定时间积分、定斜率反积分与工频干扰抑制</h3>
         <p>前面两种 ADC 都是“直接把电压和参考电压对比”，但工业现场往往充满了来自电机、电焊机和市电电网的 $50\text{ Hz}$ 交流电磁干扰。直接比较型 ADC 采样一瞬间如果恰好撞在干扰波峰上，读数就会剧烈跳动。为了在强干扰环境下实现高精度的测量（例如数字万用表和电子秤），工程师发明了属于<strong>间接 A/D 转换</strong>的<strong>双积分型（Dual-Slope）ADC</strong>——它的核心哲学是：<strong>先把电压转换成时间，再用固定频率的时钟去数这个时间有多长！</strong></p>

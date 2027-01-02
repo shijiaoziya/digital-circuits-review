@@ -271,6 +271,111 @@
           </ul>
         </div>
 
+        <h3>3.1 多级门电路变换的“加双泡泡（Bubble Pushing）”直觉图解法</h3>
+        <p>很多同学一遇到“把多级与-或电路全变成与非门（或全变成或非门）”，就对着复杂表达式硬套摩根定律，套着套着非号就漏了。其实在硬件工程师眼里，根本不需要死算公式——只要学会一招<strong>“加双泡泡（Bubble Pushing）”图解法</strong>，零基础 5 秒就能在图上直接画完转换！</p>
+        <p>它的底层逻辑只有两句大白话：</p>
+        <ol>
+          <li><strong>第一句（双泡泡抵消不变）</strong>：在电路的任何一根导线上，连续加上<strong>两个反相小圆圈（泡泡）</strong>，相当于“取反两次”，信号逻辑完全不变（$\overline{\overline{X}} = X$）。</li>
+          <li><strong>第二句（推泡泡变门型，即摩根定律的图形版）</strong>：
+            <ul>
+              <li>一个<strong>输入端全带泡泡的或门</strong>，等价于一个<strong>与非门</strong>（因为 $\overline{X} + \overline{Y} = \overline{X \cdot Y}$）；</li>
+              <li>同理，一个<strong>输入端全带泡泡的与门</strong>，等价于一个<strong>或非门</strong>（因为 $\overline{X} \cdot \overline{Y} = \overline{X + Y}$）。</li>
+            </ul>
+          </li>
+        </ol>
+        <p>因此，把两级“与-或”电路变成全“与非-与非”电路，只需三步：<strong>① 在前级与门和后级或门之间的每根连线上各加一对抵消泡泡；② 把左边的泡泡推给与门输出端（与门变与非门）；③ 把右边的泡泡推给或门输入端（输入全带泡泡的或门直接变身与非门）</strong>！如果某个输入信号直接连进后级或门、前面没有与门，那就给它单独串一个反相器（用两输入并接的与非门实现），保证该支路也多出一个抵消泡泡。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 720 310" width="100%" height="310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="加双泡泡Bubble Pushing图解法演示">
+            <rect x="0" y="0" width="720" height="310" fill="none" />
+            <!-- 上半区：双泡泡抵消原理 -->
+            <text x="360" y="22" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">核心原理 1：任意导线上加“双泡泡”互相抵消（信号不变）</text>
+            <line x1="120" y1="48" x2="270" y2="48" stroke="#2563eb" stroke-width="2.2" />
+            <text x="108" y="52" fill="currentColor" font-size="12" text-anchor="end">X</text>
+            <text x="282" y="52" fill="currentColor" font-size="12">X</text>
+            <text x="340" y="53" fill="currentColor" font-size="16" font-weight="bold" text-anchor="middle">≡</text>
+            <line x1="400" y1="48" x2="580" y2="48" stroke="#2563eb" stroke-width="2.2" />
+            <circle cx="465" cy="48" r="6" fill="#ffffff" stroke="#dc2626" stroke-width="2.2" />
+            <circle cx="515" cy="48" r="6" fill="#ffffff" stroke="#dc2626" stroke-width="2.2" />
+            <text x="388" y="52" fill="currentColor" font-size="12" text-anchor="end">X</text>
+            <text x="592" y="52" fill="currentColor" font-size="12">X</text>
+            <text x="490" y="72" fill="#dc2626" font-size="11" text-anchor="middle">两个反相泡泡抵消</text>
+
+            <line x1="20" y1="86" x2="700" y2="86" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+
+            <!-- 下半区：5秒画完 与-或 -> 全与非 -->
+            <text x="360" y="108" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">实战演示：F = AB + CD 5 秒变成全与非门电路</text>
+
+            <!-- 左：原与-或电路 -->
+            <text x="115" y="130" fill="currentColor" font-size="12" font-weight="bold" text-anchor="middle">① 原电路（与-或）</text>
+            <!-- 上与门 -->
+            <line x1="30" y1="150" x2="60" y2="150" stroke="currentColor" stroke-width="1.8" />
+            <line x1="30" y1="170" x2="60" y2="170" stroke="currentColor" stroke-width="1.8" />
+            <text x="24" y="154" fill="currentColor" font-size="11" text-anchor="end">A</text>
+            <text x="24" y="174" fill="currentColor" font-size="11" text-anchor="end">B</text>
+            <path d="M60,142 L82,142 A18,18 0 0,1 82,178 L60,178 Z" fill="none" stroke="#2563eb" stroke-width="2" />
+            <!-- 下与门 -->
+            <line x1="30" y1="220" x2="60" y2="220" stroke="currentColor" stroke-width="1.8" />
+            <line x1="30" y1="240" x2="60" y2="240" stroke="currentColor" stroke-width="1.8" />
+            <text x="24" y="224" fill="currentColor" font-size="11" text-anchor="end">C</text>
+            <text x="24" y="244" fill="currentColor" font-size="11" text-anchor="end">D</text>
+            <path d="M60,212 L82,212 A18,18 0 0,1 82,248 L60,248 Z" fill="none" stroke="#2563eb" stroke-width="2" />
+            <!-- 连到或门 -->
+            <polyline points="100,160 125,160 125,186 142,186" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <polyline points="100,230 125,230 125,204 142,204" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M138,176 Q148,195 138,214 L160,214 Q180,214 190,195 Q180,176 160,176 Z" fill="none" stroke="#059669" stroke-width="2" />
+            <line x1="190" y1="195" x2="210" y2="195" stroke="currentColor" stroke-width="1.8" />
+            <text x="215" y="199" fill="currentColor" font-size="11">F</text>
+
+            <!-- 箭头1 -->
+            <text x="240" y="198" fill="#d97706" font-size="18" font-weight="bold" text-anchor="middle">→</text>
+
+            <!-- 中：加双泡泡 -->
+            <text x="360" y="130" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">② 连线上加双泡泡</text>
+            <line x1="275" y1="150" x2="300" y2="150" stroke="currentColor" stroke-width="1.8" />
+            <line x1="275" y1="170" x2="300" y2="170" stroke="currentColor" stroke-width="1.8" />
+            <path d="M300,142 L322,142 A18,18 0 0,1 322,178 L300,178 Z" fill="none" stroke="#2563eb" stroke-width="2" />
+            <circle cx="345" cy="160" r="5" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+
+            <line x1="275" y1="220" x2="300" y2="220" stroke="currentColor" stroke-width="1.8" />
+            <line x1="275" y1="240" x2="300" y2="240" stroke="currentColor" stroke-width="1.8" />
+            <path d="M300,212 L322,212 A18,18 0 0,1 322,248 L300,248 Z" fill="none" stroke="#2563eb" stroke-width="2" />
+            <circle cx="345" cy="230" r="5" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+
+            <polyline points="350,160 368,160 368,186 382,186" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <polyline points="350,230 368,230 368,204 382,204" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="384" cy="186" r="5" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+            <circle cx="384" cy="204" r="5" fill="#ffffff" stroke="#dc2626" stroke-width="2" />
+            <path d="M388,176 Q398,195 388,214 L410,214 Q430,214 440,195 Q430,176 410,176 Z" fill="none" stroke="#059669" stroke-width="2" />
+            <line x1="440" y1="195" x2="458" y2="195" stroke="currentColor" stroke-width="1.8" />
+            <text x="360" y="275" fill="#dc2626" font-size="11" text-anchor="middle">输入带泡泡的或门 = 与非门！</text>
+
+            <!-- 箭头2 -->
+            <text x="480" y="198" fill="#d97706" font-size="18" font-weight="bold" text-anchor="middle">→</text>
+
+            <!-- 右：全与非门 -->
+            <text x="600" y="130" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">③ 秒变全与非门</text>
+            <line x1="510" y1="150" x2="535" y2="150" stroke="currentColor" stroke-width="1.8" />
+            <line x1="510" y1="170" x2="535" y2="170" stroke="currentColor" stroke-width="1.8" />
+            <path d="M535,142 L557,142 A18,18 0 0,1 557,178 L535,178 Z" fill="none" stroke="#2563eb" stroke-width="2" />
+            <circle cx="580" cy="160" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+
+            <line x1="510" y1="220" x2="535" y2="220" stroke="currentColor" stroke-width="1.8" />
+            <line x1="510" y1="240" x2="535" y2="240" stroke="currentColor" stroke-width="1.8" />
+            <path d="M535,212 L557,212 A18,18 0 0,1 557,248 L535,248 Z" fill="none" stroke="#2563eb" stroke-width="2" />
+            <circle cx="580" cy="230" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+
+            <polyline points="585,160 605,160 605,186 622,186" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <polyline points="585,230 605,230 605,204 622,204" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <path d="M622,177 L644,177 A18,18 0 0,1 644,213 L622,213 Z" fill="none" stroke="#059669" stroke-width="2" />
+            <circle cx="667" cy="195" r="5" fill="#ffffff" stroke="#059669" stroke-width="2" />
+            <line x1="672" y1="195" x2="692" y2="195" stroke="currentColor" stroke-width="1.8" />
+            <text x="697" y="199" fill="currentColor" font-size="11">F</text>
+            <text x="600" y="275" fill="#059669" font-size="11" text-anchor="middle">无需死算公式，5 秒画完！</text>
+          </svg>
+          <figcaption>图 5-1b：加双泡泡（Bubble Pushing）直觉图解法——利用摩根定律 5 秒完成与-或到全与非门变换</figcaption>
+        </figure>
+
         <div class="example-box">
           <div class="box-title">📝 经典例题 3：三人表决器设计与 74LS00/74LS20 芯片实现（PPT Slide 010~014）</div>
           <p><strong>题目：</strong>设计一个三人表决电路（表决人 $A, B, C$）。每人一个按键，同意则按下，不同意则不按。结果用指示灯表示：“通过”（多数同意，即至少 2 人同意）则绿灯亮，“否决”则红灯亮。要求画出逻辑图，并转化为<strong>全与非门</strong>实现，给出基于 74LS00 和 74LS20 的芯片实现方案。</p>
@@ -504,6 +609,56 @@
             <text x="510" y="272" fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">5ns~8ns 两路同为 1，冲高成 1</text>
           </svg>
           <figcaption>图 5-5：门延迟差异导致 0 型冒险（负毛刺）与 1 型冒险（正毛刺）的逐纳秒波形推演</figcaption>
+        </figure>
+
+        <div class="tip-box">
+          <div class="box-title">🔍 概念辨析：静态冒险（Static 0/1 Hazard）vs 动态冒险（Dynamic Hazard）</div>
+          <p>很多同学在刷题时会见到“动态冒险”这个词，其实它和静态冒险的区别非常直白，只看<strong>输入单次跳变后，输出稳态本来该不该变，以及抖动了几次</strong>：</p>
+          <ul>
+            <li><strong>静态冒险（Static Hazard）</strong>：输入变化后，输出稳态<strong>本来应该保持不变</strong>，却短暂“闪退”了一次又回到原电平：
+              <ul>
+                <li><strong>静态 1 冒险（Static 1-Hazard，即国内教材的 0 型冒险）</strong>：稳态本应恒为 <code>1</code>，波形却出现 <strong>$1 \to 0 \to 1$</strong> 的单次负毛刺；</li>
+                <li><strong>静态 0 冒险（Static 0-Hazard，即国内教材的 1 型冒险）</strong>：稳态本应恒为 <code>0</code>，波形却出现 <strong>$0 \to 1 \to 0$</strong> 的单次正毛刺。</li>
+                <li><em>（防混淆提醒：英文教材按“稳态值”命名，国内教材按“毛刺尖端值”命名，两者正好叫法相反，记住波形 $1\to 0\to 1$ 和 $0\to 1\to 0$ 最稳妥！）</em></li>
+              </ul>
+            </li>
+            <li><strong>动态冒险（Dynamic Hazard）</strong>：输入变化后，输出稳态<strong>本来应该只翻转一次</strong>（例如从 <code>0</code> 变到 <code>1</code>，或从 <code>1</code> 变到 <code>0</code>），但由于信号经过了<strong>至少 3 条延迟各不相同的路径</strong>汇合，导致输出在真正稳定前<strong>反复来回抖动了 3 次甚至更多次</strong>，呈现 <strong>$0 \to 1 \to 0 \to 1$</strong> 或 <strong>$1 \to 0 \to 1 \to 0$</strong> 的多次振荡波形！</li>
+          </ul>
+          <p><strong>核心结论</strong>：两级标准“与-或”或“或-与”电路最多只有两条竞争路径，因此<strong>只会产生静态冒险，不会产生动态冒险</strong>；只有 3 级及以上的多级复杂门电路，才可能出现动态冒险。</p>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="静态冒险与动态冒险波形对比图">
+            <rect x="0" y="0" width="700" height="220" fill="none" />
+            <!-- 分栏线 -->
+            <line x1="233" y1="15" x2="233" y2="205" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+            <line x1="466" y1="15" x2="466" y2="205" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+
+            <!-- 左：Static 1-Hazard (0型) -->
+            <text x="116" y="25" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">静态 1 冒险 (0 型冒险)</text>
+            <text x="116" y="43" fill="currentColor" font-size="11" opacity="0.8" text-anchor="middle">稳态应保持 1，出现单次负毛刺</text>
+            <line x1="25" y1="75" x2="208" y2="75" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.4" />
+            <polyline points="25,75 85,75 85,135 115,135 115,75 208,75" fill="none" stroke="#dc2626" stroke-width="2.5" />
+            <text x="116" y="165" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">1 → 0 → 1</text>
+            <text x="116" y="186" fill="currentColor" font-size="11" opacity="0.8" text-anchor="middle">2 条路径竞争即可产生</text>
+
+            <!-- 中：Static 0-Hazard (1型) -->
+            <text x="350" y="25" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">静态 0 冒险 (1 型冒险)</text>
+            <text x="350" y="43" fill="currentColor" font-size="11" opacity="0.8" text-anchor="middle">稳态应保持 0，出现单次正毛刺</text>
+            <line x1="258" y1="135" x2="442" y2="135" stroke="currentColor" stroke-width="1" stroke-dasharray="3,3" opacity="0.4" />
+            <polyline points="258,135 318,135 318,75 348,75 348,135 442,135" fill="none" stroke="#d97706" stroke-width="2.5" />
+            <text x="350" y="165" fill="#d97706" font-size="12" font-weight="bold" text-anchor="middle">0 → 1 → 0</text>
+            <text x="350" y="186" fill="currentColor" font-size="11" opacity="0.8" text-anchor="middle">2 条路径竞争即可产生</text>
+
+            <!-- 右：Dynamic Hazard -->
+            <text x="583" y="25" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">动态冒险 (Dynamic Hazard)</text>
+            <text x="583" y="43" fill="currentColor" font-size="11" opacity="0.8" text-anchor="middle">稳态应从 0 变 1，却多次抖动</text>
+            <polyline points="490,135 550,135 550,75 675,75" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7" />
+            <polyline points="490,135 535,135 535,75 565,75 565,135 595,135 595,75 675,75" fill="none" stroke="#7c3aed" stroke-width="2.5" />
+            <text x="583" y="165" fill="#7c3aed" font-size="12" font-weight="bold" text-anchor="middle">0 → 1 → 0 → 1</text>
+            <text x="583" y="186" fill="currentColor" font-size="11" opacity="0.8" text-anchor="middle">至少 3 条不同延迟路径（虚线为理想跳变）</text>
+          </svg>
+          <figcaption>图 5-5b：静态冒险（Static 1/0 Hazard）与动态冒险（Dynamic Hazard）输出波形对比</figcaption>
         </figure>
 
         <h3>4.2 竞争-冒险的两大判别方法</h3>

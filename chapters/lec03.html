@@ -513,6 +513,47 @@
           </ol>
         </div>
 
+        <h3>4.1 卡诺图化简结果不唯一（循环对称多解对比）</h3>
+        <p>很多同学在和室友对答案时经常慌神：“为什么我们俩化简同一张卡诺图，写出来的与或式长得不一样？是不是有一个人做错了？”先别急着自我怀疑——<strong>卡诺图化简出来的最简与或式，在结构上并不总是唯一的！</strong></p>
+        <p>当卡诺图里的 <code>1</code> 排成了一个首尾相连的<strong>“循环对称闭环”</strong>（也就是图上找不到任何一个“非圈不可”的本质蕴含项，每个 <code>1</code> 都至少被两个一样大的合法矩形同时覆盖）时，无论你先挑哪一个圈，最终都会被迫隔一个跳一个地选出数量相同、大小也相同的圈。于是，<strong>顺着选得到一组最简解，错开一格选得到另一组同样最简的解</strong>，两者的乘积项个数和文字个数完全一模一样，真值表也 100% 等价！</p>
+
+        <div class="example-box">
+          <div class="box-title">📝 专题例题 A：经典 4 变量循环对称卡诺图的两种最简解对比</div>
+          <p><strong>题目：</strong>已知 4 变量逻辑函数 $F(A,B,C,D) = \sum m(0,1,5,7,8,10,14,15)$，请画出卡诺图并写出它的两种不同形式的最简与或式，并验证两者在逻辑上完全等价。</p>
+          <table class="kmap-table">
+            <thead>
+              <tr><th>$AB \backslash CD$</th><th>00</th><th>01</th><th>11</th><th>10</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>00</th><td>1 ($m_0$)</td><td>1 ($m_1$)</td><td>0</td><td>0</td></tr>
+              <tr><th>01</th><td>0</td><td>1 ($m_5$)</td><td>1 ($m_7$)</td><td>0</td></tr>
+              <tr><th>11</th><td>0</td><td>0</td><td>1 ($m_{15}$)</td><td>1 ($m_{14}$)</td></tr>
+              <tr><th>10</th><td>1 ($m_8$)</td><td>0</td><td>0</td><td>1 ($m_{10}$)</td></tr>
+            </tbody>
+          </table>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>观察结构特点：</strong>把这 8 个 <code>1</code> 按相邻关系连起来，刚好构成一个首尾闭合的 8 格阶梯大环：$m_0 \leftrightarrow m_1 \leftrightarrow m_5 \leftrightarrow m_7 \leftrightarrow m_{15} \leftrightarrow m_{14} \leftrightarrow m_{10} \leftrightarrow m_8 \leftrightarrow m_0$。环上没有任何 4 格圈，且每个 <code>1</code> 都同时属于“横着”和“竖着”两个 2 格圈，因此<strong>没有一个本质蕴含项</strong>！</li>
+            <li><strong>圈法一（全选横向 2 格圈）：</strong>每行内部各圈 1 个 2 格圈，共 4 个圈覆盖全部 8 个 <code>1</code>：
+              <ul>
+                <li>$(m_0, m_1) \to \overline{A}\,\overline{B}\,\overline{C}$；$(m_5, m_7) \to \overline{A}BD$；$(m_{15}, m_{14}) \to ABC$；$(m_{10}, m_8) \to A\overline{B}\,\overline{D}$。</li>
+                <li>最简与或式一（4 项、12 个文字）：
+                  $$F_1 = \overline{A}\,\overline{B}\,\overline{C} + \overline{A}BD + ABC + A\overline{B}\,\overline{D}$$
+                </li>
+              </ul>
+            </li>
+            <li><strong>圈法二（全选纵向 2 格圈）：</strong>跨行上下各圈 1 个 2 格圈（含第 1 行与第 4 行上下卷边），同样只需 4 个圈覆盖全部 8 个 <code>1</code>：
+              <ul>
+                <li>$(m_1, m_5) \to \overline{A}\,\overline{C}D$；$(m_7, m_{15}) \to BCD$；$(m_{14}, m_{10}) \to AC\overline{D}$；$(m_8, m_0) \to \overline{B}\,\overline{C}\,\overline{D}$。</li>
+                <li>最简与或式二（同样 4 项、12 个文字）：
+                  $$F_2 = \overline{A}\,\overline{C}D + BCD + AC\overline{D} + \overline{B}\,\overline{C}\,\overline{D}$$
+                </li>
+              </ul>
+            </li>
+            <li><strong>等价性逐项验证：</strong>把 $F_1$ 的四个乘积项各自展开成最小项，恰好得到 $\{0,1\} \cup \{5,7\} \cup \{14,15\} \cup \{8,10\} = \{0,1,5,7,8,10,14,15\}$；把 $F_2$ 的四个乘积项各自展开，恰好得到 $\{1,5\} \cup \{7,15\} \cup \{10,14\} \cup \{0,8\} = \{0,1,5,7,8,10,14,15\}$。两者在全部 16 种输入组合下的真值完全一致，且项数与文字数完全相同，考场上写出任意一个都是满分！</li>
+          </ol>
+        </div>
+
         <!-- 小节 5 -->
         <h2 id="sec-5">5. 用卡诺图求最简“或与式”（圈 0 法） <span class="exam-tag badge-mid">常考</span></h2>
         <p>前面第 4 节圈的是 `1`，得到的是“先与后或”的最简与或式（SOP）。但如果题目要求我们写出<strong>最简或与式（POS，先或后与）</strong>，或者卡诺图里满屏都是 `1`、只有零星几个 `0`（比如 16 格里有 13 个 `1`、只有 3 个 `0`），这时候与其费劲去圈一大堆 `1`，不如反其道而行之——<strong>圈 `0`！</strong></p>
@@ -845,6 +886,36 @@
             </li>
             <li><strong>第四步：汇总最简与或式。</strong> 全部 12 个 `1` 已被覆盖，无多余圈，最终结果为：
               $$F(A,B,C,D,E) = A\overline{B}\,\overline{E} + \overline{A}BE + \overline{A}CE + \overline{A}\,\overline{B}D\overline{E}$$
+            </li>
+          </ol>
+        </div>
+
+        <h3>7.1 用卡诺图直接做两个逻辑函数的与 / 或 / 异或运算</h3>
+        <p>如果题目给了两个同变量的逻辑函数 $F_1(A,B,C,D)$ 和 $F_2(A,B,C,D)$，要求你求它们的组合结果 $F_1 \cdot F_2$（与）、$F_1 + F_2$（或）或者 $F_1 \oplus F_2$（异或）的最简与或式，千万别傻傻地先把两个式子化简出来，再硬着头皮用分配律和摩根定律一通展开合并——那样不仅计算量爆炸，而且极易算漏项！</p>
+        <p>利用卡诺图有一个极其优雅的降维打击方法：因为 $F_1$ 和 $F_2$ 的卡诺图里<strong>位置相同的格子对应着完全同一组输入变量取值（同一个最小项）</strong>，所以你可以把两张卡诺图想象成两张叠在一起的透明胶片，<strong>逐格对齐、直接对对应格子的数值做逻辑运算</strong>，填出一张全新的结果卡诺图，最后画圈化简一次就收工！具体规则如下：</p>
+        <ul>
+          <li><strong>求与（$F_1 \cdot F_2$）：</strong>只有两张图在同一个位置<strong>同时为 <code>1</code></strong> 时，结果图该格才填 <code>1</code>（其余填 <code>0</code>）。</li>
+          <li><strong>求或（$F_1 + F_2$）：</strong>只要两张图在同一个位置<strong>至少有一个为 <code>1</code></strong>，结果图该格就填 <code>1</code>（全 <code>0</code> 才填 <code>0</code>）。</li>
+          <li><strong>求异或（$F_1 \oplus F_2$）：</strong>两张图在同一个位置<strong>取值不同（一个 <code>0</code>、一个 <code>1</code>）</strong>时，结果图该格填 <code>1</code>；相同（同为 <code>0</code> 或同为 <code>1</code>）则填 <code>0</code>。</li>
+        </ul>
+
+        <div class="example-box">
+          <div class="box-title">📝 专题例题 B：用卡诺图逐格运算求 $F_1 \cdot F_2$、$F_1 + F_2$ 与 $F_1 \oplus F_2$</div>
+          <p><strong>题目：</strong>已知 4 变量逻辑函数 $F_1(A,B,C,D) = \sum m(0,1,2,3,5,7,13,15)$ 与 $F_2(A,B,C,D) = \sum m(2,3,6,7,10,11,14,15)$，请直接利用卡诺图求 $F_{\text{与}} = F_1 \cdot F_2$、$F_{\text{或}} = F_1 + F_2$ 以及 $F_{\text{异或}} = F_1 \oplus F_2$ 的最简与或式。</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>先列出 $F_1$ 与 $F_2$ 的最小项集合（对应卡诺图上各格的值）：</strong><br />
+              $F_1$ 在 $\{0,1,2,3,5,7,13,15\}$ 格为 <code>1</code>（其余格为 <code>0</code>）；<br />
+              $F_2$ 在 $\{2,3,6,7,10,11,14,15\}$ 格为 <code>1</code>（其余格为 <code>0</code>）。
+            </li>
+            <li><strong>逐格作“与”运算（$F_1 \cdot F_2$）：</strong>找出两张图同为 <code>1</code> 的交集格子：$\{2, 3, 7, 15\}$。把这 4 个 <code>1</code> 填入卡诺图：$(m_2, m_3)$ 在第 1 行第 3、4 列构成 2 格圈，得 $\overline{A}\,\overline{B}C$；$(m_7, m_{15})$ 在第 2、3 行第 3 列构成 2 格圈，得 $BCD$。故：
+              $$F_1 \cdot F_2 = \overline{A}\,\overline{B}C + BCD$$
+            </li>
+            <li><strong>逐格作“或”运算（$F_1 + F_2$）：</strong>找出两张图至少有一个为 <code>1</code> 的并集格子：$\{0, 1, 2, 3, 5, 6, 7, 10, 11, 13, 14, 15\}$（全图只有 $m_4, m_8, m_9, m_{12}$ 四个 <code>0</code>）。填入卡诺图画大圈：右两列（$C=1$）全 <code>1</code> 构成 8 格大圈得 $C$；第 1 行全 <code>1</code> 构成 4 格圈得 $\overline{A}\,\overline{B}$；中间两行第 2、3 列 $(m_5, m_7, m_{13}, m_{15})$ 构成 4 格正方形圈得 $BD$。故：
+              $$F_1 + F_2 = C + \overline{A}\,\overline{B} + BD$$
+            </li>
+            <li><strong>逐格作“异或”运算（$F_1 \oplus F_2$）：</strong>找出两张图取值相异的格子（即只属于 $F_1$ 或只属于 $F_2$ 的对称差）：$\{0, 1, 5, 6, 10, 11, 13, 14\}$。填入卡诺图画圈：$(m_0, m_1) \to \overline{A}\,\overline{B}\,\overline{C}$；$(m_5, m_{13}) \to B\overline{C}D$；$(m_6, m_{14}) \to BC\overline{D}$；$(m_{10}, m_{11}) \to A\overline{B}C$。故：
+              $$F_1 \oplus F_2 = \overline{A}\,\overline{B}\,\overline{C} + B\overline{C}D + BC\overline{D} + A\overline{B}C$$
             </li>
           </ol>
         </div>

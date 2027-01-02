@@ -696,6 +696,25 @@ endmodule</code></pre>
           </ol>
         </div>
 
+        <h4>6.3.1 考场免进位速算法：“从右往左找第一个 1”</h4>
+        <p>做“数值位逐位取反再加 $1$”时，一旦遇到末尾有一串 <code>0</code> 需要连续进位，新手在草稿纸上很容易数漏进位。其实有一个在数学上 100% 等价、但完全不用做加法进位的“秒杀技巧”——<strong>从右往左找第一个 <code>1</code></strong>。</p>
+        <p>为什么它一定成立？不妨设想一下：当一个二进制数末尾有若干个连续的 <code>0</code> 时，逐位取反会把这串末尾的 <code>0</code> 全部变成连续的 <code>1</code>；随后末位加 $1$，这一串 <code>1</code> 会一路发生连锁进位并重新变回 <code>0</code>，直到撞上原来<strong>最右边那个 <code>1</code></strong>（它取反后变成了 <code>0</code>）才把进位“吃掉”变成 <code>1</code> 并停下来；再往左的所有高位因为没有收到任何进位，只保留了“逐位取反”的结果！</p>
+        <p>于是我们得到考场双向通用口诀：<strong>符号位保持不变，从最右边（最低位）往左找到第一个 <code>1</code>，把这个 <code>1</code> 以及它右边的所有 <code>0</code> 原封不动照抄，而它左边的所有数值位逐位取反！</strong>无论是“原码 $\to$ 补码”还是“补码 $\to$ 原码”，这一招完全通用：</p>
+        <ul>
+          <li><strong>实算例 1（8 位 $-24$ 原码转补码）：</strong>$24 = 16 + 8 = (0011000)_2$，故 8 位原码为 <code>10011000</code>。从右往左找第一个 <code>1</code>，是右数第 4 位（即末四位 <code>1000</code>）。把 <code>1000</code> 原样照抄，它左边的数值位 <code>0011</code> 逐位取反成 <code>1100</code>，符号位 <code>1</code> 不变，一步写出补码 <code>11101000</code>。</li>
+          <li><strong>实算例 2（8 位 $-13$ 原码转补码）：</strong>原码为 <code>10001101</code>。最右边第 1 位本身就是 <code>1</code>，直接照抄末位 <code>1</code>，它左边的 6 位数值位 <code>000110</code> 逐位取反成 <code>111001</code>，符号位 <code>1</code> 不变，直接得到补码 <code>11110011</code>（与上题逐位取反加 $1$ 的结果完全一致）。</li>
+          <li><strong>实算例 3（8 位补码 <code>11100100</code> 逆推原码）：</strong>从右往左找到第一个 <code>1</code> 并连同其右侧的两个 <code>0</code> 一起照抄（即 <code>100</code>），左边数值位 <code>1100</code> 逐位取反成 <code>0011</code>，符号位 <code>1</code> 不变，秒得原码 <code>10011100</code>（$-28$）。</li>
+        </ul>
+
+        <h4>6.3.2 边界深挖：补码唯一的 0 与最小负数 $-2^{n-1}$（8 位 $-128$）</h4>
+        <p>学习有符号数编码时，有两个高频概念判断题几乎年年出现在选择和填空题里：<strong>“为什么补码的 $0$ 只有一种表示？”</strong>以及<strong>“8 位 $-128$ 的原码、反码、补码分别是什么？”</strong></p>
+        <p>先看数字 $0$。在 8 位原码中，$0$ 有 <code>00000000</code>（$+0$）和 <code>10000000</code>（$-0$）两张面孔；在 8 位反码中，$0$ 同样有 <code>00000000</code>（$+0$）和 <code>11111111</code>（$-0$）两个编码。但到了补码体系里，如果把 $-0$（原码 <code>10000000</code>）按补码规则转化——保持符号位之外的数值位 <code>0000000</code> 取反得 <code>1111111</code>，再加 $1$ 会向符号位产生进位并自然溢出丢弃，结果恰好变成 <code>00000000</code>（全过程相当于模 $2^8$ 下 $256 - 0 \equiv 0$）！因此，<strong>补码世界里的 $+0$ 与 $-0$ 合并为唯一的 <code>00000000</code></strong>。</p>
+        <p>既然 <code>10000000</code> 不再用来充当多余的 $-0$，硬件工程师就顺理成章地把它分配给了比 $-127$（补码 <code>10000001</code>）再小 $1$ 的那个数——<strong>$-128 = -2^{8-1}$</strong>（一般地，$n$ 位补码的最小负数为 $-2^{n-1}$，其编码固定为最高位 $1$、其余 $n-1$ 位全 $0$）。这里藏着两个必须死记的考场边界结论：</p>
+        <ol>
+          <li><strong>8 位 $-128$ 没有对应的 8 位原码和 8 位反码：</strong>因为 8 位原码和反码都必须留出最高位作符号位，剩下的 7 位数值位最大只能表示 $2^7 - 1 = 127$，表示范围只有 $[-127, +127]$，根本写不出绝对值 $128$。所以如果题目问“$-128$ 的 8 位原码和反码”，正确答案是<strong>不存在（超出表示范围）</strong>，而它的 8 位补码是真实存在的 <code>10000000</code>。</li>
+          <li><strong>对 <code>10000000</code> 取反加 $1$ 会变回它自身：</strong>如果对 8 位补码 <code>10000000</code> 强行做“按位取反再加 $1$”（求相反数操作），会得到 <code>01111111 + 1 = 10000000</code>，竟然变回了它自己！这是因为 $+128$ 已经超出了 8 位补码的上限 $+127$，在模 $256$ 的时钟圆环上 $-(-128) = +128 \equiv -128 \pmod{256}$，形成了最小负数取负溢出回自身的经典硬件现象。</li>
+        </ol>
+
         <h3>6.4 补码加减法与溢出判断（单符号位 vs 双符号位）</h3>
         <p>把两个数都变成补码之后，无论是加法还是减法（$[A - B]_{\text{补}} = [A]_{\text{补}} + [-B]_{\text{补}}$），<strong>符号位都可以像普通数值位一样直接参与二进制相加，超过最高位的进位直接自然丢弃！</strong>不过，在有限的位宽里做运算，必须时刻警惕<strong>溢出（Overflow）</strong>——当两个同号数相加的结果超出了当前位宽所能表示的极限范围时，结果就会从时钟圆环的这头“撞穿”跑到另一头，导致正数相加变成负数，或负数相加变成正数。</p>
 
@@ -853,10 +872,97 @@ endmodule</code></pre>
           </ol>
         </div>
 
+        <h4>7.2.1 镜像反射法（对称反射构造法）：为什么格雷码又叫“反射码”？</h4>
+        <p>前面我们用“逐位异或”学会了把某一个二进制数快速转成格雷码，但在很多教材和考题里，格雷码还有另一个响亮的名字——<strong>反射码（Reflected Binary Code）</strong>。1953 年贝尔实验室的弗兰克·格雷（Frank Gray）最初构造这种编码时，靠的并不是异或公式，而是一个像照镜子一样直观的<strong>镜像对称反射法</strong>。</p>
+        <p>它的规则只有两句话：<strong>先沿底部镜面把已有编码上下对称翻折（反射），再给上半部分最前面统一补 <code>0</code>、下半部分最前面统一补 <code>1</code></strong>。下面我们从 $1$ 位开始，一步步亲手长出完整的 $2$ 位、$3$ 位乃至 $4$ 位格雷码：</p>
+        <ol>
+          <li><strong>$1$ 位格雷码（起点）：</strong>只有两个状态，按顺序写出 <code>0</code>、<code>1</code>。</li>
+          <li><strong>$1$ 位 $\to$ $2$ 位格雷码：</strong>在 <code>0, 1</code> 底下放一面水平镜子，往下镜像翻折得到下半部 <code>1, 0</code>（此时合起来是 <code>0, 1 | 1, 0</code>）；接着给上半部分前面补 <code>0</code>、下半部分前面补 <code>1</code>，立刻得到 $2$ 位格雷码：<code>00, 01, 11, 10</code>。仔细观察跨过镜面中线的 <code>01</code> 和 <code>11</code>：低位完全一样（都是 <code>1</code>），只有新补的最高位从 <code>0</code> 变成 <code>1</code>，天然满足“相邻只差 $1$ 位”！而首尾 <code>00</code> 和 <code>10</code> 也只差最高位 $1$ 位。</li>
+          <li><strong>$2$ 位 $\to$ $3$ 位格雷码：</strong>把刚刚得到的 $4$ 个 $2$ 位码 <code>00, 01, 11, 10</code> 照镜子往下翻折，得到下半部 <code>10, 11, 01, 00</code>；上半部统一前补 <code>0</code>、下半部统一前补 <code>1</code>，立刻得到 $8$ 个 $3$ 位格雷码：<code>000, 001, 011, 010 | 110, 111, 101, 100</code>。</li>
+          <li><strong>$3$ 位 $\to$ $4$ 位格雷码：</strong>继续把这 $8$ 个 $3$ 位码沿中线往下对称翻折成 $16$ 行，前 $8$ 行最前面全补 <code>0</code>、后 $8$ 行最前面全补 <code>1</code>，得到的 $16$ 个编码（<code>0000, 0001, 0011, 0010, 0110, 0111, 0101, 0100, 1100, 1101, 1111, 1110, 1010, 1011, 1001, 1000</code>）与表 1-2 中的 $4$ 位格雷码一字不差！</li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 310" width="100%" height="310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="格雷码镜像反射法构造示意图（1位到2位再到3位）">
+            <rect x="0" y="0" width="680" height="310" fill="#ffffff" rx="8" />
+            <text x="340" y="24" text-anchor="middle" fill="#1e293b" font-size="13.5" font-weight="bold">格雷码镜像反射法构造全过程（1 位 → 2 位 → 3 位）</text>
+
+            <!-- 第 1 栏：1位格雷码 -->
+            <text x="90" y="52" text-anchor="middle" fill="#475569" font-size="12" font-weight="bold">① 1 位格雷码</text>
+            <rect x="58" y="70" width="64" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+            <text x="90" y="94" text-anchor="middle" fill="#1e293b" font-family="monospace" font-size="15" font-weight="bold">0</text>
+            <text x="90" y="118" text-anchor="middle" fill="#1e293b" font-family="monospace" font-size="15" font-weight="bold">1</text>
+            <line x1="48" y1="138" x2="132" y2="138" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4" />
+            <text x="90" y="153" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">镜面反射</text>
+            <rect x="58" y="162" width="64" height="58" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+            <text x="90" y="186" text-anchor="middle" fill="#1e293b" font-family="monospace" font-size="15" font-weight="bold">1</text>
+            <text x="90" y="210" text-anchor="middle" fill="#1e293b" font-family="monospace" font-size="15" font-weight="bold">0</text>
+
+            <!-- 箭头 1->2 -->
+            <text x="172" y="138" text-anchor="middle" fill="#059669" font-size="18" font-weight="bold">⇒</text>
+            <text x="172" y="156" text-anchor="middle" fill="#059669" font-size="10.5">上补0 下补1</text>
+
+            <!-- 第 2 栏：2位格雷码 -->
+            <text x="275" y="52" text-anchor="middle" fill="#475569" font-size="12" font-weight="bold">② 2 位格雷码</text>
+            <rect x="225" y="66" width="100" height="96" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+            <text x="275" y="88" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#2563eb">0</tspan><tspan fill="#1e293b">0</tspan></text>
+            <text x="275" y="110" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#2563eb">0</tspan><tspan fill="#1e293b">1</tspan></text>
+            <text x="275" y="132" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#dc2626">1</tspan><tspan fill="#1e293b">1</tspan></text>
+            <text x="275" y="154" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#dc2626">1</tspan><tspan fill="#1e293b">0</tspan></text>
+
+            <line x1="215" y1="172" x2="335" y2="172" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4" />
+            <text x="275" y="187" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">再沿镜面上下翻折</text>
+
+            <rect x="225" y="196" width="100" height="96" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+            <text x="275" y="218" text-anchor="middle" fill="#1e293b" font-family="monospace" font-size="14" font-weight="bold">10</text>
+            <text x="275" y="240" text-anchor="middle" fill="#1e293b" font-family="monospace" font-size="14" font-weight="bold">11</text>
+            <text x="275" y="262" text-anchor="middle" fill="#1e293b" font-family="monospace" font-size="14" font-weight="bold">01</text>
+            <text x="275" y="284" text-anchor="middle" fill="#1e293b" font-family="monospace" font-size="14" font-weight="bold">00</text>
+
+            <!-- 箭头 2->3 -->
+            <text x="372" y="170" text-anchor="middle" fill="#059669" font-size="18" font-weight="bold">⇒</text>
+            <text x="372" y="188" text-anchor="middle" fill="#059669" font-size="10.5">上补0 下补1</text>
+
+            <!-- 第 3 栏：3位格雷码 -->
+            <text x="515" y="52" text-anchor="middle" fill="#475569" font-size="12" font-weight="bold">③ 3 位格雷码（8 态完整表）</text>
+            <rect x="425" y="66" width="180" height="104" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+            <text x="485" y="88" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#2563eb">0</tspan><tspan fill="#1e293b">00</tspan></text>
+            <text x="485" y="112" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#2563eb">0</tspan><tspan fill="#1e293b">01</tspan></text>
+            <text x="485" y="136" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#2563eb">0</tspan><tspan fill="#1e293b">11</tspan></text>
+            <text x="485" y="160" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#2563eb">0</tspan><tspan fill="#1e293b">10</tspan></text>
+            <text x="560" y="122" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="bold">上半前补 0</text>
+
+            <line x1="415" y1="178" x2="615" y2="178" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4" />
+
+            <rect x="425" y="186" width="180" height="104" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+            <text x="485" y="208" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#dc2626">1</tspan><tspan fill="#1e293b">10</tspan></text>
+            <text x="485" y="232" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#dc2626">1</tspan><tspan fill="#1e293b">11</tspan></text>
+            <text x="485" y="256" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#dc2626">1</tspan><tspan fill="#1e293b">01</tspan></text>
+            <text x="485" y="280" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold"><tspan fill="#dc2626">1</tspan><tspan fill="#1e293b">00</tspan></text>
+            <text x="560" y="242" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="bold">下半前补 1</text>
+          </svg>
+          <figcaption>图 1-8：格雷码的镜像反射法构造过程（每次翻折后“上半补 0、下半补 1”，天然保证相邻仅差 1 位）</figcaption>
+        </figure>
+
+        <div class="key-box">
+          <div class="box-title">🎯 实战选型对比：整张表用镜像法，单个码用异或法！</div>
+          <p>两种方法不是互相替代，而是各司其职的最佳拍档：当题目要求<strong>默写整张 3 位或 4 位格雷码表</strong>（或者画卡诺图时突然忘了行列顺序怎么排），直接用<strong>镜像反射法</strong>从 <code>0, 1</code> 一路翻折过去，全程不做任何异或计算，5 秒钟写完绝不出错；而当题目只给你<strong>某一个单独的多位二进制数</strong>（比如 <code>101101</code>）要求直接转成格雷码，或者给你一个格雷码要求还原成二进制时，就用<strong>逐位异或法</strong>一步直达，省去列整张表的功夫。</p>
+        </div>
+
         <h3>7.3 可靠性编码：奇偶校验码</h3>
         <p>最后，PPT 第 41 页补充了一类在数据通信和内存条中极其常见的可靠性编码——<strong>奇偶校验码（Parity Code）</strong>。它的任务不是表示数值大小，而是赋予数据最基础的“检错”能力。具体做法是在原有的信息位最前面（或最后面）额外附加 $1$ 位校验位 $P$，使得整个码字（信息位 $+$ 校验位）中数码 $1$ 的总个数满足预设要求：如果要求 $1$ 的总数为奇数，称为<strong>奇校验码</strong>；如果要求 $1$ 的总数为偶数，称为<strong>偶校验码</strong>。</p>
 
         <p>举个例子，十进制数 $3$ 的 8421 码信息位是 <code>0011</code>，里面原本已经有两个 $1$（偶数个）。如果采用奇校验，校验位 $P$ 必须填 $1$（变成 <code>0011 1</code>，共 3 个 $1$）；如果采用偶校验，校验位 $P$ 只需填 $0$（变成 <code>0011 0</code>，保持 2 个 $1$）。接收端收到数据后重新数一遍 $1$ 的个数，如果奇偶性变了，就能立刻抓出传输过程中发生了 $1$ 位（或任意奇数个）错误。不过奇偶校验码有两个天生局限：第一，它只能发现奇数个比特出错，如果恰好有 $2$ 个比特同时翻车，奇偶性保持不变就会漏检；第二，它只知道“错了”，却不知道具体错在哪一位，所以只能检错、不能纠错（需要纠错则要用到更高级的汉明码）。</p>
+
+        <h3>7.4 字符编码：ASCII 码核心规律与大小写转换</h3>
+        <p>除了数值和可靠性校验，数字系统每天还要处理大量的英文字母、数字字符和标点符号，它们靠的是全球通用的 <strong>ASCII 码（美国信息交换标准代码）</strong>。标准 ASCII 码采用 $7$ 位二进制编码（$b_6 b_5 b_4 b_3 b_2 b_1 b_0$），共能表示 $2^7 = 128$ 个字符（十进制 $0 \sim 127$，十六进制 $\text{0x00} \sim \text{0x7F}$）；在现代 8 位字节存储时，通常把最高位 $b_7$ 补成 <code>0</code>（或用作奇偶校验位）。</p>
+        <p>考场和工程里不需要死记硬背整张 128 字符表，只需牢记以下<strong>三个黄金锚点</strong>与<strong>一条位翻转规律</strong>，就能顺藤摸瓜推出所有常用字符的编码：</p>
+        <ul>
+          <li><strong>数字字符 <code>'0'</code>：</strong>十进制 $48$ = 十六进制 $\text{0x30}$ = 7 位二进制 <code>011 0000</code>。从 <code>'0'</code> 到 <code>'9'</code> 连续排列（$48 \sim 57$，即 $\text{0x30} \sim \text{0x39}$），仔细观察会发现<strong>数字字符的低 4 位刚好就是它对应的 8421 BCD 码</strong>（例如 <code>'5'</code> 的 ASCII 码是 $\text{0x35} = 011\,0101_2$，去掉高 3 位前缀 <code>011</code> 就是 $5$ 的 BCD 码 <code>0101</code>），硬件里做 ASCII 与 BCD 互转极其方便！</li>
+          <li><strong>大写字母 <code>'A'</code>：</strong>十进制 $65$ = 十六进制 $\text{0x41}$ = 7 位二进制 <code>100 0001</code>。从 <code>'A'</code> 到 <code>'Z'</code> 连续递增至 $90$（$\text{0x5A}$）。</li>
+          <li><strong>小写字母 <code>'a'</code>：</strong>十进制 $97$ = 十六进制 $\text{0x61}$ = 7 位二进制 <code>110 0001</code>。从 <code>'a'</code> 到 <code>'z'</code> 连续递增至 $122$（$\text{0x7A}$）。</li>
+        </ul>
+        <p>把 <code>'A'</code>（<code>100 0001</code>）和 <code>'a'</code>（<code>110 0001</code>）上下对齐比较，会发现一个极其优雅的硬件设计巧思：<strong>同字母的大小写之间十进制恰好相差 $32$（$97 - 65 = 32$），在二进制上唯一的变化就是第 5 位（权值 $2^5 = 32$）的 <code>0</code> 与 <code>1</code> 翻转！</strong>因此数字电路或汇编程序要把大写字母转小写（或小写转大写），根本不需要做复杂的十进制加减法，只需将第 5 位取反（即与 $\text{0x20} = (010\,0000)_2$ 做一次按位异或）即可一步完成。</p>
 
         <!-- 章节页脚：打卡与上下讲导航 -->
         <footer class="chapter-footer">

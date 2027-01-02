@@ -615,6 +615,111 @@
           <figcaption>图 11-10：两片 74LS161 串行进位级联构成模 24 同步加法计数器电路框图（原创 SVG）</figcaption>
         </figure>
 
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 6（质数进制破局）：两片 74LS161 级联构成模 29 计数器（整体反馈异步清零 vs 同步置数）</div>
+          <p><strong>为什么质数进制不能拆分？</strong>前面做 24 进制（$4 \times 6$）或 60 进制（$6 \times 10$）时，合数还可以考虑拆成两级小计数器分别归零；但遇到 <strong>29 进制</strong>（或 23、31、37、47 等<strong>质数</strong>）时，29 无法分解为两个大于 1 的整数乘积 $M_1 \times M_2$！此时唯一的标准做法就是：<strong>先把两片 74LS161 级联成一个统一的 8 位二进制计数器（$0 \sim 255$），再用“整体反馈”同时控制两片归零</strong>。</p>
+          <p><strong>第一步：搭好 $0 \sim 255$ 级联底座</strong>。两片共用同一个时钟 $CP$；低位片 $P_L = T_L = 1$（永远允许计数）；低位片进位输出 $RCO_L$ 接到高位片的 $P_H$ 和 $T_H$（串行进位，若 3 片以上超高速级联可改用并行进位接法）。这样两片合起来就组成了一个完整的 8 位计数器 $N = 16 Q_H + Q_L$。</p>
+          <p><strong>第二步：双方案整体反馈译码（千万分清 29 与 28！）</strong></p>
+          <ul>
+            <li><strong>方案 A：整体反馈异步清零法（译码末态后一态 $29$）</strong>
+              <ul>
+                <li>有效状态为 $0 \sim 28$，当计数器刚踏入第 29 个状态 $29 = 16 + 13 = 0001\_1101_2$（即 $Q_{H0}=1, Q_{L3}=1, Q_{L2}=1, Q_{L0}=1$）的瞬间，必须<strong>立刻异步清零</strong>，让 $29$ 只作为极短的过渡态一闪而过。</li>
+                <li>检查 $0 \sim 28$ 中是否存在同时满足 $Q_{H0}=1, Q_{L3}=1, Q_{L2}=1, Q_{L0}=1$ 的更小状态？高四位首次为 $0001$ 是 $16$，低四位从 $0000$ 数到首次同时出现 $11\text{x}1$ 就是 $1101_2 = 13$，即 $16 + 13 = 29$！</li>
+                <li>因此只需一个 4 输入与非门，输出<strong>同时并联送往两片的 $\overline{CLR}$ 端</strong>（两片 $\overline{LD}$ 均接 $1$）：
+                  $$\overline{CLR_H} = \overline{CLR_L} = \overline{Q_{H0} \cdot Q_{L3} \cdot Q_{L2} \cdot Q_{L0}}$$
+                </li>
+              </ul>
+            </li>
+            <li><strong>方案 B：整体反馈同步置数法（译码末态 $28$，同时置入 $0000\_0000$）</strong>
+              <ul>
+                <li>因为同步置数要等到<strong>下一个 $CP$ 上升沿</strong>才生效，所以必须在最后一个有效状态 $28 = 16 + 12 = 0001\_1100_2$（即 $Q_{H0}=1, Q_{L3}=1, Q_{L2}=1$）时提前发出置数指令！</li>
+                <li>把两片的并行数据输入端全部接地（$D_{H3\sim H0} = D_{L3\sim L0} = 0000$），两片 $\overline{CLR}$ 均接 $1$，用一个 3 输入与非门译码状态 $28$，输出<strong>同时并联送往两片的 $\overline{LD}$ 端</strong>：
+                  $$\overline{LD_H} = \overline{LD_L} = \overline{Q_{H0} \cdot Q_{L3} \cdot Q_{L2}}$$
+                </li>
+                <li>当计数到 $28$ 时，$\overline{LD}=0$ 准备就绪；下一个 $CP$ 上升沿一到，两片同步把 `0000_0000` 装入触发器，稳稳回到起点 $0$，全过程<strong>没有任何过渡毛刺</strong>，而且只需 3 输入与非门，比异步清零还省 1 个输入端！</li>
+              </ul>
+            </li>
+          </ul>
+          <table>
+            <thead>
+              <tr><th>对比维度</th><th>方案 A：整体反馈异步清零法</th><th>方案 B：整体反馈同步置数法（推荐）</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>译码目标状态</strong></td><td>$S_N = 29 = 0001\_1101_2$（多出来的一拍）</td><td>$S_{N-1} = 28 = 0001\_1100_2$（最后一个有效态）</td></tr>
+              <tr><td><strong>反馈门输入</strong></td><td>4 输入与非门（$Q_{H0}, Q_{L3}, Q_{L2}, Q_{L0}$）</td><td>3 输入与非门（$Q_{H0}, Q_{L3}, Q_{L2}$）</td></tr>
+              <tr><td><strong>反馈输出去向</strong></td><td>同时接两片 $\overline{CLR}$（$\overline{LD}=1$）</td><td>同时接两片 $\overline{LD}$（$\overline{CLR}=1, D=0000\_0000$）</td></tr>
+              <tr><td><strong>过渡态与毛刺</strong></td><td>$29$ 会短暂闪现（纳秒级清零毛刺，有竞争风险）</td><td>无 $29$ 过渡态，严格同步切换，波形干净无毛刺</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 320" width="100%" height="320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两片74LS161构成模29质数进制计数器双方案对比接线图">
+            <rect x="0" y="0" width="700" height="320" fill="none" />
+            <text x="350" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">模 29 质数计数器双方案接线对比（共用 0~255 级联底座，RCOL → PH, TH）</text>
+
+            <!-- 上半部分：方案 A 异步清零 -->
+            <text x="20" y="46" fill="#dc2626" font-size="12" font-weight="bold">方案 A：整体反馈异步清零法（译码 29 = 0001_1101 → 同时送两片 ~CLR）</text>
+            <rect x="40" y="60" width="165" height="72" rx="6" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="122" y="92" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">74LS161 (低位 L)</text>
+            <text x="122" y="110" text-anchor="middle" fill="#2563eb" font-size="10">PL=TL=1, ~LD=1</text>
+            <text x="198" y="92" text-anchor="end" fill="#059669" font-size="10" font-weight="bold">RCOL</text>
+
+            <rect x="275" y="60" width="165" height="72" rx="6" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="357" y="92" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">74LS161 (高位 H)</text>
+            <text x="357" y="110" text-anchor="middle" fill="#2563eb" font-size="10">~LD=1</text>
+            <text x="282" y="92" fill="#059669" font-size="10" font-weight="bold">PH,TH</text>
+
+            <line x1="205" y1="88" x2="275" y2="88" stroke="#059669" stroke-width="2" />
+            <polygon points="275,88 267,84 267,92" fill="#059669" />
+
+            <!-- 方案A 与非门 -->
+            <rect x="520" y="66" width="60" height="44" rx="4" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <text x="550" y="93" text-anchor="middle" fill="#dc2626" font-size="15" font-weight="bold">&amp;</text>
+            <circle cx="585" cy="88" r="4.5" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <polyline points="440,72 520,72" fill="none" stroke="#d97706" stroke-width="1.5" />
+            <text x="480" y="67" text-anchor="middle" fill="#d97706" font-size="10">QH0</text>
+            <polyline points="175,60 175,50 495,50 495,98 520,98" fill="none" stroke="#d97706" stroke-width="1.5" />
+            <text x="480" y="109" text-anchor="middle" fill="#d97706" font-size="10">QL3,QL2,QL0</text>
+            <polyline points="590,88 640,88 640,145 122,145 122,132" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <polyline points="357,145 357,132" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <circle cx="357" cy="145" r="3" fill="#dc2626" />
+            <text x="505" y="140" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">~CLR 总线（接两片 ~CLR）</text>
+
+            <!-- 分隔虚线 -->
+            <line x1="20" y1="164" x2="680" y2="164" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="5,5" />
+
+            <!-- 下半部分：方案 B 同步置数 -->
+            <text x="20" y="186" fill="#059669" font-size="12" font-weight="bold">方案 B：整体反馈同步置数法（译码 28 = 0001_1100 → 同时送两片 ~LD 置 0000_0000）</text>
+            <rect x="40" y="200" width="165" height="72" rx="6" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="122" y="230" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">74LS161 (低位 L)</text>
+            <text x="122" y="248" text-anchor="middle" fill="#2563eb" font-size="10">PL=TL=1, DL=0000, ~CR=1</text>
+            <text x="198" y="230" text-anchor="end" fill="#059669" font-size="10" font-weight="bold">RCOL</text>
+
+            <rect x="275" y="200" width="165" height="72" rx="6" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="357" y="230" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">74LS161 (高位 H)</text>
+            <text x="357" y="248" text-anchor="middle" fill="#2563eb" font-size="10">DH=0000, ~CR=1</text>
+            <text x="282" y="230" fill="#059669" font-size="10" font-weight="bold">PH,TH</text>
+
+            <line x1="205" y1="228" x2="275" y2="228" stroke="#059669" stroke-width="2" />
+            <polygon points="275,228 267,224 267,232" fill="#059669" />
+
+            <!-- 方案B 与非门 -->
+            <rect x="520" y="206" width="60" height="44" rx="4" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="550" y="233" text-anchor="middle" fill="#059669" font-size="15" font-weight="bold">&amp;</text>
+            <circle cx="585" cy="228" r="4.5" fill="none" stroke="#059669" stroke-width="1.8" />
+            <polyline points="440,212 520,212" fill="none" stroke="#d97706" stroke-width="1.5" />
+            <text x="480" y="207" text-anchor="middle" fill="#d97706" font-size="10">QH0</text>
+            <polyline points="175,200 175,192 495,192 495,238 520,238" fill="none" stroke="#d97706" stroke-width="1.5" />
+            <text x="480" y="249" text-anchor="middle" fill="#d97706" font-size="10">QL3,QL2</text>
+            <polyline points="590,228 640,228 640,288 122,288 122,272" fill="none" stroke="#059669" stroke-width="1.8" />
+            <polyline points="357,288 357,272" fill="none" stroke="#059669" stroke-width="1.8" />
+            <circle cx="357" cy="288" r="3" fill="#059669" />
+            <text x="505" y="304" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">~LD 总线（接两片 ~LD，28 时置 0，下一拍同步归零）</text>
+          </svg>
+          <figcaption>图 11-11：两片 74LS161 构成质数进制（模 29）计数器双方案完整接线对比（原创 SVG）</figcaption>
+        </figure>
+
         <h3 id="sec-4-4">4.4 74LS161 / 163 考场高频“防阴”六连问与自启动速判</h3>
         <p>结合考前复习课中老师反复强调的“考场没有仿真没有实验全是手写，绕个弯就卡住”的出题风格，我们在冲刺阶段把 74LS161 / 163 最容易丢分的六个隐蔽细节单独拎出来逐一排雷，确保考场上无论题目怎么换引脚、换芯片、换起始状态都能一眼识破：</p>
         <ol>

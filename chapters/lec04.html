@@ -591,6 +591,92 @@
           </ul>
         </div>
 
+        <h3>4.2 TTL 输入端接电阻专题：开门电阻 $R_{\text{on}}$ 与关门电阻 $R_{\text{off}}$</h3>
+        <p>为什么一个简简单单的下拉接地电阻 $R$，在 TTL 门电路里却会随阻值大小演变成“小阻为 <code>0</code>、大阻为 <code>1</code>、中间直接禁区”的奇特现象？要想在考场上彻底不背错，必须把它的<strong>基极电流通路</strong>看穿。</p>
+        <p>当 TTL 与非门的一个输入端 $A$ 经过外接电阻 $R$ 接地（GND）时，门电路内部的 $+V_{CC}$（$+5\text{ V}$）会沿着这样一条完整的通路往外吐电流：<strong>$+V_{CC} \to$ 内部基极电阻 $R_1$（约 $4\text{ k}\Omega$）$\to$ 多发射极三极管 $T_1$ 的发射结（正偏压降约 $0.7\text{ V}$）$\to$ 输入端 $A \to$ 外接电阻 $R \to \text{GND}$</strong>。此时流经外接电阻 $R$ 的电流就是低电平输入电流 $|I_{iL}|$，从而在输入端 $A$ 上抬起一个对地电压：</p>
+        <div class="formula-block">$$u_i = |I_{iL}| \cdot R \approx \frac{R}{R_1 + R}(V_{CC} - U_{BE1})$$</div>
+        <ul>
+          <li><strong>为什么电阻越小越拉低？</strong>当 $R$ 很小时，电流 $|I_{iL}|$ 在 $R$ 上产生的压降微乎其微（甚至 $R=0$ 直接接地时 $u_i = 0\text{ V}$），输入端 $A$ 的电位被死死拉低在低电平阈值以下，$T_1$ 基极电位被钳位在约 $1.0\text{ V}$，不足以导通后级 $T_2, T_4$，因此输入端稳定等效为<strong>逻辑 <code>0</code></strong>。</li>
+          <li><strong>为什么电阻越大越接近“悬空为高”？</strong>随着 $R$ 不断增大，压降 $u_i = |I_{iL}| \cdot R$ 把输入端电位一步步“垫高”。一旦 $R$ 大到把 $u_i$ 垫高至高电平阈值以上，$T_1$ 发射结便逐渐失去钳位能力（近似反偏断开，物理效果等同于输入端直接悬空！），来自 $R_1$ 的基极电流被迫改道经 $T_1$ 集电结灌入 $T_2$ 基极使后级导通，输入端于是稳定等效为<strong>逻辑 <code>1</code></strong>。</li>
+        </ul>
+
+        <p>根据这一连续变化规律，工程与考题将 TTL 输入端对地电阻 $R$ 划分为<strong>三大阻值区间</strong>（如图 4-8 所示）：</p>
+        <ol>
+          <li><strong>$R \le R_{\text{on}}$（稳低区，输入稳定为 <code>0</code>）：</strong>$R_{\text{on}}$ 为允许稳低的最大电阻阈值（74 / 74LS 系列工程安全界限取 $R_{\text{on}} = 500\ \Omega$）。只要 $R \le R_{\text{on}}$，压降 $u_i \le U_{IL(\max)}$，输入端可靠识别为低电平 <code>0</code>。</li>
+          <li><strong>$R_{\text{on}} < R < R_{\text{off}}$（不确定区 / 过渡禁区，严禁使用！）：</strong>当电阻落在这个中间区间（如 $500\ \Omega \sim 2.5\text{ k}\Omega$ 之间，典型如 $1\text{ k}\Omega$）时，输入电位 $u_i$ 刚好卡在高低电平之间的无效过渡带（约 $0.8\text{ V} \sim 2.0\text{ V}$），门电路可能工作在放大区产生自激振荡，或者受芯片批次和温度漂移影响随机跳变，<strong>工程设计与考场解题均严禁使用！</strong></li>
+          <li><strong>$R \ge R_{\text{off}}$（稳高区，输入稳定为 <code>1</code>）：</strong>$R_{\text{off}}$ 为保证稳高的最小电阻阈值（74 / 74LS 系列工程安全界限取 $R_{\text{off}} = 2.5\text{ k}\Omega$）。只要 $R \ge R_{\text{off}}$，输入端电位被充分抬高至 $u_i \ge U_{IH(\min)}$，等效于悬空输入高电平 <code>1</code>。</li>
+        </ol>
+        <p><em>（名词对照提示：不同版本的数电教材对“开门/关门”的命名视角略有差异——例如部分教材从后级 $T_2, T_4$ 截止/导通角度，将使后级截止的约 $700\ \Omega$ 称作关门电阻、将抬高至开门电平的约 $2.5\text{ k}\Omega$ 称作开门电阻；但无论教材怎么起名，物理规律与数字界限完全一致：<strong>小电阻 $\le 500\ \Omega$ 稳低为 <code>0</code>，大电阻 $\ge 2.5\text{ k}\Omega$ 稳高为 <code>1</code>，中间区严禁使用</strong>。）</em></p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TTL输入端基极电流通路与三大阻值区间示意图">
+            <rect x="0" y="0" width="680" height="230" fill="#ffffff" rx="8" />
+            <text x="340" y="22" text-anchor="middle" fill="#1e293b" font-size="13.5" font-weight="bold">TTL 输入端经电阻 R 接地：电流通路与三大阻值区间判定</text>
+
+            <!-- 左侧：电流通路简图 -->
+            <rect x="20" y="38" width="270" height="176" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="155" y="56" text-anchor="middle" fill="#334155" font-size="12" font-weight="bold">① 基极电流外流通路（ui = |IiL|·R）</text>
+            <text x="155" y="76" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">+VCC (+5V)</text>
+            <line x1="155" y1="80" x2="155" y2="94" stroke="#334155" stroke-width="1.8" />
+            <rect x="143" y="94" width="24" height="28" fill="#ffffff" stroke="#334155" stroke-width="1.6" />
+            <text x="186" y="112" fill="#475569" font-size="11">R1 (4kΩ)</text>
+            <line x1="155" y1="122" x2="155" y2="140" stroke="#334155" stroke-width="1.8" />
+            <!-- 发射结二极管简化示意 -->
+            <polygon points="145,140 165,140 155,154" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+            <line x1="145" y1="154" x2="165" y2="154" stroke="#2563eb" stroke-width="1.8" />
+            <text x="195" y="150" fill="#2563eb" font-size="11">T1 发射结</text>
+            <line x1="155" y1="154" x2="155" y2="168" stroke="#334155" stroke-width="1.8" />
+            <circle cx="155" cy="168" r="3" fill="#dc2626" />
+            <text x="136" y="172" text-anchor="end" fill="#dc2626" font-size="11.5" font-weight="bold">ui (A)</text>
+            <rect x="143" y="174" width="24" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+            <text x="180" y="190" fill="#d97706" font-size="11.5" font-weight="bold">外接 R</text>
+            <line x1="155" y1="198" x2="155" y2="206" stroke="#334155" stroke-width="1.8" />
+            <line x1="142" y1="206" x2="168" y2="206" stroke="#334155" stroke-width="2" />
+
+            <!-- 右侧：三大区间数轴 -->
+            <rect x="310" y="38" width="350" height="176" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="485" y="56" text-anchor="middle" fill="#334155" font-size="12" font-weight="bold">② 阻值三大区间判定（74 / 74LS 标准）</text>
+
+            <!-- 区间条 -->
+            <rect x="330" y="90" width="95" height="36" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6" />
+            <text x="377" y="106" text-anchor="middle" fill="#15803d" font-size="11.5" font-weight="bold">稳低区 (0)</text>
+            <text x="377" y="121" text-anchor="middle" fill="#15803d" font-size="10.5">R ≤ Ron</text>
+
+            <rect x="427" y="90" width="110" height="36" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="482" y="106" text-anchor="middle" fill="#b91c1c" font-size="11.5" font-weight="bold">不确定禁区</text>
+            <text x="482" y="121" text-anchor="middle" fill="#b91c1c" font-size="10.5">禁止使用！</text>
+
+            <rect x="539" y="90" width="101" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+            <text x="589" y="106" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="bold">稳高区 (1)</text>
+            <text x="589" y="121" text-anchor="middle" fill="#1d4ed8" font-size="10.5">R ≥ Roff</text>
+
+            <!-- 刻度线与标注 -->
+            <line x1="330" y1="145" x2="640" y2="145" stroke="#475569" stroke-width="1.8" />
+            <line x1="426" y1="138" x2="426" y2="152" stroke="#16a34a" stroke-width="2" />
+            <text x="426" y="168" text-anchor="middle" fill="#15803d" font-size="11" font-weight="bold">Ron (≤500Ω)</text>
+            <line x1="538" y1="138" x2="538" y2="152" stroke="#2563eb" stroke-width="2" />
+            <text x="538" y="168" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="bold">Roff (≥2.5kΩ)</text>
+            <text x="485" y="196" text-anchor="middle" fill="#64748b" font-size="11">记忆口诀：小阻拉低为 0，大阻垫高为 1，中间禁用！</text>
+          </svg>
+          <figcaption>图 4-8：TTL 输入端经电阻接地时的基极电流通路与三大阻值区间判定</figcaption>
+        </figure>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 1：TTL 输入端接电阻与悬空的输出电平综合判定</div>
+          <p><strong>题目：</strong>已知下列各门电路均为 74LS 系列 TTL 门（其中 $R_{\text{on}} = 500\ \Omega$，$R_{\text{off}} = 2.5\text{ k}\Omega$），判断各电路的输出逻辑状态（或是否合理）：<br />
+          (1) 二输入与非门：A 端接 $+5\text{ V}$，B 端经 $10\text{ k}\Omega$ 电阻接地；<br />
+          (2) 二输入或非门：A 端悬空，B 端经 $200\ \Omega$ 电阻接地；<br />
+          (3) 二输入与非门：A 端经 $1.2\text{ k}\Omega$ 电阻接地，B 端接逻辑信号 $X$；<br />
+          (4) 若将第 (1) 小题的芯片换成 74HC 系列 CMOS 与非门，输出又是什么？</p>
+          <p><strong>解：</strong></p>
+          <ol>
+            <li><strong>(1) 74LS 与非门：</strong>A 端接 $+5\text{ V}$ 为 <code>1</code>；B 端经 $10\text{ k}\Omega \ge R_{\text{off}}$（$2.5\text{ k}\Omega$）接地，落入稳高区，等效 <code>1</code>。故输出 $Y = \overline{1 \cdot 1} = \mathbf{0}$（低电平）。</li>
+            <li><strong>(2) 74LS 或非门：</strong>A 端悬空等效 <code>1</code>；B 端经 $200\ \Omega \le R_{\text{on}}$（$500\ \Omega$）接地，落入稳低区，等效 <code>0</code>。故输出 $Y = \overline{1 + 0} = \mathbf{0}$（低电平）。（注意：用或非门时多余端不应悬空，否则输出被锁死在 <code>0</code>）。</li>
+            <li><strong>(3) 74LS 与非门：</strong>A 端接电阻 $1.2\text{ k}\Omega$ 恰好落在 $500\ \Omega < 1.2\text{ k}\Omega < 2.5\text{ k}\Omega$ 的<strong>不确定禁区</strong>，输入电平不确定，<strong>该接法不合理（禁止使用）</strong>，无法保证稳定输出 $\overline{X}$。</li>
+            <li><strong>(4) 换成 74HC CMOS 与非门：</strong>CMOS 栅极绝缘无输入电流，$10\text{ k}\Omega$ 电阻上没有压降，B 端电位恒为 $0\text{ V}$（<code>0</code>）！故输出 $Y = \overline{1 \cdot 0} = \mathbf{1}$（高电平），与 TTL 截然相反。</li>
+          </ol>
+        </div>
+
         <!-- 小节 5 -->
         <h2 id="sec-5">5. 门电路的外部特性“三要素” <span class="exam-tag badge-high">高频必考</span></h2>
         <p>在工程设计中，我们绝大多数时候并不关心芯片内部有几个三极管，而是把它当成一个“黑盒子”，只关心它对外表现出的接口性能。主讲老师在考前复习课中特别强调：<strong>门电路的重点就是外部特性三要素——噪声容限、扇出系数、平均传输延迟时间</strong>。</p>

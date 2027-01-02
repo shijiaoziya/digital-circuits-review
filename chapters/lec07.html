@@ -374,6 +374,26 @@ endmodule</code></pre>
           </ol>
         </div>
 
+        <h3>5.2 有符号数 <code>signed</code> 与算术右移 <code>&gt;&gt;&gt;</code> vs 逻辑右移 <code>&gt;&gt;</code>（高频考场大坑）</h3>
+        <p>在 5.1 节我们提到逻辑右移 <code>&gt;&gt;</code> 和算术右移 <code>&gt;&gt;&gt;</code>，但到了期末考场手算题里，这里藏着一个<strong>超过一半同学都会踩的经典大坑</strong>：<strong>算术右移 <code>&gt;&gt;&gt;</code> 只有在操作数被明确声明为 <code>signed</code> 时才会保留符号位；如果变量没有 <code>signed</code> 修饰，<code>&gt;&gt;&gt;</code> 会直接退化成逻辑右移（高位补 0）！</strong></p>
+        <p>我们用具体的 8 位负数 <strong><code>8'sb1011_0100</code></strong>（补码十进制值为 $-128 + 32 + 16 + 4 = -76$）来逐位手算对比三种写法：</p>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题 2b：8 位负数 <code>8'sb1011_0100</code> 的逻辑右移 vs 算术右移手算对比</div>
+          <p>设 <code>reg signed [7:0] a = 8'sb1011_0100;</code>（值为 $-76$），<code>reg [7:0] b = 8'b1011_0100;</code>（无 <code>signed</code> 声明，无符号值为 $180$）。请计算以下 3 个表达式的结果：</p>
+          <ol>
+            <li><strong>逻辑右移 <code>a &gt;&gt; 2</code></strong>：<br />
+              <code>&gt;&gt;</code> 是无条件逻辑右移，不管有没有 <code>signed</code>，右边移出丢弃最低两位 <code>00</code>，左边空出的高两位<strong>一律补 <code>00</code></strong>：<br />
+              <code>1011_0100</code> $\xrightarrow{\text{逻辑右移 2 位}}$ <strong><code>8'b0010_1101</code></strong>（十进制 $+45$）。原来的负号被强行抹掉，数值彻底算错！</li>
+            <li><strong>真正的算术右移 <code>a &gt;&gt;&gt; 2</code>（带 <code>signed</code>）</strong>：<br />
+              因为 <code>a</code> 声明了 <code>signed</code> 且最高位符号位为 <code>1</code>，<code>&gt;&gt;&gt;</code> 在右边移出 <code>00</code> 的同时，左边空出的高两位<strong>全部复制符号位 <code>11</code></strong>：<br />
+              <code>1011_0100</code> $\xrightarrow{\text{算术右移 2 位}}$ <strong><code>8'sb1110_1101</code></strong>。我们来验算它的补码十进制值：$-128 + 64 + 32 + 8 + 4 + 1 = -19$，恰好等于 $-76 \div 4 = -19$！符号和除法数值完全正确。</li>
+            <li><strong>考场大坑 <code>b &gt;&gt;&gt; 2</code>（忘记写 <code>signed</code>）</strong>：<br />
+              虽然你写了算术右移符号 <code>&gt;&gt;&gt;</code>，但因为变量 <code>b</code> 声明时没有写 <code>signed</code>，Verilog 默认 <code>b</code> 是无符号正数，于是 <strong><code>&gt;&gt;&gt;</code> 自动退化为逻辑右移</strong>，高两位照样补 <code>00</code>，结果仍然是 <strong><code>8'b0010_1101</code></strong>（$+45$）！</li>
+          </ol>
+          <p><strong>防坑口诀</strong>：要实现有符号数除 $2^n$，必须<strong>“<code>signed</code> 声明 + <code>&gt;&gt;&gt;</code> 运算符”双剑合璧</strong>，缺一不可！</p>
+        </div>
+
         <!-- 小节 6 -->
         <h2 id="sec-6">6. 组合逻辑的三种建模方式：门级例化、`assign` 与 `always @(*)` <span class="exam-tag badge-high">高频</span></h2>
 
@@ -797,6 +817,65 @@ endmodule</code></pre>
         end
     end
 endmodule</code></pre>
+        </div>
+
+        <h3>8.1 <code>case</code> vs <code>casez</code> vs <code>casex</code> 深度对比与仿真致命陷阱</h3>
+        <p>在例题 4 中我们看到，普通 <code>case</code> 只能做“严格全等匹配”，写优先编码器非常啰嗦。于是 Verilog 提供了两位带“通配符（Don't Care）”的兄弟：<code>casez</code> 和 <code>casex</code>。它们三个在硬件综合和仿真行为上有着天壤之别：</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>语句类型</th>
+              <th>忽略（当作通配符）的值</th>
+              <th>优先编码器写法</th>
+              <th>工程与考场推荐度</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>case</code></td>
+              <td>无（<code>0, 1, x, z</code> 必须逐位严格相等）</td>
+              <td>极冗长（需列出全部 $2^n$ 组合）</td>
+              <td>⭐⭐⭐⭐⭐ 普通译码/MUX 首选</td>
+            </tr>
+            <tr>
+              <td><code>casez</code></td>
+              <td>只把 <strong><code>z</code> 和 <code>?</code></strong> 当作无关通配符</td>
+              <td>极其简洁（<code>4'b1???</code> 一行搞定）</td>
+              <td>⭐⭐⭐⭐⭐ 写优先编码器的黄金写法</td>
+            </tr>
+            <tr>
+              <td><code>casex</code></td>
+              <td>把 <strong><code>x</code>、<code>z</code> 和 <code>?</code></strong> 全部当作无关通配符</td>
+              <td>同样简洁，但<strong>隐藏致命仿真 Bug</strong></td>
+              <td>❌ <strong>严禁使用！</strong>极易掩盖 <code>x</code> 态</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p><strong>1. <code>casez</code> + <code>?</code> 在优先编码器中的妙用</strong>：在 <code>casez</code> 中，问号 <code>?</code> 等价于高阻态 <code>z</code>，代表“这一位是 0 还是 1 我都不关心”。因为 <code>case</code> 类语句在仿真匹配时按从上到下的顺序命中第一个符合条件的分支，用 <code>casez</code> 写 4-2 优先编码器只需短短 6 行：</p>
+        <pre><code>always @(*) begin
+    valid = 1'b1;
+    casez (in)
+        4'b1???: code = 2'b11;  // 只要 in[3]=1，低 3 位是啥都无所谓
+        4'b01??: code = 2'b10;  // 仅当 in[3]=0 且 in[2]=1 时命中
+        4'b001?: code = 2'b01;
+        4'b0001: code = 2'b00;
+        default: begin
+            code  = 2'b00;
+            valid = 1'b0;
+        end
+    endcase
+end</code></pre>
+
+        <div class="pitfall-box">
+          <div class="box-title">⚠️ 致命陷阱：为什么工程规范严禁使用 <code>casex</code>？</div>
+          <p><code>casex</code> 会把未知态 <strong><code>x</code></strong> 也当成通配符！假设电路上电还没复位，或者前面某根导线发生多驱动冲突导致输入变成 <strong><code>in = 4'bxxxx</code></strong>：</p>
+          <ul>
+            <li>如果用 <strong><code>casez (in)</code></strong>：因为 <code>casez</code> 不忽略 <code>x</code>，<code>4'bxxxx</code> 无法匹配前面任何带 <code>0/1</code> 的分支，它会诚实地掉进 <code>default</code> 分支（或者在波形里暴露出异常），让你立刻发现“上游信号是未知态 <code>x</code>”的严重 Bug！</li>
+            <li>如果用 <strong><code>casex (in)</code></strong>：<code>casex</code> 会把 <code>in</code> 里的 <code>x</code> 当成“随便匹配谁都行”，结果 <strong><code>4'bxxxx</code> 直接命中了第一条分支 <code>4'b1???</code></strong>，输出看似完全正常的 <code>code = 2'b11, valid = 1'b1</code>！这种“假正常”会在前仿真阶段把所有 <code>x</code> 态 Bug 掩盖得严严实实，等到流片或烧录进 FPGA 板子后电路直接随机抽风！</li>
+          </ul>
+          <p><strong>结论</strong>：需要用通配符写优先编码器或指令译码时，<strong>永远使用 <code>casez</code> 搭配 <code>?</code>，坚决远离 <code>casex</code>！</strong></p>
         </div>
 
         <!-- 小节 9 -->

@@ -791,6 +791,71 @@ endmodule</code></pre>
           <p>这道题完美展示了第 9 讲的桥梁意义：<strong>用组合逻辑生成控制信号（驱动方程），再送入触发器在时钟沿更新状态（状态方程）</strong>——这正是第 10 讲“时序逻辑电路”的全部秘密！</p>
         </div>
 
+        <!-- 小节 4.4 一题四解 -->
+        <h3 id="sec-4-4">4.4 “一题四解”终极横向对比专栏：同一道 4 变量控制逻辑的四种实现</h3>
+        <p>在期末大题与工程实战中，面对同一个逻辑需求，老师常会指定不同的器件来实现。为了帮你彻底打通第 3 讲（卡诺图）、第 6 讲（74LS138 译码器 / 74LS151 数据选择器）和第 7 讲（Verilog HDL）的任督二脉，我们把下面这道<strong>经典 4 变量工业报警控制逻辑题</strong>拿出来，一口气用四种主流方法完整做一遍，并对比它们的考场性价比！</p>
+
+        <div class="example-box">
+          <div class="box-title">📝 终极一题四解：4 变量控制逻辑 $F(A, B, C, D) = \sum m(1, 2, 3, 5, 7, 11, 13)$</div>
+          <p><strong>题目要求：</strong>某智能实验室有 4 个状态传感器（高位到低位依次为 $A, B, C, D$），当组合编号处于危险集合 $N \in \{1, 2, 3, 5, 7, 11, 13\}$ 时触发报警 $F = 1$，其余情况 $F = 0$。请分别采用四种方案完成设计。</p>
+
+          <p><strong>【方案一】卡诺图化简 + 全与非门（NAND-NAND）实现（第 3 讲基本功）</strong></p>
+          <p>画出 4 变量卡诺图并按“先大圈后小圈”原则合并最小项（$m_1,m_3,m_5,m_7$ 组成 4 格大圈 $\overline{A}D$；$m_2$ 与 $m_3$ 凑成 $\overline{A}\,\overline{B}C$；$m_{11}$ 与 $m_3$ 凑成 $\overline{B}CD$；$m_{13}$ 与 $m_5$ 凑成 $B\overline{C}D$），得到最简与或式：</p>
+          <div class="formula-block">
+            $$F = \overline{A}D + \overline{A}\,\overline{B}C + \overline{B}CD + B\overline{C}D$$
+          </div>
+          <p>题目要求全与非门实现，利用摩根定律两次取反即可变成二级与非门结构：</p>
+          <div class="formula-block">
+            $$F = \overline{\overline{\overline{A}D} \cdot \overline{\overline{A}\,\overline{B}C} \cdot \overline{\overline{B}CD} \cdot \overline{B\overline{C}D}}$$
+          </div>
+          <p>硬件统计：需要 1 个 2 输入与非门、3 个 3 输入与非门、1 个 4 输入与非门；若不提供反变量输入，还需 3 个非门求 $\overline{A},\overline{B},\overline{C}$，共约 <strong>3~4 片 74LS 系列小规模门电路芯片</strong>。</p>
+
+          <p><strong>【方案二】74LS138（3-8 线译码器）级联 + 与非门实现（第 6 讲译码器法）</strong></p>
+          <p>单片 74LS138 只有 3 个地址端，面对 4 变量函数，标准做法是用<strong>两片 74LS138 级联扩展为 4-16 线译码器</strong>：把 $B, C, D$ 并联接入两片芯片的地址端 $A_2, A_1, A_0$；最高位 $A$ 接第 1 片的低有效使能端 $\overline{G_{2A}}$（$A=0$ 时第 1 片工作，输出 $\overline{m_0}\sim\overline{m_7}$），同时把 $A$ 接第 2 片的高有效使能端 $G_1$（$A=1$ 时第 2 片工作，输出 $\overline{m_8}\sim\overline{m_{15}}$），其余多余使能端接固定有效电平。由于 74LS138 输出低电平有效（$\overline{Y_i} = \overline{m_i}$），把需要的 7 个输出脚全部送入一个 <strong>8 输入与非门 74LS30</strong>（第 8 个闲置输入脚接高电平 <code>1</code>）即可：</p>
+          <div class="formula-block">
+            $$F = \overline{\overline{Y_{1,(1)}} \cdot \overline{Y_{2,(1)}} \cdot \overline{Y_{3,(1)}} \cdot \overline{Y_{5,(1)}} \cdot \overline{Y_{7,(1)}} \cdot \overline{Y_{3,(2)}} \cdot \overline{Y_{5,(2)}}}$$
+          </div>
+          <p>硬件统计：<strong>2 片 74LS138 + 1 片 74LS30（共 3 片芯片）</strong>，完全不需要卡诺图化简，也不用反相器！</p>
+
+          <p><strong>【方案三】74LS151（8 选 1 数据选择器）降维法实现（第 6 讲最省芯片大招！）</strong></p>
+          <p>把高 3 位 $A, B, C$ 直接接到 74LS151 的地址选择端 $S_2, S_1, S_0$，使能端 $\overline{E} = 0$，把剩下的第 4 个变量 $D$ 留给数据输入端 $D_0 \sim D_7$。把真值表按 $(A,B,C)$ 两两配对，对比每对 $(m_{2k}, m_{2k+1})$ 中 $F$ 与 $D$ 的关系：</p>
+          <ul>
+            <li>$ABC=000$（$m_0=0, m_1=1$）$\Rightarrow D_0 = D$；</li>
+            <li>$ABC=001$（$m_2=1, m_3=1$）$\Rightarrow D_1 = 1$；</li>
+            <li>$ABC=010$（$m_4=0, m_5=1$）$\Rightarrow D_2 = D$；</li>
+            <li>$ABC=011$（$m_6=0, m_7=1$）$\Rightarrow D_3 = D$；</li>
+            <li>$ABC=100$（$m_8=0, m_9=0$）$\Rightarrow D_4 = 0$；</li>
+            <li>$ABC=101$（$m_{10}=0, m_{11}=1$）$\Rightarrow D_5 = D$；</li>
+            <li>$ABC=110$（$m_{12}=0, m_{13}=1$）$\Rightarrow D_6 = D$；</li>
+            <li>$ABC=111$（$m_{14}=0, m_{15}=0$）$\Rightarrow D_7 = 0$。</li>
+          </ul>
+          <p>惊人发现：连一个非门都不用加！<strong>仅仅 1 片 74LS151 芯片</strong>就搞定了整个 4 变量逻辑！</p>
+
+          <p><strong>【方案四】Verilog HDL 行为级代码实现（第 7 讲现代数字设计）</strong></p>
+          <pre><code>module alarm_ctrl (
+    input  wire A, B, C, D,
+    output reg  F
+);
+    always @(*) begin
+        case ({A, B, C, D})
+            4'd1, 4'd2, 4'd3, 4'd5, 4'd7, 4'd11, 4'd13: F = 1'b1;
+            default: F = 1'b0;  // 必须写 default，防止综合出锁存器！
+        endcase
+    end
+endmodule</code></pre>
+        </div>
+
+        <table class="kmap-table">
+          <thead>
+            <tr><th>对比维度</th><th>① 卡诺图 + 全与非门</th><th>② 74LS138 + 与非门</th><th>③ 74LS151 降维法</th><th>④ Verilog 行为级</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>所需芯片数</strong></td><td>3~4 片 SSI 门电路</td><td>3 片（2×138 + 1×74LS30）</td><td><strong>仅 1 片（最省！）</strong></td><td>FPGA/CPLD 单芯片软件定义</td></tr>
+            <tr><td><strong>修改灵活性</strong></td><td>极差（改 1 个最小项就要重画卡诺图并重新焊线）</td><td>较好（只需改接输出端进门电路的跳线）</td><td>高（改某一格只需重接对应 $D_i$ 到 $0/1/D/\overline{D}$）</td><td><strong>极高（改一行代码 1 秒重综合）</strong></td></tr>
+            <tr><td><strong>考场手算耗时</strong></td><td>中长（画 4 变量卡诺图、找圈、摩根变换易看漏）</td><td>快（直接按编号连线，几乎零化简脑力）</td><td><strong>最快（列 8 组两两对比，1 分钟出答案）</strong></td><td>最快（直接抄最小项编号即可）</td></tr>
+            <tr><td><strong>核心防坑点</strong></td><td>圈漏 1、忘记把反变量加非门</td><td>忘记 74LS138 是低电平有效，误用或门</td><td>地址端高低位顺序 $S_2 S_1 S_0$ 不能接反</td><td>漏写 <code>default</code> 导致意外综合出 Latch</td></tr>
+          </tbody>
+        </table>
         <!-- 小节 5 -->
         <h2 id="sec-5">5. 考场半开卷 A4 手写总结纸“高价值清单” <span class="exam-tag badge-mid">实战</span></h2>
         <p>结合考情分析，期末考试允许携带一张<strong>手写总结纸</strong>。但考场时间紧迫，抄满一页废话反而找不到重点。建议把前八讲最容易忘、考场又不给功能表的硬核内容，按以下四块浓缩进你的 A4 纸上半部分（下半部分留给第 10~12 讲时序状态机）：</p>

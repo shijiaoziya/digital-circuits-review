@@ -335,6 +335,52 @@
           <p>根据老师考前复习划重点：<strong>考试弱化主从触发器的内部电路结构推导，核心考点全部集中在“边沿触发器”的功能、特性方程、波形绘制与时序分析上！</strong> 不过要留意一种常见符号：如果在输出端看到延迟符号 <code>┐</code>（如教材习题 7.6 的主从 RS 触发器），它表示在时钟<strong>下降沿</strong>把主级状态送到输出端，且要求在 $CP=1$ 期间输入保持稳定。</p>
         </div>
 
+        <h3>3.1.1 主从 JK 触发器“一次翻转”现象深度拆解与边沿免疫对比</h3>
+        <p>为什么教材里总强调主从 JK 触发器在 $CP=1$ 期间输入必须保持稳定？这就不得不提它著名的<strong>“一次翻转（Once-Only / 1's Catching）现象”</strong>。我们把主从结构比作“两道门”：当 $CP=1$ 时，前门（主锁存器）敞开，后门（从锁存器）紧闭。</p>
+        <p>假设电路初始状态为 $Q = 0$（因此 $\overline{Q} = 1$），且平时 $J = 0,\; K = 0$（按理说应该稳稳保持 $0$）。现在，在 $CP = 1$ 的高电平正中间，由于外界电磁干扰，$J$ 端突然冒出一个极短的<strong>正脉冲毛刺</strong>（$J$ 短暂跳成 $1$ 后又迅速跌回 $0$）。我们零跳步追踪两类触发器会发生什么：</p>
+        <ol>
+          <li><strong>主从 JK 触发器（彻底中招）：</strong>在毛刺出现的瞬间，因为 $CP = 1$ 且当前 $\overline{Q} = 1$，主触发器的置位条件 $J \cdot \overline{Q} \cdot CP = 1 \cdot 1 \cdot 1 = 1$ 被满足，主锁存器立刻被置为 $Q_M = 1$！更要命的是，当毛刺结束、$J$ 重新跌回 $0$ 时，由于此时 $J=0, K=0$，主锁存器进入“保持”模式——它<strong>死死记住了刚才那次误触发的 $Q_M = 1$</strong>，再也回不去了！等到 $CP$ 下降沿一到，后门打开，从触发器把主锁存器的 $1$ 放行输出，导致最终 $Q$ <strong>必翻转成 $1$</strong>！虽然它在一个周期内只翻转了一次（不像电平锁存器那样连续空翻），但依然被高电平期间的毛刺“骗”翻了。</li>
+          <li><strong>下降沿边沿 JK 触发器（完全免疫）：</strong>边沿触发器就像一台只在 $CP$ 下降沿（$\downarrow$）那一瞬间按下快门的照相机。在 $CP=1$ 正中间发生毛刺时，快门根本没按下去，电路视而不见；等到 $CP \downarrow$ 真正来临、快门按下的那一刻，$J$ 早就恢复成了 $0$（$J=0, K=0$），所以输出 $Q$ 依然稳稳保持为 $0$，<strong>对高电平期间的毛刺 100% 免疫</strong>！</li>
+        </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 265" width="100%" height="265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="主从JK触发器一次翻转现象与边沿JK触发器免疫对比波形图">
+            <rect x="0" y="0" width="680" height="265" fill="none" />
+            <!-- 高亮 CP=1 敏感窗口 -->
+            <rect x="130" y="18" width="230" height="232" fill="#f59e0b" fill-opacity="0.09" />
+            <text x="245" y="15" fill="#d97706" font-size="11" font-weight="bold" text-anchor="middle">CP=1 期间（主触发器开门窗口）</text>
+            <!-- 关键时刻垂直虚线：毛刺(230)、CP下降沿(360) -->
+            <line x1="230" y1="22" x2="230" y2="250" stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1.2" />
+            <line x1="360" y1="22" x2="360" y2="250" stroke="#2563eb" stroke-dasharray="5 3" stroke-width="1.5" />
+            <text x="360" y="262" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">CP 下降沿 ↓（采样/放行时刻）</text>
+            <!-- 1. CP 波形 -->
+            <text x="14" y="48" fill="currentColor" font-size="12" font-weight="bold">CP</text>
+            <polyline points="75,54 130,54 130,30 360,30 360,54 540,54 540,30 650,30" fill="none" stroke="currentColor" stroke-width="2" />
+            <polygon points="360,46 355,38 365,38" fill="#2563eb" />
+            <!-- 2. J 输入（含正脉冲毛刺） -->
+            <text x="14" y="88" fill="currentColor" font-size="12" font-weight="bold">J 输入</text>
+            <polyline points="75,94 220,94 220,70 242,70 242,94 650,94" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="248" y="79" fill="#dc2626" font-size="11" font-weight="bold">← 极短正脉冲干扰 (J=1)</text>
+            <!-- 3. K 输入（恒为 0） -->
+            <text x="14" y="126" fill="currentColor" font-size="12" font-weight="bold">K 输入</text>
+            <line x1="75" y1="132" x2="650" y2="132" stroke="#64748b" stroke-width="2" />
+            <text x="150" y="124" fill="#64748b" font-size="11">恒为 0</text>
+            <!-- 4. 主锁存器 Q_M -->
+            <text x="14" y="166" fill="#d97706" font-size="12" font-weight="bold">Q_M (主)</text>
+            <polyline points="75,172 220,172 220,148 360,148 360,148 650,148" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 2" />
+            <text x="295" y="143" fill="#d97706" font-size="11" font-weight="bold" text-anchor="middle">毛刺后锁死为 1</text>
+            <!-- 5. 主从 JK 输出 Q -->
+            <text x="14" y="206" fill="#dc2626" font-size="12" font-weight="bold">Q (主从)</text>
+            <polyline points="75,212 360,212 360,188 650,188" fill="none" stroke="#dc2626" stroke-width="2.2" />
+            <text x="485" y="183" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">下降沿被骗翻转成 1（一次翻转！）</text>
+            <!-- 6. 边沿 JK 输出 Q -->
+            <text x="14" y="242" fill="#059669" font-size="12" font-weight="bold">Q (边沿)</text>
+            <line x1="75" y1="246" x2="650" y2="246" stroke="#059669" stroke-width="2.2" />
+            <text x="485" y="239" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">仅看下降沿瞬间 J=K=0，完全免疫！</text>
+          </svg>
+          <figcaption>图 8-4b：主从 JK 触发器“一次翻转”与下降沿边沿 JK 触发器抗毛刺波形对比</figcaption>
+        </figure>
+
         <h3>3.2 边沿触发器（Edge-Triggered Flip-Flop）与国标符号识别</h3>
         <p><strong>边沿触发器</strong>就像一台高速照相机：它只在时钟信号跳变的那一瞬间（<strong>上升沿 $\uparrow$</strong> 或 <strong>下降沿 $\downarrow$</strong>，时间窗口仅几皮秒到几纳秒）按下快门，把输入端的电平“咔嚓”拍下来送到输出端；而在其余 99.99% 的时间里（无论是 $CP=1$ 还是 $CP=0$），输入端怎么上蹿下跳都完全被无视！这就从根本上杜绝了透明窗口和空翻现象。</p>
         <p>在考场上，第一眼必须能从国标逻辑符号上认出触发器的触发方式（千万不能看错沿！）：</p>
@@ -353,6 +399,33 @@
           <li><strong>传输延迟时间（Propagation Delay，$t_{pd}$ / $t_{CQ}$）：</strong>从有效时钟沿到达触发器开始，到输出端 $Q$ 真正稳定输出新状态为止所经过的时间延迟。</li>
         </ol>
         <p>在手算画波形题时，题目通常会给出“输入在时钟沿前早已稳定”或“输入在时钟沿处变化”。记住一条考场画波形的黄金法则：<strong>当输入信号正好在有效时钟沿那一刻发生跳变时，触发器采样到的是跳变“之前”（即 $t - \varepsilon$ 时刻）的旧电平！</strong>（因为旧电平满足建立时间 $t_{su}$，而新电平来不及建立）。</p>
+
+        <h3>3.3.1 同步时序系统最高工作频率 $f_{\max}$ 零跳步推导与纳秒级计算例题</h3>
+        <p>理解了建立时间 $t_{su}$ 和传输延迟 $t_{pd}$，我们就直接解锁了数字系统性能分析最核心的公式——<strong>最高工作频率 $f_{\max}$</strong> 的推导。想象一场接力赛：时钟的第一个上升沿在 $t=0$ 时刻发令，第一级触发器 $FF_1$ 把新状态传给组合逻辑电路，组合逻辑算完结果后送到第二级触发器 $FF_2$ 的输入端 $D_2$，准备迎接下一个上升沿（$t=T$ 时刻）的采样。信号跑完这一趟需要经过三段路程：</p>
+        <ol>
+          <li><strong>第一棒（触发器发令延迟 $t_{pd}$）：</strong>时钟上升沿到达 $FF_1$ 后，$FF_1$ 内部晶体管翻转需要时间，经过 $t_{pd}$（也常记为 $t_{CQ}$）后，新信号才真正出现在输出端 $Q_1$ 上。</li>
+          <li><strong>第二棒（组合逻辑关键路径延迟 $t_{\text{comb}}$）：</strong>$Q_1$ 发出的信号穿过两级触发器之间最慢、门级最多的那条组合逻辑电路（关键路径），消耗时间 $t_{\text{comb}}$，于是在 $t = t_{pd} + t_{\text{comb}}$ 时刻抵达 $FF_2$ 的输入端 $D_2$。</li>
+          <li><strong>第三棒（提前站好位 $t_{su}$）：</strong>信号到了 $D_2$ 门口还不够！为了让 $FF_2$ 在下一个时钟上升沿 $t = T$ 时能稳稳拍下清晰照片而不陷入亚稳态，信号必须在 $T$ 到来前至少提前 $t_{su}$ 到达并保持稳定。</li>
+        </ol>
+        <p>把三段时间加起来，不能超过一个时钟周期 $T$，因此得到同步时序系统的<strong>最短时钟周期 $T_{\min}$</strong> 与<strong>最高工作频率 $f_{\max}$</strong>：</p>
+        <div class="formula-block">
+          $$T \ge T_{\min} = t_{pd} + t_{\text{comb}} + t_{su} \quad \Longrightarrow \quad f_{\max} = \frac{1}{T_{\min}} = \frac{1}{t_{pd} + t_{\text{comb}} + t_{su}}$$
+        </div>
+
+        <div class="example-box">
+          <div class="box-title">📝 经典例题（时序极限计算）：求同步时序电路的 $T_{\min}$ 与 $f_{\max}$</div>
+          <p><strong>题目：</strong>某同步时序电路采用边沿 D 触发器，已知触发器传输延迟 $t_{pd} = 14\text{ ns}$，建立时间 $t_{su} = 20\text{ ns}$，保持时间 $t_h = 5\text{ ns}$。两级触发器之间最长的组合逻辑关键路径包含 3 级门电路，每级门平均传输延迟为 $12\text{ ns}$。求该电路允许的最短时钟周期 $T_{\min}$ 和最高工作频率 $f_{\max}$。</p>
+          <p><strong>零跳步解析：</strong></p>
+          <ol>
+            <li><strong>算出组合逻辑总延迟：</strong>关键路径共 3 级门，故 $t_{\text{comb}} = 3 \times 12\text{ ns} = 36\text{ ns}$。（⚠️ <strong>防坑提醒：</strong>题目给的保持时间 $t_h = 5\text{ ns}$ 是用来校验最小延迟是否会撞车 $t_{pd,\min} + t_{\text{comb},\min} \ge t_h$ 的干扰项，<strong>绝对不要加进 $T_{\min}$ 里！</strong>）</li>
+            <li><strong>代入周期公式求 $T_{\min}$：</strong>
+              $$T_{\min} = t_{pd} + t_{\text{comb}} + t_{su} = 14\text{ ns} + 36\text{ ns} + 20\text{ ns} = 70\text{ ns}$$
+            </li>
+            <li><strong>单位换算求 $f_{\max}$：</strong>记住考试秒算口诀“$1000$ 除以纳秒数等于兆赫兹（$\text{MHz}$）”，因为 $1\text{ ns} = 10^{-9}\text{ s}$：
+              $$f_{\max} = \frac{1}{70 \times 10^{-9}\text{ s}} = \frac{1000}{70}\text{ MHz} \approx 14.29\text{ MHz}$$
+            </li>
+          </ol>
+        </div>
 
         <h3>3.4 异步置位 $\overline{S_D}$ 与异步清零 $\overline{R_D}$：拥有最高优先权的“急停按钮”</h3>
         <p>在实际电路中，刚通电时触发器内部的状态是随机的（可能是 0 也可能是 1）。为了在系统开机时一键把所有计数器、寄存器归零，触发器除了受时钟控制的同步输入端（$D, J, K$）外，往往还配备了<strong>异步直接置位端</strong>（常标为 $\overline{S_D}$ 或 $\overline{PRE}$）和<strong>异步直接清零端</strong>（常标为 $\overline{R_D}$ 或 $\overline{CLR}$）。</p>
