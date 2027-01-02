@@ -94,6 +94,48 @@
           <p>你可以把电子信息系统想象成一场跨国远程会诊：病人（物理世界）说的语言是连续的“模拟语”，医生（计算机）只会用“数字语”做精密诊断和开药方，而药房机械臂（执行机构）又只听得懂连续的“模拟语”。传感器把温度、声音变成电信号后，先由模拟调理电路放大滤波，接着交给 <strong>ADC（模数转换器）</strong> 翻译成二进制数字流送给计算机处理；计算机算出控制结果后，再由 <strong>DAC（数模转换器）</strong> 翻译回连续的模拟电压或电流，经功率放大去驱动电机、扬声器或显示器。没有 ADC 和 DAC 这两座桥梁，数字系统就是一座信息孤岛。</p>
         </div>
 
+        <p><strong>看图导读：</strong>真实物理信号必须依次经历“采样量化（ADC）$\to$ 数字运算（DSP）$\to$ 阶梯重建（DAC）$\to$ 平滑滤波”，才能在模拟与数字两个世界之间无损往返。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="模拟到ADC到DSP到DAC再到模拟全链路波形图">
+            <text x="340" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">现实世界与数字世界信号全链路演进图</text>
+            <!-- 1. 模拟输入 -->
+            <rect x="14" y="42" width="108" height="106" rx="6" fill="none" stroke="#2563eb" stroke-width="1.6" />
+            <text x="68" y="60" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">① 连续模拟量</text>
+            <path d="M 24,104 Q 46,66 68,104 T 112,104" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <text x="68" y="138" fill="currentColor" font-size="10" text-anchor="middle">传感器电压 u(t)</text>
+            <line x1="122" y1="95" x2="144" y2="95" stroke="currentColor" stroke-width="1.6" />
+            <polygon points="142,91 150,95 142,99" fill="currentColor" />
+            <!-- 2. ADC 采样量化 -->
+            <rect x="150" y="42" width="112" height="106" rx="6" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <text x="206" y="60" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">② ADC 采样编码</text>
+            <polyline points="162,108 176,108 176,86 194,86 194,114 214,114 214,94 234,94 234,106 250,106" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="206" y="138" fill="currentColor" font-size="10" text-anchor="middle">阶梯近似→编码</text>
+            <line x1="262" y1="95" x2="284" y2="95" stroke="currentColor" stroke-width="1.6" />
+            <polygon points="282,91 290,95 282,99" fill="currentColor" />
+            <!-- 3. DSP 数字处理 -->
+            <rect x="290" y="42" width="102" height="106" rx="6" fill="none" stroke="#059669" stroke-width="1.6" />
+            <text x="341" y="60" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">③ DSP / CPU</text>
+            <text x="341" y="92" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">1011 0100</text>
+            <text x="341" y="110" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">0110 1101</text>
+            <text x="341" y="138" fill="currentColor" font-size="10" text-anchor="middle">数字滤波/计算</text>
+            <line x1="392" y1="95" x2="414" y2="95" stroke="currentColor" stroke-width="1.6" />
+            <polygon points="412,91 420,95 412,99" fill="currentColor" />
+            <!-- 4. DAC 重建 -->
+            <rect x="420" y="42" width="112" height="106" rx="6" fill="none" stroke="#d97706" stroke-width="1.6" />
+            <text x="476" y="60" fill="#d97706" font-size="11" font-weight="bold" text-anchor="middle">④ DAC 阶梯重建</text>
+            <polyline points="432,108 446,108 446,86 464,86 464,114 484,114 484,94 504,94 504,106 520,106" fill="none" stroke="#d97706" stroke-width="2" />
+            <text x="476" y="138" fill="currentColor" font-size="10" text-anchor="middle">离散模拟台阶</text>
+            <line x1="532" y1="95" x2="554" y2="95" stroke="currentColor" stroke-width="1.6" />
+            <polygon points="552,91 560,95 552,99" fill="currentColor" />
+            <!-- 5. 低通滤波还原 -->
+            <rect x="560" y="42" width="106" height="106" rx="6" fill="none" stroke="#7c3aed" stroke-width="1.6" />
+            <text x="613" y="60" fill="#7c3aed" font-size="11" font-weight="bold" text-anchor="middle">⑤ 平滑输出</text>
+            <path d="M 570,104 Q 592,66 614,104 T 656,104" fill="none" stroke="#7c3aed" stroke-width="2.2" />
+            <text x="613" y="138" fill="currentColor" font-size="10" text-anchor="middle">驱动执行机构</text>
+          </svg>
+          <figcaption>图 14-1：模拟信号 $\to$ ADC 采样编码 $\to$ DSP 数字处理 $\to$ DAC 阶梯重建 $\to$ 平滑输出全链路波形图</figcaption>
+        </figure>
+
         <h3 id="sec-1-2">1.2 DAC 与 ADC 的基本功能与考情定位</h3>
         <p>从信号形态的转换方向来严格定义，<strong>数模转换（D/A 转换）</strong>是指将离散的二进制数字量按照比例关系转换成连续模拟量（电压或电流）的过程，实现这一功能的电路称为<strong>数模转换器（Digital-to-Analog Converter，简称 D/A 变换器或 DAC）</strong>。与之相反，<strong>模数转换（A/D 转换）</strong>是指将时间和幅值都连续的模拟量按照一定规则转换成对应二进制数字量的过程，实现这一功能的电路称为<strong>模数转换器（Analog-to-Digital Converter，简称 A/D 变换器或 ADC）</strong>。</p>
         <p>在工业控制与测控系统中，ADC 往往工作在信号采集端，它的前面通常配有传感器、放大器以及采样保持器，采集到的数字量进入计算机完成数字滤波、运算、数据保存与打印；而 DAC 则工作在输出与控制端，将计算结果送往示波器、显示器或各类执行机构。</p>
@@ -130,6 +172,11 @@
 
         <p>从图 14-1 和图 14-2 可以看清一个极易被初学者忽略的细节：很多同学直觉上以为 $n$ 位 DAC 在全 1 输入时输出就等于满量程基准电压 $V_{REF}$，实际上在标准的 $2^n$ 分度设计中，全部 $2^n$ 个状态（$0 \sim 2^n - 1$）把 $0 \sim V_{REF}$ 切分成了 $2^n$ 个等份，由于 $0$ 占用了第一个刻度，最后一个刻度 $2^n - 1$ 对应的电压永远是 $\frac{2^n - 1}{2^n} V_{REF}$，与 $V_{REF}$ 之间始终差了一个 LSB 台阶高度。当然，也有部分题目会直接给定满量程输出电压最大值 $u_{o\max}$（对应全 1 输入时的实际电压，即<strong>满量程范围 FSR，Full Scale Range</strong>），此时每级台阶高度为 $k = \frac{u_{o\max}}{2^n - 1}$。做题时务必看清题干给的是“基准参考电压 $V_{REF}$”还是“全 1 时的满量程输出电压 $u_{o\max}$”。</p>
 
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec14/s006_img1.png" alt="4位DAC输出电压与数字量比例关系原图" />
+          <figcaption>图 14-1b：4 位二进制 DAC 数字量 $0\sim 15$ 与最大输出电压 $0.9375\text{V}$ 比例关系课件原图</figcaption>
+        </figure>
+
         <h3 id="sec-2-2">2.2 分辨率（两种定义与考场辨析）</h3>
         <p>评价一台 DAC 好坏的首要理论指标是<strong>分辨率（Resolution）</strong>，它衡量的是 DAC 能够分辨最小输出模拟量变化的能力，反映的是 D/A 转换的<strong>理论精度</strong>。在教材与考试中，分辨率有两种完全等价但表达形式不同的定义：</p>
         <p>第一种定义采用<strong>最小输出电压变化量与最大输出电压（或基准电压）的比值</strong>来表示。当输入数字量只有最低有效位变化 1（即从全 0 变为 $00\cdots01$）时，输出电压的变化量为 $u_{o(\text{LSB})}$；而输入全 1 时的最大输出电压为 $(2^n - 1)u_{o(\text{LSB})}$，因此分辨率的比值定义为：</p>
@@ -138,6 +185,16 @@
         </div>
         <p>观察式 (14-3) 会发现一个关键结论：分辨率只与 DAC 的二进制位数 $n$ 有关，而与参考电压大小、运放增益毫无关系。例如，对于 8 位 DAC，其分辨率为 $\frac{1}{2^8 - 1} = \frac{1}{255} \approx 0.392\%$（按 $2^n$ 计则为 $\frac{1}{256}$）；对于 10 位 DAC，其分辨率提升至 $\frac{1}{1023} \approx 0.0977\%$。</p>
         <p>第二种定义在芯片手册与工程选型中最常见，即<strong>直接用输入二进制数的位数 $n$ 来表示分辨率</strong>，例如称 DAC0832 为“8 位分辨率 DAC”，称 DAC1210 为“12 位分辨率 DAC”。在期末选择题中（如作业题 12.2 第 1 小题），如果选项给出的是“8 位”“10 位”这样的位数，直接选 $n$ 即可；如果题目要求计算“用百分比或电压值表示的分辨率”，则按 $\frac{1}{2^n - 1}$（或根据电路公式得到的 1 LSB 电压步长 $\Delta u_o$）进行计算。位数 $n$ 越大，台阶分得越细密，DAC 的理论精度就越高。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec14/s009_img1.png" alt="DAC 分辨率定义1课件原图" />
+          <figcaption>图 14-1c：DAC 分辨率第一类定量定义——$V_{LSB}$ 与满刻度输出电压 $V_{FSB}$ 的比值关系</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec14/s010_img1.png" alt="8位DAC在5V参考电压下分辨率例题" />
+          <figcaption>图 14-1d：8 位 DAC 在 $V_{REF}=5\text{V}$ 条件下的输出范围与台阶电压计算示例原图</figcaption>
+        </figure>
 
         <h3 id="sec-2-3">2.3 转换误差与转换时间</h3>
         <p>分辨率描述的是理想情况下的理论极限，但真实世界里的电阻阻值会有 1% 的偏差、模拟开关存在导通电阻、基准电压会随温度漂移、集成运放也存在输入失调电压与零点漂移。这些非理想因素叠加在一起，导致实际输出电压 $u_{o(\text{实际})}$ 与理想理论值 $u_{o(\text{理想})}$ 之间产生偏差，这就是衡量 DAC <strong>实际精度</strong>的指标——<strong>转换误差（Conversion Error）</strong>，通常用最低有效位（LSB）的倍数来表示（例如 $\pm \frac{1}{2}\text{ LSB}$ 或 $\pm 1\text{ LSB}$）。</p>
@@ -149,6 +206,11 @@
         </figure>
 
         <p>除了精度指标，衡量 DAC 速度的指标是<strong>转换时间（Settling Time，又称建立时间）</strong>。它定义为：从输入数字量发生跳变开始，到模拟输出电压进入并稳定在最终稳态值误差带（通常为 $\pm \frac{1}{2}\text{ LSB}$）以内所需要的时间。由于数字量跳变幅度越大（例如从全 0 跳变到全 1），运放内部电容充放电和摆率限制所需的时间就越长，因此芯片手册通常用<strong>输入从全 0 跳变到全 1 时的输出建立时间</strong>来标称转换时间。例如后续要讲的 DAC0832，其电流建立时间约为 $1\ \mu\text{s}$。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec14/s013_img1.png" alt="DAC 转换建立时间定义原图" />
+          <figcaption>图 14-1e：DAC 转换时间（建立时间）定义原图——从接收数字量到稳定至 $\pm\frac{1}{2}V_{LSB}$ 误差带内</figcaption>
+        </figure>
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 1：8 位 DAC 分辨率、满量程输出与转换误差综合手算</div>
@@ -205,6 +267,70 @@
 
         <p>尽管权电阻 DAC 原理极其简单，但一旦走出教科书进入集成电路制造工厂，它就会暴露出一个致命的工程痛点：<strong>电阻阻值相差过于悬殊，根本无法在硅片上高精度集成！</strong></p>
         <p>试想一下，4 位 DAC 中最大电阻与最小电阻之比还只有 $2^{4-1} = 8$ 倍；但现代音频与测控芯片动辄需要 10 位、12 位甚至 16 位 DAC。对于 12 位权电阻 DAC，最大电阻与最小电阻的比值高达 $2^{11} = 2048$ 倍！如果最高位电阻为了限制功耗取 $10\text{ k}\Omega$，那么最低位电阻就必须做到 $20.48\text{ M}\Omega$。在集成电路工艺中，几兆欧的大电阻不仅占用极其昂贵的芯片面积，而且很难保证它与 $10\text{ k}\Omega$ 电阻拥有相同的温度漂移系数和 0.02% 以上的相对比值精度——一旦电阻比值偏差超过 $1/2^{12}$，高位支路的微小误差就会彻底淹没低位支路的电流，使 DAC 失去单调性和精度。正是为了彻底解决“阻值种类太多、跨度太宽”的难题，工程师才发明了下面要精讲的倒 T 型 $R\text{-}2R$ 解码网络。</p>
+
+        <p><strong>看图导读：</strong>4 位权电阻 DAC 通过模拟开关 $S_3\sim S_0$ 控制各支路接 $V_{REF}$ 或接地，各支路电流按 $8:4:2:1$ 比例汇入运放反相端虚地节点求和，经 $R_f$ 转为输出电压 $u_o$。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 225" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4位权电阻网络DAC反相运放电流求和电路图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">4 位权电阻网络 DAC 反相运放电流求和电路</text>
+            <!-- 左侧 VREF 母线 -->
+            <line x1="65" y1="42" x2="65" y2="192" stroke="#dc2626" stroke-width="2" />
+            <text x="26" y="118" fill="#dc2626" font-size="12" font-weight="bold">VREF</text>
+            <!-- 4 条支路：S3(8R? no, MSB=R, 2R, 4R, 8R) -->
+            <!-- D3: R -->
+            <line x1="65" y1="54" x2="115" y2="54" stroke="#dc2626" stroke-width="1.6" />
+            <line x1="115" y1="54" x2="155" y2="46" stroke="currentColor" stroke-width="2" />
+            <text x="135" y="42" fill="#2563eb" font-size="10.5" font-weight="bold" text-anchor="middle">S3 (D3)</text>
+            <line x1="155" y1="54" x2="210" y2="54" stroke="currentColor" stroke-width="1.6" />
+            <rect x="210" y="44" width="68" height="20" fill="none" stroke="#2563eb" stroke-width="1.8" rx="2" />
+            <text x="244" y="58" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">R (MSB)</text>
+            <line x1="278" y1="54" x2="350" y2="54" stroke="currentColor" stroke-width="1.6" />
+            <!-- D2: 2R -->
+            <line x1="65" y1="98" x2="115" y2="98" stroke="#dc2626" stroke-width="1.6" />
+            <line x1="115" y1="98" x2="155" y2="90" stroke="currentColor" stroke-width="2" />
+            <text x="135" y="86" fill="#2563eb" font-size="10.5" font-weight="bold" text-anchor="middle">S2 (D2)</text>
+            <line x1="155" y1="98" x2="210" y2="98" stroke="currentColor" stroke-width="1.6" />
+            <rect x="210" y="88" width="68" height="20" fill="none" stroke="currentColor" stroke-width="1.8" rx="2" />
+            <text x="244" y="102" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">2R</text>
+            <line x1="278" y1="98" x2="350" y2="98" stroke="currentColor" stroke-width="1.6" />
+            <!-- D1: 4R -->
+            <line x1="65" y1="142" x2="115" y2="142" stroke="#dc2626" stroke-width="1.6" />
+            <line x1="115" y1="142" x2="155" y2="134" stroke="currentColor" stroke-width="2" />
+            <text x="135" y="130" fill="#2563eb" font-size="10.5" font-weight="bold" text-anchor="middle">S1 (D1)</text>
+            <line x1="155" y1="142" x2="210" y2="142" stroke="currentColor" stroke-width="1.6" />
+            <rect x="210" y="132" width="68" height="20" fill="none" stroke="currentColor" stroke-width="1.8" rx="2" />
+            <text x="244" y="146" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">4R</text>
+            <line x1="278" y1="142" x2="350" y2="142" stroke="currentColor" stroke-width="1.6" />
+            <!-- D0: 8R -->
+            <line x1="65" y1="186" x2="115" y2="186" stroke="#dc2626" stroke-width="1.6" />
+            <line x1="115" y1="186" x2="155" y2="178" stroke="currentColor" stroke-width="2" />
+            <text x="135" y="174" fill="#2563eb" font-size="10.5" font-weight="bold" text-anchor="middle">S0 (D0)</text>
+            <line x1="155" y1="186" x2="210" y2="186" stroke="currentColor" stroke-width="1.6" />
+            <rect x="210" y="176" width="68" height="20" fill="none" stroke="currentColor" stroke-width="1.8" rx="2" />
+            <text x="244" y="190" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">8R (LSB)</text>
+            <line x1="278" y1="186" x2="350" y2="186" stroke="currentColor" stroke-width="1.6" />
+            <!-- 虚地求和母线 -->
+            <line x1="350" y1="54" x2="350" y2="186" stroke="#059669" stroke-width="2.2" />
+            <circle cx="350" cy="116" r="4" fill="#059669" />
+            <text x="334" y="110" fill="#059669" font-size="10.5" font-weight="bold" text-anchor="end">虚地 (u-=0)</text>
+            <line x1="350" y1="116" x2="430" y2="116" stroke="currentColor" stroke-width="1.8" />
+            <!-- 运放 -->
+            <polygon points="430,86 430,170 520,128" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <text x="442" y="118" fill="currentColor" font-size="13" font-weight="bold">-</text>
+            <text x="442" y="148" fill="currentColor" font-size="13" font-weight="bold">+</text>
+            <line x1="405" y1="142" x2="430" y2="142" stroke="currentColor" stroke-width="1.6" />
+            <line x1="405" y1="142" x2="405" y2="176" stroke="currentColor" stroke-width="1.6" />
+            <line x1="395" y1="176" x2="415" y2="176" stroke="currentColor" stroke-width="2" />
+            <!-- 反馈电阻 Rf -->
+            <polyline points="382,116 382,58 438,58" fill="none" stroke="#7c3aed" stroke-width="1.8" />
+            <rect x="438" y="48" width="56" height="20" fill="none" stroke="#7c3aed" stroke-width="2" rx="2" />
+            <text x="466" y="62" fill="#7c3aed" font-size="11" font-weight="bold" text-anchor="middle">Rf=R/2</text>
+            <polyline points="494,58 545,58 545,128" fill="none" stroke="#7c3aed" stroke-width="1.8" />
+            <line x1="520" y1="128" x2="585" y2="128" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="590" cy="128" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="615" y="132" fill="currentColor" font-size="12" font-weight="bold">uo</text>
+          </svg>
+          <figcaption>图 14-2：4 位权电阻网络 DAC 反相运放电流求和电路——$R, 2R, 4R, 8R$ 支路向虚地节点灌入权重电流</figcaption>
+        </figure>
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 2：4 位权电阻 DAC 输出电压与支路电阻计算</div>
@@ -354,6 +480,57 @@
         </div>
         <p>如果电路取 $R_F = R$（4 位时即图 14-4 与作业题 12.3 的标准接法），公式进一步简化为极其整洁的 $u_o = -\frac{V_{REF}}{16}(8D_3 + 4D_2 + 2D_1 + D_0)$。倒 T 型网络之所以成为集成 DAC 的绝对主力，除了仅需 $R$ 和 $2R$ 两种电阻外，还因为它还有一个隐蔽的物理优势：无论数字码怎么变，每个纵向支路始终接地或虚地，支路电流和节点电压始终保持恒定，切换开关时不存在对寄生电容充放电的暂态过程，因此<strong>转换速度极快、抗干扰能力极强</strong>。</p>
 
+        <p><strong>看图导读：</strong>倒 T 型 $R\text{-}2R$ 网络之所以仅需两种阻值，全靠从左向右逐级“$2R // 2R = R$，再串联 $R$ 又恢复为 $2R$”的完美自相似数学归纳结构。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="倒T型R-2R网络节点等效阻抗R数学归纳拆解图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">倒 T 型 R-2R 网络向左等效阻抗 Req ≡ R 归纳拆解图</text>
+            <!-- 左端 2R 接地 -->
+            <rect x="45" y="102" width="24" height="44" fill="none" stroke="#2563eb" stroke-width="2" rx="2" />
+            <text x="30" y="128" fill="#2563eb" font-size="11" font-weight="bold">2R</text>
+            <line x1="57" y1="146" x2="57" y2="164" stroke="currentColor" stroke-width="1.6" />
+            <line x1="47" y1="164" x2="67" y2="164" stroke="currentColor" stroke-width="2" />
+            <!-- 节点 A -->
+            <polyline points="57,102 57,68 155,68" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="155" cy="68" r="4" fill="#dc2626" />
+            <text x="155" y="54" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">节点 A</text>
+            <rect x="143" y="102" width="24" height="44" fill="none" stroke="#2563eb" stroke-width="2" rx="2" />
+            <line x1="155" y1="68" x2="155" y2="102" stroke="currentColor" stroke-width="1.6" />
+            <line x1="155" y1="146" x2="155" y2="164" stroke="currentColor" stroke-width="1.6" />
+            <text x="130" y="128" fill="#2563eb" font-size="11" font-weight="bold">2R</text>
+            <text x="155" y="178" fill="currentColor" font-size="10" text-anchor="middle">地/虚地</text>
+            <!-- 横向 R1 -->
+            <line x1="155" y1="68" x2="215" y2="68" stroke="currentColor" stroke-width="1.8" />
+            <rect x="215" y="58" width="54" height="20" fill="none" stroke="#059669" stroke-width="2" rx="2" />
+            <text x="242" y="72" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">R</text>
+            <line x1="269" y1="68" x2="335" y2="68" stroke="currentColor" stroke-width="1.8" />
+            <!-- 节点 B -->
+            <circle cx="335" cy="68" r="4" fill="#dc2626" />
+            <text x="335" y="54" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">节点 B</text>
+            <rect x="323" y="102" width="24" height="44" fill="none" stroke="#2563eb" stroke-width="2" rx="2" />
+            <line x1="335" y1="68" x2="335" y2="102" stroke="currentColor" stroke-width="1.6" />
+            <line x1="335" y1="146" x2="335" y2="164" stroke="currentColor" stroke-width="1.6" />
+            <text x="310" y="128" fill="#2563eb" font-size="11" font-weight="bold">2R</text>
+            <text x="335" y="178" fill="currentColor" font-size="10" text-anchor="middle">地/虚地</text>
+            <!-- 横向 R2 -->
+            <line x1="335" y1="68" x2="385" y2="68" stroke="currentColor" stroke-width="1.8" />
+            <rect x="385" y="58" width="54" height="20" fill="none" stroke="#059669" stroke-width="2" rx="2" />
+            <text x="412" y="72" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">R</text>
+            <line x1="439" y1="68" x2="480" y2="68" stroke="currentColor" stroke-width="1.8" />
+            <text x="495" y="72" fill="currentColor" font-size="14" font-weight="bold">··· → VREF</text>
+            <!-- 归纳注释框 -->
+            <rect x="465" y="100" width="180" height="74" rx="6" fill="none" stroke="#dc2626" stroke-dasharray="4,3" />
+            <text x="555" y="120" fill="#2563eb" font-size="10.5" text-anchor="middle">① A点: 2R // 2R = R</text>
+            <text x="555" y="140" fill="#059669" font-size="10.5" text-anchor="middle">② 串 R 得 2R，再 //2R = R</text>
+            <text x="555" y="162" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">③ 各节点电流逐级减半！</text>
+          </svg>
+          <figcaption>图 14-4b：倒 T 型 $R\text{-}2R$ 网络向左等效阻抗恒为 $R$ 的数学归纳拆解图（电流逐级精确二分）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec14/s021_img1.png" alt="倒 T 型 R-2R 网络输出电压计算公式原图" />
+          <figcaption>图 14-4c：4 位倒 T 型 $R\text{-}2R$ 解码网络输出模拟电压 $u_o = -\frac{V_R}{16}(8D_3+4D_2+2D_1+D_0)$ 课件原图</figcaption>
+        </figure>
+
         <h3 id="sec-3-3">3.3 R-2R 梯形解码网络（电压开关型）简介</h3>
         <p>除了倒 T 型电流开关网络，PPT 第 22~27 页还介绍了一种结构对称的 <strong>R-2R 梯形解码网络</strong>（又称正 T 型或电压开关型 $R\text{-}2R$ DAC）。它的电阻网络本身同样只使用 $R$ 和 $2R$ 两种阻值，但接线方式恰好与倒 T 型反过来：运放反相端通过一个 $3R$（或与设计匹配的反馈电阻）接至网络最右端节点，而每个开关 $S_i$ 位于最下端，在 $D_i = 1$ 时接基准电压 $V_R$，在 $D_i = 0$ 时接地。</p>
         <p>分析这种电压型 $R\text{-}2R$ 梯形网络时，同样从利用<strong>叠加定理</strong>入手：先令只有 $D_3 = 1$、其余全 0，用戴维南等效定理从左向右一步步化简电阻网络（每次都将电压源与 $2R$ 电阻、并联接地 $2R$ 电阻化简为一半电压和内阻 $R$，再与横向 $R$ 串联还原为 $2R$），最终算出每一位的贡献再相加，同样可以得到与二进制权成正比的线性输出公式。虽然它只需要两种电阻，但由于各支路电位会随开关切换而变化，存在寄生电容充放电延迟，在高速芯片中不如倒 T 型网络常见。</p>
@@ -392,6 +569,39 @@
           <li>当输入 `1000`（$D = 8$）时：$u_o = V_{REF}(8/8 - 1) = \mathbf{0\text{ V}}$（<strong>零电平中心</strong>）；</li>
           <li>当输入 `1111`（$D = 15$）时：$u_o = V_{REF}(15/8 - 1) = \mathbf{+\frac{7}{8}V_{REF} = +V_{REF} - 1\text{ LSB}}$（<strong>正满偏</strong>，与单极性最高只到 $V_{REF} - 1\text{ LSB}$ 同理）。</li>
         </ul>
+
+        <p><strong>看图导读：</strong>在反相端注入 $-V_{REF}$ 偏置电流后，整个传输特性直线向下整体平移半个满量程，使中间码 $1000_2$ 恰好输出 $0\text{V}$，实现正负对称双极性输出。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="双极性偏移二进制DAC零点平移特性曲线图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">单极性 vs 双极性（偏移二进制码）DAC 传输特性对比</text>
+            <!-- 坐标轴 -->
+            <line x1="75" y1="125" x2="590" y2="125" stroke="currentColor" stroke-width="1.5" />
+            <line x1="95" y1="205" x2="95" y2="34" stroke="currentColor" stroke-width="1.5" />
+            <polygon points="590,121 598,125 590,129" fill="currentColor" />
+            <polygon points="91,34 95,26 99,34" fill="currentColor" />
+            <text x="605" y="129" fill="currentColor" font-size="11" font-weight="bold">数字输入 D</text>
+            <text x="66" y="40" fill="currentColor" font-size="12" font-weight="bold">uo</text>
+            <!-- 刻度 -->
+            <text x="95" y="140" fill="currentColor" font-size="10.5" text-anchor="middle">0000</text>
+            <circle cx="335" cy="125" r="4.5" fill="#dc2626" />
+            <text x="335" y="142" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">1000 (0V零点)</text>
+            <text x="560" y="140" fill="currentColor" font-size="10.5" text-anchor="middle">1111</text>
+            <text x="48" y="48" fill="#2563eb" font-size="10.5">+VFS</text>
+            <text x="46" y="88" fill="#dc2626" font-size="10.5">+VREF/2</text>
+            <text x="46" y="196" fill="#dc2626" font-size="10.5">-VREF/2</text>
+            <!-- 单极性虚线 -->
+            <line x1="95" y1="125" x2="560" y2="42" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4" />
+            <text x="455" y="54" fill="#2563eb" font-size="11" font-weight="bold">单极性 (0 ~ +VFS)</text>
+            <!-- 双极性实线 -->
+            <line x1="95" y1="194" x2="560" y2="82" stroke="#dc2626" stroke-width="2.6" />
+            <text x="465" y="114" fill="#dc2626" font-size="11" font-weight="bold">双极性 (-VREF/2 ~ +7/8 VREF/2)</text>
+            <!-- 平移箭头 -->
+            <line x1="155" y1="115" x2="155" y2="178" stroke="#059669" stroke-width="1.8" />
+            <polygon points="151,173 155,181 159,173" fill="#059669" />
+            <text x="208" y="156" fill="#059669" font-size="10.5" font-weight="bold" text-anchor="middle">向下平移半满程</text>
+          </svg>
+          <figcaption>图 14-4d：双极性偏移二进制 DAC 零点平移特性曲线——代码 $1000_2$ 精准对应 $0\text{V}$ 零点</figcaption>
+        </figure>
 
         <div class="example-box">
           <div class="box-title">📝 增补例题：4 位双极性偏移二进制码 DAC 数值计算</div>
@@ -433,6 +643,43 @@
         </div>
         <p>第二级 DAC 寄存器的锁存使能信号则由 $\overline{XFER}$（数据传输选通信号，低有效）和 $\overline{WR2}$（写控制信号 2，低有效）经或非门（等效低电平与门）控制，即只有当 $\overline{XFER} = 0$ 且 $\overline{WR2} = 0$ 时，$LE_2 = 1$，第一级的数据才能转送进第二级 DAC 寄存器并立即改变模拟输出；只要 $\overline{XFER}$ 或 $\overline{WR2}$ 中任一信号回到高电平 1，$LE_2 = 0$，第二级数据就被牢牢锁存，模拟输出保持不变。</p>
 
+        <p><strong>看图导读：</strong>DAC0832 内部串联“8 位输入寄存器”与“8 位 DAC 寄存器”两级闸门，可先分时把多路数据写进第一级，再用统一的 $\overline{XFER}$ 信号同时锁入第二级，实现多通道同步输出。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DAC0832双缓冲两级寄存器结构框图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">DAC0832 内部双缓冲两级锁存结构框图</text>
+            <!-- 数据总线 -->
+            <text x="28" y="96" fill="currentColor" font-size="12" font-weight="bold">DI7~DI0</text>
+            <line x1="82" y1="92" x2="132" y2="92" stroke="currentColor" stroke-width="3" />
+            <polygon points="130,87 139,92 130,97" fill="currentColor" />
+            <!-- 第一级：输入寄存器 -->
+            <rect x="140" y="54" width="136" height="76" rx="6" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="208" y="84" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">8 位输入寄存器</text>
+            <text x="208" y="106" fill="currentColor" font-size="10.5" text-anchor="middle">(第一级锁存)</text>
+            <line x1="208" y1="158" x2="208" y2="130" stroke="#2563eb" stroke-width="1.6" />
+            <text x="208" y="174" fill="#2563eb" font-size="10.5" font-weight="bold" text-anchor="middle">ILE · CS' · WR1'</text>
+            <!-- 连接 -->
+            <line x1="276" y1="92" x2="316" y2="92" stroke="currentColor" stroke-width="3" />
+            <polygon points="314,87 323,92 314,97" fill="currentColor" />
+            <!-- 第二级：DAC 寄存器 -->
+            <rect x="324" y="54" width="136" height="76" rx="6" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="392" y="84" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">8 位 DAC 寄存器</text>
+            <text x="392" y="106" fill="currentColor" font-size="10.5" text-anchor="middle">(第二级同步锁存)</text>
+            <line x1="392" y1="158" x2="392" y2="130" stroke="#059669" stroke-width="1.6" />
+            <text x="392" y="174" fill="#059669" font-size="10.5" font-weight="bold" text-anchor="middle">XFER' · WR2'</text>
+            <!-- 连接 -->
+            <line x1="460" y1="92" x2="496" y2="92" stroke="currentColor" stroke-width="3" />
+            <polygon points="494,87 503,92 494,97" fill="currentColor" />
+            <!-- 8位DAC核心 -->
+            <rect x="504" y="54" width="110" height="76" rx="6" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="559" y="86" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">8 位 R-2R</text>
+            <text x="559" y="106" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">DAC 转换器</text>
+            <line x1="614" y1="92" x2="642" y2="92" stroke="currentColor" stroke-width="1.8" />
+            <text x="646" y="86" fill="currentColor" font-size="11" font-weight="bold">IOUT1</text>
+            <text x="646" y="104" fill="currentColor" font-size="11" font-weight="bold">IOUT2</text>
+          </svg>
+          <figcaption>图 14-4e：DAC0832 内部双缓冲两级寄存器与控制信号框图——支持直通、单缓冲与多路同步双缓冲</figcaption>
+        </figure>
+
         <h3 id="sec-4-2">4.2 三种工作方式：直通、单缓冲与双缓冲同步输出</h3>
         <p>根据实际系统中微处理器的接口需求，DAC0832 可以通过不同的引脚硬接线配置成三种典型工作方式。</p>
         <p>第一种是<strong>直通工作方式</strong>（如 PPT 第 32 页例 1）。当电路中不需要锁存数字量、只想让输入端变化立即反映到模拟输出端时，只需把两级锁存器的闸门永久敞开即可：将高有效的 $ILE$ 接 $+5\text{ V}$ 逻辑 1，将四个低有效的控制端 $\overline{CS}$、$\overline{WR1}$、$\overline{WR2}$、$\overline{XFER}$ 全部接地（逻辑 0）。此时 $LE_1 = 1$ 且 $LE_2 = 1$，两级寄存器形同透明导线，$D_7 \sim D_0$ 一旦改变，$u_o$ 在 $1\ \mu\text{s}$ 后就立即更新。</p>
@@ -451,6 +698,11 @@
         </div>
         <p>式 (14-14) 中，$f_s$ 为采样脉冲的频率，$f_{I\max}$（或记作 $f_{\max}$）为输入模拟信号中所包含的最高频率分量。这就是为什么数字音频 CD 的采样率定在 $44.1\text{ kHz}$——因为人耳听觉上限大约是 $20\text{ kHz}$，满足 $44.1\text{ kHz} \gt 2 \times 20\text{ kHz}$ 才能保真。在工程实际应用中，为了降低后端滤波器的设计难度，通常还会取到最高信号频率的 $3 \sim 5$ 倍甚至更高。</p>
         <p><strong>第二步：保持</strong>。采样得到的只是一瞬间极窄的脉冲电压，而后端的量化编码电路（特别是需要几个微秒逐位试探的 ADC）工作是需要时间的。如果在量化进行到一半时，输入电压还在继续变化，那么前面测出来的最高位和后面测出来的最低位根本不是同一个时刻的电压，转换结果就会彻底错乱。因此，必须在采样开关后面接一个由模拟开关和保持电容组成的<strong>采样保持电路（Sample-and-Hold，简称 S/H，如 PPT 第 49 页用到的集成芯片 LF398）</strong>：在采样阶段开关闭合，电容迅速充电追踪输入电压；进入保持阶段开关断开，电容两端电压像被“冻结”成阶梯平顶一样稳定保持不变，直到本次 A/D 转换彻底完成。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec14/s035_img1.png" alt="奈奎斯特采样定理核心条件课件原图" />
+          <figcaption>图 14-4f：奈奎斯特采样定理核心条件原图——采样频率必须满足 $f_S \\ge 2f_{\\max}$ 方可无失真还原原信号</figcaption>
+        </figure>
 
         <h3 id="sec-5-2">5.2 量化与编码：只舍不入法与四舍五入法</h3>
         <p>经过采样和保持后，信号在时间上已经变成了一级级的阶梯，但每个台阶的高度仍然可以是任意连续实数（比如 $1.37284\text{ V}$）。然而，一个 $n$ 位二进制数字量最多只能表示 $2^n$ 个离散状态。要想用有限的数字编码去代表无限精细的模拟电压，就必须做近似归并——这就是第三步和第四步。</p>
@@ -522,6 +774,38 @@
         <p>请仔细对照图 14-5 理解两种量化方式的区别。第一种叫<strong>只舍不入法（舍尾法）</strong>，它的逻辑极其干脆：只要输入电压落在 $[k\Delta, (k+1)\Delta)$ 区间内，不管有多接近上限 $(k+1)\Delta$，一律向下取整编码为 $k$。例如，在 $0 \le u_i \lt \Delta$ 时输出 `00`，在 $\Delta \le u_i \lt 2\Delta$ 时输出 `01`。假设量化单位 $\Delta = \frac{1}{8} V_{REF}$，当输入电压为 $0.99\Delta$ 时，电路仍然把它当成 $0$，这就造成了接近 $1\Delta$ 的单向负偏差！因此只舍不入法的最大量化误差达到 $\Delta$（即 $1\text{ LSB}$）。</p>
         <p>第二种叫<strong>四舍五入法（半格偏移量化）</strong>。为了把单向误差压缩一半，工程师把理想直线的中心线穿过每一个台阶的正中央：只要电压超过半个量化单位 $0.5\Delta$，就提前“进位”跳到下一个台阶！具体来说，$[0, 0.5\Delta)$ 编码为 `00`，$[0.5\Delta, 1.5\Delta)$ 编码为 `01`，$[1.5\Delta, 2.5\Delta)$ 编码为 `10`，依此类推（如果采用满量程 $V_{REF}$ 按 $2^n - \frac{1}{2}$ 或 PPT 第 37 页特例将 $0 \sim V_{REF}$ 划分为 $15$ 等份的 $0.5\Delta \sim \text{满量程}$ 对称分割，则 $\Delta = \frac{2 V_{REF}}{2^{n+1}-1}$，PPT 第 37 页给出的 3 位四舍五入示例区间宽为 $\frac{2}{15} V_{REF}$，最大误差恰好为一半 $\pm \frac{1}{15} V_{REF} = \pm \frac{\Delta'}{2}$）。无论采用哪种分母定义，四舍五入法的核心优势都是把最大量化误差从 $\Delta$ 减小为对称的 $\pm \frac{\Delta}{2}$（即 $\pm \frac{1}{2}\text{ LSB}$），量化精度整整提高了一倍。</p>
 
+        <p><strong>看图导读：</strong>把“实际输入电压减去量化阶梯电压”画成误差曲线，会得到一条周期锯齿波：只舍不入法误差全部偏向正半轴 $[0, \\Delta)$，而四舍五入法则对称分布在 $[-\\Delta/2, +\\Delta/2)$ 之间。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="只舍不入与四舍五入量化误差锯齿波形对比图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">只舍不入法 vs 四舍五入法：量化误差 e = ui - uq 锯齿波对比</text>
+            <!-- 左图：只舍不入 [0, Δ) -->
+            <text x="165" y="42" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="middle">(a) 只舍不入法：误差 ∈ [0, Δ)</text>
+            <line x1="45" y1="150" x2="295" y2="150" stroke="currentColor" stroke-width="1.4" />
+            <line x1="45" y1="170" x2="45" y2="55" stroke="currentColor" stroke-width="1.4" />
+            <line x1="45" y1="78" x2="285" y2="78" stroke="#2563eb" stroke-dasharray="4,3" stroke-width="1.2" />
+            <text x="24" y="82" fill="#2563eb" font-size="11" font-weight="bold">+Δ</text>
+            <text x="28" y="154" fill="currentColor" font-size="11">0</text>
+            <polyline points="45,150 105,78 105,150 165,78 165,150 225,78 225,150 285,78" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <text x="165" y="182" fill="#2563eb" font-size="10.5" text-anchor="middle">最大绝对误差 |emax| = Δ (1 LSB)</text>
+            <!-- 右图：四舍五入 [-Δ/2, +Δ/2) -->
+            <text x="495" y="42" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">(b) 四舍五入法：误差 ∈ [-Δ/2, +Δ/2)</text>
+            <line x1="375" y1="114" x2="625" y2="114" stroke="currentColor" stroke-width="1.4" />
+            <line x1="375" y1="170" x2="375" y2="55" stroke="currentColor" stroke-width="1.4" />
+            <line x1="375" y1="78" x2="615" y2="78" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.2" />
+            <line x1="375" y1="150" x2="615" y2="150" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.2" />
+            <text x="342" y="82" fill="#dc2626" font-size="10.5" font-weight="bold">+Δ/2</text>
+            <text x="344" y="154" fill="#dc2626" font-size="10.5" font-weight="bold">-Δ/2</text>
+            <polyline points="375,114 405,78 405,150 465,78 465,150 525,78 525,150 585,78 585,150 615,114" fill="none" stroke="#dc2626" stroke-width="2.2" />
+            <text x="495" y="182" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">最大绝对误差 |emax| = Δ/2 (0.5 LSB)</text>
+          </svg>
+          <figcaption>图 14-5b：只舍不入法与四舍五入法的量化误差锯齿波形对比——后者使最大误差减半为 $\pm\frac{1}{2}\text{LSB}$</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec14/s036_img2.png" alt="量化误差产生物理原因课件原图" />
+          <figcaption>图 14-5c：ADC 量化误差产生机理课件原图——连续采样电压无法全部落在量化台阶 $\Delta$ 的整数倍上</figcaption>
+        </figure>
+
         <h3 id="sec-5-3">5.3 ADC 主要技术指标</h3>
         <p>与 DAC 遥相呼应，ADC 的核心技术指标同样围绕“精度”和“速度”展开。在精度方面，<strong>转换精度</strong>包含<strong>分辨率</strong>和<strong>转换误差</strong>两部分：分辨率通常直接用输出二进制数的位数 $n$ 表示（例如 8 位 ADC 在 $0 \sim 5\text{ V}$ 量程下，能分辨的最小电压步长为 $\frac{5\text{ V}}{2^8} \approx 19.53\text{ mV}$，对应分辨率 $\frac{1}{2^n}$ 或 $\frac{1}{2^n - 1}$）；转换误差则指实际输出数字量与理论输出数字量之间的偏差，通常也用最低有效位 $\text{LSB}$ 的倍数来表示（例如 $\pm \frac{1}{2}\text{ LSB}$ 或 $\pm 1\text{ LSB}$），它综合包含了量化误差、比较器失调误差和参考电压漂移。</p>
         <p>在速度方面，<strong>转换速度</strong>（通常用<strong>转换时间 $t_c$</strong> 衡量）定义为从 ADC 接到启动转换命令开始，直到输出端稳定地给出对应二进制数字量所需要的时间。不同架构的 ADC 在转换时间上存在几个数量级的巨大差异，这也直接引出了下一节三大经典 ADC 电路的选型权衡。</p>
@@ -568,11 +852,81 @@
         <p>当采样脉冲 $SP$ 到来时，所有比较器同时完成裁决：凡是阈值低于 $u_i$ 的比较器全部输出高电平 `1`，阈值高于 $u_i$ 的比较器全部输出低电平 `0`。例如，当 $\frac{5}{8}V_R \lt u_i \lt \frac{6}{8}V_R$ 时，下方 5 个比较器 $A, B, C, D, E$ 输出为 `1`，上方 2 个比较器 $F, G$ 输出为 `0`，比较器阵列输出形如一列从下往上亮起的温度计水银柱（俗称“温度计码”）。随后这 7 位结果经 D 触发器锁存，送入 8 线-3 线优先编码器（识别最高一个为 `1` 的位置），直接译码输出 `101`。</p>
 
         <figure class="figure-card">
+          <img src="../assets/ppt_img/lec14/s043_img1.png" alt="天平称重比喻逐次逼近ADC" />
+          <figcaption>图 14-7b：天平加减砝码称重比喻——直观对应逐次逼近型 ADC 从高位到低位的二分试探过程</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec14/s044_img1.png" alt="逐次逼近型ADC核心判断法则原图" />
+          <figcaption>图 14-7c：逐次逼近寄存器 SAR 核心试探判据原图——若 $u_D \\le u_i$ 则保留该位为 1，否则清零为 0</figcaption>
+        </figure>
+
+        <figure class="figure-card">
           <img src="../assets/ppt_img/lec14/s042_img1.png" alt="3位并联比较型ADC逻辑状态关系表" />
           <figcaption>图 14-6：3 位并联比较型（Flash）ADC 逻辑状态关系表——7 个比较器同时输出温度计码，经编码器直接输出 D2D1D0（来源：第 14 讲 PPT 第 42 页）</figcaption>
         </figure>
 
         <p>并联比较型 ADC 的最大优点是<strong>转换速度全家族最快</strong>，整个转换只需一次比较加上编码门延迟即可完成，转换时间通常仅为 $10\text{ ns} \sim 1\ \mu\text{s}$。然而，它的缺点也极其致命：<strong>硬件复杂度随位数呈指数级爆炸！</strong>一个 $n$ 位的 Flash ADC 需要 $2^n - 1$ 个精密电压比较器和 $2^n$ 个分压电阻。3 位只需要 7 个比较器，8 位就需要 $255$ 个比较器，而如果要做 12 位 Flash ADC，芯片上就必须塞进 $4095$ 个高速比较器，功耗、面积和输入电容都会彻底失控。因此，Flash ADC 通常只做到 4~8 位，专攻超高速场景。</p>
+
+        <p><strong>看图导读：</strong>3 位并联比较型（Flash）ADC 利用 $2^3=8$ 只电阻分压梯同时给出 7 级参考阈值，7 个比较器一拍同时裁决，无需时钟逐位试探，速度全宇宙最快。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 225" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3位并联比较型Flash ADC电阻分压梯与比较器阵列图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">3 位并联比较型 (Flash) ADC：2³-1 = 7 级分压梯与并行比较器阵列</text>
+            <!-- VREF 竖向分压梯 -->
+            <text x="55" y="42" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">+VREF</text>
+            <line x1="55" y1="46" x2="55" y2="205" stroke="#dc2626" stroke-width="2" />
+            <rect x="47" y="52" width="16" height="14" fill="var(--bg-card, #fff)" stroke="#dc2626" stroke-width="1.4" />
+            <rect x="47" y="74" width="16" height="14" fill="var(--bg-card, #fff)" stroke="#dc2626" stroke-width="1.4" />
+            <rect x="47" y="96" width="16" height="14" fill="var(--bg-card, #fff)" stroke="#dc2626" stroke-width="1.4" />
+            <rect x="47" y="118" width="16" height="14" fill="var(--bg-card, #fff)" stroke="#dc2626" stroke-width="1.4" />
+            <rect x="47" y="140" width="16" height="14" fill="var(--bg-card, #fff)" stroke="#dc2626" stroke-width="1.4" />
+            <rect x="47" y="162" width="16" height="14" fill="var(--bg-card, #fff)" stroke="#dc2626" stroke-width="1.4" />
+            <rect x="47" y="184" width="16" height="14" fill="var(--bg-card, #fff)" stroke="#dc2626" stroke-width="1.4" />
+            <line x1="45" y1="206" x2="65" y2="206" stroke="currentColor" stroke-width="2" />
+            <!-- 7 个比较器简图 (画 4 个代表 + 省略号) -->
+            <text x="120" y="68" fill="#dc2626" font-size="10">13/16 VREF</text>
+            <line x1="63" y1="70" x2="215" y2="70" stroke="#dc2626" stroke-width="1.3" />
+            <polygon points="215,58 215,82 248,70" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="228" y="74" fill="currentColor" font-size="10">C7</text>
+
+            <text x="120" y="106" fill="#dc2626" font-size="10">11/16 VREF</text>
+            <line x1="63" y1="108" x2="215" y2="108" stroke="#dc2626" stroke-width="1.3" />
+            <polygon points="215,96 215,120 248,108" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="228" y="112" fill="currentColor" font-size="10">C6</text>
+
+            <text x="230" y="140" fill="currentColor" font-size="14" font-weight="bold" text-anchor="middle">⋮</text>
+
+            <text x="120" y="176" fill="#dc2626" font-size="10">1/16 VREF</text>
+            <line x1="63" y1="178" x2="215" y2="178" stroke="#dc2626" stroke-width="1.3" />
+            <polygon points="215,166 215,190 248,178" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="228" y="182" fill="currentColor" font-size="10">C1</text>
+
+            <!-- ui 母线 -->
+            <line x1="190" y1="44" x2="190" y2="196" stroke="#2563eb" stroke-width="1.8" />
+            <text x="190" y="38" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="middle">ui</text>
+            <line x1="190" y1="64" x2="215" y2="64" stroke="#2563eb" stroke-width="1.3" />
+            <line x1="190" y1="102" x2="215" y2="102" stroke="#2563eb" stroke-width="1.3" />
+            <line x1="190" y1="172" x2="215" y2="172" stroke="#2563eb" stroke-width="1.3" />
+            <!-- 寄存器与优先编码器 -->
+            <line x1="248" y1="70" x2="310" y2="70" stroke="currentColor" stroke-width="1.5" />
+            <line x1="248" y1="108" x2="310" y2="108" stroke="currentColor" stroke-width="1.5" />
+            <line x1="248" y1="178" x2="310" y2="178" stroke="currentColor" stroke-width="1.5" />
+            <rect x="310" y="54" width="95" height="140" rx="6" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="357" y="118" fill="#059669" font-size="11.5" font-weight="bold" text-anchor="middle">D 触发器</text>
+            <text x="357" y="136" fill="#059669" font-size="11" text-anchor="middle">锁存阵列</text>
+            <line x1="405" y1="124" x2="445" y2="124" stroke="currentColor" stroke-width="2" />
+            <rect x="445" y="64" width="115" height="120" rx="6" fill="none" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="502" y="118" fill="#7c3aed" font-size="11.5" font-weight="bold" text-anchor="middle">8-3 优先</text>
+            <text x="502" y="138" fill="#7c3aed" font-size="11.5" font-weight="bold" text-anchor="middle">编码器</text>
+            <line x1="560" y1="95" x2="605" y2="95" stroke="currentColor" stroke-width="1.8" />
+            <line x1="560" y1="124" x2="605" y2="124" stroke="currentColor" stroke-width="1.8" />
+            <line x1="560" y1="153" x2="605" y2="153" stroke="currentColor" stroke-width="1.8" />
+            <text x="615" y="99" fill="currentColor" font-size="11" font-weight="bold">D2</text>
+            <text x="615" y="128" fill="currentColor" font-size="11" font-weight="bold">D1</text>
+            <text x="615" y="157" fill="currentColor" font-size="11" font-weight="bold">D0</text>
+          </svg>
+          <figcaption>图 14-6：3 位并联比较型（Flash）ADC $2^3-1=7$ 级电阻分压梯、并行比较器与优先编码器结构图</figcaption>
+        </figure>
 
         <h3 id="sec-6-2">6.2 逐次逼近型（SAR）ADC：二分试探全流程与 ADC0804</h3>
         <p>既然“同时派 $2^n-1$ 个裁判”太奢侈，那能不能只用<strong>1 个裁判（1 个比较器）</strong>，像用天平称重一样分几步快速逼近目标？这就是工业界和单片机内部应用最广的<strong>逐次逼近型（Successive Approximation Register，简称 SAR）ADC</strong>。</p>
@@ -791,6 +1145,40 @@
           $$N_2 = \frac{v_I}{V_{REF}} N_1 \tag{14-19}$$
         </div>
         <p>式 (14-19) 揭示了双积分型 ADC 称霸精密仪表界的两大绝技。第一大绝技是<strong>转换精度不受 $R$、$C$ 元件参数及温度漂移的影响，也不受时钟频率 $f_{CP}$ 缓慢漂移的影响</strong>！因为只要在一次转换的几毫秒内 $R$、$C$ 和 $f_{CP}$ 保持不变，它们在正向积分和反向积分过程中都出现了完全相同的次数，最终在除法中精确抵消。第二大绝技是<strong>极强的抗工频交流干扰能力</strong>：如果我们刻意把第一阶段的固定积分时间 $T_1$ 选为工频 $50\text{ Hz}$ 周期（$20\text{ ms}$）的整数倍（例如 $T_1 = 20\text{ ms}$ 或 $40\text{ ms}$），那么叠加在直流信号上的 $50\text{ Hz}$ 正弦干扰在完整周期内的积分为零，从而被物理积分器彻底抹平！当然，由于至少要等待 $T_1$（通常几百 $\mu\text{s}$ 到几十 $\text{ms}$），它的转换速度是三类 ADC 中最慢的。</p>
+
+        <p><strong>看图导读：</strong>只要把定时间积分窗口 $T_1$ 精准取为 $50\text{Hz}$ 市电工频周期（$20\text{ms}$）的整数倍，正弦干扰在一个整周期内的正半周面积与负半周面积就会在积分器中严格正负抵消为零。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="双积分ADC定时积分抵消50Hz工频噪声原理图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">双积分 ADC 抗 50Hz 工频干扰原理：T1 = 20ms 整周期面积正负抵消</text>
+            <!-- 坐标轴 -->
+            <line x1="65" y1="115" x2="615" y2="115" stroke="currentColor" stroke-width="1.4" />
+            <line x1="65" y1="185" x2="65" y2="38" stroke="currentColor" stroke-width="1.4" />
+            <polygon points="615,111 623,115 615,119" fill="currentColor" />
+            <text x="615" y="132" fill="currentColor" font-size="11">t</text>
+            <!-- 直流信号 uI -->
+            <line x1="65" y1="86" x2="365" y2="86" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4" />
+            <text x="32" y="90" fill="#2563eb" font-size="11" font-weight="bold">UI</text>
+            <!-- 叠加 50Hz 正弦干扰 -->
+            <path d="M 65,86 Q 140,32 215,86 T 365,86" fill="none" stroke="#dc2626" stroke-width="2.4" />
+            <!-- 正负半周填充示意 -->
+            <path d="M 65,86 Q 140,32 215,86 Z" fill="#dc2626" opacity="0.18" />
+            <path d="M 215,86 Q 290,140 365,86 Z" fill="#059669" opacity="0.18" />
+            <text x="140" y="72" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">+S (正面积)</text>
+            <text x="290" y="106" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">-S (负面积)</text>
+            <!-- T1 边界 -->
+            <line x1="365" y1="42" x2="365" y2="178" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4,3" />
+            <line x1="67" y1="168" x2="363" y2="168" stroke="#2563eb" stroke-width="1.8" />
+            <polygon points="73,164 65,168 73,172" fill="#2563eb" />
+            <polygon points="357,164 365,168 357,172" fill="#2563eb" />
+            <text x="215" y="162" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">T1 = 20ms = 1 / 50Hz</text>
+            <!-- 右侧公式框 -->
+            <rect x="405" y="54" width="225" height="96" rx="6" fill="none" stroke="currentColor" opacity="0.55" />
+            <text x="517" y="78" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">积分窗口内噪声总积分：</text>
+            <text x="517" y="102" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">∫(0→T1) Vn·sin(2π·50t) dt = 0</text>
+            <text x="517" y="128" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">工频串模干扰抑制比 → ∞</text>
+          </svg>
+          <figcaption>图 14-10b：双积分型 ADC 定时积分窗口 $T_1=20\text{ms}$ 完整抵消 $50\text{Hz}$ 工频正负半周干扰示意图</figcaption>
+        </figure>
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 6：双积分型 ADC 计数值与抗工频干扰时间设计</div>

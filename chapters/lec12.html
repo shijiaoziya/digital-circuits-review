@@ -101,6 +101,33 @@
           <li><strong>可综合性差异</strong>：<code>always</code> 块如果遵循标准模板（如 <code>always @(*)</code> 描述组合逻辑，<code>always @(posedge clk)</code> 描述时序逻辑），就可以被综合工具（如 Vivado）翻译成真实的查找表（LUT）和触发器（Flip-Flop）；而 <code>initial</code> 块几乎全部用于仿真激励（极少数 FPGA 工具允许用 <code>initial</code> 给寄存器赋上电初值，但在标准数字电路考试和 ASIC 设计中一律视为<strong>不可综合</strong>）。</li>
         </ul>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="always无限循环与initial单次执行仿真时间轴对比图">
+            <rect x="0" y="0" width="700" height="190" fill="none" />
+            <text x="350" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">always（硬件无限循环）vs initial（仿真 t=0 单次执行）时间轴对比</text>
+            <line x1="90" y1="158" x2="660" y2="158" stroke="currentColor" stroke-width="1.5" />
+            <polygon points="655,153 665,158 655,163" fill="currentColor" />
+            <text x="670" y="162" fill="currentColor" font-size="11">t</text>
+            <text x="90" y="175" text-anchor="middle" fill="currentColor" font-size="11">t=0</text>
+
+            <text x="20" y="68" fill="#059669" font-size="12" font-weight="bold" font-family="monospace">always</text>
+            <rect x="90" y="48" width="110" height="32" rx="5" fill="#059669" fill-opacity="0.18" stroke="#059669" />
+            <text x="145" y="68" text-anchor="middle" fill="currentColor" font-size="11">周期1触发</text>
+            <rect x="210" y="48" width="110" height="32" rx="5" fill="#059669" fill-opacity="0.18" stroke="#059669" />
+            <text x="265" y="68" text-anchor="middle" fill="currentColor" font-size="11">周期2触发</text>
+            <rect x="330" y="48" width="110" height="32" rx="5" fill="#059669" fill-opacity="0.18" stroke="#059669" />
+            <text x="385" y="68" text-anchor="middle" fill="currentColor" font-size="11">周期3触发</text>
+            <text x="490" y="68" fill="#059669" font-size="12" font-weight="bold">... 永不停止（可综合）</text>
+
+            <text x="20" y="122" fill="#d97706" font-size="12" font-weight="bold" font-family="monospace">initial</text>
+            <rect x="90" y="102" width="150" height="32" rx="5" fill="#d97706" fill-opacity="0.18" stroke="#d97706" />
+            <text x="165" y="122" text-anchor="middle" fill="currentColor" font-size="11">仅 t=0 执行一次</text>
+            <line x1="240" y1="118" x2="620" y2="118" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4" />
+            <text x="420" y="112" text-anchor="middle" fill="#dc2626" font-size="11">执行完毕永久挂起（不可综合，仅用于 Testbench）</text>
+          </svg>
+          <figcaption>图 12-0a：always 无限循环并发块与 initial 仅 t=0 单次执行块的仿真时间轴及可综合性对比</figcaption>
+        </figure>
+
         <h3>1.2 边沿敏感列表与同步复位 vs 异步复位</h3>
         <p>在时序逻辑设计中，触发器最核心的两个控制引脚是<strong>时钟（<code>clk</code>）</strong>和<strong>复位（<code>rst</code> 或 <code>rst_n</code>）</strong>。其中，后缀 <code>_n</code> 是行业通用命名习惯，代表 <strong>Negative / Active-Low（低电平有效）</strong>，即 <code>rst_n == 0</code> 时复位，<code>rst_n == 1</code> 时正常工作；而不带 <code>_n</code> 的 <code>rst</code> 通常代表高电平有效。</p>
         <p>根据复位信号是否必须等待时钟边沿才能生效，D 触发器可以分为<strong>无复位</strong>、<strong>同步复位（Synchronous Reset）</strong>和<strong>异步复位（Asynchronous Reset）</strong>三种标准写法：</p>
@@ -174,6 +201,33 @@ end</code></pre>
           <p><strong>结论：</strong>异步复位响应最快（不看时钟脸色立即清零），但容易受复位引脚毛刺干扰；同步复位必须等时钟沿，虽然晚半拍清零，但能天然过滤掉时钟沿之外的毛刺。</p>
         </div>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 720 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同步复位与异步复位综合电路及波形对比图">
+            <rect x="0" y="0" width="720" height="220" fill="none" />
+            <rect x="14" y="14" width="338" height="192" rx="10" fill="#2563eb" fill-opacity="0.06" stroke="#2563eb" stroke-width="1.4" />
+            <text x="183" y="36" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">同步复位：D 端前加 MUX，等 clk 上升沿</text>
+            <rect x="70" y="54" width="76" height="50" rx="6" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" />
+            <text x="108" y="83" text-anchor="middle" fill="currentColor" font-size="11">2选1 MUX</text>
+            <line x1="146" y1="79" x2="196" y2="79" stroke="#2563eb" stroke-width="1.8" />
+            <rect x="196" y="54" width="74" height="54" rx="6" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" />
+            <text x="233" y="85" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">DFF</text>
+            <text x="183" y="138" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">t=12ns rst_n=0 → Q_sync 保持 1</text>
+            <text x="183" y="158" text-anchor="middle" fill="#2563eb" font-size="11" font-family="monospace">t=15ns posedge → Q_sync 才变 0</text>
+            <text x="183" y="186" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.8">天然滤除时钟沿外毛刺，耗费 1 个 MUX</text>
+
+            <rect x="368" y="14" width="338" height="192" rx="10" fill="#dc2626" fill-opacity="0.06" stroke="#dc2626" stroke-width="1.4" />
+            <text x="537" y="36" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">异步复位：直连 DFF 专用 CLR 引脚</text>
+            <rect x="490" y="54" width="94" height="54" rx="6" fill="#dc2626" fill-opacity="0.16" stroke="#dc2626" />
+            <text x="537" y="80" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">DFF</text>
+            <text x="537" y="98" text-anchor="middle" fill="#dc2626" font-size="10" font-family="monospace">CLR (低有效)</text>
+            <line x1="537" y1="126" x2="537" y2="108" stroke="#dc2626" stroke-width="1.8" />
+            <text x="537" y="142" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">t=12ns negedge rst_n → 立即变 0！</text>
+            <text x="537" y="162" text-anchor="middle" fill="#dc2626" font-size="11" font-family="monospace">无需等待 t=15ns 时钟上升沿</text>
+            <text x="537" y="186" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.8">不占逻辑资源，但复位撤离需防亚稳态</text>
+          </svg>
+          <figcaption>图 12-0b：同步复位（MUX + 普通 DFF）与异步复位（专用 CLR 引脚）综合电路及响应时刻对比</figcaption>
+        </figure>
+
         <h2 id="sec-2">2. 阻塞赋值 <code>=</code> 与非阻塞赋值 <code>&lt;=</code>：事件队列与波形对比 <span class="exam-tag badge-trap">必考陷阱</span></h2>
         <p>在 Verilog 学习中，如果只选一个最容易让零基础同学“写代码时觉得没问题，一仿真全错、一综合电路全塌”的知识点，那一定是<strong>阻塞赋值（Blocking Assignment，符号 <code>=</code>）</strong>与<strong>非阻塞赋值（Non-Blocking Assignment，符号 <code>&lt;=</code>）</strong>的区别。在老师考前复习课中，也再三强调绝不能把组合逻辑的 <code>=</code> 和时序逻辑的 <code>&lt;=</code> 写混。</p>
 
@@ -214,6 +268,44 @@ end</code></pre>
           <li>等当前时刻所有 Active 区域的表达式都计算完毕后，仿真器才进入 <strong>NBA 区域</strong>，把刚才打包的所有 LHS 更新动作一次性全部写入寄存器！</li>
         </ol>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verilog仿真事件队列四层调度图">
+            <rect x="0" y="0" width="700" height="175" fill="none" />
+            <text x="350" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">同一仿真时刻（如 posedge clk）内部的 Verilog 事件队列执行顺序</text>
+            <rect x="20" y="44" width="150" height="106" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5" />
+            <text x="95" y="68" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">1. Active 队列</text>
+            <text x="95" y="92" text-anchor="middle" fill="currentColor" font-size="11">计算 assign、=</text>
+            <text x="95" y="112" text-anchor="middle" fill="currentColor" font-size="11">计算 &lt;= 的右值</text>
+            <text x="95" y="132" text-anchor="middle" fill="currentColor" font-size="11">$display 输出</text>
+
+            <line x1="174" y1="97" x2="196" y2="97" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="192,92 200,97 192,102" fill="currentColor" />
+
+            <rect x="202" y="44" width="136" height="106" rx="8" fill="#7c3aed" fill-opacity="0.1" stroke="#7c3aed" stroke-width="1.4" />
+            <text x="270" y="68" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">2. Inactive 队列</text>
+            <text x="270" y="98" text-anchor="middle" fill="currentColor" font-size="11">#0 零延迟阻塞</text>
+            <text x="270" y="120" text-anchor="middle" fill="currentColor" font-size="11">（工程不推荐）</text>
+
+            <line x1="342" y1="97" x2="364" y2="97" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="360,92 368,97 360,102" fill="currentColor" />
+
+            <rect x="370" y="44" width="150" height="106" rx="8" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-width="1.5" />
+            <text x="445" y="68" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">3. NBA 队列</text>
+            <text x="445" y="94" text-anchor="middle" fill="currentColor" font-size="11">统一更新所有</text>
+            <text x="445" y="114" text-anchor="middle" fill="#059669" font-size="12" font-family="monospace">&lt;= 左值 LHS</text>
+            <text x="445" y="134" text-anchor="middle" fill="currentColor" font-size="11">触发器同时翻转</text>
+
+            <line x1="524" y1="97" x2="546" y2="97" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="542,92 550,97 542,102" fill="currentColor" />
+
+            <rect x="552" y="44" width="130" height="106" rx="8" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="1.4" />
+            <text x="617" y="68" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">4. Monitor 队列</text>
+            <text x="617" y="98" text-anchor="middle" fill="currentColor" font-size="11">$monitor 打印</text>
+            <text x="617" y="120" text-anchor="middle" fill="currentColor" font-size="11">捕获更新后新值</text>
+          </svg>
+          <figcaption>图 12-1a：Verilog 仿真事件队列（Active → Inactive → NBA → Monitor）四层调度顺序</figcaption>
+        </figure>
+
         <h3>2.2 为什么移位寄存器用 <code>=</code> 会少掉一级触发器？</h3>
         <p>在只写单个赋值语句时（如 <code>always @(posedge clk) x = next_x;</code> 与 <code>x &lt;= next_x;</code>），两者综合出的电路完全一样，都是 1 个 D 触发器。但一旦同一个 <code>always @(posedge clk)</code> 块里出现<strong>两个及以上有前后依赖关系的赋值</strong>，灾难就发生了！请看下面两段只有 1 个符号之差的代码：</p>
         <ul>
@@ -226,6 +318,38 @@ end</code></pre>
             时钟上升沿到来时，第 1 句算出右边 <code>next_x</code> 的值暂存；第 2 句算出右边 <code>x</code> 的值（此时 <code>x</code> 还是上一拍的旧值！）暂存；最后在 NBA 阶段同时更新 <code>x</code> 和 <code>y</code>。于是 <code>y</code> 拿到的是上一拍的 <code>x</code>，完美综合出<strong>两级级联的 D 触发器（2 位移位寄存器）</strong>！
           </li>
         </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3级移位寄存器用=退化为1级与用<=保3级对比图">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <rect x="14" y="14" width="326" height="156" rx="10" fill="#dc2626" fill-opacity="0.07" stroke="#dc2626" stroke-width="1.4" />
+            <text x="177" y="36" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">阻塞 = 写法：3 级退化为 1 级 DFF</text>
+            <text x="32" y="96" fill="currentColor" font-size="12" font-family="monospace">din</text>
+            <line x1="60" y1="92" x2="112" y2="92" stroke="#dc2626" stroke-width="2" />
+            <rect x="112" y="68" width="90" height="48" rx="6" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" />
+            <text x="157" y="96" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">1 级 DFF</text>
+            <line x1="202" y1="92" x2="262" y2="92" stroke="#dc2626" stroke-width="2" />
+            <text x="268" y="96" fill="currentColor" font-size="11" font-family="monospace">q1=q2=q3</text>
+            <text x="177" y="148" text-anchor="middle" fill="#dc2626" font-size="11">前两级被当场覆盖穿透，综合被优化删掉</text>
+
+            <rect x="360" y="14" width="326" height="156" rx="10" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="1.4" />
+            <text x="523" y="36" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">非阻塞 &lt;= 写法：完整 3 级移位链</text>
+            <text x="372" y="96" fill="currentColor" font-size="11" font-family="monospace">din</text>
+            <line x1="396" y1="92" x2="416" y2="92" stroke="#059669" stroke-width="1.8" />
+            <rect x="416" y="70" width="60" height="44" rx="5" fill="#059669" fill-opacity="0.16" stroke="#059669" />
+            <text x="446" y="96" text-anchor="middle" fill="currentColor" font-size="11">DFF1</text>
+            <line x1="476" y1="92" x2="498" y2="92" stroke="#059669" stroke-width="1.8" />
+            <rect x="498" y="70" width="60" height="44" rx="5" fill="#059669" fill-opacity="0.16" stroke="#059669" />
+            <text x="528" y="96" text-anchor="middle" fill="currentColor" font-size="11">DFF2</text>
+            <line x1="558" y1="92" x2="580" y2="92" stroke="#059669" stroke-width="1.8" />
+            <rect x="580" y="70" width="60" height="44" rx="5" fill="#059669" fill-opacity="0.16" stroke="#059669" />
+            <text x="610" y="96" text-anchor="middle" fill="currentColor" font-size="11">DFF3</text>
+            <line x1="640" y1="92" x2="660" y2="92" stroke="#059669" stroke-width="1.8" />
+            <text x="664" y="96" fill="currentColor" font-size="11" font-family="monospace">q3</text>
+            <text x="523" y="148" text-anchor="middle" fill="#059669" font-size="11">每拍右移 1 级，严格延迟 3 个时钟周期</text>
+          </svg>
+          <figcaption>图 12-1b：3 级移位寄存器使用阻塞 = 退化为 1 级 DFF vs 非阻塞 &lt;= 完整综合 3 级移位链对比</figcaption>
+        </figure>
 
         <!-- 原创高清 SVG 1：= vs <= 电路结构与逐拍波形对比 -->
         <figure class="figure-card">
@@ -408,6 +532,34 @@ endmodule</code></pre>
           </div>
         </div>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="八位加减预置计数器优先级MUX链硬件框图">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">updown_count 综合硬件结构：级联优先级 MUX 链 + 8 位 DFF 寄存器</text>
+            <rect x="26" y="48" width="142" height="58" rx="6" fill="#7c3aed" fill-opacity="0.12" stroke="#7c3aed" />
+            <text x="97" y="72" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">优先级 3: up_down</text>
+            <text x="97" y="92" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">cnt+1 / cnt-1</text>
+
+            <line x1="168" y1="77" x2="206" y2="77" stroke="currentColor" stroke-width="1.8" />
+            <rect x="206" y="48" width="142" height="58" rx="6" fill="#d97706" fill-opacity="0.12" stroke="#d97706" />
+            <text x="277" y="72" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">优先级 2: load</text>
+            <text x="277" y="92" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">load ? d : prev</text>
+
+            <line x1="348" y1="77" x2="386" y2="77" stroke="currentColor" stroke-width="1.8" />
+            <rect x="386" y="48" width="142" height="58" rx="6" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" />
+            <text x="457" y="72" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">优先级 1: !clear</text>
+            <text x="457" y="92" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">!clear ? 0 : prev</text>
+
+            <line x1="528" y1="77" x2="564" y2="77" stroke="currentColor" stroke-width="1.8" />
+            <rect x="564" y="44" width="110" height="66" rx="6" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.5" />
+            <text x="619" y="72" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">8位 DFF</text>
+            <text x="619" y="92" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">cnt[7:0]</text>
+            <polyline points="619,110 619,144 97,144 97,106" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="358" y="162" text-anchor="middle" fill="#059669" font-size="11">cnt[7:0] 反馈回加减器形成同步时序环路</text>
+          </svg>
+          <figcaption>图 12-1c：八位加减预置计数器的级联优先级 MUX 链（clear &gt; load &gt; up_down）与反馈结构</figcaption>
+        </figure>
+
         <h3>3.3 过程语句的硬件物理映射与位宽截断陷阱</h3>
         <p>写 Verilog 最忌讳“用写 C 语言软件的思维去写硬件”。在软件里，<code>if-else</code> 是 CPU 一条指令接一条指令往下跳；但在硬件综合器眼中，每一条过程语句都对应着实实在在的硅片电路结构（参见课件 Slide 011）：</p>
         <table>
@@ -527,6 +679,31 @@ endmodule</code></pre>
           <li><strong>独热码（One-Hot）</strong>：有多少个状态就用多少位触发器，每个状态只有 1 位为 1、其余全为 0（如课件 Slide 017 采用的 <code>4'b0001, 4'b0010, 4'b0100, 4'b1000</code>）。虽然触发器用得多，但 FPGA 内部本身就有海量富余触发器，且独热码判断当前状态时只需看某一位是否为 1（无需多输入与门译码），组合逻辑最简单、跑得最快！</li>
         </ol>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FSM三种状态编码面积与速度对比图">
+            <rect x="0" y="0" width="700" height="180" fill="none" />
+            <text x="350" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">以 4 状态 FSM 为例：Binary vs Gray vs One-Hot 资源与性能对比</text>
+            <rect x="16" y="42" width="212" height="122" rx="8" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" />
+            <text x="122" y="64" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">二进制 Binary (2 bit)</text>
+            <text x="122" y="90" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">00 → 01 → 10 → 11</text>
+            <text x="122" y="118" text-anchor="middle" fill="currentColor" font-size="11">DFF 最省 (log2 N)</text>
+            <text x="122" y="142" text-anchor="middle" fill="#dc2626" font-size="11">多位跳变易出毛刺</text>
+
+            <rect x="244" y="42" width="212" height="122" rx="8" fill="#7c3aed" fill-opacity="0.08" stroke="#7c3aed" />
+            <text x="350" y="64" text-anchor="middle" fill="#7c3aed" font-size="13" font-weight="bold">格雷码 Gray (2 bit)</text>
+            <text x="350" y="90" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">00 → 01 → 11 → 10</text>
+            <text x="350" y="118" text-anchor="middle" fill="currentColor" font-size="11">相邻跳变仅翻 1 位</text>
+            <text x="350" y="142" text-anchor="middle" fill="#059669" font-size="11">低功耗、抗毛刺极佳</text>
+
+            <rect x="472" y="42" width="212" height="122" rx="8" fill="#059669" fill-opacity="0.08" stroke="#059669" />
+            <text x="578" y="64" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">独热码 One-Hot (4 bit)</text>
+            <text x="578" y="90" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">0001→0010→0100→1000</text>
+            <text x="578" y="118" text-anchor="middle" fill="currentColor" font-size="11">用 N 个 DFF，译码零门</text>
+            <text x="578" y="142" text-anchor="middle" fill="#059669" font-size="11">FPGA 速度最快首选！</text>
+          </svg>
+          <figcaption>图 12-2a：FSM 三种状态编码（二进制、格雷码、独热码）在触发器面积、毛刺与译码速度上的权衡</figcaption>
+        </figure>
+
         <h3>4.3 一段式、二段式与三段式对比：为什么考场必写三段式？</h3>
         <p>用 Verilog 写状态机有一段式、二段式和三段式三种风格，下表从硬件结构、抗毛刺能力、防锁存器风险和考场得分率四个维度进行全方位对比：</p>
         <table>
@@ -539,6 +716,37 @@ endmodule</code></pre>
             <tr><td><strong>三段式</strong></td><td>时序存状态 + 组合算次态 + 独立块出结果</td><td>结构与硬件框图一一对应，逻辑最清晰，组合输出可防 Latch，时序输出可消毛刺</td><td>✅ <strong>满分唯一标准</strong></td></tr>
           </tbody>
         </table>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 720 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一段式二段式三段式FSM架构对比图">
+            <rect x="0" y="0" width="720" height="185" fill="none" />
+            <rect x="14" y="14" width="218" height="156" rx="10" fill="#dc2626" fill-opacity="0.06" stroke="#dc2626" />
+            <text x="123" y="36" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">一段式（严禁）</text>
+            <rect x="34" y="54" width="178" height="80" rx="6" fill="#dc2626" fill-opacity="0.14" stroke="#dc2626" />
+            <text x="123" y="84" text-anchor="middle" fill="currentColor" font-size="11">1 个 always @(posedge)</text>
+            <text x="123" y="106" text-anchor="middle" fill="currentColor" font-size="11">状态跳转与输出混写</text>
+            <text x="123" y="156" text-anchor="middle" fill="#dc2626" font-size="11">极易写错，难维护</text>
+
+            <rect x="251" y="14" width="218" height="156" rx="10" fill="#d97706" fill-opacity="0.06" stroke="#d97706" />
+            <text x="360" y="36" text-anchor="middle" fill="#d97706" font-size="13" font-weight="bold">二段式（仅了解）</text>
+            <rect x="271" y="52" width="178" height="34" rx="5" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" />
+            <text x="360" y="73" text-anchor="middle" fill="currentColor" font-size="11">块1: 时序存 c_state</text>
+            <rect x="271" y="96" width="178" height="40" rx="5" fill="#d97706" fill-opacity="0.14" stroke="#d97706" />
+            <text x="360" y="120" text-anchor="middle" fill="currentColor" font-size="11">块2: 组合算 n_state + out</text>
+            <text x="360" y="156" text-anchor="middle" fill="#d97706" font-size="11">输出混在次态块，易生毛刺</text>
+
+            <rect x="488" y="14" width="218" height="156" rx="10" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="1.5" />
+            <text x="597" y="36" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">三段式（满分标准）</text>
+            <rect x="506" y="48" width="182" height="26" rx="4" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" />
+            <text x="597" y="65" text-anchor="middle" fill="currentColor" font-size="11">1. 时序块: c_state &lt;= n_state</text>
+            <rect x="506" y="80" width="182" height="26" rx="4" fill="#d97706" fill-opacity="0.14" stroke="#d97706" />
+            <text x="597" y="97" text-anchor="middle" fill="currentColor" font-size="11">2. 组合块: 算 n_state</text>
+            <rect x="506" y="112" width="182" height="26" rx="4" fill="#059669" fill-opacity="0.18" stroke="#059669" />
+            <text x="597" y="129" text-anchor="middle" fill="currentColor" font-size="11">3. 独立块: 译码输出 out</text>
+            <text x="597" y="156" text-anchor="middle" fill="#059669" font-size="11">结构清晰、无 Latch、可消毛刺</text>
+          </svg>
+          <figcaption>图 12-2b：一段式、二段式与三段式有限状态机（FSM）代码模块划分与架构对比</figcaption>
+        </figure>
         <p>下面逐段拆解<strong>标准三段式</strong>的书写铁律，以及为什么这样写既不会产生锁存器（Latch）又能保证波形干净：</p>
         <ul>
           <li><strong>第一段（时序逻辑）</strong>：<code>always @(posedge clk or negedge rst_n)</code> —— <strong>只做状态寄存</strong>，复位时回到初始状态，否则把次态打入现态（<code>c_state &lt;= n_state;</code>）。因为是纯时序块，必须使用非阻塞赋值 <code>&lt;=</code>。</li>
@@ -702,6 +910,32 @@ end</code></pre>
             <tr><td><strong>时序寄存看 <code>n_state</code></strong></td><td><code>always @(posedge clk)</code></td><td><strong>无毛刺（触发器输出）</strong></td><td><strong>0 拍（完全对齐）</strong></td><td><strong>工业级 FPGA 首选满分写法</strong></td></tr>
           </tbody>
         </table>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 200" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三段式FSM看c_state晚一拍与看n_state零延迟输出波形对比图">
+            <rect x="0" y="0" width="700" height="200" fill="none" />
+            <text x="350" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">三段式 FSM 时序输出：case(c_state) 晚 1 拍 vs case(n_state) 零延迟对比</text>
+            <text x="20" y="56" fill="currentColor" font-size="12" font-family="monospace">clk</text>
+            <polyline points="110,60 150,60 150,42 200,42 200,60 250,60 250,42 300,42 300,60 350,60 350,42 400,42 400,60 450,60 450,42 500,42 500,60 640,60" fill="none" stroke="currentColor" stroke-width="1.6" />
+
+            <text x="20" y="96" fill="#2563eb" font-size="12" font-family="monospace">c_state</text>
+            <rect x="110" y="78" width="140" height="24" fill="#475569" fill-opacity="0.12" stroke="#2563eb" />
+            <text x="180" y="94" text-anchor="middle" fill="currentColor" font-size="11">S2</text>
+            <rect x="250" y="78" width="100" height="24" fill="#2563eb" fill-opacity="0.22" stroke="#2563eb" />
+            <text x="300" y="94" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">S3 (命中)</text>
+            <rect x="350" y="78" width="290" height="24" fill="#475569" fill-opacity="0.12" stroke="#2563eb" />
+            <text x="495" y="94" text-anchor="middle" fill="currentColor" font-size="11">S0</text>
+
+            <text x="20" y="138" fill="#dc2626" font-size="11" font-family="monospace">z(c_state)</text>
+            <polyline points="110,142 350,142 350,122 450,122 450,142 640,142" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="400" y="116" text-anchor="middle" fill="#dc2626" font-size="10">晚 1 拍才变高！</text>
+
+            <text x="20" y="178" fill="#059669" font-size="11" font-family="monospace">z(n_state)</text>
+            <polyline points="110,182 250,182 250,162 350,162 350,182 640,182" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="300" y="156" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">与 S3 严格对齐、无毛刺</text>
+          </svg>
+          <figcaption>图 12-2c：三段式 FSM 第三段使用 case(c_state) 晚一拍 vs 使用 case(n_state) 零延迟无毛刺波形对比</figcaption>
+        </figure>
 
         <h3>4.5 考场高频实战：同步边沿检测电路与按键消抖（两拍同步器 + 计数器）</h3>
         <p>在数字系统与 FPGA 实验（如 BASYS 3 按键控制计数器或状态机）中，外部按键信号有两个致命问题：第一，按键与系统时钟 <code>clk</code> 完全异步，直接采样容易触发<strong>亚稳态（Metastability）</strong>；第二，机械按键按下或松开时会产生 $5 \sim 20\text{ ms}$ 的高频抖动，如果不消抖，按一次按键系统可能误以为你连按了几十次。解决这两个问题的标准套路就是<strong>“两拍同步器 + 边沿检测 + 20 ms 消抖计数器”</strong>。</p>
@@ -892,6 +1126,35 @@ end</code></pre>
           <figcaption>图 12-5：利用 for 循环每 10ns 移位输出 1 个比特的仿真波形图（来源：第 12 讲 PPT 第 44 页）</figcaption>
         </figure>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Testbench时钟复位与for循环激励时间轴图">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">Testbench 三大黄金激励时间轴（clk 周期 20ns + rst 脉冲 + 序列输出）</text>
+            <text x="20" y="58" fill="#2563eb" font-size="12" font-family="monospace">clk</text>
+            <polyline points="90,62 140,62 140,42 190,42 190,62 240,62 240,42 290,42 290,62 340,62 340,42 390,42 390,62 440,62 440,42 490,42 490,62 640,62" fill="none" stroke="#2563eb" stroke-width="1.6" />
+            <text x="140" y="76" text-anchor="middle" fill="currentColor" font-size="10">10ns</text>
+            <text x="190" y="76" text-anchor="middle" fill="currentColor" font-size="10">20ns</text>
+            <text x="240" y="76" text-anchor="middle" fill="currentColor" font-size="10">30ns</text>
+
+            <text x="20" y="106" fill="#dc2626" font-size="12" font-family="monospace">rst_n</text>
+            <polyline points="90,90 165,90 165,112 215,112 215,90 640,90" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <text x="190" y="125" text-anchor="middle" fill="#dc2626" font-size="10">15ns~25ns 复位脉冲</text>
+
+            <text x="20" y="156" fill="#059669" font-size="12" font-family="monospace">din</text>
+            <rect x="90" y="140" width="125" height="22" fill="#475569" fill-opacity="0.1" stroke="#059669" />
+            <text x="152" y="155" text-anchor="middle" fill="currentColor" font-size="10">初始 0</text>
+            <rect x="215" y="140" width="85" height="22" fill="#059669" fill-opacity="0.18" stroke="#059669" />
+            <text x="257" y="155" text-anchor="middle" fill="currentColor" font-size="10">bit[3]=1</text>
+            <rect x="300" y="140" width="85" height="22" fill="#059669" fill-opacity="0.18" stroke="#059669" />
+            <text x="342" y="155" text-anchor="middle" fill="currentColor" font-size="10">bit[2]=0</text>
+            <rect x="385" y="140" width="85" height="22" fill="#059669" fill-opacity="0.18" stroke="#059669" />
+            <text x="427" y="155" text-anchor="middle" fill="currentColor" font-size="10">bit[1]=1</text>
+            <rect x="470" y="140" width="85" height="22" fill="#059669" fill-opacity="0.18" stroke="#059669" />
+            <text x="512" y="155" text-anchor="middle" fill="currentColor" font-size="10">bit[0]=1</text>
+          </svg>
+          <figcaption>图 12-5a：Testbench 周期时钟 forever #10、非周期复位脉冲与 for 循环激励时间轴</figcaption>
+        </figure>
+
         <div class="example-box">
           <div class="box-title">📝 经典例题 5：4 位异步清零计数器与 3-8 译码器的完整 Testbench</div>
           <p><strong>题目：</strong>请为课件 Slide 027 的 4 位低电平异步清零计数器 <code>counter(out, clk, rst)</code> 编写完整的 Testbench <code>tb_counter</code>，要求时钟周期为 20 ns，在 15 ns 拉低复位、25 ns 释放复位，使用 <code>$monitor</code> 打印变化过程，并在 145 ns 时调用 <code>$stop</code> 暂停仿真；同时说明纯组合逻辑模块（如 Slide 034 的 3-8 译码器）在写 Testbench 时与时序电路有何不同。</p>
@@ -942,8 +1205,35 @@ endmodule</code></pre>
         </ul>
 
         <figure class="figure-card">
+          <img src="../assets/ppt_img/lec12/s035_img1.png" alt="ModelSim 新建仿真工程向导" />
+          <figcaption>图 12-5b：ModelSim 新建仿真工程向导——输入工程名并设置纯英文目录（来源：第 12 讲 PPT 第 35 页）</figcaption>
+        </figure>
+        <p>在<strong>图 12-5b</strong> 中创建好工程后，按<strong>图 12-6a</strong> 所示在左侧 Project 面板右键选择 <em>Add to Project → New File</em>，新建并编写被测模块 <code>.v</code> 与测试平台 <code>tb_*.v</code>。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec12/s039_img1.png" alt="ModelSim 项目窗口右键添加新 Verilog 文件" />
+          <figcaption>图 12-6a：在 Project 窗口右键单击空白处添加新的 Verilog 源文件与 Testbench（来源：第 12 讲 PPT 第 39 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
           <img src="../assets/ppt_img/lec12/s037_img1.png" alt="ModelSim 主界面窗口说明" />
           <figcaption>图 12-6：ModelSim 工程窗口、编辑窗口、脚本控制台与编译/仿真工具栏分布（来源：第 12 讲 PPT 第 37 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec12/s038_img1.png" alt="ModelSim 编译报错双击定位与编译成功界面" />
+          <figcaption>图 12-6b：点击 Compile 编译所有文件，若有报错双击下方红色提示行即可精准定位修改（来源：第 12 讲 PPT 第 38 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec12/s040_img1.png" alt="ModelSim 选择 work 库中的 Testbench 启动仿真" />
+          <figcaption>图 12-6c：编译全部通过后单击 Simulate 按钮，在 work 文件夹中选中 Testbench 模块启动仿真（来源：第 12 讲 PPT 第 40 页）</figcaption>
+        </figure>
+        <p>如图 <strong>12-6b</strong> 编译通过并按<strong>图 12-6c</strong> 启动仿真后，务必如<strong>图 12-6d</strong> 所示，在 Objects 窗口选中信号右键单击 <em>Add Wave</em> 将信号加入波形窗口，否则点击 Run 后将看不到任何波形曲线。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec12/s041_img1.png" alt="ModelSim 右键选择 Add Wave 添加观察信号" />
+          <figcaption>图 12-6d：在仿真窗口右键单击待测模块信号并选择 Add Wave 将其加入波形视图（来源：第 12 讲 PPT 第 41 页）</figcaption>
         </figure>
 
         <figure class="figure-card">
@@ -1107,6 +1397,36 @@ endmodule
           <li><strong>模式锁存与天然防抖</strong>：判断条件写为 <code>else if (btn1_s2 &amp;&amp; !btn2_s2 &amp;&amp; cur_mode != 2'd1)</code>。按键刚按下时即使产生几毫秒的机械抖动，第一个高电平就已经把 <code>cur_mode</code> 锁存成 <code>2'd1</code> 并把 <code>step</code> 归零；后续抖动脉冲再来时，因为 <code>cur_mode == 2'd1</code>，不再满足 <code>cur_mode != 2'd1</code>，因此不会重复清零，实现了“零额外代码天然防抖”。</li>
           <li><strong>同步清零 <code>div_clr</code> 与 16 拍移位译码</strong>：切模式的瞬间同时拉高 <code>div_clr</code>，把分频器归零，确保切模式后的第 1 盏灯完整亮足 0.5 s。4 位计数器 <code>step[3:0]</code>（0~15）拆成两部分使用：高 3 位 <code>step[3:1]</code>（取值 0~7）决定点亮第几盏灯，最低位 <code>step[0]</code> 决定亮灭（偶数拍 0 亮、奇数拍 1 灭），并在 <code>always @(*)</code> 开头写 <code>led = 8'b0000_0000;</code> 彻底封死 Latch。</li>
         </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BASYS3 100MHz分频单周期脉冲与16拍流水灯时序图">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">BASYS 3 100MHz → 0.5s 单周期使能脉冲 tick_05s 与流水灯步进时序</text>
+            <text x="20" y="56" fill="currentColor" font-size="11" font-family="monospace">clk(100M)</text>
+            <polyline points="110,60 125,60 125,44 140,44 140,60 155,60 155,44 170,44 170,60 280,60 280,44 295,44 295,60 310,60 310,44 325,44 325,60 650,60" fill="none" stroke="currentColor" stroke-width="1.3" />
+
+            <text x="20" y="96" fill="#2563eb" font-size="11" font-family="monospace">cnt[25:0]</text>
+            <rect x="110" y="78" width="170" height="22" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+            <text x="195" y="93" text-anchor="middle" fill="currentColor" font-size="10">0 → ... → 49,999,999</text>
+            <rect x="280" y="78" width="180" height="22" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+            <text x="370" y="93" text-anchor="middle" fill="currentColor" font-size="10">归零重数 0 → 49,999,999</text>
+            <rect x="460" y="78" width="180" height="22" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+            <text x="550" y="93" text-anchor="middle" fill="currentColor" font-size="10">下一轮 0.5s 计数</text>
+
+            <text x="20" y="132" fill="#dc2626" font-size="11" font-family="monospace">tick_05s</text>
+            <polyline points="110,136 265,136 265,116 280,116 280,136 445,136 445,116 460,116 460,136 640,136" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <text x="272" y="112" text-anchor="middle" fill="#dc2626" font-size="10">10ns脉冲</text>
+
+            <text x="20" y="168" fill="#059669" font-size="11" font-family="monospace">step[3:0]</text>
+            <rect x="110" y="152" width="170" height="22" fill="#059669" fill-opacity="0.16" stroke="#059669" />
+            <text x="195" y="167" text-anchor="middle" fill="currentColor" font-size="10">step=0 (LD7亮 0.5s)</text>
+            <rect x="280" y="152" width="180" height="22" fill="#475569" fill-opacity="0.12" stroke="#059669" />
+            <text x="370" y="167" text-anchor="middle" fill="currentColor" font-size="10">step=1 (全灭 0.5s)</text>
+            <rect x="460" y="152" width="180" height="22" fill="#059669" fill-opacity="0.16" stroke="#059669" />
+            <text x="550" y="167" text-anchor="middle" fill="currentColor" font-size="10">step=2 (LD6亮 0.5s)</text>
+          </svg>
+          <figcaption>图 12-9：BASYS 3 100MHz 分频计数器（50,000,000 拍 = 0.5s）单周期脉冲 tick_05s 与流水灯步进时序</figcaption>
+        </figure>
 
         <div class="verilog-box">
           <div class="verilog-header">

@@ -205,11 +205,94 @@
         <p>两式相减，回差电压 $\Delta V_T = V_{T+} - V_{T-} = \frac{R_1}{R_2}V_{DD}$。你看，只要调节电阻比值 $R_1/R_2$（前提是 $R_1 \lt R_2$ 以免正反馈过强导致自锁），就能随心所欲地定制回差宽度！实际工程中，我们更常直接使用集成芯片 <strong>74LS14</strong>（六反相施密特触发器）或 <strong>CD40106</strong>。</p>
 
         <figure class="figure-card">
+          <svg viewBox="0 0 660 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CMOS门电路正反馈构成施密特触发器原理图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">双反相器 + 电阻正反馈构成施密特触发器（R1 &lt; R2）</text>
+            <!-- 输入与 R1 -->
+            <text x="36" y="74" fill="currentColor" font-size="12" font-weight="bold">uI</text>
+            <circle cx="62" cy="70" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <line x1="66" y1="70" x2="115" y2="70" stroke="currentColor" stroke-width="1.8" />
+            <rect x="115" y="60" width="58" height="20" fill="none" stroke="#2563eb" stroke-width="2" rx="2" />
+            <text x="144" y="52" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">R1</text>
+            <line x1="173" y1="70" x2="255" y2="70" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="215" cy="70" r="3.5" fill="#dc2626" />
+            <text x="215" y="54" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">uI1</text>
+            <!-- G1 反相器 -->
+            <polygon points="255,48 255,92 298,70" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="303" cy="70" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="273" y="74" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">G1</text>
+            <line x1="307" y1="70" x2="365" y2="70" stroke="currentColor" stroke-width="1.8" />
+            <!-- G2 反相器 -->
+            <polygon points="365,48 365,92 408,70" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="413" cy="70" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="383" y="74" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">G2</text>
+            <line x1="417" y1="70" x2="495" y2="70" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="500" cy="70" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="515" y="74" fill="currentColor" font-size="12" font-weight="bold">uO (同相)</text>
+            <!-- 正反馈支路 R2 -->
+            <circle cx="452" cy="70" r="3.5" fill="#059669" />
+            <polyline points="452,70 452,132 370,132" fill="none" stroke="#059669" stroke-width="1.8" />
+            <rect x="305" y="122" width="65" height="20" fill="none" stroke="#059669" stroke-width="2" rx="2" />
+            <text x="337" y="156" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">R2 (正反馈电阻)</text>
+            <polyline points="305,132 215,132 215,74" fill="none" stroke="#059669" stroke-width="1.8" />
+            <polygon points="211,88 215,78 219,88" fill="#059669" />
+            <!-- 公式框 -->
+            <rect x="530" y="96" width="120" height="72" rx="6" fill="none" stroke="currentColor" stroke-dasharray="4,3" opacity="0.6" />
+            <text x="590" y="116" fill="#2563eb" font-size="10.5" text-anchor="middle">VT+ = (1+R1/R2)VTH</text>
+            <text x="590" y="136" fill="#dc2626" font-size="10.5" text-anchor="middle">VT- = VT+ - (R1/R2)VDD</text>
+            <text x="590" y="156" fill="#059669" font-size="10.5" font-weight="bold" text-anchor="middle">ΔVT = (R1/R2)VDD</text>
+          </svg>
+          <figcaption>图 13-2a：双 CMOS 反相器引入电阻正反馈构成同相施密特触发器原理图与阈值公式</figcaption>
+        </figure>
+
+        <figure class="figure-card">
           <img src="../assets/ppt_img/lec13/s035_img1.png" alt="74LS14 集成施密特触发器实测电压传输特性曲线" />
           <figcaption>图 13-2：74LS14 集成施密特反相器实测滞回曲线（$V_{CC}=5\text{V}$ 时，$V_{T+}\approx 1.6\text{V}, V_{T-}\approx 0.8\text{V}, \Delta V_T\approx 0.8\text{V}$，来源：第 13 讲 PPT 第 35 页）</figcaption>
         </figure>
 
         <h3 id="sec-1-4">1.4 施密特触发器的三大核心应用</h3>
+        <p><strong>看图导读：</strong>当正弦波穿过不对称的上下阈值 $V_{T+}$ 与 $V_{T-}$ 时，输出方波的高低电平时间 $t_H \\neq t_L$（占空比不再是 $50\\%$），由垂直投影虚线可逐点精确对齐翻转时刻。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="施密特触发器正弦波转方波逐点投影图">
+            <text x="340" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">正弦波经反相施密特触发器整形为矩形波（逐点投影法）</text>
+            <!-- 上图：正弦输入 uI -->
+            <line x1="45" y1="88" x2="645" y2="88" stroke="currentColor" stroke-width="1.2" opacity="0.5" />
+            <line x1="45" y1="28" x2="45" y2="128" stroke="currentColor" stroke-width="1.3" />
+            <text x="26" y="42" fill="currentColor" font-size="12" font-weight="bold">uI</text>
+            <!-- 阈值线 VT+ 与 VT- -->
+            <line x1="45" y1="54" x2="635" y2="54" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="5,4" />
+            <text x="20" y="58" fill="#2563eb" font-size="11" font-weight="bold">VT+</text>
+            <line x1="45" y1="74" x2="635" y2="74" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5,4" />
+            <text x="20" y="78" fill="#dc2626" font-size="11" font-weight="bold">VT-</text>
+            <!-- 正弦波两周期 -->
+            <path d="M 45,88 Q 85,22 125,88 T 205,88 T 285,88 T 365,88 T 445,88 T 525,88 T 605,88" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <!-- 投影点与垂直虚线 (上升过VT+: x=68,228,388,548；下降过VT-: x=116,276,436,596) -->
+            <circle cx="68" cy="54" r="3.5" fill="#2563eb" />
+            <circle cx="116" cy="74" r="3.5" fill="#dc2626" />
+            <circle cx="228" cy="54" r="3.5" fill="#2563eb" />
+            <circle cx="276" cy="74" r="3.5" fill="#dc2626" />
+            <circle cx="388" cy="54" r="3.5" fill="#2563eb" />
+            <circle cx="436" cy="74" r="3.5" fill="#dc2626" />
+            <circle cx="548" cy="54" r="3.5" fill="#2563eb" />
+            <circle cx="596" cy="74" r="3.5" fill="#dc2626" />
+            <line x1="68" y1="54" x2="68" y2="210" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.65" />
+            <line x1="116" y1="74" x2="116" y2="210" stroke="#dc2626" stroke-dasharray="3,3" opacity="0.65" />
+            <line x1="228" y1="54" x2="228" y2="210" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.65" />
+            <line x1="276" y1="74" x2="276" y2="210" stroke="#dc2626" stroke-dasharray="3,3" opacity="0.65" />
+            <line x1="388" y1="54" x2="388" y2="210" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.65" />
+            <line x1="436" y1="74" x2="436" y2="210" stroke="#dc2626" stroke-dasharray="3,3" opacity="0.65" />
+            <line x1="548" y1="54" x2="548" y2="210" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.65" />
+            <line x1="596" y1="74" x2="596" y2="210" stroke="#dc2626" stroke-dasharray="3,3" opacity="0.65" />
+            <!-- 下图：输出矩形波 uO -->
+            <line x1="45" y1="210" x2="645" y2="210" stroke="currentColor" stroke-width="1.3" />
+            <line x1="45" y1="145" x2="45" y2="215" stroke="currentColor" stroke-width="1.3" />
+            <text x="24" y="172" fill="currentColor" font-size="12" font-weight="bold">uO</text>
+            <text x="642" y="224" fill="currentColor" font-size="11">t</text>
+            <polyline points="45,158 68,158 68,205 116,205 116,158 228,158 228,205 276,205 276,158 388,158 388,205 436,205 436,158 548,158 548,205 596,205 596,158 630,158" fill="none" stroke="#059669" stroke-width="2.6" />
+            <text x="92" y="224" fill="#dc2626" font-size="11" text-anchor="middle">tL (窄)</text>
+            <text x="172" y="150" fill="#059669" font-size="11" text-anchor="middle">tH (宽)</text>
+          </svg>
+          <figcaption>图 13-1b：反相施密特触发器正弦波转方波逐点投影图——上升过 $V_{T+}$ 翻低、下降过 $V_{T-}$ 翻高</figcaption>
+        </figure>
         <ol>
           <li><strong>波形变换：</strong>将正弦波、三角波、锯齿波等周期性缓慢变化的模拟波形，变换为同频率的矩形脉冲波。注意：只有当输入信号的峰-峰值跨越了 $[V_{T-}, V_{T+}]$ 区间时，输出才会翻转。</li>
           <li><strong>脉冲整形与抗干扰：</strong>数字信号经过长距离电缆传输后，边沿会变钝且叠加振铃毛刺。通过施密特触发器时，只要叠加在高电平上的向下“浅毛刺”谷底不跌破 $V_{T-}$，叠加在低电平上的向上“小毛刺”峰值不超过 $V_{T+}$，输出就会纹丝不动，毛刺被彻底滤除！（<strong>注意陷阱：</strong>如果毛刺深到跌破了 $V_{T-}$ 或高到超过了 $V_{T+}$，那施密特触发器也会被它骗到，在输出端产生一个窄毛刺脉冲——这正是作业 <strong>hw13 习题 9.3</strong> 的核心考点！）</li>
@@ -257,6 +340,49 @@
           $$t_w = \tau \ln \frac{V_\infty - V_0}{V_\infty - V_T} = R_{eq} C \ln \frac{\text{终值} - \text{初值}}{\text{终值} - \text{翻转阈值}}$$
         </div>
         <p>请记住这个“<strong>终值减初值，除以终值减阈值，取自然对数再乘 $\tau$</strong>”的通用模板，后面第 13 讲的所有公式全都是它直接代出来的！</p>
+
+        <p><strong>看图导读：</strong>一阶 RC 三要素法的几何本质非常清晰：电容电压从初始值 $u_C(0_+)$ 出发，沿指数曲线单调奔向稳态终值 $u_C(\\infty)$，一旦触碰门电路阈值线 $V_{TH}$，电路即刻翻转并结束暂稳态。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一阶RC三要素法指数曲线与单稳态脉宽标尺图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">一阶 RC 三要素法几何图解：初值 → 终值 → 阈值交点定脉宽 tw</text>
+            <!-- 坐标轴 -->
+            <line x1="65" y1="185" x2="610" y2="185" stroke="currentColor" stroke-width="1.5" />
+            <line x1="65" y1="195" x2="65" y2="35" stroke="currentColor" stroke-width="1.5" />
+            <polygon points="610,181 618,185 610,189" fill="currentColor" />
+            <polygon points="61,35 65,27 69,35" fill="currentColor" />
+            <text x="615" y="200" fill="currentColor" font-size="12">t</text>
+            <text x="30" y="42" fill="currentColor" font-size="12">uC(t)</text>
+            <!-- 终值线 uC(∞) -->
+            <line x1="65" y1="55" x2="585" y2="55" stroke="#059669" stroke-width="1.4" stroke-dasharray="5,4" />
+            <text x="16" y="59" fill="#059669" font-size="11" font-weight="bold">uC(∞)</text>
+            <!-- 阈值线 VTH -->
+            <line x1="65" y1="102" x2="585" y2="102" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5,4" />
+            <text x="20" y="106" fill="#dc2626" font-size="11" font-weight="bold">VTH</text>
+            <!-- 初值点 uC(0+) -->
+            <circle cx="65" cy="168" r="4" fill="#2563eb" />
+            <text x="12" y="172" fill="#2563eb" font-size="11" font-weight="bold">uC(0+)</text>
+            <!-- 指数上升曲线 -->
+            <path d="M 65,168 Q 160,72 575,57" fill="none" stroke="#2563eb" stroke-width="2.6" />
+            <!-- 初始切线指示 τ = RC -->
+            <line x1="65" y1="168" x2="180" y2="55" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3,3" />
+            <line x1="180" y1="55" x2="180" y2="185" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3,3" />
+            <text x="180" y="200" fill="#d97706" font-size="11" font-weight="bold" text-anchor="middle">τ = RC</text>
+            <!-- 交点 tw -->
+            <circle cx="206" cy="102" r="4.5" fill="#dc2626" />
+            <line x1="206" y1="102" x2="206" y2="185" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,3" />
+            <text x="218" y="200" fill="#dc2626" font-size="12" font-weight="bold">tw</text>
+            <!-- 脉宽标尺双箭头 -->
+            <line x1="67" y1="142" x2="204" y2="142" stroke="#dc2626" stroke-width="1.8" />
+            <polygon points="73,138 65,142 73,146" fill="#dc2626" />
+            <polygon points="198,138 206,142 198,146" fill="#dc2626" />
+            <text x="135" y="135" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">暂稳态 tw</text>
+            <!-- 右侧公式卡片 -->
+            <rect x="335" y="114" width="250" height="58" rx="6" fill="none" stroke="currentColor" opacity="0.5" />
+            <text x="460" y="135" fill="currentColor" font-size="11.5" text-anchor="middle">uC(t) = uC(∞) + [uC(0+) - uC(∞)]e^(-t/τ)</text>
+            <text x="460" y="158" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">tw = τ · ln([uC(∞)-uC(0+)] / [uC(∞)-VTH])</text>
+          </svg>
+          <figcaption>图 13-2b：一阶 RC 电路三要素法指数曲线、时间常数 $\tau=RC$ 切线与暂稳态脉宽 $t_w$ 标尺图</figcaption>
+        </figure>
 
         <h3 id="sec-2-3">2.3 微分型与积分型单稳态触发器逐阶段拆解</h3>
         <p>用两个 CMOS 或非门（或与非门）加上电阻 $R$、电容 $C$，就能搭出最经典的<strong>微分型单稳态触发器</strong>。假设使用两个 CMOS 或非门 $G_1$、$G_2$（阈值电压 $V_{TH} = \frac{1}{2}V_{DD}$），$G_1$ 的输出通过耦合电容 $C$ 连到 $G_2$ 的输入端 $v_{I2}$，$v_{I2}$ 再通过定时电阻 $R$ 接到电源 $+V_{DD}$；$G_2$ 的输出 $u_O$ 直接反馈回 $G_1$ 的另一个输入端，$G_1$ 的主输入端接正触发脉冲 $u_I$。我们来零跳步拆解它的完整工作周期：</p>
@@ -321,6 +447,36 @@
 
         <p>在工程应用中，单稳态触发器最经典的三大场景（对应 PPT 第 30~33 页）包括：（1）<strong>脉冲整形与展宽</strong>：把传感器传来的宽度极窄、极易丢失的尖峰脉冲，统一规整为宽度固定为 $t_w$ 的标准矩形波；（2）<strong>数字测速系统</strong>：电机带动打孔圆盘旋转，红外光电管每转一圈产生若干个脉冲，经单稳态电路整形为标准等宽脉冲后送入计数器，配合晶振提供的闸门时间即可精准换算出每分钟转速；（3）<strong>节日彩灯延时控制</strong>：在双向移位寄存器 74LS194 构成的流水灯电路中，利用两片单稳态触发器分别控制“全亮保持时间”和“全灭等待时间”，当移位寄存器全部移满“1”或全部清“0”时触发对应的单稳态定时，定时结束后再启动下一轮移位循环。</p>
 
+        <p><strong>看图导读：</strong>当第二个触发脉冲在第一个暂稳态尚未结束时提前到来，不可重复触发型（74LS121）会直接忽略它，而可重复触发型（74LS123）会重新计时并将输出脉冲向右展宽。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS121不可重复触发与74LS123可重复触发波形对比">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">不可重复触发 (74LS121) vs 可重复触发 (74LS123) 波形对比</text>
+            <!-- 触发脉冲 uI -->
+            <line x1="65" y1="68" x2="625" y2="68" stroke="currentColor" stroke-width="1.2" />
+            <text x="16" y="55" fill="currentColor" font-size="12" font-weight="bold">uI</text>
+            <polyline points="65,68 110,68 110,40 128,40 128,68 235,68 235,40 253,40 253,68 480,68 480,40 498,40 498,68 615,68" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <text x="119" y="34" fill="#2563eb" font-size="10.5" text-anchor="middle">触发1</text>
+            <text x="244" y="34" fill="#dc2626" font-size="10.5" text-anchor="middle">触发2 (tw内)</text>
+            <text x="489" y="34" fill="#059669" font-size="10.5" text-anchor="middle">触发3</text>
+            <!-- 不可重复触发 uO1 -->
+            <line x1="65" y1="130" x2="625" y2="130" stroke="currentColor" stroke-width="1.2" />
+            <text x="12" y="114" fill="#2563eb" font-size="11" font-weight="bold">74LS121</text>
+            <polyline points="65,130 110,130 110,94 285,94 285,130 480,130 480,94 615,94" fill="none" stroke="#2563eb" stroke-width="2.4" />
+            <text x="197" y="115" fill="#2563eb" font-size="10.5" text-anchor="middle">tw (忽略触发2)</text>
+            <!-- 可重复触发 uO2 -->
+            <line x1="65" y1="192" x2="625" y2="192" stroke="currentColor" stroke-width="1.2" />
+            <text x="12" y="176" fill="#dc2626" font-size="11" font-weight="bold">74LS123</text>
+            <polyline points="65,192 110,192 110,156 410,156 410,192 480,192 480,156 615,156" fill="none" stroke="#dc2626" stroke-width="2.4" />
+            <text x="260" y="177" fill="#dc2626" font-size="10.5" text-anchor="middle">脉冲展宽：Δt + tw</text>
+            <!-- 对齐虚线 -->
+            <line x1="110" y1="40" x2="110" y2="192" stroke="#2563eb" stroke-dasharray="2,2" opacity="0.55" />
+            <line x1="235" y1="40" x2="235" y2="192" stroke="#dc2626" stroke-dasharray="2,2" opacity="0.55" />
+            <line x1="285" y1="94" x2="285" y2="192" stroke="#2563eb" stroke-dasharray="2,2" opacity="0.45" />
+            <line x1="480" y1="40" x2="480" y2="192" stroke="#059669" stroke-dasharray="2,2" opacity="0.55" />
+          </svg>
+          <figcaption>图 13-3b：不可重复触发（74LS121）与可重复触发（74LS123）在连续脉冲下的输出展宽对比图</figcaption>
+        </figure>
+
         <div class="example-box">
           <div class="box-title">📝 经典例题 2：不可重复 vs 可重复触发单稳态波形对比</div>
           <p><strong>题目：</strong>某单稳态触发器的预设输出脉宽为 $t_w = 5\text{ms}$。现从 $t = 0$ 时刻起，分别在 $t = 0\text{ms}$、$3\text{ms}$、$6\text{ms}$ 和 $14\text{ms}$ 时施加 4 个极窄的正向触发脉冲。请分别算出采用<strong>不可重复触发（如 74LS121）</strong>与<strong>可重复触发（如 74LS123）</strong>时，输出端 $Q$ 保持高电平的时间段。</p>
@@ -379,6 +535,49 @@
             （注：若为 PPT 第 24 页所示的 TTL 门电路，逻辑高电平 $U_{OH}\approx 3.4\text{V}$、低电平 $U_{OL}\approx 0.3\text{V}$、阈值 $U_T\approx 1.4\text{V}$，同样直接代入三要素公式 $\tau \ln\frac{V_\infty - V_0}{V_\infty - V_T}$ 即可精确算出 $T_1$ 与 $T_2$。）
           </li>
         </ul>
+
+        <p><strong>看图导读：</strong>CMOS 对称 RC 多谐振荡器利用 $G_1$、$G_2$ 两个反相器级联形成正反馈，定时电容 $C$ 经由 $R$ 交替充放电，保护电阻 $R_S$ 用来限制输入端保护二极管电流。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CMOS门电路对称RC多谐振荡器回路图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">CMOS 门电路对称 RC 环形多谐振荡器（T ≈ 2.2 RC）</text>
+            <!-- 保护电阻 RS 与 G1 -->
+            <rect x="75" y="75" width="54" height="18" fill="none" stroke="#d97706" stroke-width="2" rx="2" />
+            <text x="102" y="67" fill="#d97706" font-size="11" font-weight="bold" text-anchor="middle">RS (限流)</text>
+            <line x1="129" y1="84" x2="180" y2="84" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="180,62 180,106 225,84" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="230" cy="84" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="198" y="88" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">G1</text>
+            <line x1="234" y1="84" x2="310" y2="84" stroke="currentColor" stroke-width="1.8" />
+            <text x="272" y="75" fill="currentColor" font-size="11" text-anchor="middle">uO1</text>
+            <!-- G2 -->
+            <polygon points="310,62 310,106 355,84" fill="none" stroke="currentColor" stroke-width="2" />
+            <circle cx="360" cy="84" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="328" y="88" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">G2</text>
+            <line x1="364" y1="84" x2="455" y2="84" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="460" cy="84" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="480" y="88" fill="currentColor" font-size="12" font-weight="bold">uO</text>
+            <!-- 电容 C 耦合反馈 -->
+            <circle cx="410" cy="84" r="3.5" fill="#2563eb" />
+            <polyline points="410,84 410,152 246,152" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <line x1="246" y1="138" x2="246" y2="166" stroke="#2563eb" stroke-width="2.6" />
+            <line x1="236" y1="138" x2="236" y2="166" stroke="#2563eb" stroke-width="2.6" />
+            <text x="241" y="182" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">C</text>
+            <polyline points="236,152 55,152 55,84 75,84" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <!-- 定时电阻 R 跨接在 uO1 与 G1 输入之间 -->
+            <circle cx="272" cy="84" r="3.5" fill="#dc2626" />
+            <circle cx="152" cy="84" r="3.5" fill="#dc2626" />
+            <polyline points="272,84 272,118 238,118" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <rect x="184" y="109" width="54" height="18" fill="none" stroke="#dc2626" stroke-width="2" rx="2" />
+            <text x="211" y="104" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">R</text>
+            <polyline points="184,118 152,118 152,84" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <!-- 右侧周期公式说明 -->
+            <rect x="505" y="105" width="140" height="72" rx="6" fill="none" stroke="currentColor" opacity="0.5" />
+            <text x="575" y="126" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">对称充放电</text>
+            <text x="575" y="145" fill="#2563eb" font-size="11" text-anchor="middle">T1 = T2 ≈ 1.1 RC</text>
+            <text x="575" y="165" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">T ≈ 2.2 RC</text>
+          </svg>
+          <figcaption>图 13-3c：CMOS 门电路对称 RC 多谐振荡器回路图——定时电阻 $R$ 决定两半周期对称充放电</figcaption>
+        </figure>
 
         <h3 id="sec-3-3">3.3 石英晶体振荡器：高精度时钟的终极武器</h3>
         <p>RC 多谐振荡器虽然简单便宜，但电阻和电容的值会随着温度变化、器件老化而漂移，它的频率相对稳定度 $\Delta f / f$ 通常只有 $10^{-2} \sim 10^{-3}$（误差千分之一到百分之一）。这拿来做流水灯闪烁没问题，但如果要做数字电子表（一天 86400 秒，千分之一误差意味着一天快慢 86 秒！）或者数字频率计的 $1\text{Hz}$ 标准闸门时钟（PPT 第 12 页），就完全不可接受了。</p>
@@ -527,6 +726,83 @@
           <figcaption>图 13-5：555 定时器标准功能表（来源：第 13 讲 PPT 第 40 页）</figcaption>
         </figure>
 
+        <p><strong>看图导读：</strong>555 定时器是数字/模拟混合集成电路的巅峰之作，内部仅由“三只 $5\text{k}\Omega$ 分压梯、两个电压比较器、一个 SR 锁存器及一只放电三极管”四大模块组成。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 225" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="555定时器内部四大模块剖面图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">555 定时器内部四大功能模块结构剖面图</text>
+            <!-- 模块1：分压梯 -->
+            <rect x="25" y="34" width="145" height="170" rx="6" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" />
+            <text x="97" y="52" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="middle">① 5kΩ×3 分压梯</text>
+            <rect x="65" y="64" width="26" height="32" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <rect x="65" y="108" width="26" height="32" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <rect x="65" y="152" width="26" height="32" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <text x="128" y="84" fill="currentColor" font-size="10.5">5kΩ</text>
+            <text x="128" y="128" fill="currentColor" font-size="10.5">5kΩ</text>
+            <text x="128" y="172" fill="currentColor" font-size="10.5">5kΩ</text>
+            <line x1="78" y1="96" x2="78" y2="108" stroke="currentColor" stroke-width="1.5" />
+            <line x1="78" y1="140" x2="78" y2="152" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="78" cy="102" r="3" fill="#dc2626" />
+            <circle cx="78" cy="146" r="3" fill="#059669" />
+            <text x="42" y="104" fill="#dc2626" font-size="10" font-weight="bold">2/3VCC</text>
+            <text x="42" y="148" fill="#059669" font-size="10" font-weight="bold">1/3VCC</text>
+            <!-- 模块2：双比较器 -->
+            <rect x="190" y="34" width="145" height="170" rx="6" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" />
+            <text x="262" y="52" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">② 双比较器 C1/C2</text>
+            <polygon points="225,68 225,108 275,88" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <text x="242" y="92" fill="currentColor" font-size="10.5" font-weight="bold">C1</text>
+            <polygon points="225,132 225,172 275,152" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <text x="242" y="156" fill="currentColor" font-size="10.5" font-weight="bold">C2</text>
+            <line x1="78" y1="102" x2="225" y2="98" stroke="#dc2626" stroke-width="1.4" />
+            <line x1="78" y1="146" x2="225" y2="142" stroke="#059669" stroke-width="1.4" />
+            <text x="205" y="80" fill="currentColor" font-size="10">6(TH)</text>
+            <text x="205" y="164" fill="currentColor" font-size="10">2(TR)</text>
+            <!-- 模块3：SR 锁存器 -->
+            <rect x="355" y="34" width="135" height="170" rx="6" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3" />
+            <text x="422" y="52" fill="#059669" font-size="11.5" font-weight="bold" text-anchor="middle">③ SR 锁存器</text>
+            <rect x="380" y="76" width="84" height="92" rx="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <text x="392" y="96" fill="currentColor" font-size="11">R</text>
+            <text x="392" y="154" fill="currentColor" font-size="11">S</text>
+            <text x="448" y="96" fill="currentColor" font-size="11">Q</text>
+            <text x="446" y="154" fill="currentColor" font-size="11">Q'</text>
+            <line x1="275" y1="88" x2="380" y2="92" stroke="currentColor" stroke-width="1.5" />
+            <line x1="275" y1="152" x2="380" y2="150" stroke="currentColor" stroke-width="1.5" />
+            <!-- 模块4：输出与放电管 -->
+            <rect x="510" y="34" width="130" height="170" rx="6" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4,3" />
+            <text x="575" y="52" fill="#7c3aed" font-size="11.5" font-weight="bold" text-anchor="middle">④ 输出与放电管</text>
+            <line x1="464" y1="92" x2="532" y2="92" stroke="currentColor" stroke-width="1.5" />
+            <polygon points="532,76 532,108 566,92" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="570" cy="92" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <line x1="574" y1="92" x2="615" y2="92" stroke="currentColor" stroke-width="1.6" />
+            <text x="618" y="96" fill="currentColor" font-size="11" font-weight="bold">3(OUT)</text>
+            <line x1="464" y1="150" x2="545" y2="150" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="565" cy="150" r="14" fill="none" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="565" y="154" fill="#7c3aed" font-size="11" font-weight="bold" text-anchor="middle">T</text>
+            <line x1="565" y1="136" x2="565" y2="118" stroke="#7c3aed" stroke-width="1.6" />
+            <text x="598" y="124" fill="currentColor" font-size="10.5" font-weight="bold">7(DIS)</text>
+          </svg>
+          <figcaption>图 13-4b：555 定时器内部四大核心模块剖面图（分压梯、双比较器、SR 锁存器与放电三极管）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s041_img2.png" alt="555 定时器核心功能真值表" />
+          <figcaption>图 13-4c：555 定时器逻辑功能真值表——展示 $\overline{R_D}$、$TH$ 与 $\overline{TR}$ 对输出 $u_O$ 和放电管 $T$ 的控制规律</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s040_img1.png" alt="NE555N 8脚双列直插封装实物图" />
+          <figcaption>图 13-4d：经典 Signetics NE555N 芯片 8 脚双列直插封装实物照片（左端圆点标记第 1 脚 GND）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s038_img2.png" alt="NE555 芯片内部硅片晶圆显微照片" />
+          <figcaption>图 13-4e：NE555 集成芯片内部硅片晶圆（Die）显微照片，清晰可见内部晶体管与电阻阵列</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s038_img1.png" alt="25 Microchips That Shook The World NE555 海报" />
+          <figcaption>图 13-4f：IEEE Spectrum 评选的“震撼世界的 25 颗微芯片”封面纪念图（NE555 荣列其中）</figcaption>
+        </figure>
+
         <h3 id="sec-4-2">4.2 555 构成施密特触发器（直接对应 hw13 题 9.2、9.3）</h3>
         <p>把 555 定时器的 <strong>6 脚（TH）和 2 脚（$\overline{TR}$）并接在一起</strong>作为统一输入端 $u_I$，4 脚接 $V_{CC}$，7 脚悬空不用，5 脚接 $0.01\mu\text{F}$ 电容接地（或接控制电压 $V_{CO}$），它就瞬间变身成了一颗性能极佳的<strong>反相施密特触发器</strong>！对照功能表，逻辑不言自明：</p>
         <ul>
@@ -550,6 +826,11 @@
         </ol>
 
         <p>此外，555 单稳态触发器在刚接通电源的瞬间（上电启动，PPT 第 46 页）也有一个小细节：如果上电时电容电压为 $0\text{V}$，6 脚和 2 脚（若 2 脚经上拉电阻接 $V_{CC}$）初始处于 $u_{TH}=0 \lt \frac{2}{3}V_{CC}$、$u_{TR}=V_{CC} \gt \frac{1}{3}V_{CC}$，或者受上电瞬态影响短暂进入高电平，一旦外部触发信号保持高电平，电容充电到 $\frac{2}{3}V_{CC}$ 后输出就会自动翻回 $u_O=0$ 并让放电管 T 导通把电容放空到 $0\text{V}$，此后便稳定待命。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s046_img3.png" alt="555 单稳态触发器充电过程说明" />
+          <figcaption>图 13-5b：555 单稳态触发器受负脉冲触发后电容经 $R$ 充电至 $\frac{2}{3}V_{CC}$ 的暂稳态机制原图</figcaption>
+        </figure>
 
         <h3 id="sec-4-4">4.4 555 构成多谐振荡器、二极管调占空比与 VCO 压控变形</h3>
         <p>在 555 单稳态电路的基础上，去掉外触发信号，把 <strong>6 脚和 2 脚并接在一起</strong>接到电容 $C$ 上，再把两个电阻 $R_1$、$R_2$ 串联接在 $V_{CC}$ 和 $C$ 之间，而把 <strong>7 脚（DIS）接在 $R_1$ 与 $R_2$ 的中间节点上</strong>，这就是最经典的 <strong>555 多谐振荡器</strong>（对应 hw13 题 9.8 和 9.11）。</p>
@@ -660,6 +941,91 @@
           <figcaption>图 13-7：Multisim 示波器实测 555 多谐振荡器波形——橙色为电容 $u_C$ 在 $\frac{1}{3}V_{CC}\sim\frac{2}{3}V_{CC}$ 间的指数充放电曲线，红色为输出方波 $u_O$（来源：第 13 讲 PPT 第 49 页）</figcaption>
         </figure>
 
+        <p><strong>看图导读：</strong>并联两只导向相反的二极管 $D_1$、$D_2$ 后，充电与放电电流被彻底分流：$t_H$ 只看 $R_1$，$t_L$ 只看 $R_2$，从而轻松突破 $50\\%$ 占空比限制。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="555加二极管调占空比双路径电路图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">555 加二极管 D1 / D2 调节占空比双路径分流图</text>
+            <!-- VCC 电源与 R1/D1 充电支路 -->
+            <text x="80" y="42" fill="currentColor" font-size="12" font-weight="bold">+VCC</text>
+            <line x1="95" y1="48" x2="95" y2="70" stroke="currentColor" stroke-width="1.8" />
+            <rect x="83" y="70" width="24" height="44" fill="none" stroke="#dc2626" stroke-width="2" rx="2" />
+            <text x="68" y="96" fill="#dc2626" font-size="11" font-weight="bold">R1</text>
+            <!-- D1 向下导通 -->
+            <line x1="95" y1="114" x2="95" y2="128" stroke="#dc2626" stroke-width="1.8" />
+            <polygon points="85,128 105,128 95,146" fill="none" stroke="#dc2626" stroke-width="2" />
+            <line x1="85" y1="146" x2="105" y2="146" stroke="#dc2626" stroke-width="2" />
+            <text x="68" y="142" fill="#dc2626" font-size="11" font-weight="bold">D1</text>
+            <line x1="95" y1="146" x2="95" y2="165" stroke="#dc2626" stroke-width="1.8" />
+            <!-- 节点A 与电容 C -->
+            <circle cx="95" cy="165" r="4" fill="currentColor" />
+            <line x1="95" y1="165" x2="215" y2="165" stroke="currentColor" stroke-width="1.8" />
+            <line x1="215" y1="150" x2="215" y2="180" stroke="currentColor" stroke-width="2.4" />
+            <line x1="225" y1="150" x2="225" y2="180" stroke="currentColor" stroke-width="2.4" />
+            <text x="220" y="196" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">C (接2,6脚)</text>
+            <!-- 放电支路 D2 + R2 到 7 脚 -->
+            <polyline points="95,165 340,165 340,146" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <polygon points="330,146 350,146 340,128" fill="none" stroke="#2563eb" stroke-width="2" />
+            <line x1="330" y1="128" x2="350" y2="128" stroke="#2563eb" stroke-width="2" />
+            <text x="366" y="142" fill="#2563eb" font-size="11" font-weight="bold">D2</text>
+            <line x1="340" y1="128" x2="340" y2="114" stroke="#2563eb" stroke-width="1.8" />
+            <rect x="328" y="70" width="24" height="44" fill="none" stroke="#2563eb" stroke-width="2" rx="2" />
+            <text x="366" y="96" fill="#2563eb" font-size="11" font-weight="bold">R2</text>
+            <line x1="340" y1="70" x2="340" y2="54" stroke="#2563eb" stroke-width="1.8" />
+            <text x="340" y="46" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">接 7 脚(DIS) → 地</text>
+            <!-- 右侧双路径说明框 -->
+            <rect x="420" y="54" width="225" height="128" rx="6" fill="none" stroke="currentColor" opacity="0.55" />
+            <text x="532" y="78" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">充电路径(红): VCC→R1→D1→C</text>
+            <text x="532" y="98" fill="#dc2626" font-size="11" text-anchor="middle">tH ≈ 0.693 R1 C</text>
+            <text x="532" y="128" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">放电路径(蓝): C→D2→R2→7脚</text>
+            <text x="532" y="148" fill="#2563eb" font-size="11" text-anchor="middle">tL ≈ 0.693 R2 C</text>
+            <text x="532" y="172" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">占空比 q = R1 / (R1 + R2)</text>
+          </svg>
+          <figcaption>图 13-6b：555 多谐振荡器加二极管 $D_1, D_2$ 实现充电/放电路径分离与占空比任意调节</figcaption>
+        </figure>
+
+        <p><strong>看图导读：</strong>在 555 的 5 脚（CO）外接控制电压 $V_{CO}$ 会直接改写内部双比较器的上限阈值（$V_{T+}=V_{CO}$、$V_{T-}=V_{CO}/2$），电容充放电摆幅随之平移，实现压控振荡（VCO）与脉宽调制。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="改变555第5脚控制电压VCO阈值平移波形图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">改变 5 脚控制电压 VCO：阈值窗口平移与振荡周期变化</text>
+            <!-- 左半区：默认 VCO = 2/3 VCC -->
+            <text x="165" y="40" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="middle">情况 A：5 脚悬空 (VCO = 2/3 VCC)</text>
+            <line x1="35" y1="145" x2="295" y2="145" stroke="currentColor" stroke-width="1.2" />
+            <line x1="35" y1="58" x2="295" y2="58" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.2" />
+            <line x1="35" y1="102" x2="295" y2="102" stroke="#059669" stroke-dasharray="4,3" stroke-width="1.2" />
+            <text x="10" y="62" fill="#dc2626" font-size="10">2/3</text>
+            <text x="10" y="106" fill="#059669" font-size="10">1/3</text>
+            <polyline points="40,102 105,58 155,102 220,58 270,102" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <polyline points="40,162 105,162 105,190 155,190 155,162 220,162 220,190 270,190" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <text x="165" y="204" fill="currentColor" font-size="10.5" text-anchor="middle">周期 T 较长，占空比适中</text>
+            <!-- 右半区：降低 VCO -->
+            <text x="495" y="40" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">情况 B：外接较低 VCO (&lt; 2/3 VCC)</text>
+            <line x1="365" y1="145" x2="625" y2="145" stroke="currentColor" stroke-width="1.2" />
+            <line x1="365" y1="82" x2="625" y2="82" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.2" />
+            <line x1="365" y1="114" x2="625" y2="114" stroke="#059669" stroke-dasharray="4,3" stroke-width="1.2" />
+            <text x="336" y="86" fill="#dc2626" font-size="10">VCO</text>
+            <text x="332" y="118" fill="#059669" font-size="10">VCO/2</text>
+            <polyline points="370,114 405,82 440,114 475,82 510,114 545,82 580,114" fill="none" stroke="#dc2626" stroke-width="2.2" />
+            <polyline points="370,162 405,162 405,190 440,190 440,162 475,162 475,190 510,190 510,162 545,162 545,190 580,190" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <text x="495" y="204" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">摆幅变窄 → 充电加快，频率 f 升高</text>
+          </svg>
+          <figcaption>图 13-6c：改变 555 第 5 脚控制电压 $V_{CO}$ 引起的上下阈值平移、电容摆幅压缩与输出频率变化</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s042_img1.png" alt="555 多谐振荡器上电充电阶段原图" />
+          <figcaption>图 13-6d：555 多谐振荡器上电后电容经 $R_1, R_2$ 充电至 $\frac{2}{3}V_{CC}$ 过程的课件推导原图</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s042_img2.png" alt="555 多谐振荡器放电阶段原图" />
+          <figcaption>图 13-6e：555 多谐振荡器电容经 $R_2$ 和内部放电管 $T$ 放电至 $\frac{1}{3}V_{CC}$ 过程的课件推导原图</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s049_img1.png" alt="Multisim 555 多谐振荡器仿真电路与示波器图" />
+          <figcaption>图 13-6f：555 多谐振荡器 Multisim 仿真电路与双通道示波器接法（通道 A 测电容电压，通道 B 测输出）</figcaption>
+        </figure>
+
         <div class="example-box">
           <div class="box-title">📝 经典例题 4：设计占空比 25%、频率 1kHz 的 555 脉冲发生器</div>
           <p><strong>题目：</strong>试用 555 定时器设计一个振荡频率 $f = 1\text{kHz}$、占空比 $q = 25\%$ 的矩形波发生器，已知定时电容 $C = 0.01\mu\text{F}$。请说明电路接法并计算 $R_1$ 和 $R_2$ 的阻值。</p>
@@ -703,6 +1069,44 @@
         </div>
 
         <!-- ==================== 第六节 ==================== -->
+        <p><strong>看图导读：</strong>数字频率计由“闸门计数 $\to$ 锁存显示 $\to$ 异步清零”三拍循环驱动，下图全景呈现标准秒脉冲如何控制状态机完成精准测频。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="数字频率计全景控制时序波形图">
+            <text x="330" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">数字频率计全景工作时序：计数闸门 → 锁存显示 → 清零复位</text>
+            <!-- 基准秒脉冲 CP -->
+            <text x="14" y="54" fill="currentColor" font-size="11" font-weight="bold">CP(1Hz)</text>
+            <polyline points="80,62 110,62 110,38 140,38 140,62 240,62 240,38 270,38 270,62 370,62 370,38 400,38 400,62 500,62 500,38 530,38 530,62 620,62" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <!-- 计数使能 Gate (1s高电平) -->
+            <text x="14" y="100" fill="#2563eb" font-size="11" font-weight="bold">计数闸门</text>
+            <polyline points="80,108 110,108 110,80 240,80 240,108 620,108" fill="none" stroke="#2563eb" stroke-width="2.4" />
+            <text x="175" y="98" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">Ts = 1s (允许计数 ux)</text>
+            <!-- 锁存信号 Latch -->
+            <text x="14" y="146" fill="#059669" font-size="11" font-weight="bold">锁存脉冲</text>
+            <polyline points="80,154 270,154 270,126 370,126 370,154 620,154" fill="none" stroke="#059669" stroke-width="2.4" />
+            <text x="320" y="144" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">锁存输出显示</text>
+            <!-- 清零信号 Clear -->
+            <text x="14" y="192" fill="#dc2626" font-size="11" font-weight="bold">清零脉冲</text>
+            <polyline points="80,200 400,200 400,172 500,172 500,200 620,200" fill="none" stroke="#dc2626" stroke-width="2.4" />
+            <text x="450" y="190" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">计数器清零待命</text>
+            <!-- 对齐虚线 -->
+            <line x1="110" y1="38" x2="110" y2="200" stroke="#2563eb" stroke-dasharray="2,2" opacity="0.5" />
+            <line x1="240" y1="38" x2="240" y2="200" stroke="#2563eb" stroke-dasharray="2,2" opacity="0.5" />
+            <line x1="270" y1="38" x2="270" y2="200" stroke="#059669" stroke-dasharray="2,2" opacity="0.5" />
+            <line x1="400" y1="38" x2="400" y2="200" stroke="#dc2626" stroke-dasharray="2,2" opacity="0.5" />
+          </svg>
+          <figcaption>图 13-7b：数字频率计全景控制时序波形图——计数闸门 $T_s$、锁存显示与异步清零严格错开</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s017_img1.png" alt="数字频率计状态控制电路原状态转换表" />
+          <figcaption>图 13-7c：数字频率计状态控制电路原状态转换表（含主循环 001→011→111→110→100 及自启动分支）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec13/s018_img1.png" alt="修改反馈后数字频率计状态转换表" />
+          <figcaption>图 13-7d：修改驱动方程 $D_0=1$ 后的状态转换表——所有偏离状态均能可靠进入有效计数与显示循环</figcaption>
+        </figure>
+
         <h2 id="sec-6">6. 互动小实验：555 多谐 / 单稳态 &amp; VCO 实时波形绘制器</h2>
         <p>光看静态公式不够直观？下面这个实时仿真器能让你亲手拖动 $V_{CC}$、$R_1$、$R_2$、$C$ 以及 5 脚控制电压 $V_{CO}$，即时观察电容电压 $u_C(t)$ 的指数充放电曲线、阈值线变化以及输出方波 $u_O(t)$ 的占空比和频率响应！</p>
 

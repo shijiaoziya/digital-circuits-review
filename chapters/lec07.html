@@ -101,6 +101,45 @@
         <p>第二是<strong>结构建模（Structural Modeling）</strong>。它既体现电路功能，又把电路的物理结构、元件调用和导线连接清清楚楚地写出来。比如我们要造一个全加器，可以明确写出“调用两个半加器元件 <code>u1</code> 和 <code>u2</code>，再调用一个或门 <code>u3</code>，把它们的引脚一根根接起来”。当然，底层被调用的元件内部本身也可以是用行为建模写出来的，这就构成了从顶层到底层搭积木式的层次化设计。</p>
         <p>第三是<strong>寄存器传输级（RTL，Register Transfer Level）</strong>与<strong>综合（Synthesis）</strong>。RTL 级模型是一种专门为了“能够变成真实硬件电路”而提出的行为模型，它隐含了真实的硬件结构——核心就是由<strong>组合逻辑电路</strong>和<strong>触发器</strong>共同组成的数据通路。把 RTL 代码翻译并优化成目标芯片（比如某款 FPGA）底层的门级电路网表的过程，就叫做 <strong>RTL 综合</strong>。请注意：并不是所有合法的 Verilog 语法都能综合成电路！有些语句（例如延时等待 <code>#5</code>、浮点数 <code>real</code>）只能在仿真器里用来测试波形，综合器根本造不出一个“精准延时 5 纳秒的物理元件”，这类语句称为<strong>不可综合语句</strong>。</p>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 720 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verilog三层建模抽象与RTL综合流程对比图">
+            <rect x="0" y="0" width="720" height="215" fill="none" />
+            <rect x="14" y="18" width="210" height="176" rx="10" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.5" />
+            <text x="119" y="42" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">1. Verilog 三层抽象</text>
+            <rect x="28" y="56" width="182" height="34" rx="6" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="1.2" />
+            <text x="119" y="77" text-anchor="middle" fill="currentColor" font-size="12">行为级 always (描述功能)</text>
+            <rect x="28" y="100" width="182" height="34" rx="6" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-width="1.2" />
+            <text x="119" y="121" text-anchor="middle" fill="currentColor" font-size="12">数据流 assign (描述流向)</text>
+            <rect x="28" y="144" width="182" height="34" rx="6" fill="#d97706" fill-opacity="0.14" stroke="#d97706" stroke-width="1.2" />
+            <text x="119" y="165" text-anchor="middle" fill="currentColor" font-size="12">结构级 例化 (描述连线)</text>
+
+            <line x1="228" y1="106" x2="274" y2="106" stroke="currentColor" stroke-width="2" />
+            <polygon points="270,101 280,106 270,111" fill="currentColor" />
+            <text x="253" y="96" text-anchor="middle" fill="currentColor" font-size="11">RTL综合</text>
+
+            <rect x="284" y="34" width="184" height="144" rx="10" fill="#7c3aed" fill-opacity="0.08" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="376" y="58" text-anchor="middle" fill="#7c3aed" font-size="13" font-weight="bold">2. RTL 综合网表</text>
+            <rect x="302" y="74" width="148" height="38" rx="6" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-width="1.2" />
+            <text x="376" y="97" text-anchor="middle" fill="currentColor" font-size="12">组合逻辑门 + MUX</text>
+            <rect x="302" y="124" width="148" height="38" rx="6" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-width="1.2" />
+            <text x="376" y="147" text-anchor="middle" fill="currentColor" font-size="12">时序触发器 (DFF)</text>
+
+            <line x1="472" y1="106" x2="518" y2="106" stroke="currentColor" stroke-width="2" />
+            <polygon points="514,101 524,106 514,111" fill="currentColor" />
+            <text x="497" y="96" text-anchor="middle" fill="currentColor" font-size="11">映射</text>
+
+            <rect x="528" y="18" width="178" height="176" rx="10" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="1.5" />
+            <text x="617" y="42" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">3. 硬件落地目标</text>
+            <rect x="544" y="62" width="146" height="48" rx="6" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.2" />
+            <text x="617" y="83" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">FPGA (LUT + FF)</text>
+            <text x="617" y="100" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.8">可重复编程验证</text>
+            <rect x="544" y="124" width="146" height="48" rx="6" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="1.2" />
+            <text x="617" y="145" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">ASIC 标准单元库</text>
+            <text x="617" y="162" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.8">流片量产专用芯片</text>
+          </svg>
+          <figcaption>图 7-1a：Verilog 三层建模抽象、RTL 综合网表与 FPGA/ASIC 硬件落地全流程</figcaption>
+        </figure>
+
         <h3>1.3 最重要的思维切换：硬件并发 vs 软件顺序</h3>
         <div class="intuition-box">
           <div class="box-title">💡 直觉原理：电路板通电的那一刻，所有零件同时醒来</div>
@@ -158,6 +197,49 @@
           <li><strong>注释方式</strong>：单行注释用 <code>//</code>，多行块注释用 <code>/* ... */</code>，这与 C 语言完全一致。</li>
           <li><strong>标识符（名字）规则</strong>：你给模块、信号起的名字叫做标识符。它只能以<strong>英文字母或下划线 <code>_</code> 开头</strong>，后面可以跟字母、数字、下划线或 <code>$</code>，但<strong>不能以数字开头</strong>（如 <code>1_bit</code> 非法），更<strong>不能与关键字重名</strong>（如把信号命名为 <code>output</code> 或 <code>reg</code> 会直接报错）。以 <code>$</code> 开头的标识符（如 <code>$display</code>、<code>$monitor</code>）专门用来调用系统内嵌的仿真任务。</li>
         </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="module黑盒端口映射与例化连线图">
+            <rect x="0" y="0" width="700" height="220" fill="none" />
+            <rect x="14" y="14" width="320" height="192" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" />
+            <text x="174" y="36" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">黑盒 module 引脚方向与外部连线</text>
+            <rect x="106" y="54" width="136" height="132" rx="8" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.8" />
+            <text x="174" y="114" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">mux21</text>
+            <text x="174" y="134" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.8">内部黑盒逻辑</text>
+            <line x1="42" y1="80" x2="106" y2="80" stroke="#059669" stroke-width="2" />
+            <polygon points="100,75 108,80 100,85" fill="#059669" />
+            <text x="36" y="84" text-anchor="end" fill="currentColor" font-size="11" font-family="monospace">a</text>
+            <text x="114" y="84" fill="#059669" font-size="10" font-family="monospace">input</text>
+            <line x1="42" y1="118" x2="106" y2="118" stroke="#059669" stroke-width="2" />
+            <polygon points="100,113 108,118 100,123" fill="#059669" />
+            <text x="36" y="122" text-anchor="end" fill="currentColor" font-size="11" font-family="monospace">b</text>
+            <text x="114" y="122" fill="#059669" font-size="10" font-family="monospace">input</text>
+            <line x1="42" y1="156" x2="106" y2="156" stroke="#059669" stroke-width="2" />
+            <polygon points="100,151 108,156 100,161" fill="#059669" />
+            <text x="36" y="160" text-anchor="end" fill="currentColor" font-size="11" font-family="monospace">sel</text>
+            <text x="114" y="160" fill="#059669" font-size="10" font-family="monospace">input</text>
+            <line x1="242" y1="102" x2="306" y2="102" stroke="#dc2626" stroke-width="2" />
+            <polygon points="300,97 308,102 300,107" fill="#dc2626" />
+            <text x="236" y="106" text-anchor="end" fill="#dc2626" font-size="10" font-family="monospace">output</text>
+            <text x="312" y="106" fill="currentColor" font-size="11" font-family="monospace">out</text>
+            <line x1="242" y1="152" x2="306" y2="152" stroke="#7c3aed" stroke-width="2" />
+            <polygon points="248,147 240,152 248,157" fill="#7c3aed" />
+            <polygon points="300,147 308,152 300,157" fill="#7c3aed" />
+            <text x="236" y="156" text-anchor="end" fill="#7c3aed" font-size="10" font-family="monospace">inout</text>
+            <text x="312" y="156" fill="currentColor" font-size="11" font-family="monospace">bus</text>
+
+            <rect x="354" y="14" width="332" height="192" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" />
+            <text x="520" y="36" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">端口映射两种方式对比</text>
+            <rect x="372" y="52" width="296" height="58" rx="6" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-width="1.2" />
+            <text x="384" y="72" fill="#dc2626" font-size="12" font-weight="bold">按位置映射（易接错线，不推荐）</text>
+            <text x="384" y="94" fill="currentColor" font-size="12" font-family="monospace">mux21 u1 (w_out, w_a, w_b, w_sel);</text>
+            <rect x="372" y="124" width="296" height="68" rx="6" fill="#059669" fill-opacity="0.1" stroke="#059669" stroke-width="1.4" />
+            <text x="384" y="144" fill="#059669" font-size="12" font-weight="bold">按名称映射 .端口(导线)（工程首选）</text>
+            <text x="384" y="164" fill="currentColor" font-size="12" font-family="monospace">mux21 u2 (.a(w_a), .b(w_b),</text>
+            <text x="384" y="182" fill="currentColor" font-size="12" font-family="monospace">          .sel(w_sel), .out(w_out));</text>
+          </svg>
+          <figcaption>图 7-1b：module 黑盒引脚方向（input / output / inout）与按位置 vs 按名称端口映射对比</figcaption>
+        </figure>
 
         <h3>2.2 解剖一个完整模块：从端口声明到功能描述</h3>
         <p>按照 PPT 第 10 至第 11 页的展示，一个标准模块的内部从上到下通常包含四部分：<strong>模块头与端口声明（Port Declarations）</strong>、<strong>内部信号数据类型声明（Data Type Declarations）</strong>、<strong>模块核心功能（Circuit Functionality）</strong>，以及可选的<strong>时序说明（Timing Specifications）</strong>。</p>
@@ -233,6 +315,28 @@ endmodule</code></pre>
           </div>
         </div>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="非ANSI 1995风格与ANSI 2001风格端口声明对比图">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <rect x="14" y="14" width="322" height="156" rx="10" fill="#dc2626" fill-opacity="0.06" stroke="#dc2626" stroke-width="1.4" />
+            <text x="175" y="36" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">Verilog-1995 非 ANSI（重复写 2~3 遍）</text>
+            <text x="28" y="62" fill="currentColor" font-size="12" font-family="monospace">module m (out, a, b);</text>
+            <text x="28" y="84" fill="currentColor" font-size="12" font-family="monospace">  input  a, b;    // 第 2 遍写方向</text>
+            <text x="28" y="106" fill="currentColor" font-size="12" font-family="monospace">  output out;     // 第 2 遍写方向</text>
+            <text x="28" y="128" fill="currentColor" font-size="12" font-family="monospace">  reg    out;     // 第 3 遍写类型</text>
+            <text x="175" y="154" text-anchor="middle" fill="#dc2626" font-size="11">端口增删时极易遗漏同步修改</text>
+
+            <rect x="364" y="14" width="322" height="156" rx="10" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="1.5" />
+            <text x="525" y="36" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">Verilog-2001 ANSI（考场/工程首选）</text>
+            <text x="378" y="62" fill="currentColor" font-size="12" font-family="monospace">module m (</text>
+            <text x="378" y="84" fill="currentColor" font-size="12" font-family="monospace">  input  wire a, b,</text>
+            <text x="378" y="106" fill="currentColor" font-size="12" font-family="monospace">  output reg  out   // 一步到位无逗号</text>
+            <text x="378" y="128" fill="currentColor" font-size="12" font-family="monospace">);</text>
+            <text x="525" y="154" text-anchor="middle" fill="#059669" font-size="11">方向、位宽、类型单行声明，零冗余</text>
+          </svg>
+          <figcaption>图 7-1c：Verilog-1995 非 ANSI 与 Verilog-2001 ANSI 端口声明结构对比</figcaption>
+        </figure>
+
         <!-- 小节 3 -->
         <h2 id="sec-3">3. 4 值逻辑、`wire` vs `reg` 物理本质、向量大小端与参数 <span class="exam-tag badge-high">高频</span></h2>
 
@@ -244,6 +348,35 @@ endmodule</code></pre>
           <li><strong><code>x</code> 或 <code>X</code>（未知态 / 不定态）</strong>：可能是 <code>0</code> 也可能是 <code>1</code>，仿真器无法确定它的电平。最常见的两个来源：一是<strong>未初始化的 <code>reg</code> 变量</strong>在上电瞬间的初始状态就是 <code>x</code>；二是<strong>多驱动冲突</strong>（同一根导线一头被强制拉成 <code>1</code>，另一头被强制拉成 <code>0</code>，短路打架了，波形图上会显示刺眼的红色 <code>X</code>）。</li>
           <li><strong><code>z</code> 或 <code>Z</code>（高阻态 / 浮空态）</strong>：相当于这根导线被物理开关完全断开，既不连高电平也不连低电平，呈现极高的电阻状态。主要出现在<strong>三态门输出关闭</strong>或悬空的输入端上，波形图上通常显示为中间高度的蓝色线。</li>
         </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verilog 4值逻辑电平与三态门高阻态示意图">
+            <rect x="0" y="0" width="700" height="180" fill="none" />
+            <rect x="14" y="16" width="154" height="148" rx="8" fill="#475569" fill-opacity="0.1" stroke="#475569" stroke-width="1.4" />
+            <text x="91" y="40" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold" font-family="monospace">0 (逻辑低)</text>
+            <line x1="36" y1="115" x2="146" y2="115" stroke="#475569" stroke-width="3" />
+            <text x="91" y="142" text-anchor="middle" fill="currentColor" font-size="11">接地 GND (0V)</text>
+
+            <rect x="184" y="16" width="154" height="148" rx="8" fill="#059669" fill-opacity="0.1" stroke="#059669" stroke-width="1.4" />
+            <text x="261" y="40" text-anchor="middle" fill="#059669" font-size="14" font-weight="bold" font-family="monospace">1 (逻辑高)</text>
+            <line x1="206" y1="70" x2="316" y2="70" stroke="#059669" stroke-width="3" />
+            <text x="261" y="142" text-anchor="middle" fill="currentColor" font-size="11">电源 VDD (高电平)</text>
+
+            <rect x="354" y="16" width="158" height="148" rx="8" fill="#dc2626" fill-opacity="0.1" stroke="#dc2626" stroke-width="1.4" />
+            <text x="433" y="40" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="bold" font-family="monospace">x (未知/冲突)</text>
+            <rect x="376" y="70" width="114" height="44" fill="#dc2626" fill-opacity="0.28" stroke="#dc2626" stroke-width="1.5" />
+            <text x="433" y="96" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">1 与 0 短路打架</text>
+            <text x="433" y="142" text-anchor="middle" fill="currentColor" font-size="11">未初始化或双驱动</text>
+
+            <rect x="528" y="16" width="158" height="148" rx="8" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="1.4" />
+            <text x="607" y="40" text-anchor="middle" fill="#2563eb" font-size="14" font-weight="bold" font-family="monospace">z (高阻/断开)</text>
+            <line x1="546" y1="92" x2="586" y2="92" stroke="#2563eb" stroke-width="2.5" />
+            <line x1="586" y1="92" x2="622" y2="74" stroke="#2563eb" stroke-width="2.5" />
+            <line x1="628" y1="92" x2="668" y2="92" stroke="#2563eb" stroke-width="2.5" />
+            <text x="607" y="142" text-anchor="middle" fill="currentColor" font-size="11">三态关闭，物理悬空</text>
+          </svg>
+          <figcaption>图 7-1d：Verilog 四值逻辑（0 / 1 / x / z）的物理电平、多驱动冲突与三态高阻含义</figcaption>
+        </figure>
 
         <h3>3.2 破除最大误区：`wire` 与 `reg` 的真实物理含义</h3>
         <div class="pitfall-box">
@@ -257,6 +390,34 @@ endmodule</code></pre>
         </div>
         <p>除了最核心的 <code>wire</code> 和 <code>reg</code>，PPT 第 15 至第 16 页还列出了几种辅助数据类型：网点家族里还有三态节点 <code>tri</code>（多驱动或三态总线连线，电气行为与 <code>wire</code> 几乎相同）、固定接地的 <code>supply0</code> 和固定接电源的 <code>supply1</code>；变量家族里还有 32 位有符号整数 <code>integer</code>（常用于 <code>for</code> 循环计数，如 Slide 005 中的循环变量 <code>j</code>），以及 <code>real</code>（双精度浮点数）、<code>time</code>（64 位仿真时间）、<code>realtime</code>——请记住，<code>real</code>、<code>time</code>、<code>realtime</code> <strong>不能综合成硬件电路，只能用于测试仿真</strong>。</p>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 720 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="wire连线与reg双场景综合硬件对比图">
+            <rect x="0" y="0" width="720" height="205" fill="none" />
+            <rect x="14" y="16" width="218" height="172" rx="10" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="1.5" />
+            <text x="123" y="38" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">场景 1: wire + assign</text>
+            <text x="123" y="58" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">assign y = a &amp; b;</text>
+            <rect x="52" y="76" width="142" height="44" rx="6" fill="#059669" fill-opacity="0.16" stroke="#059669" stroke-width="1.2" />
+            <text x="123" y="102" text-anchor="middle" fill="currentColor" font-size="12">纯物理导线 + 与门</text>
+            <text x="123" y="162" text-anchor="middle" fill="#059669" font-size="11">无记忆，输入变则输出变</text>
+
+            <rect x="251" y="16" width="218" height="172" rx="10" fill="#2563eb" fill-opacity="0.08" stroke="#2563eb" stroke-width="1.5" />
+            <text x="360" y="38" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">场景 2: reg + always @(*)</text>
+            <text x="360" y="58" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">always @(*) y = sel ? a : b;</text>
+            <rect x="289" y="76" width="142" height="44" rx="6" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-width="1.2" />
+            <text x="360" y="102" text-anchor="middle" fill="currentColor" font-size="12">纯组合多路器 MUX</text>
+            <text x="360" y="162" text-anchor="middle" fill="#2563eb" font-size="11">声明 reg 但无触发器！</text>
+
+            <rect x="488" y="16" width="218" height="172" rx="10" fill="#d97706" fill-opacity="0.08" stroke="#d97706" stroke-width="1.5" />
+            <text x="597" y="38" text-anchor="middle" fill="#d97706" font-size="13" font-weight="bold">场景 3: reg + posedge clk</text>
+            <text x="597" y="58" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">always @(posedge clk) q &lt;= d;</text>
+            <rect x="537" y="74" width="120" height="52" rx="6" fill="#d97706" fill-opacity="0.16" stroke="#d97706" stroke-width="1.2" />
+            <polygon points="537,108 549,114 537,120" fill="none" stroke="#d97706" stroke-width="1.5" />
+            <text x="597" y="104" text-anchor="middle" fill="currentColor" font-size="12">D 触发器 (DFF)</text>
+            <text x="597" y="162" text-anchor="middle" fill="#d97706" font-size="11">边沿触发，真正存 1 bit</text>
+          </svg>
+          <figcaption>图 7-1e：wire 连线与 reg 在 always @(*) / always @(posedge clk) 两种场景下的真实综合硬件对比</figcaption>
+        </figure>
+
         <h3>3.3 向量（Bus）与大小端位序 `[MSB:LSB]` vs `[LSB:MSB]`</h3>
         <p>如果一根总线由 8 根导线捆在一起，当然不能起 8 个名字 <code>d0, d1, ..., d7</code>。Verilog 允许我们用方括号声明<strong>多位宽向量（Bus）</strong>，格式是 <code>数据类型 [左边位标 : 右边位标] 信号名;</code>。其中 <strong>MSB（Most Significant Bit）</strong> 是最高有效位（权重最大），<strong>LSB（Least Significant Bit）</strong> 是最低有效位（权重最小）。</p>
         <p>注意 PPT 第 15 页给出了两种相反的下标顺序：</p>
@@ -264,6 +425,36 @@ endmodule</code></pre>
           <li><strong>降序写法 <code>wire [7:0] out;</code>（工程绝对主流）</strong>：左边的索引 <code>7</code> 是 MSB（<code>out[7]</code>），右边的索引 <code>0</code> 是 LSB（<code>out[0]</code>）。如果把 <code>8'b1011_0001</code> 赋给 <code>out</code>，那么 <code>out[7] = 1</code>，<code>out[0] = 1</code>，取其中低 4 位切片写成 <code>out[3:0]</code>（结果是 <code>4'b0001</code>）。这完全符合我们平时写二进制数“高位在左、低位在右”的直觉。</li>
           <li><strong>升序写法 <code>wire [0:7] a;</code>（小索引在左）</strong>：左边的索引 <code>0</code> 反而是最高位 MSB（<code>a[0]</code>），右边的索引 <code>7</code> 反而是最低位 LSB（<code>a[7]</code>）。如果把 <code>8'b1011_0001</code> 赋给 <code>a</code>，那么 <code>a[0] = 1</code>，<code>a[7] = 1</code>，且取切片时必须顺着声明方向写成 <code>a[0:3]</code>（不能写成 <code>a[3:0]</code>，否则编译器直接报错位序方向冲突！）。</li>
         </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 175" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="向量大小端位序[7:0]与[0:7]对比图">
+            <rect x="0" y="0" width="700" height="175" fill="none" />
+            <text x="20" y="34" fill="#059669" font-size="13" font-weight="bold">降序 [7:0] out = 8'b1011_0001（主流）</text>
+            <rect x="20" y="44" width="660" height="34" rx="4" fill="#059669" fill-opacity="0.1" stroke="#059669" stroke-width="1.3" />
+            <line x1="102" y1="44" x2="102" y2="78" stroke="#059669" stroke-width="1" />
+            <line x1="185" y1="44" x2="185" y2="78" stroke="#059669" stroke-width="1" />
+            <line x1="267" y1="44" x2="267" y2="78" stroke="#059669" stroke-width="1" />
+            <line x1="350" y1="44" x2="350" y2="78" stroke="#059669" stroke-width="2" />
+            <line x1="432" y1="44" x2="432" y2="78" stroke="#059669" stroke-width="1" />
+            <line x1="515" y1="44" x2="515" y2="78" stroke="#059669" stroke-width="1" />
+            <line x1="597" y1="44" x2="597" y2="78" stroke="#059669" stroke-width="1" />
+            <text x="61" y="65" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">[7]=1 MSB</text>
+            <text x="308" y="65" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">[4]=1</text>
+            <text x="391" y="65" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">[3]=0</text>
+            <text x="638" y="65" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">[0]=1 LSB</text>
+
+            <text x="20" y="112" fill="#d97706" font-size="13" font-weight="bold">升序 [0:7] a = 8'b1011_0001（下标反转）</text>
+            <rect x="20" y="122" width="660" height="34" rx="4" fill="#d97706" fill-opacity="0.1" stroke="#d97706" stroke-width="1.3" />
+            <line x1="102" y1="122" x2="102" y2="156" stroke="#d97706" stroke-width="1" />
+            <line x1="350" y1="122" x2="350" y2="156" stroke="#d97706" stroke-width="2" />
+            <line x1="597" y1="122" x2="597" y2="156" stroke="#d97706" stroke-width="1" />
+            <text x="61" y="143" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">[0]=1 MSB</text>
+            <text x="308" y="143" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">[3]=1</text>
+            <text x="391" y="143" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">[4]=0</text>
+            <text x="638" y="143" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">[7]=1 LSB</text>
+          </svg>
+          <figcaption>图 7-1f：向量降序 [7:0] 与升序 [0:7] 声明的 MSB/LSB 物理位序及切片方向对照</figcaption>
+        </figure>
 
         <h3>3.4 常量助记符：`parameter` 与 `localparam`</h3>
         <p>假设你写了一个 8 位加法器，过两天老板要求改成 16 位、下周又要改成 32 位。如果代码里到处硬编码写了十几个 <code>[7:0]</code>，改起来极易漏掉一两处。用 <code>parameter</code> 给位宽起个符号名字（对应 PPT 第 20 页），就能做到“改一处而动全身”：</p>
@@ -305,6 +496,40 @@ endmodule</code></pre>
             <li><code>-8'd3</code>：先写出 $+3$ 的 8 位原码 <code>0000_0011</code>，按第 1 讲学过的补码规则“逐位取反再加 1”：取反得 <code>1111_1100</code>，加 1 得 <strong><code>1111_1101</code></strong>（即十六进制 <code>8'hFD</code>）。</li>
           </ol>
         </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4值逻辑位宽左补0/x/z与高位截断规则图">
+            <rect x="0" y="0" width="700" height="205" fill="none" />
+            <rect x="14" y="14" width="330" height="176" rx="10" fill="#2563eb" fill-opacity="0.07" stroke="#2563eb" stroke-width="1.4" />
+            <text x="179" y="36" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">规则 1：位数不足 → 左侧看最高位补齐</text>
+            <text x="28" y="64" fill="currentColor" font-size="12" font-family="monospace">8'b101  → </text>
+            <rect x="114" y="48" width="110" height="24" rx="4" fill="#059669" fill-opacity="0.2" stroke="#059669" />
+            <text x="169" y="64" text-anchor="middle" fill="#059669" font-size="12" font-family="monospace">00000</text>
+            <text x="234" y="64" fill="currentColor" font-size="12" font-family="monospace">101 (补0)</text>
+
+            <text x="28" y="104" fill="currentColor" font-size="12" font-family="monospace">8'bx1   → </text>
+            <rect x="114" y="88" width="110" height="24" rx="4" fill="#dc2626" fill-opacity="0.2" stroke="#dc2626" />
+            <text x="169" y="104" text-anchor="middle" fill="#dc2626" font-size="12" font-family="monospace">xxxxxx</text>
+            <text x="234" y="104" fill="currentColor" font-size="12" font-family="monospace">x1 (补x)</text>
+
+            <text x="28" y="144" fill="currentColor" font-size="12" font-family="monospace">8'bz10  → </text>
+            <rect x="114" y="128" width="110" height="24" rx="4" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" />
+            <text x="169" y="144" text-anchor="middle" fill="#7c3aed" font-size="12" font-family="monospace">zzzzz</text>
+            <text x="234" y="144" fill="currentColor" font-size="12" font-family="monospace">z10 (补z)</text>
+            <text x="179" y="176" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.8">最高位为 0/1 补 0；为 x 补 x；为 z 补 z</text>
+
+            <rect x="360" y="14" width="326" height="176" rx="10" fill="#d97706" fill-opacity="0.08" stroke="#d97706" stroke-width="1.4" />
+            <text x="523" y="36" text-anchor="middle" fill="#d97706" font-size="13" font-weight="bold">规则 2：位数超出 → 砍掉左端高位</text>
+            <text x="523" y="66" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">4'h2f = 8 位展开 0010_1111</text>
+            <rect x="394" y="84" width="112" height="32" rx="4" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-dasharray="4 3" />
+            <text x="450" y="105" text-anchor="middle" fill="#dc2626" font-size="13" font-family="monospace">0010 (丢弃)</text>
+            <rect x="514" y="84" width="132" height="32" rx="4" fill="#059669" fill-opacity="0.2" stroke="#059669" stroke-width="1.5" />
+            <text x="580" y="105" text-anchor="middle" fill="#059669" font-size="13" font-family="monospace">1111 (保留)</text>
+            <text x="523" y="146" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">最终值 = 4'b1111</text>
+            <text x="523" y="176" text-anchor="middle" fill="currentColor" font-size="11" opacity="0.8">多出的高位静默截断，极易引发隐蔽 Bug</text>
+          </svg>
+          <figcaption>图 7-1g：Verilog 字面量位宽不足左补（0 / x / z）与位宽超出高位截断规则</figcaption>
+        </figure>
 
         <!-- 小节 5 -->
         <h2 id="sec-5">5. Verilog 全部运算符与逐位二进制手算 <span class="exam-tag badge-high">高频</span></h2>
@@ -374,6 +599,72 @@ endmodule</code></pre>
           </ol>
         </div>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="拼接{}与复制{n{}}位级重组示意图">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <rect x="14" y="14" width="326" height="156" rx="10" fill="#2563eb" fill-opacity="0.07" stroke="#2563eb" stroke-width="1.4" />
+            <text x="177" y="36" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">拼接 {a, b}：从高位到低位拼成总线</text>
+            <rect x="34" y="54" width="110" height="32" rx="5" fill="#059669" fill-opacity="0.18" stroke="#059669" />
+            <text x="89" y="75" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">Z = 2'b10</text>
+            <rect x="164" y="54" width="150" height="32" rx="5" fill="#d97706" fill-opacity="0.18" stroke="#d97706" />
+            <text x="239" y="75" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">{2{Y[0]}} = 2'b11</text>
+            <line x1="89" y1="86" x2="135" y2="114" stroke="#059669" stroke-width="1.5" />
+            <line x1="239" y1="86" x2="215" y2="114" stroke="#d97706" stroke-width="1.5" />
+            <rect x="76" y="116" width="200" height="36" rx="6" fill="#2563eb" fill-opacity="0.15" stroke="#2563eb" stroke-width="1.5" />
+            <text x="176" y="139" text-anchor="middle" fill="currentColor" font-size="13" font-family="monospace">{Z,{2{Y[0]}}} = 4'b1011</text>
+
+            <rect x="360" y="14" width="326" height="156" rx="10" fill="#7c3aed" fill-opacity="0.07" stroke="#7c3aed" stroke-width="1.4" />
+            <text x="523" y="36" text-anchor="middle" fill="#7c3aed" font-size="13" font-weight="bold">工程高频：符号位扩展 {4{in[3]}, in}</text>
+            <rect x="386" y="54" width="126" height="32" rx="5" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" />
+            <text x="449" y="75" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">{4{1'b1}} = 1111</text>
+            <rect x="528" y="54" width="136" height="32" rx="5" fill="#059669" fill-opacity="0.18" stroke="#059669" />
+            <text x="596" y="75" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">in = 4'b1010</text>
+            <rect x="404" y="116" width="238" height="36" rx="6" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="523" y="139" text-anchor="middle" fill="currentColor" font-size="13" font-family="monospace">8'b1111_1010 (-6)</text>
+          </svg>
+          <figcaption>图 7-1h：Verilog 拼接运算符 {} 与复制运算符 {n{}} 的位级重组与符号位扩展</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 195" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verilog运算符优先级速查图">
+            <rect x="0" y="0" width="700" height="195" fill="none" />
+            <text x="350" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">Verilog 运算符优先级速查（从高到低，考场拿不准一律加括号！）</text>
+            <rect x="24" y="38" width="126" height="136" rx="8" fill="#dc2626" fill-opacity="0.1" stroke="#dc2626" />
+            <text x="87" y="60" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">第 1 级（最高）</text>
+            <text x="87" y="88" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">( )  [ ]</text>
+            <text x="87" y="112" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">!  ~  &amp;  |  ^</text>
+            <text x="87" y="136" text-anchor="middle" fill="currentColor" font-size="11">单目逻辑/按位/归约</text>
+
+            <line x1="154" y1="106" x2="174" y2="106" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="170,101 178,106 170,111" fill="currentColor" />
+
+            <rect x="180" y="38" width="150" height="136" rx="8" fill="#d97706" fill-opacity="0.1" stroke="#d97706" />
+            <text x="255" y="60" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">第 2~3 级</text>
+            <text x="255" y="88" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">*  /  %</text>
+            <text x="255" y="112" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">+  -</text>
+            <text x="255" y="136" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">&lt;&lt;  &gt;&gt;  &gt;&gt;&gt;</text>
+
+            <line x1="334" y1="106" x2="354" y2="106" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="350,101 358,106 350,111" fill="currentColor" />
+
+            <rect x="360" y="38" width="150" height="136" rx="8" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+            <text x="435" y="60" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">第 4~6 级</text>
+            <text x="435" y="88" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">&lt;  &lt;=  &gt;  &gt;=</text>
+            <text x="435" y="112" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">==  !=  ===</text>
+            <text x="435" y="136" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">&amp;  ^  | (按位)</text>
+
+            <line x1="514" y1="106" x2="534" y2="106" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="530,101 538,106 530,111" fill="currentColor" />
+
+            <rect x="540" y="38" width="140" height="136" rx="8" fill="#059669" fill-opacity="0.1" stroke="#059669" />
+            <text x="610" y="60" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">第 7~8 级（最低）</text>
+            <text x="610" y="88" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">&amp;&amp;  || (逻辑)</text>
+            <text x="610" y="116" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">cond ? a : b</text>
+            <text x="610" y="144" text-anchor="middle" fill="currentColor" font-size="11">三目条件运算最低</text>
+          </svg>
+          <figcaption>图 7-1i：Verilog 八大类运算符优先级速查表（单目最高、移位高于比较、三目最低）</figcaption>
+        </figure>
+
         <h3>5.2 有符号数 <code>signed</code> 与算术右移 <code>&gt;&gt;&gt;</code> vs 逻辑右移 <code>&gt;&gt;</code>（高频考场大坑）</h3>
         <p>在 5.1 节我们提到逻辑右移 <code>&gt;&gt;</code> 和算术右移 <code>&gt;&gt;&gt;</code>，但到了期末考场手算题里，这里藏着一个<strong>超过一半同学都会踩的经典大坑</strong>：<strong>算术右移 <code>&gt;&gt;&gt;</code> 只有在操作数被明确声明为 <code>signed</code> 时才会保留符号位；如果变量没有 <code>signed</code> 修饰，<code>&gt;&gt;&gt;</code> 会直接退化成逻辑右移（高位补 0）！</strong></p>
         <p>我们用具体的 8 位负数 <strong><code>8'sb1011_0100</code></strong>（补码十进制值为 $-128 + 32 + 16 + 4 = -76$）来逐位手算对比三种写法：</p>
@@ -393,6 +684,33 @@ endmodule</code></pre>
           </ol>
           <p><strong>防坑口诀</strong>：要实现有符号数除 $2^n$，必须<strong>“<code>signed</code> 声明 + <code>&gt;&gt;&gt;</code> 运算符”双剑合璧</strong>，缺一不可！</p>
         </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 190" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="逻辑右移与算术右移对比图">
+            <rect x="0" y="0" width="700" height="190" fill="none" />
+            <text x="350" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">原始 8 位有符号负数 a = 8'sb1011_0100 (-76) 右移 2 位对比</text>
+            <rect x="16" y="42" width="326" height="132" rx="10" fill="#dc2626" fill-opacity="0.07" stroke="#dc2626" stroke-width="1.4" />
+            <text x="179" y="64" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">逻辑右移 a &gt;&gt; 2（无脑补 0）</text>
+            <rect x="34" y="80" width="60" height="32" rx="4" fill="#dc2626" fill-opacity="0.22" stroke="#dc2626" />
+            <text x="64" y="101" text-anchor="middle" fill="#dc2626" font-size="13" font-family="monospace">00</text>
+            <rect x="100" y="80" width="166" height="32" rx="4" fill="#475569" fill-opacity="0.14" stroke="#475569" />
+            <text x="183" y="101" text-anchor="middle" fill="currentColor" font-size="13" font-family="monospace">10_1101</text>
+            <text x="298" y="101" text-anchor="middle" fill="#dc2626" font-size="11" font-family="monospace">丢00</text>
+            <text x="179" y="140" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">结果: 8'b0010_1101 = +45</text>
+            <text x="179" y="160" text-anchor="middle" fill="#dc2626" font-size="11">符号位丢失！负数变正数</text>
+
+            <rect x="358" y="42" width="326" height="132" rx="10" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="1.4" />
+            <text x="521" y="64" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">算术右移 a &gt;&gt;&gt; 2（signed 复制符号位）</text>
+            <rect x="376" y="80" width="60" height="32" rx="4" fill="#059669" fill-opacity="0.22" stroke="#059669" />
+            <text x="406" y="101" text-anchor="middle" fill="#059669" font-size="13" font-family="monospace">11</text>
+            <rect x="442" y="80" width="166" height="32" rx="4" fill="#475569" fill-opacity="0.14" stroke="#475569" />
+            <text x="525" y="101" text-anchor="middle" fill="currentColor" font-size="13" font-family="monospace">10_1101</text>
+            <text x="640" y="101" text-anchor="middle" fill="#059669" font-size="11" font-family="monospace">丢00</text>
+            <text x="521" y="140" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">结果: 8'sb1110_1101 = -19</text>
+            <text x="521" y="160" text-anchor="middle" fill="#059669" font-size="11">严格等价于 -76 / 4 = -19</text>
+          </svg>
+          <figcaption>图 7-1j：逻辑右移 &gt;&gt;（高位补 0）与 signed 算术右移 &gt;&gt;&gt;（高位复制符号位）逐位对比</figcaption>
+        </figure>
 
         <!-- 小节 6 -->
         <h2 id="sec-6">6. 组合逻辑的三种建模方式：门级例化、`assign` 与 `always @(*)` <span class="exam-tag badge-high">高频</span></h2>
@@ -509,6 +827,41 @@ endmodule</code></pre>
 assign bigger = (a &gt; b);
 assign eq     = (a == b);</code></pre>
         <p>这三行代码在硬件上会同时生成三个独立的子电路（一个加法器、一个大于比较器、一个相等比较器），输入 <code>a</code> 和 <code>b</code> 同时送进这三个子电路，三个输出 <code>c</code>、<code>bigger</code>、<code>eq</code> 同时产生结果，没有任何先后次序之分！至于 PPT 第 26 页提到的 <code>assign #5 out = in;</code> 延时写法，仅用于仿真测试观察波形延迟，实际综合硬件时会忽略 <code>#5</code>。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="多条assign并发数据流硬件电路图">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">三条 assign 语句同时综合出三个并联子电路（无先后顺序）</text>
+            <text x="34" y="88" fill="currentColor" font-size="12" font-family="monospace">a[3:0]</text>
+            <text x="34" y="122" fill="currentColor" font-size="12" font-family="monospace">b[3:0]</text>
+            <line x1="88" y1="84" x2="140" y2="84" stroke="#2563eb" stroke-width="2" />
+            <line x1="88" y1="118" x2="140" y2="118" stroke="#d97706" stroke-width="2" />
+            <line x1="140" y1="50" x2="140" y2="152" stroke="#2563eb" stroke-width="1.5" />
+            <line x1="160" y1="62" x2="160" y2="164" stroke="#d97706" stroke-width="1.5" />
+
+            <line x1="140" y1="50" x2="250" y2="50" stroke="#2563eb" stroke-width="1.5" />
+            <line x1="160" y1="62" x2="250" y2="62" stroke="#d97706" stroke-width="1.5" />
+            <rect x="250" y="38" width="210" height="36" rx="6" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-width="1.4" />
+            <text x="355" y="60" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">加法器 (a + b)</text>
+            <line x1="460" y1="56" x2="540" y2="56" stroke="#059669" stroke-width="2" />
+            <text x="550" y="60" fill="currentColor" font-size="12" font-family="monospace">c</text>
+
+            <line x1="140" y1="96" x2="250" y2="96" stroke="#2563eb" stroke-width="1.5" />
+            <line x1="160" y1="108" x2="250" y2="108" stroke="#d97706" stroke-width="1.5" />
+            <rect x="250" y="84" width="210" height="36" rx="6" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="1.4" />
+            <text x="355" y="106" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">比较器 (a &gt; b)</text>
+            <line x1="460" y1="102" x2="540" y2="102" stroke="#2563eb" stroke-width="2" />
+            <text x="550" y="106" fill="currentColor" font-size="12" font-family="monospace">bigger</text>
+
+            <line x1="140" y1="142" x2="250" y2="142" stroke="#2563eb" stroke-width="1.5" />
+            <line x1="160" y1="154" x2="250" y2="154" stroke="#d97706" stroke-width="1.5" />
+            <rect x="250" y="130" width="210" height="36" rx="6" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-width="1.4" />
+            <text x="355" y="152" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">相等器 (a == b)</text>
+            <line x1="460" y1="148" x2="540" y2="148" stroke="#7c3aed" stroke-width="2" />
+            <text x="550" y="152" fill="currentColor" font-size="12" font-family="monospace">eq</text>
+          </svg>
+          <figcaption>图 7-2a：多条 assign 连续赋值语句并发综合出的并联组合硬件结构</figcaption>
+        </figure>
 
         <h3>6.3 方式三：行为级建模（`always @(*)` 与阻塞赋值 `=`）</h3>
         <p>当组合逻辑有五六个分支条件、需要用到 <code>if-else</code> 或 <code>case</code> 真值表查表时，把所有条件硬塞进一行 <code>assign ... ? ... : ...</code> 会变得像天书一样难读。此时我们请出功能更强大的<strong>过程块（<code>always</code>）</strong>（PPT 第 29 页）：</p>
@@ -878,6 +1231,25 @@ end</code></pre>
           <p><strong>结论</strong>：需要用通配符写优先编码器或指令译码时，<strong>永远使用 <code>casez</code> 搭配 <code>?</code>，坚决远离 <code>casex</code>！</strong></p>
         </div>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 180" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="casez与casex面对x态输入的仿真行为对比图">
+            <rect x="0" y="0" width="700" height="180" fill="none" />
+            <text x="350" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">当上游异常输入 in = 4'bxxxx 时：casez 暴露故障 vs casex 掩盖故障</text>
+            <rect x="16" y="40" width="326" height="124" rx="10" fill="#059669" fill-opacity="0.08" stroke="#059669" stroke-width="1.5" />
+            <text x="179" y="64" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">casez (in)（仅忽略 z 与 ?）</text>
+            <text x="179" y="92" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">4'bxxxx 无法匹配 4'b1???</text>
+            <text x="179" y="116" text-anchor="middle" fill="#059669" font-size="12">→ 诚实落入 default (valid=0)</text>
+            <text x="179" y="144" text-anchor="middle" fill="currentColor" font-size="11">仿真立即报警暴露 x 态 Bug</text>
+
+            <rect x="358" y="40" width="326" height="124" rx="10" fill="#dc2626" fill-opacity="0.08" stroke="#dc2626" stroke-width="1.5" />
+            <text x="521" y="64" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">casex (in)（把 x 也当通配符）</text>
+            <text x="521" y="92" text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace">4'bxxxx 强行命中 4'b1???</text>
+            <text x="521" y="116" text-anchor="middle" fill="#dc2626" font-size="12">→ 假正常输出 code=2'b11, valid=1</text>
+            <text x="521" y="144" text-anchor="middle" fill="currentColor" font-size="11">前仿真全绿，上板后随机抽风！</text>
+          </svg>
+          <figcaption>图 7-4a：casez 与 casex 在遭遇未知态 x 输入时的仿真拦截 vs 掩盖行为对比</figcaption>
+        </figure>
+
         <!-- 小节 9 -->
         <h2 id="sec-9">9. ModelSim 仿真编译入门与 HDLBits 实战指引 <span class="exam-tag badge-mid">实操</span></h2>
 
@@ -890,6 +1262,18 @@ end</code></pre>
         </ol>
 
         <figure class="figure-card">
+          <img src="../assets/ppt_img/lec07/s036_img1.png" alt="ModelSim 新建工程弹窗与路径设置" />
+          <figcaption>图 7-5a：ModelSim 新建工程向导——填写工程名称并确保存放路径不含中文与空格（来源：第 7 讲 PPT 第 36 页）</figcaption>
+        </figure>
+        <p>如<strong>图 7-5a</strong> 所示，首次建立仿真工程时，务必在 <em>Create Project</em> 对话框中把 <em>Project Location</em> 设在纯英文目录下，避免路径含中文导致编译工具报错退出。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec07/s037_img1.png" alt="ModelSim 新建或添加已有 Verilog 文件弹窗" />
+          <figcaption>图 7-5b：在工程中添加新源文件——选择 Create New File 新建空白代码或 Add Existing File 导入已有代码（来源：第 7 讲 PPT 第 37 页）</figcaption>
+        </figure>
+        <p>紧接着在<strong>图 7-5b</strong> 的向导弹窗里选择新建文件，并在文件类型下拉框中选定 <strong>Verilog</strong>（对应 <code>.v</code> 扩展名），即可打开代码编辑器开始编写模块。</p>
+
+        <figure class="figure-card">
           <img src="../assets/ppt_img/lec07/s038_img1.png" alt="ModelSim 主界面与四大功能窗口布局" />
           <figcaption>图 7-5：ModelSim 主界面布局——左侧项目窗口、右侧编辑窗口、下方脚本窗口与顶部编译仿真工具栏（来源：第 7 讲 PPT 第 38 页）</figcaption>
         </figure>
@@ -900,9 +1284,20 @@ end</code></pre>
         </figure>
 
         <figure class="figure-card">
+          <img src="../assets/ppt_img/lec07/s039_img2.png" alt="ModelSim 工具栏编译按钮与状态提示" />
+          <figcaption>图 7-6a：ModelSim 顶部编译工具栏局部特写——保存文件后点击 Compile 编译并查看绿色成功状态（来源：第 7 讲 PPT 第 39 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
           <img src="../assets/ppt_img/lec07/s041_img1.png" alt="HDLBits 推荐刷题目录（基础与组合逻辑部分）" />
           <figcaption>图 7-7：HDLBits 推荐刷题路线——重点攻克 Basics、Vectors、Modules 与 Procedures（来源：第 7 讲 PPT 第 41 页）</figcaption>
         </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec07/s041_img2.png" alt="HDLBits 组合与基础板块刷题数量要求" />
+          <figcaption>图 7-7a：HDLBits 课后刷题任务清单——基础与组合逻辑核心章节每块至少独立完成 5 道题（来源：第 7 讲 PPT 第 41 页）</figcaption>
+        </figure>
+        <p>对照<strong>图 7-7</strong> 与<strong>图 7-7a</strong> 的刷题清单，建议大家按 <em>Basics → Vectors → Modules → Procedures</em> 的顺序逐关解锁，每道题都在浏览器里独立写出并拿到绿色 <em>Success!</em>，考场手写组合逻辑就能做到零失误。</p>
 
         <!-- 小节 10 -->
         <h2 id="sec-10">10. 互动小实验室：位宽计算与防 Latch 诊断训练器</h2>

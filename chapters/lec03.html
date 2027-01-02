@@ -193,6 +193,18 @@
 
         <p>你看，第（2）题用公式法如果方向选错了（先配项再吸收），很容易绕回原点；哪怕方向对了，也要反复尝试配项和提取公因式，心里总是不踏实“到底化到最简了没有？”。正是为了彻底解决公式法“凭经验、易漏化简、难判断是否最简”的痛点，1953 年贝尔实验室的莫里斯·卡诺（Maurice Karnaugh）发明了改变数字电路设计史的工具——<strong>卡诺图（Karnaugh Map）</strong>。</p>
 
+        <p>在进入卡诺图之前，我们先对照老师 PPT 第 2、3 页的原图，巩固一下“真值表每一行 $\leftrightarrow$ 最小项”的一一对应直觉：真值表中输出为 $1$ 的行对应标准与或式里的一个最小项，原变量对应 $1$、反变量对应 $0$。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec03/s002_img1.png" alt="PPT 第 2 页真值表中逻辑函数为1的输入组合对应最小项" />
+          <figcaption>图 3-0a：PPT 原图（第 2 页）——真值表中输出 $F=1$ 的行（$101, 110, 111$）分别对应最小项 $m_5, m_6, m_7$</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec03/s003_img2.png" alt="PPT 第 3 页逻辑式与真值表对应关系" />
+          <figcaption>图 3-0b：PPT 原图（第 3 页）——逻辑式中含有的最小项（$m_1, m_3, m_5, m_6$）在真值表对应行置为 $1$</figcaption>
+        </figure>
+
         <!-- 小节 3 -->
         <h2 id="sec-3">3. 卡诺图的格雷码邻接本质与 2/3/4 变量坐标填写 <span class="exam-tag badge-high">高频</span> <span class="exam-tag badge-trap">高低位陷阱</span></h2>
         <p>卡诺图到底是什么？一句话说透：<strong>卡诺图就是把真值表重新折叠排列成一张二维方格表，使得“代数上只差一个变量反相的两个最小项”在几何位置上刚好紧挨在一起！</strong></p>
@@ -345,6 +357,86 @@
           </tbody>
         </table>
 
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec03/s015_img1.png" alt="PPT 第 15 页 3 变量卡诺图分布原图" />
+          <figcaption>图 3-1a：PPT 原图（第 15 页）——三变量卡诺图（行坐标 $A$、列坐标 $BC$ 按格雷码排列，相邻 $1$ 格可直接合并消去 $A$）</figcaption>
+        </figure>
+
+        <p>为了让“几何相邻 $=$ 逻辑相邻”在所有维度上成立，我们可以把 2、3、4 变量卡诺图想象成可以沿边界折纸或卷曲的纸片，如下方拓扑对比图所示：</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 720 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2、3、4变量卡诺图折纸邻接拓扑对比图">
+            <rect x="0" y="0" width="720" height="220" fill="#ffffff" rx="8" />
+            <text x="360" y="22" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">2 / 3 / 4 变量卡诺图“折纸邻接”拓扑对比（几何相邻 = 只差 1 位）</text>
+
+            <!-- 2 变量 -->
+            <rect x="20" y="38" width="170" height="165" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="105" y="58" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">2 变量（4 格）</text>
+            <text x="68" y="82" text-anchor="middle" fill="#475569" font-size="11">A\B</text>
+            <text x="105" y="82" text-anchor="middle" fill="#0f172a" font-size="11">0</text>
+            <text x="145" y="82" text-anchor="middle" fill="#0f172a" font-size="11">1</text>
+            <text x="68" y="112" text-anchor="middle" fill="#0f172a" font-size="11">0</text>
+            <text x="68" y="150" text-anchor="middle" fill="#0f172a" font-size="11">1</text>
+            <rect x="85" y="90" width="40" height="38" fill="#dbeafe" stroke="#64748b" />
+            <rect x="125" y="90" width="40" height="38" fill="#eff6ff" stroke="#64748b" />
+            <rect x="85" y="128" width="40" height="38" fill="#eff6ff" stroke="#64748b" />
+            <rect x="125" y="128" width="40" height="38" fill="#dbeafe" stroke="#64748b" />
+            <text x="105" y="113" text-anchor="middle" fill="#1e293b" font-size="11">m0</text>
+            <text x="145" y="113" text-anchor="middle" fill="#1e293b" font-size="11">m1</text>
+            <text x="105" y="151" text-anchor="middle" fill="#1e293b" font-size="11">m2</text>
+            <text x="145" y="151" text-anchor="middle" fill="#1e293b" font-size="11">m3</text>
+            <text x="105" y="190" text-anchor="middle" fill="#475569" font-size="10">上下左右直接相邻，无需卷边</text>
+
+            <!-- 3 变量 -->
+            <rect x="210" y="38" width="235" height="165" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="327" y="58" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">3 变量（8 格 · 左右卷成圆筒）</text>
+            <text x="242" y="82" text-anchor="middle" fill="#475569" font-size="10">A\BC</text>
+            <text x="280" y="82" text-anchor="middle" fill="#0f172a" font-size="10">00</text>
+            <text x="315" y="82" text-anchor="middle" fill="#0f172a" font-size="10">01</text>
+            <text x="350" y="82" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">11</text>
+            <text x="385" y="82" text-anchor="middle" fill="#0f172a" font-size="10">10</text>
+            <text x="242" y="112" text-anchor="middle" fill="#0f172a" font-size="11">0</text>
+            <text x="242" y="148" text-anchor="middle" fill="#0f172a" font-size="11">1</text>
+            <rect x="262" y="90" width="35" height="36" fill="#d1fae5" stroke="#64748b" />
+            <rect x="297" y="90" width="35" height="36" fill="#ecfdf5" stroke="#64748b" />
+            <rect x="332" y="90" width="35" height="36" fill="#ecfdf5" stroke="#64748b" />
+            <rect x="367" y="90" width="35" height="36" fill="#d1fae5" stroke="#64748b" />
+            <rect x="262" y="126" width="35" height="36" fill="#ecfdf5" stroke="#64748b" />
+            <rect x="297" y="126" width="35" height="36" fill="#ecfdf5" stroke="#64748b" />
+            <rect x="332" y="126" width="35" height="36" fill="#ecfdf5" stroke="#64748b" />
+            <rect x="367" y="126" width="35" height="36" fill="#ecfdf5" stroke="#64748b" />
+            <text x="280" y="112" text-anchor="middle" fill="#065f46" font-size="10">000</text>
+            <text x="315" y="112" text-anchor="middle" fill="#1e293b" font-size="10">001</text>
+            <text x="350" y="112" text-anchor="middle" fill="#1e293b" font-size="10">011</text>
+            <text x="385" y="112" text-anchor="middle" fill="#065f46" font-size="10">010</text>
+            <text x="280" y="148" text-anchor="middle" fill="#1e293b" font-size="10">100</text>
+            <text x="315" y="148" text-anchor="middle" fill="#1e293b" font-size="10">101</text>
+            <text x="350" y="148" text-anchor="middle" fill="#1e293b" font-size="10">111</text>
+            <text x="385" y="148" text-anchor="middle" fill="#1e293b" font-size="10">110</text>
+            <path d="M 262 108 Q 235 170 402 108" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,2" />
+            <text x="327" y="190" text-anchor="middle" fill="#047857" font-size="10">00 与 10 列左右首尾相连（仅 B 差 1 位）</text>
+
+            <!-- 4 变量 -->
+            <rect x="465" y="38" width="235" height="165" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="582" y="58" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">4 变量（16 格 · 上下左右全卷曲）</text>
+            <rect x="505" y="75" width="150" height="92" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+            <line x1="542" y1="75" x2="542" y2="167" stroke="#8b5cf6" stroke-width="1" />
+            <line x1="580" y1="75" x2="580" y2="167" stroke="#8b5cf6" stroke-width="1" />
+            <line x1="617" y1="75" x2="617" y2="167" stroke="#8b5cf6" stroke-width="1" />
+            <line x1="505" y1="98" x2="655" y2="98" stroke="#8b5cf6" stroke-width="1" />
+            <line x1="505" y1="121" x2="655" y2="121" stroke="#8b5cf6" stroke-width="1" />
+            <line x1="505" y1="144" x2="655" y2="144" stroke="#8b5cf6" stroke-width="1" />
+            <circle cx="523" cy="86" r="6" fill="#dc2626" />
+            <circle cx="636" cy="86" r="6" fill="#dc2626" />
+            <circle cx="523" cy="155" r="6" fill="#dc2626" />
+            <circle cx="636" cy="155" r="6" fill="#dc2626" />
+            <path d="M 523 80 C 560 63, 600 63, 636 80" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2" />
+            <path d="M 517 86 C 490 110, 490 132, 517 155" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2" />
+            <text x="582" y="190" text-anchor="middle" fill="#6d28d9" font-size="10">红点四角互为邻格，可合圈为 4 格大圈 B̄D̄</text>
+          </svg>
+          <figcaption>图 3-1b：2 / 3 / 4 变量卡诺图折纸邻接拓扑对照——格雷码排列让首尾行、首尾列与四角无缝对接</figcaption>
+        </figure>
+
         <h3>3.2 老师重点警告的高危陷阱：高低位顺序倒置 $F(D,C,B,A)$！</h3>
         <div class="pitfall-box">
           <div class="box-title">⚠️ 防坑警示：永远看清函数括号里的变量顺序，左边是高位，右边是低位！</div>
@@ -359,6 +451,68 @@
           </ul>
           <p><strong>防坑绝招（考场 100% 免疫法）：</strong> 只要看到变量顺序不是常规的 $(A,B,C,D)$，<strong>立刻把你的卡诺图行坐标写成前两个变量（如 $DC$）、列坐标写成后两个变量（如 $BA$）！</strong> 这样行和列的先后顺序与题干括号里的 $(D,C,B,A)$ 完全对齐，你平时背的格子编号位置 $m_0\sim m_{15}$ 就依然完全有效，只需在最后“拉线写乘积项”时看清行是 $DC$、列是 $BA$ 即可，绝对不会填错格！</p>
         </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 235" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="高低位顺序倒置 F(D,C,B,A) 错填与正填对比图">
+            <rect x="0" y="0" width="700" height="235" fill="#ffffff" rx="8" />
+            <text x="350" y="22" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">高危陷阱对比：F(D,C,B,A) = Σm(1, 2, 4, 9, 12) 的“惯性错填” vs “对齐正填”</text>
+
+            <!-- 左侧错填 -->
+            <rect x="18" y="36" width="318" height="186" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" />
+            <text x="177" y="56" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="bold">❌ 错填：仍把行标成 AB、列标成 CD</text>
+            <text x="177" y="74" text-anchor="middle" fill="#7f1d1d" font-size="11">误把 m1 当成 ĀB̄C̄D（实际是 D̄C̄B̄A）</text>
+            <text x="68" y="96" fill="#0f172a" font-size="11" font-weight="bold">AB\CD</text>
+            <text x="120" y="96" text-anchor="middle" fill="#0f172a" font-size="11">00</text>
+            <text x="165" y="96" text-anchor="middle" fill="#0f172a" font-size="11">01</text>
+            <text x="210" y="96" text-anchor="middle" fill="#0f172a" font-size="11">11</text>
+            <text x="255" y="96" text-anchor="middle" fill="#0f172a" font-size="11">10</text>
+            <rect x="98" y="104" width="180" height="96" fill="#ffffff" stroke="#ef4444" stroke-width="1.2" />
+            <line x1="143" y1="104" x2="143" y2="200" stroke="#fca5a5" />
+            <line x1="188" y1="104" x2="188" y2="200" stroke="#fca5a5" />
+            <line x1="233" y1="104" x2="233" y2="200" stroke="#fca5a5" />
+            <line x1="98" y1="128" x2="278" y2="128" stroke="#fca5a5" />
+            <line x1="98" y1="152" x2="278" y2="152" stroke="#fca5a5" />
+            <line x1="98" y1="176" x2="278" y2="176" stroke="#fca5a5" />
+            <text x="78" y="120" text-anchor="middle" fill="#0f172a" font-size="11">00</text>
+            <text x="78" y="144" text-anchor="middle" fill="#0f172a" font-size="11">01</text>
+            <text x="78" y="168" text-anchor="middle" fill="#0f172a" font-size="11">11</text>
+            <text x="78" y="192" text-anchor="middle" fill="#0f172a" font-size="11">10</text>
+            <text x="165" y="120" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">1(错位)</text>
+            <text x="255" y="120" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">1(错位)</text>
+            <text x="120" y="144" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">1(错位)</text>
+            <text x="120" y="168" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">1(错位)</text>
+            <text x="165" y="192" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">1(错位)</text>
+            <text x="177" y="214" text-anchor="middle" fill="#b91c1c" font-size="10">最终写出的表达式变量权值全部颠倒！</text>
+
+            <!-- 右侧正填 -->
+            <rect x="364" y="36" width="318" height="186" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5" />
+            <text x="523" y="56" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">✅ 正填：行标前两位 DC、列标后两位 BA</text>
+            <text x="523" y="74" text-anchor="middle" fill="#065f46" font-size="11">m1=0001(D̄C̄B̄A), m9=1001(DC̄B̄A) 位置对齐</text>
+            <text x="414" y="96" fill="#0f172a" font-size="11" font-weight="bold">DC\BA</text>
+            <text x="466" y="96" text-anchor="middle" fill="#0f172a" font-size="11">00</text>
+            <text x="511" y="96" text-anchor="middle" fill="#0f172a" font-size="11">01</text>
+            <text x="556" y="96" text-anchor="middle" fill="#0f172a" font-size="11">11</text>
+            <text x="601" y="96" text-anchor="middle" fill="#0f172a" font-size="11">10</text>
+            <rect x="444" y="104" width="180" height="96" fill="#ffffff" stroke="#10b981" stroke-width="1.2" />
+            <line x1="489" y1="104" x2="489" y2="200" stroke="#a7f3d0" />
+            <line x1="534" y1="104" x2="534" y2="200" stroke="#a7f3d0" />
+            <line x1="579" y1="104" x2="579" y2="200" stroke="#a7f3d0" />
+            <line x1="444" y1="128" x2="624" y2="128" stroke="#a7f3d0" />
+            <line x1="444" y1="152" x2="624" y2="152" stroke="#a7f3d0" />
+            <line x1="444" y1="176" x2="624" y2="176" stroke="#a7f3d0" />
+            <text x="424" y="120" text-anchor="middle" fill="#0f172a" font-size="11">00</text>
+            <text x="424" y="144" text-anchor="middle" fill="#0f172a" font-size="11">01</text>
+            <text x="424" y="168" text-anchor="middle" fill="#0f172a" font-size="11">11</text>
+            <text x="424" y="192" text-anchor="middle" fill="#0f172a" font-size="11">10</text>
+            <text x="511" y="120" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">1 (m1)</text>
+            <text x="601" y="120" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">1 (m2)</text>
+            <text x="466" y="144" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">1 (m4)</text>
+            <text x="466" y="168" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">1 (m12)</text>
+            <text x="511" y="192" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">1 (m9)</text>
+            <text x="523" y="214" text-anchor="middle" fill="#047857" font-size="10">按 DC\BA 坐标读圈：C̄B̄A + D B̄ Ā 零失误！</text>
+          </svg>
+          <figcaption>图 3-1c：高低位顺序倒置 $F(D,C,B,A)$ 的惯性错填与“行标前两位 $DC$、列标后两位 $BA$”对齐正填法对比</figcaption>
+        </figure>
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 2：高低位倒置函数 $F(D,C,B,A)$ 手把手填图与化简</div>
@@ -404,6 +558,60 @@
           <li><strong>第四步：检查并剔除“多余圈”。</strong> 全部 `1` 都被覆盖后，回头逐一检查你画的每一个圈：如果把某个圈暂时擦掉，发现它里面的每一个 `1` 仍然被其他圈盖着，那这个圈就是“多余项”（常见于环绕重叠的四个 2 格圈形成“风车”时），必须毫不犹豫地划掉！</li>
           <li><strong>第五步：拉线写乘积项并相加。</strong> 对保留下来的每一个圈，观察圈内各变量的取值：<strong>整个圈内恒为 `1` 的变量写原变量，恒为 `0` 的变量写反变量，在圈内既出现过 `0` 又出现过 `1` 的变量直接消去！</strong> 记住规律：合并 $2^n$ 个方格，必然恰好消去 $n$ 个变量（2 格消 1 个，4 格消 2 个，8 格消 3 个，16 格消 4 个即 $F=1$）。在考卷上，务必从每个圈引出一条线（拉线）写出对应的乘积项，最后把所有乘积项相加写出最简与或式。</li>
         </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="卡诺图画圈 5 步拆解流程图">
+            <rect x="0" y="0" width="740" height="165" fill="#ffffff" rx="8" />
+            <text x="370" y="22" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">卡诺图化简“5 步铁律”标准流水线拆解</text>
+
+            <rect x="14" y="42" width="128" height="106" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" />
+            <text x="78" y="64" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">① 找孤立 1</text>
+            <text x="78" y="86" text-anchor="middle" fill="#334155" font-size="10">上下左右均无邻 1</text>
+            <text x="78" y="104" text-anchor="middle" fill="#334155" font-size="10">只能画 1×1 单格圈</text>
+            <text x="78" y="128" text-anchor="middle" fill="#1e40af" font-size="10" font-weight="bold">不消变量，先圈死</text>
+            <polygon points="145,95 156,95 152,90 160,95 152,100 156,95" fill="#64748b" />
+
+            <rect x="160" y="42" width="128" height="106" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
+            <text x="224" y="64" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">② 圈本质项</text>
+            <text x="224" y="86" text-anchor="middle" fill="#334155" font-size="10">找仅被唯一大圈</text>
+            <text x="224" y="104" text-anchor="middle" fill="#334155" font-size="10">覆盖的 1（EPI）</text>
+            <text x="224" y="128" text-anchor="middle" fill="#065f46" font-size="10" font-weight="bold">2^k 越大越优先</text>
+            <polygon points="291,95 302,95 298,90 306,95 298,100 302,95" fill="#64748b" />
+
+            <rect x="306" y="42" width="128" height="106" rx="6" fill="#fefce8" stroke="#eab308" stroke-width="1.5" />
+            <text x="370" y="64" text-anchor="middle" fill="#a16207" font-size="12" font-weight="bold">③ 盖剩余 1</text>
+            <text x="370" y="86" text-anchor="middle" fill="#334155" font-size="10">借用已圈 1 凑大圈</text>
+            <text x="370" y="104" text-anchor="middle" fill="#334155" font-size="10">每圈必含新未盖 1</text>
+            <text x="370" y="128" text-anchor="middle" fill="#854d0e" font-size="10" font-weight="bold">直到全部 1 被覆盖</text>
+            <polygon points="437,95 448,95 444,90 452,95 444,100 448,95" fill="#64748b" />
+
+            <rect x="452" y="42" width="128" height="106" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" />
+            <text x="516" y="64" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="bold">④ 删多余圈</text>
+            <text x="516" y="86" text-anchor="middle" fill="#334155" font-size="10">试擦某圈后若全 1</text>
+            <text x="516" y="104" text-anchor="middle" fill="#334155" font-size="10">仍被覆盖则多余</text>
+            <text x="516" y="128" text-anchor="middle" fill="#991b1b" font-size="10" font-weight="bold">划掉冗余乘积项</text>
+            <polygon points="583,95 594,95 590,90 598,95 590,100 594,95" fill="#64748b" />
+
+            <rect x="598" y="42" width="128" height="106" rx="6" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.5" />
+            <text x="662" y="64" text-anchor="middle" fill="#6d28d9" font-size="12" font-weight="bold">⑤ 拉线写式</text>
+            <text x="662" y="86" text-anchor="middle" fill="#334155" font-size="10">恒 1 原变量，恒 0 反</text>
+            <text x="662" y="104" text-anchor="middle" fill="#334155" font-size="10">有 0 有 1 直接消去</text>
+            <text x="662" y="128" text-anchor="middle" fill="#5b21b6" font-size="10" font-weight="bold">各圈相加得最简式</text>
+          </svg>
+          <figcaption>图 3-1d：卡诺图画圈“5 步铁律”标准流程拆解——严格先孤立、再本质、后查重，杜绝漏项与冗余</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec03/s017_img1.png" alt="PPT 第 17 页 4 变量卡诺图矩形合并原图" />
+          <figcaption>图 3-1e：PPT 原图（第 17 页）——四变量卡诺图中“$2^n$ 个相邻 $1$ 组成矩形合并”的典型分布示例</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec03/s020_img1.png" alt="PPT 第 20 页卡诺图多余项检查原图" />
+          <figcaption>图 3-1f：PPT 原图（第 20 页）——画圈结束后必须检查是否存在被周围圈完全覆盖的“多余项”并予以剔除</figcaption>
+        </figure>
+
+
 
         <figure class="figure-card">
           <img src="../assets/ppt_img/lec03/s022_img1.png" alt="PPT 第 22 页卡诺图例 1 原图" />
@@ -517,6 +725,70 @@
         <p>很多同学在和室友对答案时经常慌神：“为什么我们俩化简同一张卡诺图，写出来的与或式长得不一样？是不是有一个人做错了？”先别急着自我怀疑——<strong>卡诺图化简出来的最简与或式，在结构上并不总是唯一的！</strong></p>
         <p>当卡诺图里的 <code>1</code> 排成了一个首尾相连的<strong>“循环对称闭环”</strong>（也就是图上找不到任何一个“非圈不可”的本质蕴含项，每个 <code>1</code> 都至少被两个一样大的合法矩形同时覆盖）时，无论你先挑哪一个圈，最终都会被迫隔一个跳一个地选出数量相同、大小也相同的圈。于是，<strong>顺着选得到一组最简解，错开一格选得到另一组同样最简的解</strong>，两者的乘积项个数和文字个数完全一模一样，真值表也 100% 等价！</p>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="卡诺图循环对称多解两套圈法并排对比图">
+            <rect x="0" y="0" width="700" height="245" fill="#ffffff" rx="8" />
+            <text x="350" y="22" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">循环对称无本质项：两套等价最简圈法并排对比（均为 4 个 2 格圈、12 文字）</text>
+
+            <!-- 左图：横向圈法 -->
+            <rect x="20" y="36" width="315" height="196" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+            <text x="177" y="56" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">方案 A：全选横向 2 格圈（蓝色）</text>
+            <rect x="75" y="70" width="200" height="112" fill="#ffffff" stroke="#64748b" />
+            <line x1="125" y1="70" x2="125" y2="182" stroke="#cbd5e1" />
+            <line x1="175" y1="70" x2="175" y2="182" stroke="#cbd5e1" />
+            <line x1="225" y1="70" x2="225" y2="182" stroke="#cbd5e1" />
+            <line x1="75" y1="98" x2="275" y2="98" stroke="#cbd5e1" />
+            <line x1="75" y1="126" x2="275" y2="126" stroke="#cbd5e1" />
+            <line x1="75" y1="154" x2="275" y2="154" stroke="#cbd5e1" />
+            <!-- 填1 -->
+            <text x="100" y="89" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="150" y="89" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="150" y="117" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="200" y="117" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="200" y="145" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="250" y="145" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="100" y="173" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="250" y="173" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <!-- 横圈 -->
+            <rect x="79" y="74" width="92" height="20" rx="6" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8" />
+            <rect x="129" y="102" width="92" height="20" rx="6" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8" />
+            <rect x="179" y="130" width="92" height="20" rx="6" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8" />
+            <path d="M 118 158 L 76 158 L 76 178 L 118 178" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <path d="M 232 158 L 274 158 L 274 178 L 232 178" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="177" y="203" text-anchor="middle" fill="#1e3a8a" font-size="11" font-weight="bold">F1 = ĀB̄C̄ + ĀBD + ABC + AB̄D̄</text>
+            <text x="177" y="220" text-anchor="middle" fill="#475569" font-size="10">4 个乘积项，共 12 个文字</text>
+
+            <!-- 右图：纵向圈法 -->
+            <rect x="365" y="36" width="315" height="196" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4" />
+            <text x="522" y="56" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">方案 B：全选纵向 2 格圈（绿色）</text>
+            <rect x="420" y="70" width="200" height="112" fill="#ffffff" stroke="#64748b" />
+            <line x1="470" y1="70" x2="470" y2="182" stroke="#cbd5e1" />
+            <line x1="520" y1="70" x2="520" y2="182" stroke="#cbd5e1" />
+            <line x1="570" y1="70" x2="570" y2="182" stroke="#cbd5e1" />
+            <line x1="420" y1="98" x2="620" y2="98" stroke="#cbd5e1" />
+            <line x1="420" y1="126" x2="620" y2="126" stroke="#cbd5e1" />
+            <line x1="420" y1="154" x2="620" y2="154" stroke="#cbd5e1" />
+            <!-- 填1 -->
+            <text x="445" y="89" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="495" y="89" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="495" y="117" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="545" y="117" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="545" y="145" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="595" y="145" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="445" y="173" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <text x="595" y="173" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1</text>
+            <!-- 纵圈 -->
+            <rect x="475" y="74" width="40" height="48" rx="6" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.8" />
+            <rect x="525" y="102" width="40" height="48" rx="6" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.8" />
+            <rect x="575" y="130" width="40" height="48" rx="6" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.8" />
+            <path d="M 426 94 L 426 71 L 464 71 L 464 94" fill="none" stroke="#059669" stroke-width="1.8" />
+            <path d="M 426 158 L 426 181 L 464 181 L 464 158" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="522" y="203" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">F2 = ĀC̄D + BCD + ACD̄ + B̄C̄D̄</text>
+            <text x="522" y="220" text-anchor="middle" fill="#475569" font-size="10">同样 4 个乘积项、12 个文字，完全等价！</text>
+          </svg>
+          <figcaption>图 3-3b：循环对称卡诺图的两套最简圈法并排对比——错位选圈得到项数与文字数完全相等的合法最简解</figcaption>
+        </figure>
+
         <div class="example-box">
           <div class="box-title">📝 专题例题 A：经典 4 变量循环对称卡诺图的两种最简解对比</div>
           <p><strong>题目：</strong>已知 4 变量逻辑函数 $F(A,B,C,D) = \sum m(0,1,5,7,8,10,14,15)$，请画出卡诺图并写出它的两种不同形式的最简与或式，并验证两者在逻辑上完全等价。</p>
@@ -565,6 +837,42 @@
           <p>熟练之后甚至可以“一步到位直接写或项”：在 `0` 圈内，<strong>恒为 `0` 的变量写原变量，恒为 `1` 的变量写反变量（与圈 1 刚好相反！）</strong>，把圈内保留的变量用 $+$ 连成或项，再把所有圈的或项用 $\cdot$ 乘起来即可。</p>
         </div>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="圈0法求最简或与式原理与步骤对照图">
+            <rect x="0" y="0" width="700" height="185" fill="#ffffff" rx="8" />
+            <text x="350" y="22" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">“圈 0 法”求最简或与式（POS）的两条等价路径</text>
+
+            <rect x="20" y="38" width="185" height="130" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+            <text x="112" y="58" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1. 卡诺图圈 0</text>
+            <rect x="52" y="68" width="120" height="70" fill="#ffffff" stroke="#64748b" />
+            <line x1="92" y1="68" x2="92" y2="138" stroke="#cbd5e1" />
+            <line x1="132" y1="68" x2="132" y2="138" stroke="#cbd5e1" />
+            <line x1="52" y1="103" x2="172" y2="103" stroke="#cbd5e1" />
+            <text x="72" y="90" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">0</text>
+            <text x="112" y="90" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">0</text>
+            <text x="152" y="90" text-anchor="middle" fill="#64748b" font-size="12">1</text>
+            <text x="72" y="125" text-anchor="middle" fill="#64748b" font-size="12">1</text>
+            <text x="112" y="125" text-anchor="middle" fill="#64748b" font-size="12">1</text>
+            <text x="152" y="125" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">0</text>
+            <rect x="57" y="73" width="70" height="24" rx="6" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="112" y="156" text-anchor="middle" fill="#dc2626" font-size="10">把 0 当成 1 合并最大矩形</text>
+
+            <line x1="208" y1="80" x2="250" y2="68" stroke="#3b82f6" stroke-width="1.8" />
+            <line x1="208" y1="125" x2="250" y2="138" stroke="#059669" stroke-width="1.8" />
+
+            <!-- 上路径 -->
+            <rect x="252" y="38" width="428" height="58" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4" />
+            <text x="466" y="58" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">路径 A（稳妥不出错）：先求反函数 F̄ 的最简与或式 → 再用摩根定律取反</text>
+            <text x="466" y="80" text-anchor="middle" fill="#1e293b" font-size="11">圈 0 得 F̄ = ĀB̄ + ABC  ──(整体取反)──▶  F = (A + B)(Ā + B̄ + C̄)</text>
+
+            <!-- 下路径 -->
+            <rect x="252" y="110" width="428" height="58" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4" />
+            <text x="466" y="130" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">路径 B（一步直读）：圈内 0 写原变量、1 写反变量，项内相加、项间相乘</text>
+            <text x="466" y="152" text-anchor="middle" fill="#1e293b" font-size="11">如 00 格直接读 (A + B)，111 格直接读 (Ā + B̄ + C̄) → 乘积即为最简或与式</text>
+          </svg>
+          <figcaption>图 3-3c：圈 0 法求最简或与式（POS）的两条等价推导路径——与圈 1 写法正好对偶反转</figcaption>
+        </figure>
+
         <div class="example-box">
           <div class="box-title">📝 经典例题 4：圈 0 法求最简或与式（PPT Slide 031 完整推演）</div>
           <p><strong>题目：</strong>已知 4 变量逻辑函数 $F(A,B,C,D)$ 的卡诺图如下表所示（共有 11 个 `1`、5 个 `0`），请用“圈 0 法”求其最简或与式，并验证与“先求 $\overline{F}$ 再摩根求反”完全一致。</p>
@@ -610,6 +918,21 @@
         <figure class="figure-card">
           <img src="../assets/ppt_img/lec03/s025_img1.png" alt="PPT 第 25 页含约束项真值表原图" />
           <figcaption>图 3-4：PPT 原图（第 25 页）——注意真值表中缺少了 101 这一行，这就是典型的未给出状态（约束项 ×）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec03/s019_img1.png" alt="PPT 第 19 页 8421 BCD 码约束项分布原图" />
+          <figcaption>图 3-4a：PPT 原图（第 19 页）——8421-BCD 码输入下，$1010\sim 1111$ 永不出现，对应卡诺图第 3、4 行右侧 6 格全部标为约束项 `×`</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec03/s027_img1.png" alt="PPT 第 27 页含约束项 4 变量卡诺图例 5 原图" />
+          <figcaption>图 3-4b：PPT 原图（第 27 页）——例 5 含约束项 `×` 的 4 变量卡诺图：把部分 `×` 当成 `1` 辅助扩圈，其余 `×` 当成 `0` 舍弃</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec03/s026_img1.png" alt="PPT 第 26 页 3 变量含约束项卡诺图原图" />
+          <figcaption>图 3-4c：PPT 原图（第 26 页）——三变量含约束项 `×` 卡诺图：把 `×` 当成 `1` 与下排合并成整行 $F=A$，大幅简化电路</figcaption>
         </figure>
 
         <div class="pitfall-box">
@@ -899,6 +1222,53 @@
           <li><strong>求异或（$F_1 \oplus F_2$）：</strong>两张图在同一个位置<strong>取值不同（一个 <code>0</code>、一个 <code>1</code>）</strong>时，结果图该格填 <code>1</code>；相同（同为 <code>0</code> 或同为 <code>1</code>）则填 <code>0</code>。</li>
         </ul>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="卡诺图逐格逻辑运算示意图">
+            <rect x="0" y="0" width="700" height="180" fill="#ffffff" rx="8" />
+            <text x="350" y="22" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">卡诺图“透明胶片对齐”逐格逻辑运算直观演示（以异或 F1 ⊕ F2 为例）</text>
+
+            <!-- F1 -->
+            <text x="105" y="46" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">F1 卡诺图</text>
+            <rect x="45" y="55" width="120" height="90" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4" />
+            <line x1="105" y1="55" x2="105" y2="145" stroke="#93c5fd" />
+            <line x1="45" y1="100" x2="165" y2="100" stroke="#93c5fd" />
+            <text x="75" y="83" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="bold">1</text>
+            <text x="135" y="83" text-anchor="middle" fill="#1e293b" font-size="14">0</text>
+            <text x="75" y="128" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="bold">1</text>
+            <text x="135" y="128" text-anchor="middle" fill="#1e293b" font-size="14">0</text>
+
+            <text x="200" y="106" text-anchor="middle" fill="#dc2626" font-size="22" font-weight="bold">⊕</text>
+
+            <!-- F2 -->
+            <text x="295" y="46" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">F2 卡诺图</text>
+            <rect x="235" y="55" width="120" height="90" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4" />
+            <line x1="295" y1="55" x2="295" y2="145" stroke="#6ee7b7" />
+            <line x1="235" y1="100" x2="355" y2="100" stroke="#6ee7b7" />
+            <text x="265" y="83" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="bold">1</text>
+            <text x="325" y="83" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="bold">1</text>
+            <text x="265" y="128" text-anchor="middle" fill="#1e293b" font-size="14">0</text>
+            <text x="325" y="128" text-anchor="middle" fill="#1e293b" font-size="14">0</text>
+
+            <text x="390" y="106" text-anchor="middle" fill="#475569" font-size="22" font-weight="bold">=</text>
+
+            <!-- F3 -->
+            <text x="485" y="46" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">结果图 F1 ⊕ F2</text>
+            <rect x="425" y="55" width="120" height="90" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="1.4" />
+            <line x1="485" y1="55" x2="485" y2="145" stroke="#c4b5fd" />
+            <line x1="425" y1="100" x2="545" y2="100" stroke="#c4b5fd" />
+            <text x="455" y="83" text-anchor="middle" fill="#64748b" font-size="14">0</text>
+            <text x="515" y="83" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="bold">1</text>
+            <text x="455" y="128" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="bold">1</text>
+            <text x="515" y="128" text-anchor="middle" fill="#64748b" font-size="14">0</text>
+
+            <text x="625" y="85" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">逐格对照规则：</text>
+            <text x="625" y="104" text-anchor="middle" fill="#334155" font-size="10">1⊕1=0，0⊕0=0</text>
+            <text x="625" y="122" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">1⊕0=1，0⊕1=1</text>
+            <text x="350" y="168" text-anchor="middle" fill="#475569" font-size="11">同位置格子直接做布尔运算，免去复杂代数展开，结果图直接画圈即得最简式</text>
+          </svg>
+          <figcaption>图 3-6b：卡诺图逐格逻辑运算示意——同位置格子直接做与 / 或 / 异或运算，避免代数展开漏项</figcaption>
+        </figure>
+
         <div class="example-box">
           <div class="box-title">📝 专题例题 B：用卡诺图逐格运算求 $F_1 \cdot F_2$、$F_1 + F_2$ 与 $F_1 \oplus F_2$</div>
           <p><strong>题目：</strong>已知 4 变量逻辑函数 $F_1(A,B,C,D) = \sum m(0,1,2,3,5,7,13,15)$ 与 $F_2(A,B,C,D) = \sum m(2,3,6,7,10,11,14,15)$，请直接利用卡诺图求 $F_{\text{与}} = F_1 \cdot F_2$、$F_{\text{或}} = F_1 + F_2$ 以及 $F_{\text{异或}} = F_1 \oplus F_2$ 的最简与或式。</p>
@@ -1006,6 +1376,64 @@
             <text x="618" y="106" font-size="13" font-weight="bold">F</text>
           </svg>
           <figcaption>图 3-7：最简与或式通过两次求反转换为全与非门（国标矩形符号，输出带小圆圈表示反相）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="与或式二次求反全与非门与或与式全或非门对照图">
+            <rect x="0" y="0" width="700" height="215" fill="#ffffff" rx="8" />
+            <text x="350" y="22" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold">二次求反“门电路同质化”：全与非（SOP） vs 全或非（POS）标准变换对照</text>
+
+            <!-- 左：SOP -> NAND -->
+            <rect x="18" y="36" width="322" height="165" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4" />
+            <text x="179" y="56" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">最简与或式 → 全与非门（德摩根拆加号）</text>
+            <text x="179" y="75" text-anchor="middle" fill="#0f172a" font-size="11">F = AB + ĀC = ((AB)̄ · (ĀC)̄)̄</text>
+            <text x="45" y="106" fill="#334155" font-size="11">A, B</text>
+            <line x1="72" y1="102" x2="105" y2="102" stroke="#334155" stroke-width="1.6" />
+            <rect x="105" y="88" width="42" height="28" fill="#ffffff" stroke="#059669" stroke-width="1.6" />
+            <text x="126" y="107" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">&amp;</text>
+            <circle cx="151" cy="102" r="3.5" fill="#ffffff" stroke="#059669" stroke-width="1.6" />
+
+            <text x="45" y="152" fill="#334155" font-size="11">Ā, C</text>
+            <line x1="72" y1="148" x2="105" y2="148" stroke="#334155" stroke-width="1.6" />
+            <rect x="105" y="134" width="42" height="28" fill="#ffffff" stroke="#059669" stroke-width="1.6" />
+            <text x="126" y="153" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">&amp;</text>
+            <circle cx="151" cy="148" r="3.5" fill="#ffffff" stroke="#059669" stroke-width="1.6" />
+
+            <polyline points="155,102 185,102 185,116 205,116" fill="none" stroke="#334155" stroke-width="1.6" />
+            <polyline points="155,148 185,148 185,134 205,134" fill="none" stroke="#334155" stroke-width="1.6" />
+            <rect x="205" y="105" width="46" height="40" fill="#ffffff" stroke="#059669" stroke-width="1.8" />
+            <text x="228" y="130" text-anchor="middle" fill="#059669" font-size="14" font-weight="bold">&amp;</text>
+            <circle cx="255" cy="125" r="3.5" fill="#ffffff" stroke="#059669" stroke-width="1.8" />
+            <line x1="259" y1="125" x2="295" y2="125" stroke="#334155" stroke-width="1.8" />
+            <text x="305" y="129" fill="#047857" font-size="12" font-weight="bold">F</text>
+            <text x="179" y="186" text-anchor="middle" fill="#065f46" font-size="10">单变量项（如 +D）用输入并接与非门得 D̄</text>
+
+            <!-- 右：POS -> NOR -->
+            <rect x="360" y="36" width="322" height="165" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4" />
+            <text x="521" y="56" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="bold">最简或与式 → 全或非门（德摩根拆乘号）</text>
+            <text x="521" y="75" text-anchor="middle" fill="#0f172a" font-size="11">F = (A+B)(Ā+C) = ((A+B)̄ + (Ā+C)̄)̄</text>
+            <text x="387" y="106" fill="#334155" font-size="11">A, B</text>
+            <line x1="414" y1="102" x2="447" y2="102" stroke="#334155" stroke-width="1.6" />
+            <rect x="447" y="88" width="42" height="28" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="468" y="107" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">≥1</text>
+            <circle cx="493" cy="102" r="3.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+
+            <text x="387" y="152" fill="#334155" font-size="11">Ā, C</text>
+            <line x1="414" y1="148" x2="447" y2="148" stroke="#334155" stroke-width="1.6" />
+            <rect x="447" y="134" width="42" height="28" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="468" y="153" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">≥1</text>
+            <circle cx="493" cy="148" r="3.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" />
+
+            <polyline points="497,102 527,102 527,116 547,116" fill="none" stroke="#334155" stroke-width="1.6" />
+            <polyline points="497,148 527,148 527,134 547,134" fill="none" stroke="#334155" stroke-width="1.6" />
+            <rect x="547" y="105" width="46" height="40" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="570" y="130" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">≥1</text>
+            <circle cx="597" cy="125" r="3.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+            <line x1="601" y1="125" x2="637" y2="125" stroke="#334155" stroke-width="1.8" />
+            <text x="647" y="129" fill="#1d4ed8" font-size="12" font-weight="bold">F</text>
+            <text x="521" y="186" text-anchor="middle" fill="#1e40af" font-size="10">单变量或项用输入并接或非门得反变量</text>
+          </svg>
+          <figcaption>图 3-7b：与或式二次求反“全与非门”与或与式二次求反“全或非门”国标符号等效变换对照</figcaption>
         </figure>
 
         <div class="example-box">

@@ -262,7 +262,12 @@
 
         <p>在逻辑代数里，<strong>逻辑变量</strong>（通常用大写字母 $A, B, C, \dots$ 表示）和数学里的 $x, y$ 完全不同：它<strong>只能取两个值：<code>0</code> 和 <code>1</code></strong>，中间值没有任何意义。注意，这里的 <code>0</code> 和 <code>1</code> <strong>不表示数量大小</strong>，而只表示两种对立的物理状态，比如：低电位（0V）对高电位（5V/3.3V）、开关断开对开关闭合、条件不具备对条件具备、灯灭对灯亮。</p>
 
-        <p>所有的数字系统，无论它里面有几十亿个晶体管，最底层都只由 <strong>3 种基本逻辑运算</strong>（与、或、非）以及由它们组合衍生的 <strong>5 种常用复合逻辑运算</strong>（与非、或非、与或非、异或、同或）搭成。下面我们把这 8 个“积木块”一次性认清，特别注意<strong>国标（IEC 矩形框）</strong>和<strong>美标（ANSI 特征形状）</strong>两种画法——考试两种都可能出现！</p>
+        <p>所有的数字系统，无论它里面有几十亿个晶体管，最底层都只由 <strong>3 种基本逻辑运算</strong>（与、或、非）以及由它们组合衍生的 <strong>5 种常用复合逻辑运算</strong>（与非、或非、与或非、异或、同或）搭成。下面我们把这 8 个“积木块”一次性认清，特别注意<strong>国标（IEC 矩形框）</strong>和<strong>美标（ANSI 特征形状）</strong>两种画法——考试两种都可能出现！图 2-13 纪念的正是把布尔逻辑引入继电器开关电路、奠定现代数字电子学基石的克劳德·香农（Claude Shannon）。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s013_img1.png" alt="克劳德香农肖像" style="max-height:240px;width:auto;" />
+          <figcaption>图 2-13：信息论与数字开关电路理论奠基人克劳德·香农（Claude Shannon），证明了布尔代数可直接指导开关电路设计（来源：第 2 讲 PPT 第 13 页）</figcaption>
+        </figure>
 
         <h3 id="sec-2-1">2.1 三种最基本的逻辑运算：与、或、非</h3>
         <ol>
@@ -303,6 +308,44 @@
             <p>国标框内写 <strong><code>=</code></strong>（或者在 <code>=1</code> 框输出端加小圆圈）；美标是在异或门输出端加一个小圆圈。同或门天生就是一个<strong>“1 位数字相等比较器”</strong>。</p>
           </li>
         </ol>
+
+        <p>图 2-14 与图 2-15 分别给出了 PPT 第 19 页对异或和同或的经典展开公式，而图 2-16 则用时序波形图直观展示了两者“一模一样时刻全反相”的严格互补关系。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s019_img1.png" alt="异或运算公式原图" style="max-height:140px;width:auto;" />
+          <figcaption>图 2-14：PPT 第 19 页异或（XOR）逻辑表达式——两个输入相异时为 1，可展开为 $A\overline{B}+\overline{A}B$（来源：第 2 讲 PPT 第 19 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s019_img2.png" alt="同或运算公式原图" style="max-height:160px;width:auto;" />
+          <figcaption>图 2-15：PPT 第 19 页同或（XNOR）逻辑表达式——两输入相同时为 1，恒等于异或取反（来源：第 2 讲 PPT 第 19 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="异或与同或波形对比图">
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="bold">异或 (A⊕B) 与同或 (A⊙B) 时序波形对比（四种输入组合）</text>
+            <g stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="3 3">
+              <line x1="120" y1="32" x2="120" y2="190" />
+              <line x1="260" y1="32" x2="260" y2="190" />
+              <line x1="400" y1="32" x2="400" y2="190" />
+              <line x1="540" y1="32" x2="540" y2="190" />
+              <line x1="680" y1="32" x2="680" y2="190" />
+            </g>
+            <text x="65" y="58" fill="currentColor" font-family="monospace" font-size="13" font-weight="bold">A</text>
+            <polyline points="120,62 400,62 400,38 680,38" fill="none" stroke="#0284c7" stroke-width="2.2" />
+            <text x="65" y="98" fill="currentColor" font-family="monospace" font-size="13" font-weight="bold">B</text>
+            <polyline points="120,102 260,102 260,78 400,78 400,102 540,102 540,78 680,78" fill="none" stroke="#0891b2" stroke-width="2.2" />
+            <text x="65" y="138" fill="#16a34a" font-family="monospace" font-size="13" font-weight="bold">A⊕B</text>
+            <polyline points="120,142 260,142 260,118 540,118 540,142 680,142" fill="none" stroke="#16a34a" stroke-width="2.4" />
+            <text x="65" y="178" fill="#dc2626" font-family="monospace" font-size="13" font-weight="bold">A⊙B</text>
+            <polyline points="120,158 260,158 260,182 540,182 540,158 680,158" fill="none" stroke="#dc2626" stroke-width="2.4" />
+            <text x="190" y="202" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11">00: 同→0/1</text>
+            <text x="330" y="202" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11">01: 异→1/0</text>
+            <text x="470" y="202" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11">10: 异→1/0</text>
+            <text x="610" y="202" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11">11: 同→0/1</text>
+          </svg>
+          <figcaption>图 2-16：异或（绿色）与同或（红色）波形对比图——两者在任意时刻的电平严格相反，相异时 XOR 为高，相同时 XNOR 为高</figcaption>
+        </figure>
 
         <figure class="figure-card">
           <svg viewBox="0 0 700 420" width="100%" height="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8种逻辑门国标IEC与美标ANSI双符号全景图">
@@ -485,7 +528,12 @@
         <!-- 第 3 节：基本公理、18 条定律与逐行证明 -->
         <h2 id="sec-3">3. 逻辑代数的基本公理、18 条定律与逐行证明 <span class="exam-tag badge-high">高频</span></h2>
 
-        <p>刚学数字电路的同学，最容易被一个式子吓一跳：在逻辑代数里，<strong>$A + BC = (A+B)(A+C)$</strong> 竟然是成立的！而在普通初中代数里，$x + yz$ 绝对不等于 $(x+y)(x+z)$。为什么会这样？因为在普通代数里 $x+x=2x$、$x\cdot x=x^2$；而在只有 <code>0</code> 和 <code>1</code> 的逻辑世界里，有两条极其霸道的规律：<strong>重叠律 $A+A=A$、$A\cdot A=A$</strong> 以及 <strong>0-1 律 $A+1=1$</strong>！正是这两条规律，让逻辑代数拥有一套超强“化简消元”的独门武功。</p>
+        <p>刚学数字电路的同学，最容易被一个式子吓一跳：在逻辑代数里，<strong>$A + BC = (A+B)(A+C)$</strong> 竟然是成立的！而在普通初中代数里，$x + yz$ 绝对不等于 $(x+y)(x+z)$。为什么会这样？因为在普通代数里 $x+x=2x$、$x\cdot x=x^2$；而在只有 <code>0</code> 和 <code>1</code> 的逻辑世界里，有两条极其霸道的规律：<strong>重叠律 $A+A=A$、$A\cdot A=A$</strong> 以及 <strong>0-1 律 $A+1=1$</strong>！正是这两条规律，让逻辑代数拥有一套超强“化简消元”的独门武功。这套代数体系正是由英国数学家乔治·布尔（George Boole，图 2-17）在 1847 年创立的。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s012_img1.png" alt="乔治布尔肖像" style="max-height:260px;width:auto;" />
+          <figcaption>图 2-17：逻辑代数创始人乔治·布尔（George Boole），他将形式逻辑与数学运算结合，创立了布尔代数（来源：第 2 讲 PPT 第 12 页）</figcaption>
+        </figure>
 
         <h3 id="sec-3-1">3.1 基本公理与 18 条核心定律全景表</h3>
         <p>下面把逻辑代数最核心的 18 条基本公式与定律分成 5 组，建议你先理解物理直觉，再记住它们的名字和变形方向：</p>
@@ -651,7 +699,43 @@
             <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td><strong>0</strong></td><td><strong>0</strong></td><td>1</td><td><strong>0</strong></td><td><strong>0</strong></td></tr>
           </tbody>
         </table>
-        <p>观察表格可见：$\overline{AB}$ 与 $\overline{A}+\overline{B}$ 的四行输出完全一致（均为 1, 1, 1, 0）；$\overline{A+B}$ 与 $\overline{A}\cdot\overline{B}$ 的四行输出也完全一致（均为 1, 0, 0, 0）。推广到 $n$ 个变量同样成立：$\overline{A_1 A_2 \cdots A_n} = \overline{A_1} + \overline{A_2} + \cdots + \overline{A_n}$。</p>
+        <p>观察表格可见：$\overline{AB}$ 与 $\overline{A}+\overline{B}$ 的四行输出完全一致（均为 1, 1, 1, 0）；$\overline{A+B}$ 与 $\overline{A}\cdot\overline{B}$ 的四行输出也完全一致（均为 1, 0, 0, 0）。推广到 $n$ 个变量同样成立：$\overline{A_1 A_2 \cdots A_n} = \overline{A_1} + \overline{A_2} + \cdots + \overline{A_n}$。图 2-18 用物理开关直观解释了摩根律的直觉含义。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 760 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="摩根律双开关等效图">
+            <rect x="16" y="16" width="350" height="168" rx="8" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="191" y="38" text-anchor="middle" fill="#0284c7" font-size="12.5" font-weight="bold">!(A·B) = !A + !B（串联取反 = 常闭并联）</text>
+            <line x1="46" y1="108" x2="110" y2="108" stroke="currentColor" stroke-width="1.8" />
+            <line x1="110" y1="74" x2="110" y2="142" stroke="currentColor" stroke-width="1.8" />
+            <line x1="110" y1="74" x2="155" y2="74" stroke="currentColor" stroke-width="1.8" />
+            <line x1="155" y1="74" x2="215" y2="74" stroke="#16a34a" stroke-width="2.4" />
+            <circle cx="155" cy="74" r="3.5" fill="#16a34a" /><circle cx="215" cy="74" r="3.5" fill="#16a34a" />
+            <text x="185" y="64" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">常闭 !A</text>
+            <line x1="215" y1="74" x2="265" y2="74" stroke="currentColor" stroke-width="1.8" />
+            <line x1="110" y1="142" x2="155" y2="142" stroke="currentColor" stroke-width="1.8" />
+            <line x1="155" y1="142" x2="215" y2="142" stroke="#16a34a" stroke-width="2.4" />
+            <circle cx="155" cy="142" r="3.5" fill="#16a34a" /><circle cx="215" cy="142" r="3.5" fill="#16a34a" />
+            <text x="185" y="132" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">常闭 !B</text>
+            <line x1="215" y1="142" x2="265" y2="142" stroke="currentColor" stroke-width="1.8" />
+            <line x1="265" y1="74" x2="265" y2="142" stroke="currentColor" stroke-width="1.8" />
+            <line x1="265" y1="108" x2="336" y2="108" stroke="currentColor" stroke-width="1.8" />
+            <text x="191" y="172" text-anchor="middle" fill="currentColor" font-size="11">只要有一个未按下（0），电路就导通</text>
+
+            <rect x="394" y="16" width="350" height="168" rx="8" fill="none" stroke="#d97706" stroke-width="1.8" />
+            <text x="569" y="38" text-anchor="middle" fill="#d97706" font-size="12.5" font-weight="bold">!(A+B) = !A · !B（并联取反 = 常闭串联）</text>
+            <line x1="424" y1="108" x2="480" y2="108" stroke="currentColor" stroke-width="1.8" />
+            <line x1="480" y1="108" x2="540" y2="108" stroke="#dc2626" stroke-width="2.4" />
+            <circle cx="480" cy="108" r="3.5" fill="#dc2626" /><circle cx="540" cy="108" r="3.5" fill="#dc2626" />
+            <text x="510" y="94" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">常闭 !A</text>
+            <line x1="540" y1="108" x2="590" y2="108" stroke="currentColor" stroke-width="1.8" />
+            <line x1="590" y1="108" x2="650" y2="108" stroke="#dc2626" stroke-width="2.4" />
+            <circle cx="590" cy="108" r="3.5" fill="#dc2626" /><circle cx="650" cy="108" r="3.5" fill="#dc2626" />
+            <text x="620" y="94" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">常闭 !B</text>
+            <line x1="650" y1="108" x2="714" y2="108" stroke="currentColor" stroke-width="1.8" />
+            <text x="569" y="172" text-anchor="middle" fill="currentColor" font-size="11">必须 A、B 同时不按（全 0），电路才导通</text>
+          </svg>
+          <figcaption>图 2-18：摩根定律双开关物理等效图——串联的反向等价于常闭开关并联，并联的反向等价于常闭开关串联</figcaption>
+        </figure>
 
         <p><strong>（3）反变量吸收律与冗余律（PPT 第 23~24 页重点！）</strong></p>
         <ul>
@@ -673,6 +757,44 @@
         <figure class="figure-card">
           <img src="../assets/ppt_img/lec02/s024_img1.png" alt="混合变量吸收律例题推导" />
           <figcaption>图 2-4：PPT 第 24 页混合变量吸收律（冗余律推论）推导过程原图</figcaption>
+        </figure>
+
+        <p>为了彻底看透吸收律和冗余律为什么能“凭空吃掉一整项”，图 2-19 给出了 $A + AB = A$ 的开关短路等效图，图 2-20 则摘出了 PPT 第 24 页中对 $BC$ 配上 $(A+\overline{A})$ 的关键破局一步。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="吸收律物理开关等效图">
+            <rect x="20" y="16" width="380" height="158" rx="8" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="210" y="38" text-anchor="middle" fill="#16a34a" font-size="12.5" font-weight="bold">物理电路：A + A·B = A（支路 A 直接把 A·B 短路）</text>
+            <line x1="48" y1="102" x2="100" y2="102" stroke="currentColor" stroke-width="1.8" />
+            <line x1="100" y1="68" x2="100" y2="136" stroke="currentColor" stroke-width="1.8" />
+            <line x1="100" y1="68" x2="170" y2="68" stroke="currentColor" stroke-width="1.8" />
+            <line x1="170" y1="68" x2="220" y2="54" stroke="#16a34a" stroke-width="2.4" />
+            <circle cx="170" cy="68" r="3.5" fill="#16a34a" /><circle cx="220" cy="68" r="3.5" fill="#16a34a" />
+            <text x="195" y="84" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">开关 A</text>
+            <line x1="220" y1="68" x2="310" y2="68" stroke="currentColor" stroke-width="1.8" />
+
+            <line x1="100" y1="136" x2="140" y2="136" stroke="currentColor" stroke-width="1.8" />
+            <line x1="140" y1="136" x2="180" y2="124" stroke="#d97706" stroke-width="2" />
+            <text x="160" y="154" text-anchor="middle" fill="#d97706" font-size="10.5">开关 A</text>
+            <line x1="180" y1="136" x2="225" y2="136" stroke="currentColor" stroke-width="1.8" />
+            <line x1="225" y1="136" x2="265" y2="124" stroke="#d97706" stroke-width="2" />
+            <text x="245" y="154" text-anchor="middle" fill="#d97706" font-size="10.5">开关 B</text>
+            <line x1="265" y1="136" x2="310" y2="136" stroke="currentColor" stroke-width="1.8" />
+            <line x1="310" y1="68" x2="310" y2="136" stroke="currentColor" stroke-width="1.8" />
+            <line x1="310" y1="102" x2="368" y2="102" stroke="currentColor" stroke-width="1.8" />
+
+            <rect x="424" y="16" width="296" height="158" rx="8" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="572" y="48" text-anchor="middle" fill="#0284c7" font-size="12.5" font-weight="bold">为什么下支路 B 毫无存在感？</text>
+            <text x="572" y="84" text-anchor="middle" fill="currentColor" font-size="11.5">• 若 A=1：上支路已导通，下支路 B 通不通无所谓</text>
+            <text x="572" y="114" text-anchor="middle" fill="currentColor" font-size="11.5">• 若 A=0：上下两路都断，B 闭合也白搭</text>
+            <text x="572" y="148" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="bold">结论：整个电路行为完全等价于单个 A</text>
+          </svg>
+          <figcaption>图 2-19：吸收律 A + AB = A 物理开关等效图——下支路的开关 B 永远无法左右电路最终通断，被上支路 A 彻底吸收</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s024_img3.png" alt="冗余律核心配项技巧原图" style="max-height:140px;width:auto;" />
+          <figcaption>图 2-20：PPT 第 24 页冗余律证明的核心破局一步——利用互补律为多余项 $BC$ 乘上 $(A+\overline{A})$（来源：第 2 讲 PPT 第 24 页）</figcaption>
         </figure>
 
         <p><strong>（4）异或与同或的核心定律证明</strong></p>
@@ -818,14 +940,71 @@
         <!-- 第 5 节：逻辑函数的 5 种表示法与手把手互转 -->
         <h2 id="sec-5">5. 逻辑函数的 5 种表示法与手把手互转 <span class="exam-tag badge-high">高频</span></h2>
 
-        <p>描述同一个数字电路的逻辑功能，在工程和考试中一共有 <strong>5 种常见表示法</strong>：<strong>真值表、逻辑函数式、逻辑图、卡诺图、波形图</strong>。它们就像同一个人在不同场合穿的 5 件衣服——本质逻辑完全一模一样，但各自适合不同的场景：真值表最直观无歧义，逻辑式最方便代数化简，逻辑图直接对应硬件焊接，卡诺图专治图形化简，而波形图则是示波器上真正看到的电信号时间轨迹。考试最喜欢让你在它们之间来回互转！</p>
+        <p>描述同一个数字电路的逻辑功能，在工程和考试中一共有 <strong>5 种常见表示法</strong>：<strong>真值表、逻辑函数式、逻辑图、卡诺图、波形图</strong>。它们就像同一个人在不同场合穿的 5 件衣服——本质逻辑完全一模一样，但各自适合不同的场景：真值表最直观无歧义，逻辑式最方便代数化简，逻辑图直接对应硬件焊接，卡诺图专治图形化简，而波形图则是示波器上真正看到的电信号时间轨迹。考试最喜欢让你在它们之间来回互转！图 2-21 用语法树对比了反演规则加括号保护的必要性，而图 2-22 与图 2-23 则串联起了 PPT 第 34 页的逻辑式展开实例与五维表示法的闭环互转路线。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="反演规则括号保护树示意图">
+            <rect x="16" y="16" width="340" height="168" rx="8" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <text x="186" y="38" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="bold">❌ 不加括号直接替换（优先级被抢！）</text>
+            <text x="186" y="68" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">F = A·B̅ + C</text>
+            <line x1="186" y1="76" x2="186" y2="100" stroke="#dc2626" stroke-width="1.6" />
+            <text x="186" y="122" text-anchor="middle" fill="#dc2626" font-family="monospace" font-size="13">误写：A̅ + B · C̅</text>
+            <text x="186" y="152" text-anchor="middle" fill="currentColor" font-size="11">新乘号抢先结合了 B·C̅，结果全错！</text>
+
+            <rect x="384" y="16" width="340" height="168" rx="8" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="554" y="38" text-anchor="middle" fill="#16a34a" font-size="12.5" font-weight="bold">✅ 先添括号保护树，再逐项反演</text>
+            <text x="554" y="68" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">F = (A · B̅) + C</text>
+            <line x1="554" y1="76" x2="554" y2="100" stroke="#16a34a" stroke-width="1.6" />
+            <text x="554" y="122" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="13" font-weight="bold">正解：F̅ = (A̅ + B) · C̅</text>
+            <text x="554" y="152" text-anchor="middle" fill="currentColor" font-size="11">括号锁定了原来的运算树层级，绝不出错</text>
+          </svg>
+          <figcaption>图 2-21：反演规则括号保护树——乘积项必须先套上括号锁定运算层级，再执行符号与变量取反</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s034_img2.png" alt="逻辑函数式最小项展开原图" style="max-height:130px;width:auto;" />
+          <figcaption>图 2-22：PPT 第 34 页给出的三变量逻辑函数标准最小项展开式 $F = \overline{A} = \overline{A}\overline{B}\overline{C} + \overline{A}\overline{B}C + \overline{A}B\overline{C} + \overline{A}BC$（来源：第 2 讲 PPT 第 34 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 760 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="逻辑函数五维表示法互转流图">
+            <rect x="20" y="76" width="118" height="52" rx="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <text x="79" y="100" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">1. 文字描述</text>
+            <text x="79" y="118" text-anchor="middle" fill="currentColor" font-size="10">功能需求</text>
+            <line x1="138" y1="102" x2="176" y2="102" stroke="#0284c7" stroke-width="1.8" />
+            <rect x="176" y="76" width="118" height="52" rx="8" fill="none" stroke="#0284c7" stroke-width="2" />
+            <text x="235" y="100" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="bold">2. 真值表</text>
+            <text x="235" y="118" text-anchor="middle" fill="currentColor" font-size="10">2ⁿ 行唯一真值</text>
+            <line x1="294" y1="102" x2="332" y2="102" stroke="#16a34a" stroke-width="1.8" />
+            <rect x="332" y="76" width="118" height="52" rx="8" fill="none" stroke="#16a34a" stroke-width="2" />
+            <text x="391" y="100" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="bold">3. 逻辑式</text>
+            <text x="391" y="118" text-anchor="middle" fill="currentColor" font-size="10">挑1写与或式</text>
+            <line x1="450" y1="88" x2="496" y2="56" stroke="#d97706" stroke-width="1.8" />
+            <line x1="450" y1="116" x2="496" y2="148" stroke="#7c3aed" stroke-width="1.8" />
+            <rect x="496" y="24" width="130" height="52" rx="8" fill="none" stroke="#d97706" stroke-width="2" />
+            <text x="561" y="48" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">4. 逻辑图</text>
+            <text x="561" y="66" text-anchor="middle" fill="currentColor" font-size="10">门电路硬件连线</text>
+            <rect x="496" y="128" width="130" height="52" rx="8" fill="none" stroke="#7c3aed" stroke-width="2" />
+            <text x="561" y="152" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">5. 卡诺图/波形</text>
+            <text x="561" y="170" text-anchor="middle" fill="currentColor" font-size="10">化简与时序验证</text>
+          </svg>
+          <figcaption>图 2-23：逻辑函数五维表示法互转流图——以真值表和逻辑式为中枢，向左接需求、向右直通电路与波形</figcaption>
+        </figure>
 
         <h3 id="sec-5-1">5.1 从零开始：如何把“文字需求”翻译成“真值表”和“逻辑式”？</h3>
         <p>很多零基础同学做设计大题第一步就卡死：“题目给了我一段中文描述，我该怎么写出真值表？”记住这个标准四步流水线：</p>
         <ol>
           <li><strong>确定输入与输出变量</strong>：看有几个控制条件（设为输入 $A, B, C \dots$）和几个被控制的结果（设为输出 $F$）。</li>
           <li><strong>人为规定 0 和 1 的物理含义（正逻辑约定）</strong>：比如“同意=1，反对=0”、“门开=1，门关=0”。</li>
-          <li><strong>按自然二进制顺序列出全部 $2^n$ 行输入组合</strong>：比如 3 个输入就有 $2^3 = 8$ 行，从 <code>000</code> 一直写到 <code>111</code>，绝对不能漏行！然后逐行读题意，把输出 $F$ 填成 <code>0</code> 或 <code>1</code>。</li>
+          <li><strong>按自然二进制顺序列出全部 $2^n$ 行输入组合</strong>：比如 3 个输入就有 $2^3 = 8$ 行，从 <code>000</code> 一直写到 <code>111</code>，绝对不能漏行！然后逐行读题意，把输出 $F$ 填成 <code>0</code> 或 <code>1</code>。图 2-24 展示了 PPT 第 28 页的标准 3 变量真值表版式。</li>
+        </ol>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s028_img1.png" alt="三变量标准真值表原图" style="max-height:280px;width:auto;" />
+          <figcaption>图 2-24：PPT 第 28 页展示的标准三变量真值表——按 000 到 111 二进制顺序穷举全部 8 种输入组合（来源：第 2 讲 PPT 第 28 页）</figcaption>
+        </figure>
+
+        <ol start="4">
           <li><strong>从真值表“挑 1 写与或式”</strong>：把所有输出 $F=1$ 的行找出来。每一行对应一个乘积项（规定：该行里变量取 <code>1</code> 就写原变量，取 <code>0</code> 就写反变量），最后把这些乘积项全用 <code>+</code> 连起来！</li>
         </ol>
 
@@ -944,7 +1123,42 @@
 
         <h3 id="sec-5-2">5.2 由“逻辑图”反推“逻辑式”的逐级剥洋葱法</h3>
         <p>PPT 第 35 页特别提醒：“<strong>给出逻辑图应该能写出逻辑式</strong>”。遇到多层门电路嵌套时，千万不要试图一眼看穿最终结果，而应该<strong>从左到右给每一个中间门的脚标写上临时表达式</strong>（就像剥洋葱一样逐级推进）：</p>
-        <p>例如 PPT 第 27 页的小电路图：输入 $A, B$ 先各经过一个非门（框内写 <code>1</code>、输出带圈），分别得到 $\overline{A}$ 和 $\overline{B}$；然后上路 $A$ 和 $\overline{B}$ 进第一个与门得 $A\overline{B}$，下路 $\overline{A}$ 和 $B$ 进第二个与门得 $\overline{A}B$；最后两路一起进或门（<code>≥1</code>），直接写出 $Y = A\overline{B} + \overline{A}B = A \oplus B$！只要逐级标出中间线的值，再复杂的图也绝对不会写错。</p>
+        <p>例如 PPT 第 27 页的小电路图：输入 $A, B$ 先各经过一个非门（框内写 <code>1</code>、输出带圈），分别得到 $\overline{A}$ 和 $\overline{B}$；然后上路 $A$ 和 $\overline{B}$ 进第一个与门得 $A\overline{B}$，下路 $\overline{A}$ 和 $B$ 进第二个与门得 $\overline{A}B$；最后两路一起进或门（<code>≥1</code>），直接写出 $Y = A\overline{B} + \overline{A}B = A \oplus B$！只要逐级标出中间线的值，再复杂的图也绝对不会写错。图 2-25 演示了三变量两级门电路的“逐级剥洋葱”标注法。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3变量门连线逐级剥洋葱图">
+            <text x="36" y="48" fill="currentColor" font-family="monospace" font-size="13" font-weight="bold">A</text>
+            <text x="36" y="96" fill="currentColor" font-family="monospace" font-size="13" font-weight="bold">B</text>
+            <text x="36" y="148" fill="currentColor" font-family="monospace" font-size="13" font-weight="bold">C</text>
+            <line x1="56" y1="44" x2="180" y2="44" stroke="currentColor" stroke-width="1.6" />
+            <line x1="56" y1="92" x2="110" y2="92" stroke="currentColor" stroke-width="1.6" />
+            <polygon points="110,80 110,104 134,92" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <circle cx="139" cy="92" r="3.5" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <line x1="143" y1="92" x2="180" y2="92" stroke="currentColor" stroke-width="1.6" />
+            <text x="160" y="82" text-anchor="middle" fill="#dc2626" font-family="monospace" font-size="11">B̅</text>
+            <line x1="56" y1="144" x2="180" y2="144" stroke="currentColor" stroke-width="1.6" />
+
+            <rect x="180" y="34" width="60" height="44" rx="4" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="210" y="61" text-anchor="middle" fill="#0284c7" font-size="14" font-weight="bold">&amp;</text>
+            <line x1="165" y1="92" x2="165" y2="66" stroke="currentColor" stroke-width="1.4" />
+            <line x1="165" y1="66" x2="180" y2="66" stroke="currentColor" stroke-width="1.4" />
+            <line x1="240" y1="56" x2="360" y2="56" stroke="currentColor" stroke-width="1.6" />
+            <text x="300" y="46" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="12" font-weight="bold">P₁ = AB̅</text>
+
+            <rect x="180" y="114" width="60" height="44" rx="4" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="210" y="141" text-anchor="middle" fill="#0284c7" font-size="14" font-weight="bold">&amp;</text>
+            <line x1="150" y1="92" x2="150" y2="124" stroke="currentColor" stroke-width="1.4" />
+            <line x1="150" y1="124" x2="180" y2="124" stroke="currentColor" stroke-width="1.4" />
+            <line x1="240" y1="136" x2="360" y2="136" stroke="currentColor" stroke-width="1.6" />
+            <text x="300" y="126" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="12" font-weight="bold">P₂ = B̅C</text>
+
+            <rect x="360" y="70" width="64" height="52" rx="4" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="392" y="102" text-anchor="middle" fill="#16a34a" font-size="14" font-weight="bold">≥1</text>
+            <line x1="424" y1="96" x2="490" y2="96" stroke="currentColor" stroke-width="1.8" />
+            <text x="502" y="101" fill="#16a34a" font-family="monospace" font-size="14" font-weight="bold">F = AB̅ + B̅C</text>
+          </svg>
+          <figcaption>图 2-25：三变量门电路连线与逐级剥洋葱推导图——先在中间节点标出 P₁、P₂，再汇聚成最终输出表达式</figcaption>
+        </figure>
 
         <!-- 第 6 节：最小项、最大项与卡诺图初步 -->
         <h2 id="sec-6">6. 最小项 $m_i$、最大项 $M_i$ 与卡诺图初步 <span class="exam-tag badge-high">高频</span></h2>
@@ -954,7 +1168,12 @@
         <h3 id="sec-6-1">6.1 最小项 $m_i$（Minterm）的定义与 5 大性质</h3>
         <p><strong>定义</strong>：对于 $n$ 个变量的逻辑函数，如果一个<strong>乘积项（与项）</strong>中<strong>不多不少正好包含了全部 $n$ 个变量</strong>，且每个变量只以原变量或反变量的形式出现一次，那么这个乘积项就叫做 $n$ 变量的一个<strong>最小项</strong>。$n$ 个变量共有 $2^n$ 个最小项。</p>
         <p><strong>编号规则（极其重要！）</strong>：记作 $m_i$。把最小项里的<strong>原变量看作 <code>1</code>，反变量看作 <code>0</code></strong>，按变量规定顺序拼成一个 $n$ 位二进制数，它对应的十进制整数就是下标 $i$。</p>
-        <p>以 3 变量 $F(A, B, C)$ 为例（$A$ 在最高位，$C$ 在最低位）：$\overline{A}\overline{B}\overline{C}$ 对应二进制 <code>000</code> $= 0$，所以记作 $m_0$；$\overline{A}BC$ 对应 <code>011</code> $= 3$，记作 $m_3$；$ABC$ 对应 <code>111</code> $= 7$，记作 $m_7$。</p>
+        <p>以 3 变量 $F(A, B, C)$ 为例（$A$ 在最高位，$C$ 在最低位）：$\overline{A}\overline{B}\overline{C}$ 对应二进制 <code>000</code> $= 0$，所以记作 $m_0$；$\overline{A}BC$ 对应 <code>011</code> $= 3$，记作 $m_3$；$ABC$ 对应 <code>111</code> $= 7$，记作 $m_7$。图 2-26 列出了 PPT 第 30 页的 3 变量全部 8 个最小项。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s030_img4.png" alt="三变量8个最小项标准排列原图" />
+          <figcaption>图 2-26：PPT 第 30 页列出的三变量全部 8 个最小项，从 $\overline{A}\overline{B}\overline{C}$ ($m_0$) 到 $ABC$ ($m_7$) 一字排开（来源：第 2 讲 PPT 第 30 页）</figcaption>
+        </figure>
 
         <p><strong>最小项的 5 条核心性质</strong>：</p>
         <ol>
@@ -974,7 +1193,27 @@
 
         <p><strong>最大项与最小项的黄金公式</strong>：</p>
         <div class="formula-block">$$M_i = \overline{m_i}, \qquad m_i = \overline{M_i}$$</div>
-        <p>验证一下：$m_2 = \overline{A}B\overline{C}$，两边取反用摩根定律得 $\overline{m_2} = A + \overline{B} + C = M_2$！严丝合缝！因此最大项也有对偶的性质：任意输入下只有一个最大项为 <code>0</code>；所有最大项之积恒为 <code>0</code>；任意两个不同最大项之和恒为 <code>1</code>；把真值表中输出 $F=0$ 的行对应的最大项全乘起来，就得到唯一的<strong>标准或与式</strong>，简记为 $F = \prod M(\dots)$。更妙的是：<strong>$\sum m$ 里没出现的编号，全都在 $\prod M$ 里！</strong>（例如 3 变量函数若 $F = \sum m(3, 5, 6, 7)$，那么不用算就知道它的标准或与式一定是 $F = \prod M(0, 1, 2, 4)$！）</p>
+        <p>验证一下：$m_2 = \overline{A}B\overline{C}$，两边取反用摩根定律得 $\overline{m_2} = A + \overline{B} + C = M_2$！严丝合缝！因此最大项也有对偶的性质：任意输入下只有一个最大项为 <code>0</code>；所有最大项之积恒为 <code>0</code>；任意两个不同最大项之和恒为 <code>1</code>；把真值表中输出 $F=0$ 的行对应的最大项全乘起来，就得到唯一的<strong>标准或与式</strong>，简记为 $F = \prod M(\dots)$。更妙的是：<strong>$\sum m$ 里没出现的编号，全都在 $\prod M$ 里！</strong>（例如 3 变量函数若 $F = \sum m(3, 5, 6, 7)$，那么不用算就知道它的标准或与式一定是 $F = \prod M(0, 1, 2, 4)$！）图 2-27 直观展示了这种“你取 1、我取 0，下标全集互补”的黄金对称关系。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="最小项与最大项互补关系图">
+            <rect x="20" y="20" width="320" height="150" rx="8" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="180" y="46" text-anchor="middle" fill="#0284c7" font-size="13" font-weight="bold">最小项集合 ∑m (真值表 F=1 的行)</text>
+            <text x="180" y="80" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">例：∑m(3, 5, 6, 7)</text>
+            <text x="180" y="112" text-anchor="middle" fill="currentColor" font-size="11.5">原变量=1，反变量=0</text>
+            <text x="180" y="142" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="12">mᵢ 只在第 i 行为 1</text>
+
+            <line x1="340" y1="95" x2="400" y2="95" stroke="#d97706" stroke-width="2" />
+            <text x="370" y="82" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">Mᵢ = mᵢ̅</text>
+
+            <rect x="400" y="20" width="320" height="150" rx="8" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="560" y="46" text-anchor="middle" fill="#16a34a" font-size="13" font-weight="bold">最大项集合 ∏M (真值表 F=0 的行)</text>
+            <text x="560" y="80" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">补集：∏M(0, 1, 2, 4)</text>
+            <text x="560" y="112" text-anchor="middle" fill="currentColor" font-size="11.5">原变量=0，反变量=1</text>
+            <text x="560" y="142" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="12">Mᵢ 只在第 i 行为 0</text>
+          </svg>
+          <figcaption>图 2-27：最小项 $m_i$ 与最大项 $M_i$ 黄金互补关系图——同一函数下两者下标集合互为全集补集，单点恒满足 $M_i = \overline{m_i}$</figcaption>
+        </figure>
 
         <h3 id="sec-6-3">6.3 手把手把非标准式展开成 $\sum m$ 和 $\prod M$</h3>
         <div class="example-box">
@@ -1000,13 +1239,23 @@
             <li><strong>直接互补写出 $\prod M$</strong>：3 变量共有 $0 \sim 7$ 这 8 个编号。既然 $F=1$ 占了 $\{1, 3, 4, 5, 7\}$，那么剩下的 $\{0, 2, 6\}$ 就是 $F=0$ 的行！因此标准或与式为：
               <div class="formula-block">$$F(A, B, C) = \prod M(0, 2, 6) = (A+B+C)(A+\overline{B}+C)(\overline{A}+\overline{B}+C)$$</div>
             </li>
-            <li><strong>填入三变量卡诺图</strong>：在编号为 <code>1, 3, 4, 5, 7</code> 的格子里填 <code>1</code>，在编号为 <code>0, 2, 6</code> 的格子里填 <code>0</code>（见图 2-7 的三变量网格映射）。</li>
+            <li><strong>填入三变量卡诺图</strong>：在编号为 <code>1, 3, 4, 5, 7</code> 的格子里填 <code>1</code>，在编号为 <code>0, 2, 6</code> 的格子里填 <code>0</code>（见图 2-7 的三变量网格映射）。图 2-28 展示了 PPT 第 33 页对单个非最小项 $\overline{A}$ 配齐缺项后一口气拆成 4 个最小项的经典写法。</li>
           </ol>
         </div>
 
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s033_img4.png" alt="非最小项展开成4个最小项原图" style="max-height:130px;width:auto;" />
+          <figcaption>图 2-28：PPT 第 33 页演示非最小项 $\overline{A}$ 乘以完备因子 $(B+\overline{B})(C+\overline{C})$ 展开成 4 个最小项（来源：第 2 讲 PPT 第 33 页）</figcaption>
+        </figure>
+
         <h3 id="sec-6-4">6.4 卡诺图初步：格雷码排列、高低位顺序与约束项 `×`</h3>
         <p>PPT 第 36~43 页为我们引出了下一讲的主角——<strong>卡诺图（Karnaugh Map，简称 K-map）</strong>。它本质上就是把真值表重新折叠成一张 $2\times 2$、$2\times 4$ 或 $4\times 4$ 的二维方格阵，并且强迫<strong>几何位置相邻的格子（包括最左列与最右列、最上行与最下行“卷绕”相邻），在逻辑上也必须是相邻最小项</strong>！</p>
-        <p>要做到“几何相邻 = 逻辑相邻”，坐标轴绝不能按 <code>00, 01, 10, 11</code> 排，而<strong>必须按 2 位格雷码 <code>00, 01, 11, 10</code> 排列</strong>（注意 <code>11</code> 在 <code>10</code> 前面，所以编号 3 在 2 前面，编号 7 在 6 前面，12~15 行在 8~11 行前面！）。</p>
+        <p>要做到“几何相邻 = 逻辑相邻”，坐标轴绝不能按 <code>00, 01, 10, 11</code> 排，而<strong>必须按 2 位格雷码 <code>00, 01, 11, 10</code> 排列</strong>（注意 <code>11</code> 在 <code>10</code> 前面，所以编号 3 在 2 前面，编号 7 在 6 前面，12~15 行在 8~11 行前面！）。当遇到 8421 BCD 码中永远不会出现的伪码时，PPT 第 41 页引入了“无所谓项（约束条件）”记号（图 2-29），在卡诺图中统一填为 `×`。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec02/s041_img1.png" alt="无所谓项约束条件定义原图" style="max-height:90px;width:auto;" />
+          <figcaption>图 2-29：PPT 第 41 页对“无所谓项（约束条件）”的记号说明，对应 8421 BCD 码中永不出现的 $1010\sim 1111$ 组合（来源：第 2 讲 PPT 第 41 页）</figcaption>
+        </figure>
 
         <figure class="figure-card">
           <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二三四变量卡诺图最小项编号映射图">

@@ -97,8 +97,37 @@
             <li><strong>假设初始 $Q = 1$：</strong>经过非门 2 取反，得到 $\overline{Q} = 0$；这个 $0$ 绕回来喂给非门 1，再次取反得到 $Q = 1$。两者严丝合缝、自洽循环！只要不断电，它就会永远稳稳地保持在 $Q = 1, \overline{Q} = 0$。</li>
             <li><strong>假设初始 $Q = 0$：</strong>经过非门 2 取反，得到 $\overline{Q} = 1$；这个 $1$ 绕回来喂给非门 1，再次取反得到 $Q = 0$。同样严丝合缝、自洽循环！它会永远稳稳地保持在 $Q = 0, \overline{Q} = 1$。</li>
           </ul>
-          <p>这种只有两个稳定平衡点（要么 $(1,0)$，要么 $(0,1)$）的电路，在电子学上称为<strong>双稳态电路（Bistable Circuit）</strong>。这就是数字世界“1 比特记忆”的物理起源！</p>
+          <p>这种只有两个稳定平衡点（要么 $(1,0)$，要么 $(0,1)$）的电路，在电子学上称为<strong>双稳态电路（Bistable Circuit）</strong>。这就是数字世界“1 比特记忆”的物理起源！如下图所示的正反馈环路：</p>
         </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 640 175" width="100%" height="175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="双稳态反相器正反馈环路原理图">
+            <rect x="0" y="0" width="640" height="175" fill="none" />
+            <rect x="30" y="18" width="270" height="140" rx="8" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,4" />
+            <text x="165" y="38" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="700">双稳态正反馈环路（1-bit 记忆核）</text>
+            <polygon points="85,55 85,95 125,75" fill="rgba(37,99,235,0.12)" stroke="currentColor" stroke-width="2" />
+            <circle cx="131" cy="75" r="5" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="100" y="80" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">G1</text>
+            <polygon points="235,105 235,145 195,125" fill="rgba(22,163,74,0.12)" stroke="currentColor" stroke-width="2" />
+            <circle cx="189" cy="125" r="5" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="218" y="130" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">G2</text>
+            <polyline points="136,75 265,75 265,125 235,125" fill="none" stroke="#2563eb" stroke-width="2" />
+            <polyline points="184,125 55,125 55,75 85,75" fill="none" stroke="#16a34a" stroke-width="2" />
+            <circle cx="265" cy="75" r="3.5" fill="#2563eb" />
+            <line x1="265" y1="75" x2="290" y2="75" stroke="#2563eb" stroke-width="2" />
+            <text x="285" y="65" fill="#2563eb" font-size="13" font-weight="700">Q</text>
+            <circle cx="55" cy="125" r="3.5" fill="#16a34a" />
+            <line x1="55" y1="125" x2="36" y2="125" stroke="#16a34a" stroke-width="2" />
+            <text x="42" y="114" fill="#16a34a" font-size="13" font-weight="700">Q̄</text>
+            <rect x="330" y="22" width="285" height="60" rx="6" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.2" />
+            <text x="345" y="45" fill="#2563eb" font-size="13" font-weight="700">稳态 A（存 1）：Q = 1 → G2取反 → Q̄ = 0</text>
+            <text x="345" y="68" fill="currentColor" font-size="12">Q̄ = 0 绕回 G1 取反 → 维持 Q = 1（死锁自洽）</text>
+            <rect x="330" y="95" width="285" height="60" rx="6" fill="rgba(22,163,74,0.08)" stroke="#16a34a" stroke-width="1.2" />
+            <text x="345" y="118" fill="#16a34a" font-size="13" font-weight="700">稳态 B（存 0）：Q = 0 → G2取反 → Q̄ = 1</text>
+            <text x="345" y="141" fill="currentColor" font-size="12">Q̄ = 1 绕回 G1 取反 → 维持 Q = 0（死锁自洽）</text>
+          </svg>
+          <figcaption>图 8-0：两个首尾相连反相器构成的双稳态正反馈环路与两种稳态自洽机制</figcaption>
+        </figure>
 
         <p>不过，两个纯非门首尾相连有个致命缺陷：它虽然能记住 $0$ 或 $1$，但没有对外的控制引脚，上电后随机落入哪一态就再也改不了了，就像一个没有拉链的保险箱。为了能让外部信号随时“往里写 1”或“往里写 0”，我们需要把两个非门升级为两个带有外部控制端的<strong>二输入与非门</strong>或<strong>二输入或非门</strong>——这就是<strong>基本 SR 锁存器（Basic SR Latch）</strong>。</p>
 
@@ -126,6 +155,12 @@
           <li><strong>情况四：$\overline{S_D} = 0, \overline{R_D} = 0$（非法 / 禁止状态，Forbidden）</strong><br />
           如果同时让两个低有效脚都变成 $0$，门 $a$ 和门 $b$ 都收到了 $0$，于是“有 0 出 1”同时生效，强行输出 $Q = 1$ 且 $\overline{Q} = 1$！这直接破坏了 $Q$ 与 $\overline{Q}$ 必须逻辑互补的基本约定。更灾难的是<strong>撤去输入的那一瞬间</strong>：假如 $\overline{S_D}$ 和 $\overline{R_D}$ 同时从 $0$ 跳变回 $1$（试图进入保持态），门 $a$ 和门 $b$ 此时都面对 $(1,1)$ 输入，同时试图把自己的输出从 $1$ 拉成 $0$。在实际物理电路中，两个门电路的晶体管传输延迟总有微小的制造差异（哪怕差 0.1 纳秒）：谁先拉低到 0，谁就把对方锁死在 1！于是最终可能落入 $(0,1)$，也可能落入 $(1,0)$，完全不可预测——这就是所谓的<strong>不定态竞争（Race Condition）</strong>。因此工程上必须严格规定：禁止同时出现 $\overline{S_D}=\overline{R_D}=0$。</li>
         </ol>
+
+        <p>老师在 PPT 第 5 页特别用醒目的文字提醒了这一禁忌的物理后果，结合下图可加深记忆：</p>
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec08/s005_img3.png" alt="基本SR锁存器同时撤去低电平的不定态警告" />
+          <figcaption>图 8-1a：PPT 第 5 页重点提示——当 $\overline{R_D}=0, \overline{S_D}=0$ 同时撤去时输出不确定，故必须禁用</figcaption>
+        </figure>
 
         <figure class="figure-card">
           <svg viewBox="0 0 640 240" width="100%" height="240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="与非门与或非门基本SR锁存器对比结构图">
@@ -233,9 +268,60 @@
         </ul>
 
         <figure class="figure-card">
-          <img src="../assets/ppt_img/lec08/s009_img1.png" alt="门控RS触发器功能表" />
-          <figcaption>图 8-3：高电平有效门控 SR 锁存器功能表（来源：第 8 讲 PPT 第 9 页）</figcaption>
+          <svg viewBox="0 0 640 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="门控同步SR锁存器内部四与非门结构图">
+            <rect x="0" y="0" width="640" height="200" fill="none" />
+            <rect x="90" y="15" width="210" height="170" rx="8" fill="rgba(217,119,6,0.06)" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,4" />
+            <text x="195" y="34" text-anchor="middle" fill="#d97706" font-size="12" font-weight="700">前级时钟控制门（CP=1开放）</text>
+            <rect x="330" y="15" width="240" height="170" rx="8" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5,4" />
+            <text x="450" y="34" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="700">后级基本 SR 锁存器（0有效）</text>
+            <rect x="130" y="50" width="64" height="42" rx="4" fill="rgba(217,119,6,0.12)" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="199" cy="71" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <text x="162" y="76" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">c (&amp;)</text>
+            <rect x="130" y="118" width="64" height="42" rx="4" fill="rgba(217,119,6,0.12)" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="199" cy="139" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <text x="162" y="144" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">d (&amp;)</text>
+            <line x1="45" y1="60" x2="130" y2="60" stroke="currentColor" stroke-width="1.8" />
+            <text x="35" y="64" text-anchor="end" fill="#16a34a" font-size="13" font-weight="700">S</text>
+            <line x1="45" y1="150" x2="130" y2="150" stroke="currentColor" stroke-width="1.8" />
+            <text x="35" y="154" text-anchor="end" fill="#dc2626" font-size="13" font-weight="700">R</text>
+            <line x1="45" y1="105" x2="105" y2="105" stroke="#d97706" stroke-width="2" />
+            <polyline points="105,82 105,128" fill="none" stroke="#d97706" stroke-width="2" />
+            <line x1="105" y1="82" x2="130" y2="82" stroke="#d97706" stroke-width="2" />
+            <line x1="105" y1="128" x2="130" y2="128" stroke="#d97706" stroke-width="2" />
+            <circle cx="105" cy="105" r="3" fill="#d97706" />
+            <text x="35" y="109" text-anchor="end" fill="#d97706" font-size="13" font-weight="700">CP</text>
+            <rect x="370" y="50" width="68" height="42" rx="4" fill="rgba(37,99,235,0.12)" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="443" cy="71" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <text x="404" y="76" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">a (&amp;)</text>
+            <rect x="370" y="118" width="68" height="42" rx="4" fill="rgba(37,99,235,0.12)" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="443" cy="139" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <text x="404" y="144" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">b (&amp;)</text>
+            <line x1="204" y1="71" x2="370" y2="60" stroke="currentColor" stroke-width="1.8" />
+            <text x="275" y="58" fill="currentColor" font-size="11">S̄ (CP=1)</text>
+            <line x1="204" y1="139" x2="370" y2="150" stroke="currentColor" stroke-width="1.8" />
+            <text x="275" y="160" fill="currentColor" font-size="11">R̄ (CP=1)</text>
+            <polyline points="448,71 495,71 495,98 350,115 350,128 370,128" fill="none" stroke="#2563eb" stroke-width="1.6" />
+            <polyline points="448,139 495,139 495,112 350,95 350,82 370,82" fill="none" stroke="#16a34a" stroke-width="1.6" />
+            <line x1="495" y1="71" x2="545" y2="71" stroke="#2563eb" stroke-width="2" />
+            <circle cx="495" cy="71" r="3" fill="#2563eb" />
+            <text x="555" y="75" fill="#2563eb" font-size="13" font-weight="700">Q</text>
+            <line x1="495" y1="139" x2="545" y2="139" stroke="#16a34a" stroke-width="2" />
+            <circle cx="495" cy="139" r="3" fill="#16a34a" />
+            <text x="555" y="143" fill="#16a34a" font-size="13" font-weight="700">Q̄</text>
+          </svg>
+          <figcaption>图 8-2b：门控同步 SR 锁存器内部四与非门结构图（前级 c/d 负责时钟封锁，后级 a/b 负责锁存）</figcaption>
         </figure>
+
+        <div class="figure-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec08/s009_img1.png" alt="门控RS触发器功能表" />
+            <figcaption>图 8-3：高电平有效门控 SR 锁存器完整功能表（来源：第 8 讲 PPT 第 9 页）</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec08/s009_img2.png" alt="RS触发器简化功能表" />
+            <figcaption>图 8-3b：门控 SR 触发器高电平有效时简化功能表（来源：第 8 讲 PPT 第 9 页）</figcaption>
+          </figure>
+        </div>
 
         <h3>2.2 零跳步推导：SR 锁存器的特性方程</h3>
         <p>什么叫<strong>特性方程（Characteristic Equation）</strong>？就是用逻辑代数式精确写出“下一个状态 $Q^{n+1}$”和“当前状态 $Q^n$、当前输入 $S, R$”之间的数学关系。我们从真值表和卡诺图一步步推出来（绝对不靠死背）：</p>
@@ -250,7 +336,12 @@
         <div class="formula-block">
           $$Q^{n+1} = S + \overline{R}Q^n \quad (\text{约束条件：} SR = 0)$$
         </div>
-        <p>我们来验算一下这个公式是不是完全自洽：若 $S=1, R=0$，则 $Q^{n+1} = 1 + 1\cdot Q^n = 1$（置 1）；若 $S=0, R=1$，则 $Q^{n+1} = 0 + 0\cdot Q^n = 0$（清 0）；若 $S=0, R=0$，则 $Q^{n+1} = 0 + 1\cdot Q^n = Q^n$（保持）。分毫不差！</p>
+        <p>我们来验算一下这个公式是不是完全自洽：若 $S=1, R=0$，则 $Q^{n+1} = 1 + 1\cdot Q^n = 1$（置 1）；若 $S=0, R=1$，则 $Q^{n+1} = 0 + 0\cdot Q^n = 0$（清 0）；若 $S=0, R=0$，则 $Q^{n+1} = 0 + 1\cdot Q^n = Q^n$（保持）。分毫不差！对照 PPT 第 11 页的 8 行完整现态-次态真值表可逐行核验：</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec08/s011_img4.png" alt="RS触发器8行完整现态次态真值表" />
+          <figcaption>图 8-3c：SR 触发器 8 行完整现态 $Q^n$ 与输入 $S,R$ 决定次态 $Q^{n+1}$ 真值表（来源：PPT 第 11 页）</figcaption>
+        </figure>
 
         <h3>2.3 电平触发 D 锁存器：如何彻底消灭 $SR=1$ 非法态？</h3>
         <p>在实际写代码或搭电路时，$SR=0$ 这个约束条件实在太烦人了——万一上游电路抽风同时输出了 $S=1, R=1$ 怎么办？工程大师想出了一个天才的改法：既然 $S$ 和 $R$ 不能同时为 $1$，那我干脆只留一根数据线 $D$，让 $S = D$，同时经过一个非门让 $R = \overline{D}$！</p>
@@ -258,7 +349,18 @@
         <div class="formula-block">
           $$Q^{n+1} = S + \overline{R}Q^n = D + \overline{\overline{D}}Q^n = D + D Q^n = D(1 + Q^n) = D$$
         </div>
-        <p>这就是大名鼎鼎的<strong>D 锁存器（Data Latch）</strong>：在使能/时钟有效电平期间（例如高电平 $CP=1$），$Q$ 直接无条件跟随 $D$（$Q^{n+1} = D$）；一旦时钟回到无效电平（$CP=0$），$Q$ 就把时钟关闭前最后那一刻的 $D$ 值死死锁住。</p>
+        <p>这就是大名鼎鼎的<strong>D 锁存器（Data Latch）</strong>：在使能/时钟有效电平期间（例如高电平 $CP=1$），$Q$ 直接无条件跟随 $D$（$Q^{n+1} = D$）；一旦时钟回到无效电平（$CP=0$），$Q$ 就把时钟关闭前最后那一刻的 $D$ 值死死锁住。PPT 第 15 页给出了高电平触发 D 触发器（锁存器）的简明功能表与动作规则：</p>
+
+        <div class="figure-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec08/s015_img3.png" alt="D触发器功能表" />
+            <figcaption>图 8-3d：D 锁存器/触发器最简功能表（$Q^{n+1}=D$，无约束态，来源：PPT 第 15 页）</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec08/s015_img1.png" alt="高电平触发D触发器功能说明" />
+            <figcaption>图 8-3e：PPT 第 15 页核心结论——$CP=0$ 保持原态，$CP=1$ 时输出紧随 $D$ 变化</figcaption>
+          </figure>
+        </div>
 
         <h3>2.4 电平触发的致命痛点：“透明”与“空翻”现象</h3>
         <p>加了时钟 $CP$ 之后，问题彻底解决了吗？<strong>远远没有！</strong>电平触发锁存器有一个与生俱来的阿喀琉斯之踵：<strong>在整个有效电平持续期间（比如 $CP=1$ 的整段高电平时间里），门一直是敞开的，输出 $Q$ 对输入是“透明（Transparent）”的。</strong></p>
@@ -267,6 +369,24 @@
           <li><strong>无法阻挡有效电平期间的输入抖动：</strong>只要 $CP=1$ 还没结束，输入端 $D$（或 $S, R$）哪怕只抖动了一个微小的毛刺，输出 $Q$ 就会立刻跟着上下跳变一次。</li>
           <li><strong>“空翻（Multiple Toggling / Race-Around）”痛点：</strong>如果把触发器的反相输出 $\overline{Q}$ 接回到输入端（比如构成二分频器或计数器，要求每来一个时钟脉冲输出只翻转一次），在 $CP=1$ 的高电平期间，假设 $Q$ 刚从 $0$ 翻成 $1$，$\overline{Q}$ 变成 $0$ 并迅速反馈回输入端；如果此时 $CP$ 依然处于高电平 $1$，这股反馈信号又会穿过敞开的大门，把 $Q$ 再次从 $1$ 翻回 $0$！于是在<strong>同一个时钟高电平脉冲内，输出疯狂地 $0 \to 1 \to 0 \to 1 \dots$ 连续翻转好几次</strong>，直到 $CP$ 变低才停下来，最终停在 $0$ 还是 $1$ 完全看门延迟和脉冲宽度的运气！这就是课本上反复强调的<strong>“空翻现象”</strong>。</li>
         </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 640 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电平触发锁存器在CP高电平期间发生空翻的灾难波形图">
+            <rect x="0" y="0" width="640" height="195" fill="none" />
+            <rect x="130" y="25" width="290" height="150" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3" />
+            <text x="275" y="42" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">CP = 1 透明窗口：门一直敞开！</text>
+            <text x="45" y="75" fill="currentColor" font-size="13" font-weight="700">CP</text>
+            <polyline points="75,85 130,85 130,55 420,55 420,85 595,85" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <text x="45" y="135" fill="currentColor" font-size="13" font-weight="700">Q (空翻)</text>
+            <polyline points="75,150 145,150 145,112 205,112 205,150 265,150 265,112 325,112 325,150 385,150 385,112 595,112" fill="none" stroke="#dc2626" stroke-width="2.2" />
+            <text x="175" y="104" text-anchor="middle" fill="#dc2626" font-size="11">翻1次</text>
+            <text x="235" y="166" text-anchor="middle" fill="#dc2626" font-size="11">翻2次</text>
+            <text x="295" y="104" text-anchor="middle" fill="#dc2626" font-size="11">翻3次</text>
+            <text x="355" y="166" text-anchor="middle" fill="#dc2626" font-size="11">翻4次</text>
+            <text x="505" y="104" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">CP下降沿锁死随机态！</text>
+          </svg>
+          <figcaption>图 8-4a：电平触发“空翻”灾难波形放大图（$CP=1$ 期间反馈信号反复穿门，导致 $Q$ 连续乱翻）</figcaption>
+        </figure>
 
         <figure class="figure-card">
           <svg viewBox="0 0 640 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电平触发锁存器与上升沿触发器波形对比图">
@@ -398,7 +518,31 @@
           <li><strong>保持时间（Hold Time，$t_h$）：</strong>在有效时钟沿到来<strong>之后</strong>，输入数据还必须继续维持不变的最短时间。好比快门按下去的瞬间，曝光还没完全结束，人不能立刻转身跑开。</li>
           <li><strong>传输延迟时间（Propagation Delay，$t_{pd}$ / $t_{CQ}$）：</strong>从有效时钟沿到达触发器开始，到输出端 $Q$ 真正稳定输出新状态为止所经过的时间延迟。</li>
         </ol>
-        <p>在手算画波形题时，题目通常会给出“输入在时钟沿前早已稳定”或“输入在时钟沿处变化”。记住一条考场画波形的黄金法则：<strong>当输入信号正好在有效时钟沿那一刻发生跳变时，触发器采样到的是跳变“之前”（即 $t - \varepsilon$ 时刻）的旧电平！</strong>（因为旧电平满足建立时间 $t_{su}$，而新电平来不及建立）。</p>
+        <p>在手算画波形题时，题目通常会给出“输入在时钟沿前早已稳定”或“输入在时钟沿处变化”。记住一条考场画波形的黄金法则：<strong>当输入信号正好在有效时钟沿那一刻发生跳变时，触发器采样到的是跳变“之前”（即 $t - \varepsilon$ 时刻）的旧电平！</strong>（因为旧电平满足建立时间 $t_{su}$，而新电平来不及建立）。下图直观标出了 $t_{su}$、$t_h$ 禁区窗口与输出延迟 $t_{pd}$ 的时序关系：</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 640 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="边沿触发器tsu建立时间th保持时间与tpd传输延迟时序窗口放大图">
+            <rect x="0" y="0" width="640" height="195" fill="none" />
+            <rect x="210" y="20" width="65" height="150" fill="rgba(217,119,6,0.12)" stroke="none" />
+            <rect x="275" y="20" width="45" height="150" fill="rgba(220,38,38,0.10)" stroke="none" />
+            <line x1="275" y1="15" x2="275" y2="175" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3" />
+            <line x1="375" y1="120" x2="375" y2="170" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3" />
+            <text x="45" y="55" fill="currentColor" font-size="13" font-weight="700">CLK</text>
+            <polyline points="75,65 275,65 275,30 580,30" fill="none" stroke="#2563eb" stroke-width="2.2" />
+            <polygon points="275,42 270,52 280,52" fill="#2563eb" />
+            <text x="45" y="105" fill="currentColor" font-size="13" font-weight="700">D</text>
+            <polyline points="75,115 160,115 180,82 350,82 370,115 580,115" fill="none" stroke="#d97706" stroke-width="2.2" />
+            <text x="242" y="103" text-anchor="middle" fill="#d97706" font-size="11" font-weight="700">t_su (必须稳定)</text>
+            <text x="298" y="103" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">t_h</text>
+            <text x="45" y="155" fill="currentColor" font-size="13" font-weight="700">Q</text>
+            <polyline points="75,162 365,162 385,132 580,132" fill="none" stroke="#16a34a" stroke-width="2.2" />
+            <line x1="275" y1="172" x2="375" y2="172" stroke="#16a34a" stroke-width="1.8" />
+            <text x="325" y="187" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="700">t_pd (传输延迟 t_CQ)</text>
+            <text x="242" y="28" text-anchor="middle" fill="#d97706" font-size="11">建立窗口</text>
+            <text x="298" y="28" text-anchor="middle" fill="#dc2626" font-size="11">保持窗口</text>
+          </svg>
+          <figcaption>图 8-4c：边沿触发器建立时间 $t_{su}$、保持时间 $t_h$（采样禁区）与传输延迟 $t_{pd}$ 时序放大图</figcaption>
+        </figure>
 
         <h3>3.3.1 同步时序系统最高工作频率 $f_{\max}$ 零跳步推导与纳秒级计算例题</h3>
         <p>理解了建立时间 $t_{su}$ 和传输延迟 $t_{pd}$，我们就直接解锁了数字系统性能分析最核心的公式——<strong>最高工作频率 $f_{\max}$</strong> 的推导。想象一场接力赛：时钟的第一个上升沿在 $t=0$ 时刻发令，第一级触发器 $FF_1$ 把新状态传给组合逻辑电路，组合逻辑算完结果后送到第二级触发器 $FF_2$ 的输入端 $D_2$，准备迎接下一个上升沿（$t=T$ 时刻）的采样。信号跑完这一趟需要经过三段路程：</p>
@@ -435,6 +579,26 @@
           <li><strong>注意有效电平（看小圆圈！）：</strong>如果引脚上方有横杠（$\overline{S_D}, \overline{R_D}$）或符号上画了小圆圈 <code>○</code>，则是<strong>低电平 0 有效</strong>（如 $\overline{R_D}=0$ 立即清零，平时不用时必须接高电平 $1$）；如果符号上<strong>没有小圆圈</strong>（如教材 7.13 题的 $R_d$），则是<strong>高电平 1 有效</strong>（$R_d=1$ 立即清零，平时不用时接 $0$）。</li>
           <li><strong>禁用状态：</strong>不能同时让异步置位和异步清零都有效（例如低有效时禁止 $\overline{S_D}=\overline{R_D}=0$），否则会导致 $Q=\overline{Q}=1$ 的冲突。</li>
         </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 640 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="异步置位SD与异步清零RD抢占时钟沿最高优先权波形图">
+            <rect x="0" y="0" width="640" height="205" fill="none" />
+            <rect x="135" y="18" width="55" height="170" fill="rgba(22,163,74,0.10)" stroke="#16a34a" stroke-dasharray="3,3" />
+            <rect x="375" y="18" width="95" height="170" fill="rgba(220,38,38,0.10)" stroke="#dc2626" stroke-dasharray="3,3" />
+            <text x="162" y="32" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="700">立即置1</text>
+            <text x="422" y="32" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">立即清0(无视CLK!)</text>
+            <text x="48" y="60" fill="currentColor" font-size="12" font-weight="700">CLK (↑)</text>
+            <polyline points="75,68 110,68 110,45 160,45 160,68 230,68 230,45 280,45 280,68 350,68 350,45 400,45 400,68 470,68 470,45 520,45 520,68 595,68" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="48" y="98" fill="currentColor" font-size="12" font-weight="700">S̄_D</text>
+            <polyline points="75,86 135,86 135,108 190,108 190,86 595,86" fill="none" stroke="#16a34a" stroke-width="2" />
+            <text x="48" y="135" fill="currentColor" font-size="12" font-weight="700">R̄_D</text>
+            <polyline points="75,123 375,123 375,145 470,145 470,123 595,123" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="48" y="175" fill="currentColor" font-size="12" font-weight="700">Q (D=1)</text>
+            <polyline points="75,182 135,182 135,156 375,156 375,182 470,182 470,156 595,156" fill="none" stroke="#7c3aed" stroke-width="2.4" />
+            <text x="435" y="172" text-anchor="middle" fill="#dc2626" font-size="10">沿来了也无效</text>
+          </svg>
+          <figcaption>图 8-4d：异步置位 $\overline{S_D}$ 与异步清零 $\overline{R_D}$ 抢占时钟沿波形（低电平一到立即动作，且压制期间无视时钟沿）</figcaption>
+        </figure>
 
         <h3>3.5 经典工程应用：四人抢答器电路（PPT 第 23 页）</h3>
         <p>理解了边沿 D 触发器和异步清零，我们就能秒懂老师 PPT 第 23 页的<strong>四人抢答电路</strong>。它使用了一片四上升沿 D 触发器芯片 <strong>74LS175</strong>（内部有 4 个共用一个 $CLK$ 和一个低电平异步清零端 $\overline{CLR}$ 的 D 触发器）：</p>
@@ -498,10 +662,32 @@
           <li><strong>特例——$T'$ 触发器（计数触发器）：</strong>当把 T 触发器的输入端永久接高电平 $1$（即 $T \equiv 1$，无外部控制脚）时，就称为 <strong>$T'$ 触发器</strong>，其特性方程为 $Q^{n+1} = \overline{Q^n}$。每来一个时钟脉冲，输出翻转一次；来两个时钟脉冲，输出完成一次完整周期，因此 $T'$ 触发器天然就是一个<strong>二分频器</strong>（也是二进制异步计数器的核心单元）。</li>
         </ul>
 
-        <figure class="figure-card">
-          <img src="../assets/ppt_img/lec08/s021_img2.png" alt="T触发器功能表" />
-          <figcaption>图 8-6：T 触发器功能表（来源：第 8 讲 PPT 第 21 页）</figcaption>
-        </figure>
+        <div class="figure-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec08/s021_img2.png" alt="T触发器功能表" />
+            <figcaption>图 8-6：T 触发器功能表真值对照（$T=0$ 保持原态，$T=1$ 时钟沿翻转；来源：第 8 讲 PPT 第 21 页）</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <svg viewBox="0 0 600 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="T撇触发器二分频与两级级联四分频波形图">
+              <rect x="0" y="0" width="600" height="185" fill="none" />
+              <line x1="120" y1="20" x2="120" y2="170" stroke="#94a3b8" stroke-dasharray="3,3" />
+              <line x1="200" y1="20" x2="200" y2="170" stroke="#94a3b8" stroke-dasharray="3,3" />
+              <line x1="280" y1="20" x2="280" y2="170" stroke="#94a3b8" stroke-dasharray="3,3" />
+              <line x1="360" y1="20" x2="360" y2="170" stroke="#94a3b8" stroke-dasharray="3,3" />
+              <line x1="440" y1="20" x2="440" y2="170" stroke="#94a3b8" stroke-dasharray="3,3" />
+              <text x="55" y="45" text-anchor="end" fill="currentColor" font-size="12" font-weight="700">CP (f)</text>
+              <polyline points="75,52 120,52 120,25 160,25 160,52 200,52 200,25 240,25 240,52 280,52 280,25 320,25 320,52 360,52 360,25 400,25 400,52 440,52 440,25 480,25 480,52 540,52" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="55" y="102" text-anchor="end" fill="#16a34a" font-size="12" font-weight="700">Q0 (f/2)</text>
+              <polyline points="75,112 120,112 120,82 200,82 200,112 280,112 280,82 360,82 360,112 440,112 440,82 540,82" fill="none" stroke="#16a34a" stroke-width="2.2" />
+              <text x="55" y="158" text-anchor="end" fill="#d97706" font-size="12" font-weight="700">Q1 (f/4)</text>
+              <polyline points="75,168 120,168 120,138 280,138 280,168 440,168 440,138 540,138" fill="none" stroke="#d97706" stroke-width="2.2" />
+              <text x="555" y="42" fill="#2563eb" font-size="11">原频率</text>
+              <text x="555" y="100" fill="#16a34a" font-size="11">二分频</text>
+              <text x="555" y="156" fill="#d97706" font-size="11">四分频</text>
+            </svg>
+            <figcaption>图 8-6b：$T'$ 触发器二分频与两级级联四分频波形对齐图（每来一个上升沿翻转一次）</figcaption>
+          </figure>
+        </div>
 
         <h3>4.2 五大触发器终极对比表与状态转换图</h3>
         <p>很多初学者在学完这五种触发器之后，经常产生一个困惑：“既然 JK 触发器功能这么全，为什么实际芯片和 Verilog 里几乎清一色用 D 触发器，而考卷大题却偏偏爱考 JK 触发器？”这背后其实有非常清晰的工程与命题逻辑：</p>
@@ -645,6 +831,53 @@
           目标方程：$Q^{n+1} = T\overline{Q^n} + \overline{T}Q^n$。直接与 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$ 对比系数：令 $J = T$，令 $\overline{K} = \overline{T}$ 即 $K = T$。<strong>接法：</strong>把 $J$ 和 $K$ 短接在一起作为输入端 $T$ 即可；若再把 $T$ 永久接高电平 $1$（即 $J=K=1$），它就变成了二分频的 $T'$ 触发器！</li>
         </ul>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 660 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JK与D触发器相互转换四种高频接线图总览">
+            <rect x="0" y="0" width="660" height="215" fill="none" />
+            <rect x="12" y="14" width="150" height="186" rx="8" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.3" />
+            <text x="87" y="34" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="700">① JK → D (K = D̄)</text>
+            <rect x="85" y="65" width="52" height="75" rx="4" fill="rgba(37,99,235,0.12)" stroke="currentColor" stroke-width="1.6" />
+            <text x="111" y="106" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">JK</text>
+            <line x1="25" y1="82" x2="85" y2="82" stroke="currentColor" stroke-width="1.6" />
+            <text x="20" y="86" fill="currentColor" font-size="11">D</text>
+            <polyline points="42,82 42,122 52,122" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <polygon points="52,114 52,130 68,122" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <circle cx="71" cy="122" r="3" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <line x1="74" y1="122" x2="85" y2="122" stroke="currentColor" stroke-width="1.6" />
+            <text x="87" y="168" text-anchor="middle" fill="currentColor" font-size="11">J=D, K=D̄</text>
+            <rect x="174" y="14" width="150" height="186" rx="8" fill="rgba(22,163,74,0.06)" stroke="#16a34a" stroke-width="1.3" />
+            <text x="249" y="34" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="700">② JK → T (J=K=T)</text>
+            <rect x="247" y="65" width="52" height="75" rx="4" fill="rgba(22,163,74,0.12)" stroke="currentColor" stroke-width="1.6" />
+            <text x="273" y="106" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">JK</text>
+            <line x1="188" y1="102" x2="220" y2="102" stroke="currentColor" stroke-width="1.6" />
+            <polyline points="220,82 220,122" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <line x1="220" y1="82" x2="247" y2="82" stroke="currentColor" stroke-width="1.6" />
+            <line x1="220" y1="122" x2="247" y2="122" stroke="currentColor" stroke-width="1.6" />
+            <text x="183" y="106" fill="currentColor" font-size="11">T</text>
+            <text x="249" y="168" text-anchor="middle" fill="currentColor" font-size="11">短接 J=K=T (接1成T')</text>
+            <rect x="336" y="14" width="150" height="186" rx="8" fill="rgba(217,119,6,0.06)" stroke="#d97706" stroke-width="1.3" />
+            <text x="411" y="34" text-anchor="middle" fill="#d97706" font-size="12" font-weight="700">③ D → T (D=T⊕Q)</text>
+            <rect x="418" y="65" width="46" height="75" rx="4" fill="rgba(217,119,6,0.12)" stroke="currentColor" stroke-width="1.6" />
+            <text x="441" y="106" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">D</text>
+            <rect x="364" y="84" width="32" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <text x="380" y="100" text-anchor="middle" fill="currentColor" font-size="10">=1</text>
+            <line x1="346" y1="90" x2="364" y2="90" stroke="currentColor" stroke-width="1.5" />
+            <line x1="396" y1="96" x2="418" y2="96" stroke="currentColor" stroke-width="1.5" />
+            <polyline points="464,82 476,82 476,150 354,150 354,102 364,102" fill="none" stroke="#d97706" stroke-width="1.5" />
+            <text x="411" y="168" text-anchor="middle" fill="currentColor" font-size="11">加1个异或门反馈 Q</text>
+            <rect x="498" y="14" width="150" height="186" rx="8" fill="rgba(124,58,237,0.06)" stroke="#7c3aed" stroke-width="1.3" />
+            <text x="573" y="34" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="700">④ D → JK</text>
+            <rect x="582" y="65" width="46" height="75" rx="4" fill="rgba(124,58,237,0.12)" stroke="currentColor" stroke-width="1.6" />
+            <text x="605" y="106" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">D</text>
+            <rect x="515" y="72" width="46" height="58" rx="4" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="1.4" />
+            <text x="538" y="98" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="700">组合</text>
+            <text x="538" y="112" text-anchor="middle" fill="#7c3aed" font-size="10">门阵列</text>
+            <line x1="561" y1="101" x2="582" y2="101" stroke="currentColor" stroke-width="1.5" />
+            <text x="573" y="168" text-anchor="middle" fill="currentColor" font-size="11">D = JQ̄ + K̄Q</text>
+          </svg>
+          <figcaption>图 8-7b：考场高频四大触发器逻辑功能互转接线总览（方程对比法一步到位）</figcaption>
+        </figure>
+
         <div class="example-box">
           <div class="box-title">📝 经典例题 3：用 D 触发器和门电路实现 JK 触发器与 T 触发器</div>
           <p><strong>题目：</strong>手头只有边沿 D 触发器（特性方程 $Q^{n+1} = D$）以及任意基本逻辑门，请分别推导出将其改造成（1）T 触发器；（2）JK 触发器的驱动表达式。</p>
@@ -749,6 +982,40 @@
         </ul>
 
         <figure class="figure-card">
+          <svg viewBox="0 0 640 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mealy型与Moore型时序逻辑电路结构框图对比">
+            <rect x="0" y="0" width="640" height="190" fill="none" />
+            <rect x="15" y="14" width="295" height="162" rx="8" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.4" />
+            <text x="162" y="34" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="700">Mealy 型：OUT = F(CS, IN)</text>
+            <rect x="52" y="55" width="70" height="36" rx="4" fill="rgba(37,99,235,0.12)" stroke="currentColor" stroke-width="1.4" />
+            <text x="87" y="77" text-anchor="middle" fill="currentColor" font-size="11">次态逻辑</text>
+            <rect x="145" y="55" width="60" height="36" rx="4" fill="rgba(22,163,74,0.12)" stroke="currentColor" stroke-width="1.4" />
+            <text x="175" y="77" text-anchor="middle" fill="currentColor" font-size="11">触发器</text>
+            <rect x="225" y="105" width="70" height="36" rx="4" fill="rgba(217,119,6,0.12)" stroke="currentColor" stroke-width="1.4" />
+            <text x="260" y="127" text-anchor="middle" fill="currentColor" font-size="11">输出逻辑</text>
+            <line x1="25" y1="73" x2="52" y2="73" stroke="currentColor" stroke-width="1.5" />
+            <text x="26" y="66" fill="currentColor" font-size="11">IN</text>
+            <polyline points="38,73 38,128 225,128" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <text x="130" y="143" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">IN 直连输出！(关键标志)</text>
+            <line x1="122" y1="73" x2="145" y2="73" stroke="currentColor" stroke-width="1.5" />
+            <polyline points="205,73 260,73 260,105" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <rect x="330" y="14" width="295" height="162" rx="8" fill="rgba(22,163,74,0.06)" stroke="#16a34a" stroke-width="1.4" />
+            <text x="477" y="34" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="700">Moore 型：OUT = F(CS)</text>
+            <rect x="367" y="65" width="70" height="36" rx="4" fill="rgba(37,99,235,0.12)" stroke="currentColor" stroke-width="1.4" />
+            <text x="402" y="87" text-anchor="middle" fill="currentColor" font-size="11">次态逻辑</text>
+            <rect x="460" y="65" width="60" height="36" rx="4" fill="rgba(22,163,74,0.12)" stroke="currentColor" stroke-width="1.4" />
+            <text x="490" y="87" text-anchor="middle" fill="currentColor" font-size="11">触发器</text>
+            <rect x="540" y="65" width="70" height="36" rx="4" fill="rgba(217,119,6,0.12)" stroke="currentColor" stroke-width="1.4" />
+            <text x="575" y="87" text-anchor="middle" fill="currentColor" font-size="11">输出逻辑</text>
+            <line x1="340" y1="83" x2="367" y2="83" stroke="currentColor" stroke-width="1.5" />
+            <text x="342" y="76" fill="currentColor" font-size="11">IN</text>
+            <line x1="437" y1="83" x2="460" y2="83" stroke="currentColor" stroke-width="1.5" />
+            <line x1="520" y1="83" x2="540" y2="83" stroke="currentColor" stroke-width="1.5" />
+            <text x="477" y="138" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="700">无直连旁路，输出仅取决于现态 CS</text>
+          </svg>
+          <figcaption>图 8-8b：Mealy 型与 Moore 型时序逻辑电路结构框图对比（看输入是否有直连旁路）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
           <img src="../assets/ppt_img/lec08/s032_img1.png" alt="Mealy型状态转换表" />
           <figcaption>图 8-9：Mealy 型状态转换表（格子里写“次态/输出”，输出随路径/输入变化，来源：PPT 第 32 页）</figcaption>
         </figure>
@@ -769,6 +1036,26 @@
           <img src="../assets/ppt_img/lec08/s037_img1.png" alt="Moore型状态表转状态图例题" />
           <figcaption>图 8-11：PPT 第 37 页 Moore 型状态转换表实例（现态 $Q_1^nQ_0^n$ 与输出 $Y$ 一一对应）</figcaption>
         </figure>
+
+        <p>此外，PPT 第 33~36 页还集中展示了 Mealy 型电路从“8 行完整真值表”压缩为“二维现态-输入交叉表”，以及四状态扩展表的实战案例，建议对照下组原图逐格练习读表：</p>
+        <div class="figure-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec08/s033_img1.png" alt="Mealy型8行状态真值表" />
+            <figcaption>图 8-11a：PPT 第 33 页 Mealy 型电路 8 行完整输入-状态-输出真值表实例</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec08/s033_img2.png" alt="Mealy型二维状态转换表" />
+            <figcaption>图 8-11b：PPT 第 33 页将 8 行真值表折叠压缩后的二维 Mealy 状态转换表</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec08/s035_img1.png" alt="四状态Mealy型状态转换表" />
+            <figcaption>图 8-11c：PPT 第 35 页四状态（$Q_1\sim Q_4$）单输入 $X$ 的 Mealy 型状态转换表</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="../assets/ppt_img/lec08/s036_img1.png" alt="双输入Mealy状态表练习" />
+            <figcaption>图 8-11d：PPT 第 36 页双输入 $x_1x_2$ 状态表对比练习（注意 $Q^n=1, x_1x_2=00$ 输出为 0）</figcaption>
+          </figure>
+        </div>
 
         <h3>5.3 状态转换表、状态转换图与次态卡诺图的互相转换（PPT 第 33~37 页）</h3>
         <p>在考场上，题目往往只给你“状态转换表”和“状态转换图”中的一种，然后让你画出另一种，并进一步求出状态方程和输出方程。掌握下面两条铁律，转换过程就像连连看一样轻松：</p>
@@ -861,7 +1148,17 @@ endmodule</code></pre>
           </div>
           <div class="widget-output" id="lec08-sim-output">
             <div id="lec08-sim-status" style="margin-bottom:8px; font-weight:600;"></div>
-            <svg id="lec08-sim-svg" viewBox="0 0 600 175" width="100%" height="175" xmlns="http://www.w3.org/2000/svg"></svg>
+            <svg id="lec08-sim-svg" viewBox="0 0 600 175" width="100%" height="175" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="600" height="175" fill="none" />
+              <line x1="70" y1="20" x2="70" y2="155" stroke="#94a3b8" stroke-width="1.2" />
+              <text x="58" y="42" text-anchor="end" fill="#2563eb" font-size="12" font-weight="700">CLK</text>
+              <line x1="70" y1="50" x2="570" y2="50" stroke="#2563eb" stroke-width="2" />
+              <text x="58" y="92" text-anchor="end" fill="#d97706" font-size="12" font-weight="700">IN</text>
+              <line x1="70" y1="78" x2="570" y2="78" stroke="#d97706" stroke-width="2" />
+              <text x="58" y="142" text-anchor="end" fill="#16a34a" font-size="12" font-weight="700">Q</text>
+              <line x1="70" y1="148" x2="570" y2="148" stroke="#16a34a" stroke-width="2" />
+              <text x="320" y="118" text-anchor="middle" fill="currentColor" font-size="12">点击上方“推进半个时钟周期”开始实时波形推演</text>
+            </svg>
           </div>
         </div>
 

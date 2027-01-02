@@ -119,6 +119,73 @@
           <figcaption>图 11-1：移位寄存器在连续移位脉冲作用下的状态推进与波形延迟关系（来源：第 11 讲 PPT 第 7 页）</figcaption>
         </figure>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SISO SIPO PISO PIPO四种移位寄存器数据流向图">
+            <defs>
+              <marker id="lec11-shift-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">移位寄存器四大基本数据流向拓扑（SISO / SIPO / PISO / PIPO）</text>
+            <!-- 1. SISO -->
+            <rect x="16" y="34" width="346" height="80" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.22" />
+            <text x="189" y="52" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">1. SISO（串入—串出：固定拍数延时线）</text>
+            <line x1="34" y1="84" x2="80" y2="84" stroke="#2563eb" stroke-width="2" marker-end="url(#lec11-shift-arr)" />
+            <text x="48" y="76" fill="#2563eb" font-size="10">串入</text>
+            <rect x="82" y="68" width="210" height="32" rx="4" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="187" y="88" text-anchor="middle" fill="currentColor" font-size="11">Q0 → Q1 → Q2 → Q3</text>
+            <line x1="292" y1="84" x2="342" y2="84" stroke="#059669" stroke-width="2" marker-end="url(#lec11-shift-arr)" />
+            <text x="322" y="76" fill="#059669" font-size="10">串出</text>
+            <!-- 2. SIPO -->
+            <rect x="378" y="34" width="346" height="80" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.22" />
+            <text x="551" y="52" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">2. SIPO（串入—并出：串口转并口 74HC595）</text>
+            <line x1="396" y1="80" x2="442" y2="80" stroke="#2563eb" stroke-width="2" marker-end="url(#lec11-shift-arr)" />
+            <rect x="444" y="64" width="220" height="28" rx="4" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="554" y="82" text-anchor="middle" fill="currentColor" font-size="11">Q0 → Q1 → Q2 → Q3</text>
+            <line x1="472" y1="92" x2="472" y2="108" stroke="#059669" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="526" y1="92" x2="526" y2="108" stroke="#059669" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="580" y1="92" x2="580" y2="108" stroke="#059669" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="634" y1="92" x2="634" y2="108" stroke="#059669" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <!-- 3. PISO -->
+            <rect x="16" y="124" width="346" height="82" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.22" />
+            <text x="189" y="142" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">3. PISO（并入—串出：并口转串口发送）</text>
+            <line x1="110" y1="146" x2="110" y2="162" stroke="#d97706" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="160" y1="146" x2="160" y2="162" stroke="#d97706" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="210" y1="146" x2="210" y2="162" stroke="#d97706" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="260" y1="146" x2="260" y2="162" stroke="#d97706" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <rect x="82" y="164" width="210" height="30" rx="4" fill="none" stroke="#d97706" stroke-width="1.8" />
+            <text x="187" y="183" text-anchor="middle" fill="currentColor" font-size="11">Q0 → Q1 → Q2 → Q3</text>
+            <line x1="292" y1="179" x2="342" y2="179" stroke="#dc2626" stroke-width="2" marker-end="url(#lec11-shift-arr)" />
+            <text x="322" y="171" fill="#dc2626" font-size="10">串出</text>
+            <!-- 4. PIPO -->
+            <rect x="378" y="124" width="346" height="82" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.22" />
+            <text x="551" y="142" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">4. PIPO（并入—并出：双向全能如 74LS194）</text>
+            <line x1="472" y1="146" x2="472" y2="162" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="526" y1="146" x2="526" y2="162" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="580" y1="146" x2="580" y2="162" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="634" y1="146" x2="634" y2="162" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <rect x="444" y="164" width="220" height="26" rx="4" fill="none" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="554" y="181" text-anchor="middle" fill="currentColor" font-size="11">QA ⇄ QB ⇄ QC ⇄ QD</text>
+            <line x1="472" y1="190" x2="472" y2="203" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="526" y1="190" x2="526" y2="203" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="580" y1="190" x2="580" y2="203" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+            <line x1="634" y1="190" x2="634" y2="203" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#lec11-shift-arr)" />
+          </svg>
+          <figcaption>图 11-1a：原创拓扑图——四种移位寄存器（SISO、SIPO、PISO、PIPO）的数据输入输出流向与典型应用</figcaption>
+        </figure>
+
+        <p>对照 PPT 第 8、9 页给出的具体 D 触发器级联逻辑图（见图 11-1b 与图 11-1c），可以更直观地看出：左移时数据从最右端进入、逐级向左推进；右移时数据从最左端进入、逐级向右推进。</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; margin:14px 0;">
+          <figure class="figure-card" style="margin:0;">
+            <img src="../assets/ppt_img/lec11/s008_img2.png" alt="四位串入串出左移寄存器逻辑图" />
+            <figcaption>图 11-1b：PPT 第 8 页原图——四位串入—串出左移寄存器（数据由左移端 L 进入，向高位推进）</figcaption>
+          </figure>
+          <figure class="figure-card" style="margin:0;">
+            <img src="../assets/ppt_img/lec11/s009_img1.png" alt="四位串入串出右移寄存器逻辑图" />
+            <figcaption>图 11-1c：PPT 第 9 页原图——四位串入—串出右移寄存器（数据由右移端 R 进入，由 Q0 串出）</figcaption>
+          </figure>
+        </div>
+
         <p>理解左移和右移时，千万不要被物理画图方向绕晕，一定要盯紧<strong>触发器下标和数位权重</strong>。习惯上，我们把排在最左边的触发器记为 $Q_A$（或 $Q_3$，高位），最右边的记为 $Q_D$（或 $Q_0$，低位）：</p>
         <ul>
           <li><strong>右移（Right Shift，$Q_A \to Q_B \to Q_C \to Q_D$）</strong>：数据从最左端 $Q_A$ 的串行右移输入端 $R$（也常记作 $D_{SR}$）进入，每来一个 $CP$ 上升沿，$Q_A^{n+1} = R$，$Q_B^{n+1} = Q_A^n$，$Q_C^{n+1} = Q_B^n$，$Q_D^{n+1} = Q_C^n$，最终数据从最右端 $Q_D$ 串行输出。在二进制数值意义上，如果高位在左、低位在右，向右移一位（高位补 0）相当于数值<strong>除以 2</strong>。</li>
@@ -131,6 +198,11 @@
         <figure class="figure-card">
           <img src="../assets/ppt_img/lec11/s011_img1.png" alt="74LS194 功能表" />
           <figcaption>图 11-2：双向移位寄存器 74LS194 官方功能表（来源：第 11 讲 PPT 第 11 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec11/s010_img3.png" alt="双向移位寄存器内部选通原理图" />
+          <figcaption>图 11-2a：PPT 第 10 页原图——用数据选择器 MUX 控制移位方向的双向移位寄存器构成原理</figcaption>
         </figure>
 
         <p>为了做题时不出错，我们逐一核对 74LS194 的所有引脚与功能表逻辑：</p>
@@ -162,6 +234,58 @@
             <li><strong>并行数据分配</strong>：从右往左（从低位到高位）分配到片 2 和片 1 的并行输入端。最先要从 $Q_{D2}$ 输出的数据 $D_0$ 放在片 2 的 $D_2$ 端（对应 $Q_{D2}$），依次为 $C_2 \leftarrow D_1$，$B_2 \leftarrow D_2$，$A_2 \leftarrow D_3$；接着片 1 接 $D_1 \leftarrow D_4$，$C_1 \leftarrow D_5$，$B_1 \leftarrow D_6$；剩下的最左端 $A_1$ 与片 1 的右移输入端 $R_1$ 均接低电平 $0$（或视空闲状态接固定标志位）。</li>
             <li><strong>启动脉冲与工作时序</strong>：令“启动脉冲”同时控制两片的 $S_1$ 端（因为 $S_0$ 恒接 $1$）。当启动脉冲为高电平（$S_1=1$）时，$S_1 S_0 = 11$，在下一个 $CP$ 上升沿到来瞬间，7 位并行数据 $D_6 \sim D_0$ 同步装入两片 74LS194 中，此时最末端 $Q_{D2}$ 立即输出 $D_0$。随后启动脉冲撤除变为低电平（$S_1=0$），$S_1 S_0 = 01$，芯片进入右移状态。每来一个移位脉冲 $CP$ 上升沿，所有数据向右挪动一格，从 $Q_{D2}$ 依次串行输出 $D_1, D_2, D_3, D_4, D_5, D_6$，经过 6 个移位脉冲后 7 位数据全部发送完毕。</li>
           </ol>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两片74LS194级联构成7位并转串电路图">
+            <defs>
+              <marker id="lec11-194-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">两片 74LS194 级联实现 7 位并转串（PISO）接线框图（S0 恒接 1，S1 接启动脉冲）</text>
+            <!-- 片1 -->
+            <rect x="68" y="54" width="240" height="96" rx="6" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="188" y="96" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">74LS194 (片 1：高 3 位)</text>
+            <text x="188" y="116" text-anchor="middle" fill="#2563eb" font-size="11">A1=0, B1=D6, C1=D5, D1=D4</text>
+            <text x="188" y="136" text-anchor="middle" fill="#6b7280" font-size="10">S0=1, ~CLR=1, R1=0</text>
+            <!-- 并行输入箭 -->
+            <text x="188" y="44" text-anchor="middle" fill="#d97706" font-size="11">并行数据：0, D6, D5, D4 ↓</text>
+            <!-- 片2 -->
+            <rect x="380" y="54" width="240" height="96" rx="6" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="500" y="96" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">74LS194 (片 2：低 4 位)</text>
+            <text x="500" y="116" text-anchor="middle" fill="#059669" font-size="11">A2=D3, B2=D2, C2=D1, D2=D0</text>
+            <text x="500" y="136" text-anchor="middle" fill="#6b7280" font-size="10">S0=1, ~CLR=1</text>
+            <text x="500" y="44" text-anchor="middle" fill="#d97706" font-size="11">并行数据：D3, D2, D1, D0 ↓</text>
+            <!-- 级联线 QD1 -> R2 -->
+            <line x1="308" y1="98" x2="380" y2="98" stroke="#dc2626" stroke-width="2.2" marker-end="url(#lec11-194-arr)" />
+            <text x="344" y="90" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">QD1→R2</text>
+            <!-- 串行输出 QD2 -->
+            <line x1="620" y1="98" x2="676" y2="98" stroke="#059669" stroke-width="2.2" marker-end="url(#lec11-194-arr)" />
+            <text x="684" y="94" fill="#059669" font-size="11" font-weight="bold">QD2</text>
+            <text x="684" y="108" fill="#059669" font-size="10">串出</text>
+            <!-- 公共控制线 -->
+            <line x1="40" y1="170" x2="540" y2="170" stroke="currentColor" stroke-width="1.6" />
+            <line x1="150" y1="170" x2="150" y2="150" stroke="currentColor" stroke-width="1.6" />
+            <line x1="460" y1="170" x2="460" y2="150" stroke="currentColor" stroke-width="1.6" />
+            <text x="20" y="174" fill="currentColor" font-size="11" font-weight="bold">CP</text>
+            <line x1="40" y1="190" x2="560" y2="190" stroke="#d97706" stroke-width="1.6" />
+            <line x1="220" y1="190" x2="220" y2="150" stroke="#d97706" stroke-width="1.6" />
+            <line x1="530" y1="190" x2="530" y2="150" stroke="#d97706" stroke-width="1.6" />
+            <text x="12" y="194" fill="#d97706" font-size="11" font-weight="bold">启动(S1)</text>
+          </svg>
+          <figcaption>图 11-2b：原创电路图——两片 74LS194 级联构成 7 位并行输入—串行输出变换电路（QD1 接 R2 实现跨片右移）</figcaption>
+        </figure>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; margin:14px 0;">
+          <figure class="figure-card" style="margin:0;">
+            <img src="../assets/ppt_img/lec11/s013_img1.png" alt="PPT第13页7位并转串电路结构" />
+            <figcaption>图 11-2c：PPT 第 13 页原图——两片 74LS194 级联实现 7 位并转串的数据传送变换电路结构图</figcaption>
+          </figure>
+          <figure class="figure-card" style="margin:0;">
+            <img src="../assets/ppt_img/lec11/s014_img2.png" alt="PPT第14页7位并转串工作过程" />
+            <figcaption>图 11-2d：PPT 第 14 页原图——7 位并转串电路在启动脉冲与连续 CP 下的逐拍移位工作过程表</figcaption>
+          </figure>
         </div>
 
         <h3 id="sec-1-4">1.4 用 74LS194 构成移位型计数器（环形、扭环形与自启动）</h3>
@@ -218,6 +342,45 @@
           <figcaption>图 11-3：基于 74LS194 的环形计数器与扭环形计数器反馈拓扑及自启动对比（原创 SVG）</figcaption>
         </figure>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="环形与扭环形计数器状态转移环对比图">
+            <defs>
+              <marker id="lec11-ring-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">4 位移位计数器状态空间分解：为什么不改反馈就会“死循环”？</text>
+            <!-- 左：环形计数器 -->
+            <rect x="14" y="34" width="348" height="168" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.22" />
+            <text x="188" y="54" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">4 位环形（R = QD）：1 个主环 + 4 个孤立死环</text>
+            <circle cx="110" cy="118" r="44" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="110" y="72" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">1000</text>
+            <text x="160" y="122" text-anchor="start" fill="#059669" font-size="11" font-weight="bold">0100</text>
+            <text x="110" y="174" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">0010</text>
+            <text x="60" y="122" text-anchor="end" fill="#059669" font-size="11" font-weight="bold">0001</text>
+            <text x="110" y="122" text-anchor="middle" fill="#059669" font-size="11">有效模 4</text>
+            <!-- 孤立死环 -->
+            <rect x="210" y="74" width="136" height="114" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+            <text x="278" y="94" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">12 个无效态死锁</text>
+            <text x="278" y="114" text-anchor="middle" fill="#991b1b" font-size="10">0000 ↺ (自环)</text>
+            <text x="278" y="132" text-anchor="middle" fill="#991b1b" font-size="10">1111 ↺ (自环)</text>
+            <text x="278" y="150" text-anchor="middle" fill="#991b1b" font-size="10">1010 ↔ 0101 (模2)</text>
+            <text x="278" y="168" text-anchor="middle" fill="#991b1b" font-size="10">1100→0110→0011→1001</text>
+            <!-- 右：扭环形计数器 -->
+            <rect x="378" y="34" width="348" height="168" rx="10" fill="none" stroke="currentColor" stroke-opacity="0.22" />
+            <text x="552" y="54" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">4 位扭环形（R = ~QD）：8 态主环 + 8 态副环</text>
+            <circle cx="465" cy="120" r="46" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="465" y="114" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">主循环 (模 8)</text>
+            <text x="465" y="130" text-anchor="middle" fill="#059669" font-size="10">0000→1000→1100…</text>
+            <text x="465" y="182" text-anchor="middle" fill="#059669" font-size="10">8 个有效状态</text>
+            <circle cx="640" cy="120" r="46" fill="#fef2f2" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3" />
+            <text x="640" y="114" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">寄生环 (模 8)</text>
+            <text x="640" y="130" text-anchor="middle" fill="#dc2626" font-size="10">0101→0010→1001…</text>
+            <text x="640" y="182" text-anchor="middle" fill="#dc2626" font-size="10">改 R=~(QC·QD) 可破环</text>
+          </svg>
+          <figcaption>图 11-3a：原创状态环图——4 位环形计数器（4+12 状态分解）与扭环形计数器（8+8 状态分解）死循环机制对比</figcaption>
+        </figure>
+
         <!-- 小节 2 -->
         <h2 id="sec-2">2. 触发器构成的计数器：异步 vs 同步与自启动分析 <span class="exam-tag badge-mid">基础核心</span></h2>
 
@@ -243,6 +406,57 @@
         <div class="formula-block">
           $$J_0 = K_0 = 1, \qquad J_1 = K_1 = Q_0, \qquad J_2 = K_2 = Q_1 Q_0$$
         </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三位同步二进制加法计数器完整逻辑电路图">
+            <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">三位同步二进制加法计数器完整电路（所有时钟端并联 CP，高位翻转受低位全 1 控制）</text>
+            <!-- 高电平 1 -->
+            <text x="34" y="68" fill="#2563eb" font-size="13" font-weight="bold">"1"</text>
+            <line x1="56" y1="64" x2="96" y2="64" stroke="#2563eb" stroke-width="1.8" />
+            <polyline points="72,64 72,118 96,118" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <!-- FF0 -->
+            <rect x="96" y="48" width="80" height="86" rx="4" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="104" y="68" fill="currentColor" font-size="11">1J</text>
+            <text x="104" y="94" fill="currentColor" font-size="11">C1</text>
+            <text x="104" y="122" fill="currentColor" font-size="11">1K</text>
+            <text x="158" y="68" fill="currentColor" font-size="11" font-weight="bold">Q0</text>
+            <text x="136" y="148" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">FF0 (÷2)</text>
+            <polyline points="96,86 103,92 96,98" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <!-- Q0 到 FF1 -->
+            <line x1="176" y1="64" x2="310" y2="64" stroke="#059669" stroke-width="1.8" />
+            <polyline points="282,64 282,118 310,118" fill="none" stroke="#059669" stroke-width="1.8" />
+            <!-- FF1 -->
+            <rect x="310" y="48" width="80" height="86" rx="4" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="318" y="68" fill="currentColor" font-size="11">1J</text>
+            <text x="318" y="94" fill="currentColor" font-size="11">C1</text>
+            <text x="318" y="122" fill="currentColor" font-size="11">1K</text>
+            <text x="372" y="68" fill="currentColor" font-size="11" font-weight="bold">Q1</text>
+            <text x="350" y="148" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">FF1 (÷4)</text>
+            <polyline points="310,86 317,92 310,98" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <!-- 与门 Q1*Q0 -->
+            <rect x="442" y="46" width="44" height="36" rx="2" fill="none" stroke="#d97706" stroke-width="1.8" />
+            <text x="464" y="69" text-anchor="middle" fill="#d97706" font-size="14" font-weight="bold">&amp;</text>
+            <line x1="390" y1="64" x2="442" y2="64" stroke="#059669" stroke-width="1.6" />
+            <polyline points="240,64 240,36 422,36 422,54 442,54" fill="none" stroke="#059669" stroke-width="1.6" />
+            <line x1="486" y1="64" x2="546" y2="64" stroke="#d97706" stroke-width="1.8" />
+            <polyline points="518,64 518,118 546,118" fill="none" stroke="#d97706" stroke-width="1.8" />
+            <!-- FF2 -->
+            <rect x="546" y="48" width="80" height="86" rx="4" fill="none" stroke="#d97706" stroke-width="2" />
+            <text x="554" y="68" fill="currentColor" font-size="11">1J</text>
+            <text x="554" y="94" fill="currentColor" font-size="11">C1</text>
+            <text x="554" y="122" fill="currentColor" font-size="11">1K</text>
+            <text x="608" y="68" fill="currentColor" font-size="11" font-weight="bold">Q2</text>
+            <text x="586" y="148" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">FF2 (÷8)</text>
+            <polyline points="546,86 553,92 546,98" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <!-- 共用 CP -->
+            <text x="34" y="176" fill="currentColor" font-size="12" font-weight="bold">CP</text>
+            <line x1="60" y1="172" x2="528" y2="172" stroke="currentColor" stroke-width="1.8" />
+            <polyline points="82,172 82,92 96,92" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <polyline points="296,172 296,92 310,92" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <polyline points="528,172 528,92 546,92" fill="none" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          <figcaption>图 11-3b：原创电路图——三位同步二进制加法计数器完整逻辑电路（所有时钟并联 CP，低位全 1 驱动高位翻转）</figcaption>
+        </figure>
         <p>我们将 JK 触发器的特性方程 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$ 代入检验：当 $Q_2 Q_1 Q_0 = 011$ 时，$J_0=K_0=1$、$J_1=K_1=1$、$J_2=K_2=1\cdot 1 = 1$，三个触发器将在下一个 $CP$ 上升沿同时翻转，一步到位从 $011$ 变成 $100$，中间绝不经过任何过渡毛刺状态！同时，$Q_0$ 实现二分频，$Q_1$ 实现四分频，$Q_2$ 实现八分频。</p>
 
         <figure class="figure-card">
@@ -398,6 +612,17 @@
             外部时钟 $CP$ 先驱动模 5 计数器 $Q_D Q_C Q_B$，它每来一个时钟就加 $1$：$000(0) \to 001(1) \to 010(2) \to 011(3) \to 100(4)$，然后第 5 个脉冲到来时从 $100$ 跳回 $000$！注意就在 $Q_D$ 从 $1$ 跳回 $0$ 的这一瞬间，产生了一个下降沿送给 $CP_A$，使 $Q_A$ 从 $0$ 翻转为 $1$！接下来第 5~9 个脉冲时，$Q_A$ 保持为 $1$，低三位 $Q_D Q_C Q_B$ 又走一遍 $000 \sim 100$；第 10 个脉冲时 $Q_D$ 再次从 $1$ 跳回 $0$，$Q_A$ 翻回 $0$。此时如果我们把 <strong>$Q_A$ 当作最高位</strong>、按 $Q_A Q_D Q_C Q_B$ 排列输出，它的位权恰好是 <strong>$5, 4, 2, 1$</strong>：前 5 个状态 $0000(0) \sim 0100(4)$，后 5 个状态 $1000(5) \sim 1100(9)$，而且最高位 $Q_A$ 在前 5 拍输出 $0$、后 5 拍输出 $1$，天然就是一个占空比 50% 的完美十分频对称方波！</li>
         </ol>
 
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; margin:14px 0;">
+          <figure class="figure-card" style="margin:0;">
+            <img src="../assets/ppt_img/lec11/s033_img3.png" alt="74LS90接成8421 BCD码状态表" />
+            <figcaption>图 11-7a：PPT 第 33 页原图——74LS90 接成 8421 BCD 码十进制计数器的完整状态转换表</figcaption>
+          </figure>
+          <figure class="figure-card" style="margin:0;">
+            <img src="../assets/ppt_img/lec11/s035_img3.png" alt="74LS90接成5421 BCD码状态表" />
+            <figcaption>图 11-7b：PPT 第 35 页原图——74LS90 接成 5421 BCD 码十进制计数器的完整状态转换表</figcaption>
+          </figure>
+        </div>
+
         <h3 id="sec-3-3">3.3 用 74LS90 构成任意进制（$M$ 进制）计数器：对比 8421 与 5421 清零</h3>
         <p>当需要构成小于 10 的 $M$ 进制（或用 $n$ 片 74LS90 构成小于 $10^n$ 的 $X$ 进制）计数器时，由于 74LS90 的清零端 $R_{0(1)}, R_{0(2)}$ 是<strong>异步清零</strong>，因此遵循<strong>“计到 $M$ 就立刻清零”</strong>的原则：让计数器从 $0$ 开始数，数到第 $M$ 个状态（即十进制数值 $M$ 对应的编码）的瞬间，把该状态里为 $1$ 的输出端引出来接到 $R_{0(1)}$ 和 $R_{0(2)}$（刚好 74LS90 自带两个相与的清零端，如果只需要检测 2 个为 1 的位，连外接与门都省了！）。</p>
 
@@ -409,6 +634,38 @@
             <li><strong>(1) 8421 码六进制</strong>：先按 8421 接法连接（$CP \to CP_A$，$Q_A \to CP_B$，$R_{9(1)}=R_{9(2)}=0$）。有效态为 $Q_D Q_C Q_B Q_A = 0000 \sim 0101$（0~5）。当第 6 个脉冲使输出跳变到 $6$ 时，8421 编码为 $Q_D Q_C Q_B Q_A = 0110$。在 $0 \sim 5$ 中从末同时出现过 $Q_C=1$ 且 $Q_B=1$，首次同时为 $1$ 的正是 $0110$！因此直接连线：$R_{0(1)} = Q_C$，$R_{0(2)} = Q_B$（完全不用额外逻辑门！）。一进入 $0110$ 瞬间清零回 $0000$，故 $0110$ 为极短暂过渡态，不在稳定循环内。</li>
             <li><strong>(2) 5421 码六进制（易错！）</strong>：先按 5421 接法连接（$CP \to CP_B$，$Q_D \to CP_A$，$R_{9(1)}=R_{9(2)}=0$）。有效态为 $Q_A Q_D Q_C Q_B = 0000(0), 0001(1), 0010(2), 0011(3), 0100(4), 1000(5)$。第 6 个脉冲到来时，状态跳变到 $6$，注意在 5421 码中十进制 $6$ 的编码是 $Q_A Q_D Q_C Q_B = \mathbf{1001}$（即 $5 + 1 = 6$，$Q_A=1$ 且 $Q_B=1$）！在 $0 \sim 5$ 中从未出现过 $Q_A=1$ 且 $Q_B=1$。因此连线为：$R_{0(1)} = Q_A$，$R_{0(2)} = Q_B$！千万不要照抄 8421 码去接 $Q_C, Q_B$，否则状态 $1001$ 根本不会触发清零，电路就会数成十进制！</li>
           </ol>
+        </div>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS90构成8421与5421六进制清零对比图">
+            <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">74LS90 构成模 6 计数器：8421 清零态 (0110) vs 5421 清零态 (1001)</text>
+            <!-- 左：8421 模 6 -->
+            <rect x="18" y="36" width="342" height="134" rx="8" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="189" y="56" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">8421 码模 6：计到 0110 瞬态清零</text>
+            <text x="189" y="78" text-anchor="middle" fill="currentColor" font-size="11">有效态：0000 → 0001 → 0010 → 0011 → 0100 → 0101</text>
+            <rect x="74" y="92" width="230" height="32" rx="5" fill="#eff6ff" stroke="#2563eb" />
+            <text x="189" y="113" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">第 6 拍：0110 → R0(1)=QC, R0(2)=QB</text>
+            <text x="189" y="150" text-anchor="middle" fill="#059669" font-size="11">免门直接反馈：QC·QB = 1 立即清 0000</text>
+            <!-- 右：5421 模 6 -->
+            <rect x="380" y="36" width="342" height="134" rx="8" fill="none" stroke="#d97706" stroke-width="1.8" />
+            <text x="551" y="56" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">5421 码模 6：计到 1001 瞬态清零</text>
+            <text x="551" y="78" text-anchor="middle" fill="currentColor" font-size="11">有效态：0000 → 0001 → 0010 → 0011 → 0100 → 1000</text>
+            <rect x="436" y="92" width="230" height="32" rx="5" fill="#fffbeb" stroke="#d97706" />
+            <text x="551" y="113" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">第 6 拍：1001 → R0(1)=QA, R0(2)=QB</text>
+            <text x="551" y="150" text-anchor="middle" fill="#dc2626" font-size="11">防坑：最高位是 QA(权5)，非 QD！</text>
+          </svg>
+          <figcaption>图 11-7c：原创对比图——74LS90 接成 8421 码与 5421 码六进制计数器时的异步清零反馈引脚对照</figcaption>
+        </figure>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; margin:14px 0;">
+          <figure class="figure-card" style="margin:0;">
+            <img src="../assets/ppt_img/lec11/s038_img1.png" alt="PPT第38页8421六进制计数器" />
+            <figcaption>图 11-7d：PPT 第 38 页原图——用 74LS90 构成 8421 码六进制计数器接线图（0110 瞬态清零）</figcaption>
+          </figure>
+          <figure class="figure-card" style="margin:0;">
+            <img src="../assets/ppt_img/lec11/s040_img1.png" alt="PPT第40页5421六进制计数器" />
+            <figcaption>图 11-7e：PPT 第 40 页原图——用 74LS90 构成 5421 码六进制计数器接线图（1001 瞬态清零）</figcaption>
+          </figure>
         </div>
 
         <p><strong>多片 74LS90 级联构成任意进制（如 36 进制、365 进制）</strong>：第一步，先确定片数 $n$（满足 $10^{n-1} \lt X \le 10^n$，如 36 进制用 2 片，365 进制用 3 片）；第二步，把每片都先接成 8421 码十进制，再把低位片的最高位 $Q_D$（即 $Q_3$，在 $9 \to 0$ 时产生下降沿进位）接到高位片的时钟输入端 $CP_A$，构成 $10^n$ 进制级联计数器；第三步，写出目标进制数 $X$ 的 8421 BCD 码，把所有为 $1$ 的位分成两组（利用与门相与），分别接到所有芯片并联起来的 $R_{0(1)}$ 和 $R_{0(2)}$ 总线上，实现“到 $X$ 全体瞬间异步清零”。（见后文作业 hw11 习题 8.19 的 365 进制实战！）</p>
@@ -434,6 +691,11 @@
         <figure class="figure-card">
           <img src="../assets/ppt_img/lec11/s043_img1.png" alt="74LS161功能表" />
           <figcaption>图 11-8：74LS161 四位二进制同步加法计数器功能表（74LS163 仅清零行变为需 CP↑）（来源：第 11 讲 PPT 第 43 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec11/s044_img1.png" alt="74LS161官方时序波形图" />
+          <figcaption>图 11-8a：PPT 第 44 页原图——74LS161/163 清零、并行置数、计数与进位输出 RCO 的完整官方时序波形图</figcaption>
         </figure>
 
         <p>我们来逐个核对 74LS161 / 163 芯片符号上的每一个引脚及其优先级别（从高到低排列）：</p>
@@ -528,6 +790,48 @@
           <figcaption>图 11-9：74LS161 异步清零（接 6 瞬态毛刺）与同步置数/163 同步清零（接 5 稳定一拍）时序图对比（原创 SVG）</figcaption>
         </figure>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS161异步清零毛刺纳秒级放大与同步置数稳定态放大图">
+            <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">第 6 个 CP↑ 边界纳秒级放大：为什么异步清零有毛刺而同步置数绝对干净？</text>
+            <!-- 左：异步清零放大 -->
+            <rect x="16" y="34" width="346" height="142" rx="8" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <text x="189" y="54" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">74LS161 异步清零放大（t_pd ≈ 15~30ns 毛刺）</text>
+            <line x1="120" y1="64" x2="120" y2="162" stroke="#2563eb" stroke-dasharray="3 2" />
+            <text x="120" y="76" text-anchor="middle" fill="#2563eb" font-size="10">CP↑</text>
+            <text x="42" y="102" fill="currentColor" font-size="11">Q2Q1</text>
+            <polyline points="80,106 120,106 128,86 168,86 176,106 330,106" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="148" y="80" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">0110 闪现</text>
+            <text x="42" y="142" fill="currentColor" font-size="11">~CLR</text>
+            <polyline points="80,130 132,130 138,150 172,150 178,130 330,130" fill="none" stroke="#d97706" stroke-width="2" />
+            <text x="255" y="148" text-anchor="middle" fill="#991b1b" font-size="10">~CLR=0 一撤销，清零险象停止</text>
+            <!-- 右：同步置数放大 -->
+            <rect x="378" y="34" width="346" height="142" rx="8" fill="none" stroke="#059669" stroke-width="1.6" />
+            <text x="551" y="54" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">同步置数 / 163 同步清零放大（零毛刺）</text>
+            <line x1="560" y1="64" x2="560" y2="162" stroke="#2563eb" stroke-dasharray="3 2" />
+            <text x="560" y="76" text-anchor="middle" fill="#2563eb" font-size="10">CP↑ (第6拍)</text>
+            <text x="404" y="102" fill="currentColor" font-size="11">状态</text>
+            <rect x="442" y="86" width="118" height="24" fill="#ecfdf5" stroke="#059669" />
+            <text x="501" y="102" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">0101 (稳占整拍)</text>
+            <rect x="560" y="86" width="142" height="24" fill="#eff6ff" stroke="#2563eb" />
+            <text x="631" y="102" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold">0000 (直接跳回)</text>
+            <text x="404" y="142" fill="currentColor" font-size="11">~LD</text>
+            <polyline points="442,148 560,148 560,130 702,130" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="501" y="162" text-anchor="middle" fill="#059669" font-size="10">提前一拍置0等待沿</text>
+          </svg>
+          <figcaption>图 11-9a：原创放大图——74LS161 异步清零几十纳秒毛刺脉冲与同步置数零毛刺跳变的微观时序细节</figcaption>
+        </figure>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; margin:14px 0;">
+          <figure class="figure-card" style="margin:0;">
+            <img src="../assets/ppt_img/lec11/s045_img1.png" alt="PPT第45页74LS161反馈清零法六进制" />
+            <figcaption>图 11-9b：PPT 第 45 页原图——用 74LS161 异步反馈清零法构成六进制计数器（接 0110 瞬态清零）</figcaption>
+          </figure>
+          <figure class="figure-card" style="margin:0;">
+            <img src="../assets/ppt_img/lec11/s046_img1.png" alt="PPT第46页74LS161同步置数法六进制" />
+            <figcaption>图 11-9c：PPT 第 46 页原图——用 74LS161/163 同步置数清零法构成六进制计数器（接 0101 同步置零）</figcaption>
+          </figure>
+        </div>
+
         <div class="example-box">
           <div class="box-title">📝 经典例题 4：用一片 74LS161 实现“任意非零起始态”的模 10 计数器（PPT 第 49 页进阶）</div>
           <p><strong>题目：</strong>请用一片 74LS161 构成一个计数范围为 $6 \sim 15$（即 $0110 \to 0111 \to \dots \to 1111 \to 0110$）的十进制（模 10）计数器，要求<strong>不允许外加任何逻辑门电路</strong>。</p>
@@ -541,12 +845,82 @@
           <p><strong>通用非零起始态公式总结：</strong>若用同步置数法设计任意区间 $[S_{start}, S_{end}]$ 的计数器，只需将并行输入端置为 $S_{start}$，并将 $\overline{LD}$ 译码接在末态 $S_{end}$ 上，则模数 $M = S_{end} - S_{start} + 1$。例如 PPT 第 49 页令 $D=0100(4)$、利用 $1111$ 的进位反相置数，得到的就是 $4 \sim 15$ 的十二进制计数器（$15 - 4 + 1 = 12$）。</p>
         </div>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 175" width="100%" height="175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="非零起始态反馈置数法状态循环图">
+            <defs>
+              <marker id="lec11-nz-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">非零起始态“反馈置数法”状态闭环与自启动路径（以 D = 0110, 模 10 为例）</text>
+            <!-- 无效态自启动 -->
+            <rect x="20" y="54" width="190" height="44" rx="6" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="4 3" />
+            <text x="115" y="74" text-anchor="middle" fill="#4b5563" font-size="11" font-weight="bold">无效态 0000 → … → 0101</text>
+            <text x="115" y="90" text-anchor="middle" fill="#059669" font-size="10">自动加 1 入环（可自启动）</text>
+            <line x1="210" y1="76" x2="254" y2="76" stroke="#059669" stroke-width="1.8" marker-end="url(#lec11-nz-arr)" />
+            <!-- 有效主环 -->
+            <rect x="256" y="48" width="90" height="54" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+            <text x="301" y="72" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">0110 (6)</text>
+            <text x="301" y="90" text-anchor="middle" fill="#2563eb" font-size="10">预置起始态</text>
+            <line x1="346" y1="75" x2="412" y2="75" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec11-nz-arr)" />
+            <text x="379" y="67" text-anchor="middle" fill="currentColor" font-size="10">+1 计数</text>
+            <rect x="414" y="48" width="110" height="54" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+            <text x="469" y="72" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">7 → 8 → … → 14</text>
+            <text x="469" y="90" text-anchor="middle" fill="#059669" font-size="10">RCO = 0</text>
+            <line x1="524" y1="75" x2="574" y2="75" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec11-nz-arr)" />
+            <rect x="576" y="48" width="128" height="54" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+            <text x="640" y="72" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">1111 (15)</text>
+            <text x="640" y="90" text-anchor="middle" fill="#dc2626" font-size="10">RCO=1 → ~LD=0</text>
+            <!-- 回跳反馈 -->
+            <path d="M 640 102 L 640 142 L 301 142 L 301 104" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#lec11-nz-arr)" />
+            <text x="470" y="134" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">下一个 CP↑ 到来，同步置入 D = 0110（零逻辑门模 10，模数 M = 15 - 6 + 1 = 10）</text>
+          </svg>
+          <figcaption>图 11-9d：原创状态环图——非零起始态反馈置数法工作闭环（以 6~15 模 10 为例）与自启动路径</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec11/s049_img1.png" alt="PPT第49页反馈置数法计数器" />
+          <figcaption>图 11-9e：PPT 第 49 页原图——用 74LS161 进位信号 RCO 驱动同步置数端构成非零起始态计数器</figcaption>
+        </figure>
+
         <h3 id="sec-4-3">4.3 两片 74LS161/163 级联构成大容量计数器（模 24 / 60 / 100）</h3>
         <p>一片 74LS161 最多只能数到 16，当遇到数字钟的 <strong>24 进制（小时）</strong>、<strong>60 进制（分/秒）</strong> 或 <strong>100 进制</strong> 时，就必须把两片 74LS161 级联起来（共 8 位，最大模 256）。两片同步计数器有两种标准级联方式：</p>
         <ul>
           <li><strong>串行进位接法（最常用）</strong>：两片共用同一个时钟 $CP$；低位片 $P_L = T_L = 1$（永远允许计数）；将低位片的进位输出 $RCO_L$ 直接连到高位片的两个计数使能端 $P_H$ 和 $T_H$（即 $P_H = T_H = RCO_L$）。这样只有当低位片数到 $1111$（产生 $RCO_L = 1$）时，高位片才会在下一个 $CP$ 上升沿加 $1$，而低位片同时从 $1111$ 翻回 $0000$，完全同步！</li>
           <li><strong>并行进位接法（适合 3 片以上超高速级联）</strong>：每片的 $T$ 接前级进位 $RCO$，而所有片的 $P$ 接第一片的 $RCO$ 或总使能，以减少 $RCO$ 链式延迟。考试中两片级联通常用上面这种简单的“$RCO_L$ 接 $P_H, T_H$”。</li>
         </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两片74LS161串行进位与并行进位构成模60或100对比图">
+            <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">两片/多片 74LS161 大容量级联：串行进位 vs 并行进位（模 60 / 模 100 通用底座）</text>
+            <!-- 左：串行进位 -->
+            <rect x="16" y="34" width="346" height="136" rx="8" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="189" y="54" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">1. 串行进位级联（两片最常用）</text>
+            <rect x="34" y="70" width="94" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="81" y="94" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">低位片 L</text>
+            <text x="81" y="110" text-anchor="middle" fill="#2563eb" font-size="10">PL=TL=1</text>
+            <rect x="202" y="70" width="110" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="257" y="94" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">高位片 H</text>
+            <text x="257" y="110" text-anchor="middle" fill="#059669" font-size="10">PH = TH = RCOL</text>
+            <line x1="128" y1="96" x2="202" y2="96" stroke="#059669" stroke-width="2" />
+            <text x="165" y="88" text-anchor="middle" fill="#059669" font-size="10">RCOL</text>
+            <text x="189" y="152" text-anchor="middle" fill="currentColor" font-size="10">模 60：译码 59(0011_1011)；模 100：译码 99(0110_0011)</text>
+            <!-- 右：并行进位 -->
+            <rect x="378" y="34" width="346" height="136" rx="8" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="551" y="54" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">2. 并行进位级联（3 片以上高速首选）</text>
+            <rect x="394" y="70" width="76" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="432" y="100" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">片 1</text>
+            <rect x="506" y="70" width="76" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="544" y="100" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">片 2</text>
+            <rect x="618" y="70" width="76" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <text x="656" y="100" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">片 3</text>
+            <line x1="470" y1="88" x2="506" y2="88" stroke="#d97706" stroke-width="1.8" />
+            <polyline points="488,88 488,134 600,134 600,88 618,88" fill="none" stroke="#d97706" stroke-width="1.6" />
+            <line x1="582" y1="104" x2="618" y2="104" stroke="#2563eb" stroke-width="1.6" />
+            <text x="551" y="152" text-anchor="middle" fill="#059669" font-size="10">片 1 的 RCO1 直通后续各片 P 端，消除逐级门延迟累加</text>
+          </svg>
+          <figcaption>图 11-10a：原创对比图——74LS161 串行进位与并行进位级联拓扑对比（含模 60 与模 100 同步置数译码点）</figcaption>
+        </figure>
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 5：两片 74LS161/163 级联构成 24 进制与 60 进制计数器（PPT 第 47~48 页全解）</div>

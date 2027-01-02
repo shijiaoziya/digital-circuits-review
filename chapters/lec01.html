@@ -292,6 +292,66 @@
 
         <p>第一大优势是<strong>极强的抗噪声与电平再生能力</strong>。在模拟传输中，信号一旦混入电磁噪声，由于噪声和有用信号同样是连续电压，接收端根本无法分辨哪部分是原声、哪部分是杂音，后续放大器只能把噪声连同信号按相同比例一起放大，导致噪声逐级累积、越来越糊。而在数字电路中，信号只有高、低两个合法电平。只要线路上的噪声幅度没有大到把原本的高电平硬生生拉低到判决阈值以下，接收端的判决电路就能自动完成“取整”操作，把沾满毛刺的信号重新整形成干干净净的标准高电平或低电平。也就是说，噪声在每一级数字门电路处都会被彻底清除，而不会像模拟电路那样滚雪球般积累。</p>
 
+        <p>如图 1-9 所示，模拟放大链路会把前级混入的毛刺和信号一视同仁地逐级放大；而数字逻辑门内置了“噪声容限”与阈值判决机制，只要毛刺没有越过判决红线，输出端就会直接再生出干净利落的方波。同时，图 1-10 进一步拆解了把连续模拟波变成数字信号的“采样 + 量化”两步动作：先按固定周期 $T_s$ 抽取离散样点，再把每个样点的幅度四舍五入到最近的 $1\text{ LSB}$ 台阶上。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 760 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="数字信号抗噪与电平再生判决图">
+            <rect x="14" y="14" width="356" height="192" rx="8" fill="none" stroke="#d97706" stroke-dasharray="4 3" opacity="0.65" />
+            <text x="192" y="34" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">模拟链路：噪声逐级累积失真</text>
+            <path d="M 32 115 Q 62 65 92 115 T 152 115" fill="none" stroke="#0284c7" stroke-width="2" />
+            <path d="M 32 115 L 44 102 L 54 88 L 66 82 L 78 96 L 92 118 L 106 135 L 122 142 L 138 128 L 152 112" fill="none" stroke="#dc2626" stroke-width="1.5" opacity="0.8" />
+            <text x="92" y="168" text-anchor="middle" fill="currentColor" font-size="11">混入噪声的输入</text>
+            <polygon points="172,115 196,101 196,129" fill="none" stroke="#d97706" stroke-width="1.8" />
+            <text x="188" y="148" text-anchor="middle" fill="#d97706" font-size="10">线性放大</text>
+            <path d="M 214 115 L 228 84 L 242 64 L 258 56 L 274 82 L 290 124 L 306 164 L 324 176 L 340 144 L 354 110" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="284" y="192" text-anchor="middle" fill="#dc2626" font-size="11">信号与噪声同被放大</text>
+
+            <rect x="390" y="14" width="356" height="192" rx="8" fill="none" stroke="#16a34a" stroke-dasharray="4 3" opacity="0.65" />
+            <text x="568" y="34" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="bold">数字链路：阈值判决与波形再生</text>
+            <line x1="406" y1="112" x2="546" y2="112" stroke="#dc2626" stroke-dasharray="3 3" stroke-width="1.3" />
+            <text x="476" y="106" text-anchor="middle" fill="#dc2626" font-size="10">判决阈值 Vth</text>
+            <path d="M 408 148 L 432 142 L 444 152 L 456 144 L 460 72 L 478 82 L 494 68 L 512 78 L 516 146 L 542 140" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="476" y="176" text-anchor="middle" fill="currentColor" font-size="11">带毛刺的数字信号</text>
+            <rect x="562" y="92" width="44" height="40" rx="5" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="584" y="116" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">判决</text>
+            <path d="M 622 146 L 664 146 L 664 74 L 712 74 L 712 146 L 736 146" fill="none" stroke="#16a34a" stroke-width="2.4" />
+            <text x="679" y="176" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">干净方波再生输出</text>
+          </svg>
+          <figcaption>图 1-9：模拟电路会逐级放大噪声，而数字电路通过高低电平判决阈值在每一级清除毛刺、再生标准方波</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 760 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="模拟信号采样与量化阶梯对比图">
+            <line x1="56" y1="180" x2="720" y2="180" stroke="currentColor" stroke-width="1.5" />
+            <line x1="56" y1="24" x2="56" y2="180" stroke="currentColor" stroke-width="1.5" />
+            <text x="726" y="184" fill="currentColor" font-size="11">t</text>
+            <text x="36" y="34" fill="currentColor" font-size="11">V</text>
+            <line x1="56" y1="145" x2="700" y2="145" stroke="currentColor" stroke-dasharray="2 4" opacity="0.35" />
+            <line x1="56" y1="110" x2="700" y2="110" stroke="currentColor" stroke-dasharray="2 4" opacity="0.35" />
+            <line x1="56" y1="75" x2="700" y2="75" stroke="currentColor" stroke-dasharray="2 4" opacity="0.35" />
+            <line x1="56" y1="40" x2="700" y2="40" stroke="currentColor" stroke-dasharray="2 4" opacity="0.35" />
+            <text x="26" y="149" fill="currentColor" font-size="10">01</text>
+            <text x="26" y="114" fill="currentColor" font-size="10">10</text>
+            <text x="26" y="79" fill="currentColor" font-size="10">11</text>
+            <path d="M 56 145 Q 170 20 300 95 T 550 85 T 690 130" fill="none" stroke="#0284c7" stroke-width="2" />
+            <line x1="120" y1="180" x2="120" y2="85" stroke="#d97706" stroke-dasharray="3 2" />
+            <circle cx="120" cy="85" r="4" fill="#d97706" />
+            <line x1="210" y1="180" x2="210" y2="62" stroke="#d97706" stroke-dasharray="3 2" />
+            <circle cx="210" cy="62" r="4" fill="#d97706" />
+            <line x1="300" y1="180" x2="300" y2="95" stroke="#d97706" stroke-dasharray="3 2" />
+            <circle cx="300" cy="95" r="4" fill="#d97706" />
+            <line x1="390" y1="180" x2="390" y2="125" stroke="#d97706" stroke-dasharray="3 2" />
+            <circle cx="390" cy="125" r="4" fill="#d97706" />
+            <line x1="480" y1="180" x2="480" y2="112" stroke="#d97706" stroke-dasharray="3 2" />
+            <circle cx="480" cy="112" r="4" fill="#d97706" />
+            <path d="M 120 75 H 210 V 75 H 300 V 110 H 390 V 110 H 480 V 110 H 570" fill="none" stroke="#16a34a" stroke-width="2.4" />
+            <text x="165" y="198" text-anchor="middle" fill="#d97706" font-size="11">采样周期 Ts (时间离散)</text>
+            <text x="615" y="60" fill="#16a34a" font-size="11" font-weight="bold">量化阶梯 (幅度离散)</text>
+            <text x="615" y="78" fill="#0284c7" font-size="11">原始连续模拟波形</text>
+          </svg>
+          <figcaption>图 1-10：模拟信号数字化两步曲——先按周期 Ts 采样使时间离散，再按 1 LSB 台阶量化使幅度离散</figcaption>
+        </figure>
+
         <p>第二大优势是<strong>可复制而不失真</strong>。老式磁带每翻录一次，沙沙的底噪就会加重一分，画质和音质代代劣化；而数字信息的存储、传输和复制是逐位（Bit-by-bit）进行的，只要没有发生把 $0$ 误判成 $1$ 的翻转错误，第 10000 次拷贝出来的比特流与原始母版严格一致。这正是今天的高清电影、无损音乐和软件安装包能够跨越地球无损流通的物理根基。</p>
 
         <p>第三大优势是<strong>可计算与可编程</strong>。离散的 $0/1$ 比特流可以直接交给布尔逻辑门、加法器和通用处理器去执行精确的算术、逻辑运算与长期存储。同一块硬件芯片（如 CPU 或 FPGA），无需重新焊线，只要换一段程序代码就能在音乐播放器、自动驾驶控制器和网络路由器之间自由切换，赋予了电子系统前所未有的灵活性。</p>
@@ -343,6 +403,13 @@ endmodule</code></pre>
 
         <p>因此请死守三条红线：<strong>不代写</strong>（上机代码和实验报告必须自己敲，AI 只负责评审）、<strong>不代算</strong>（作业、补码转换、卡诺图化简和时序追踪必须先独立手算，AI 只做核对）、<strong>不代设计</strong>（逻辑图、状态机和计数器方案必须出自自己的脑海）。同时时刻牢记，AI 在数字电路领域非常容易“一本正经地胡说八道”（例如把高低位顺序搞反或漏写状态转移条件），而且切勿将学号、身份证号或个人成绩粘贴给在线模型，养成最小化粘贴的隐私保护习惯。</p>
 
+        <p>结合本课程推荐教材《数字电子技术基础（第二版）》（如图 1-11 所示），建议大家将课本例题推导、手写草稿演算与课后习题训练紧密结合，夯实基本功。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec01/s021_img1.png" alt="数字电子技术基础第二版教材封面" style="max-height:320px;width:auto;" />
+          <figcaption>图 1-11：本课程主教材《数字电子技术基础（第二版）》（杨聪锟编著，高等教育出版社），配套全部作业与基础例题（来源：第 1 讲 PPT 第 21 页）</figcaption>
+        </figure>
+
         <h2 id="sec-4">4. 数制基础与按位权展开（十、二、八、十六进制） <span class="exam-tag badge-high">基础必会</span></h2>
 
         <p>正式进入“数字”的世界，第一件事就是搞清楚数字到底是怎么写出来的。我们从小到大习惯了十进制，觉得“123”就是一百二十三，但为什么左边的“1”代表一百，中间的“2”代表二十，右边的“3”只代表三？这背后藏着人类记数法最伟大的发明——<strong>按位权记数法（Positional Notation）</strong>。</p>
@@ -354,7 +421,12 @@ endmodule</code></pre>
           $$(N)_R = \sum_{i=-m}^{n-1} k_i \times R^i = k_{n-1}R^{n-1} + \cdots + k_1R^1 + k_0R^0 + k_{-1}R^{-1} + \cdots + k_{-m}R^{-m} \tag{1-1}$$
         </div>
 
-        <p>请仔细盯着式 (1-1) 看三秒钟：小数点左边的第一位永远是第 $0$ 位（权重为 $R^0 = 1$），往左指数每次加 $1$（$R^1, R^2, \dots$），往右指数每次减 $1$（$R^{-1}, R^{-2}, \dots$）。整个数制转换章节看似变化多端，其实全都在围绕这一条公式打转。</p>
+        <p>请仔细盯着式 (1-1) 看三秒钟：小数点左边的第一位永远是第 $0$ 位（权重为 $R^0 = 1$），往左指数每次加 $1$（$R^1, R^2, \dots$），往右指数每次减 $1$（$R^{-1}, R^{-2}, \dots$）。整个数制转换章节看似变化多端，其实全都在围绕这一条公式打转。图 1-12 给出了 PPT 中最典型的十进制按位权展开通式。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec01/s023_img2.png" alt="十进制按位权展开公式原图" />
+          <figcaption>图 1-12：十进制数按位权展开的求和通式，其中底数 10 称为基数，幂次 $10^i$ 为对应数位的位权（来源：第 1 讲 PPT 第 23 页）</figcaption>
+        </figure>
 
         <h3>4.2 四种核心数制与工程选型理由</h3>
         <p>在日常计算与数字电路中，最常碰面的有四种数制，表 1-1 汇总了它们的基数、合法数码、进位规律与典型后缀标记方法。</p>
@@ -403,7 +475,12 @@ endmodule</code></pre>
           </table>
         </div>
 
-        <p>顺便解答一个经典疑问：既然人类用十进制用得这么顺手，为什么不直接造一台“十进制计算机”呢？道理非常现实——如果要在数字电路里直接表示十进制，就必须在同一根导线上精准区分出十种互不混淆的电压状态（比如 $0\text{ V}, 0.5\text{ V}, 1.0\text{ V}, \dots, 4.5\text{ V}$）。这不仅对晶体管器件制造精度提出了极高要求、在技术上极不经济，而且只要电源稍微抖动 $0.3\text{ V}$，原本的“3”就会串成“4”，抗干扰能力瞬间崩溃。相反，二进制只需要两个极端状态——开关的“通”与“断”，或者电压的“高”与“低”，存储和传输都极其简单可靠。二进制唯一的缺点是书写位数太长、不合人类阅读习惯，于是工程师便请出了八进制和十六进制作为二进制的“缩写马甲”：输入时把十进制转成二进制给机器算，调试和查看内存时用十六进制缩写，输出时再转回十进制给人看。</p>
+        <p>顺便解答一个经典疑问：既然人类用十进制用得这么顺手，为什么不直接造一台“十进制计算机”呢？道理非常现实——如果要在数字电路里直接表示十进制，就必须在同一根导线上精准区分出十种互不混淆的电压状态（比如 $0\text{ V}, 0.5\text{ V}, 1.0\text{ V}, \dots, 4.5\text{ V}$）。这不仅对晶体管器件制造精度提出了极高要求、在技术上极不经济，而且只要电源稍微抖动 $0.3\text{ V}$，原本的“3”就会串成“4”，抗干扰能力瞬间崩溃。相反，二进制只需要两个极端状态——开关的“通”与“断”，或者电压的“高”与“低”，存储和传输都极其简单可靠。二进制唯一的缺点是书写位数太长、不合人类阅读习惯，于是工程师便请出了八进制和十六进制作为二进制的“缩写马甲”：输入时把十进制转成二进制给机器算，调试和查看内存时用十六进制缩写，输出时再转回十进制给人看。图 1-13 展示了 PPT 第 24 页给出的带小数二进制按位权展开示范。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec01/s024_img2.png" alt="二进制带小数按位权展开示例" />
+          <figcaption>图 1-13：二进制带小数 $(100.11)_B$ 按 $2^i$ 位权展开直接得到十进制 $(4.75)_D$（来源：第 1 讲 PPT 第 24 页）</figcaption>
+        </figure>
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 1：按位权展开法（二、八、十六进制转十进制）</div>
@@ -429,7 +506,12 @@ endmodule</code></pre>
         <p>上一节我们学会了“其他进制 → 十进制”的按位权展开法，反过来，如果给你一个十进制数（比如 <code>25</code> 或 <code>173.625</code>），怎么把它拆成机器认识的二进制呢？如果数字很大，靠眼睛硬凑 $2$ 的幂次很容易漏项。这时我们需要一套像流水线一样机械、零失误的标准算法：<strong>整数部分用“除 2 取余（短除法）”，小数部分用“乘 2 取整”</strong>。一旦拿到了十进制数的整数和小数部分混合在一起，切记务必在小数点处一刀切开，两边分别用不同规则转换，最后再拼接起来。</p>
 
         <h3>5.1 十进制整数转二进制：短除法竖式全拆解</h3>
-        <p>为什么“连续除以 2 取余数”就能求出二进制？让我们用最朴素的代数看穿它的本质。设十进制整数 $N$ 写成二进制是 $(k_4 k_3 k_2 k_1 k_0)_2$，展开就是 $N = k_4\cdot 2^4 + k_3\cdot 2^3 + k_2\cdot 2^2 + k_1\cdot 2^1 + k_0$。把前面四项提一个公因子 $2$ 出来，写成 $N = 2\times(k_4\cdot 2^3 + k_3\cdot 2^2 + k_2\cdot 2^1 + k_1) + k_0$。你看，用 $N$ 除以 $2$，得到的<strong>余数</strong>恰好就是最低位 $k_0$，而得到的<strong>商</strong>恰好就是括号里剩下的高次项！再拿这个商继续除以 $2$，余数就是 $k_1$……如此不断除下去，直到商变成 $0$ 为止，最先剥出来的余数是最低位 $k_0$，最后剥出来的余数是最高位，所以读数时必须<strong>从下往上倒序排列</strong>。</p>
+        <p>为什么“连续除以 2 取余数”就能求出二进制？让我们用最朴素的代数看穿它的本质。设十进制整数 $N$ 写成二进制是 $(k_4 k_3 k_2 k_1 k_0)_2$，展开就是 $N = k_4\cdot 2^4 + k_3\cdot 2^3 + k_2\cdot 2^2 + k_1\cdot 2^1 + k_0$。把前面四项提一个公因子 $2$ 出来，写成 $N = 2\times(k_4\cdot 2^3 + k_3\cdot 2^2 + k_2\cdot 2^1 + k_1) + k_0$。你看，用 $N$ 除以 $2$，得到的<strong>余数</strong>恰好就是最低位 $k_0$，而得到的<strong>商</strong>恰好就是括号里剩下的高次项！再拿这个商继续除以 $2$，余数就是 $k_1$……如此不断除下去，直到商变成 $0$ 为止，最先剥出来的余数是最低位 $k_0$，最后剥出来的余数是最高位，所以读数时必须<strong>从下往上倒序排列</strong>。图 1-14 展示了 PPT 第 29 页用秦九韶嵌套乘法逆向验算 $(1011)_B = (11)_D$ 的经典推导式。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec01/s029_img2.png" alt="秦九韶嵌套乘法验证二进制转换原图" />
+          <figcaption>图 1-14：用“除以 2 的逆过程”——秦九韶嵌套乘法验证二进制 $(1011)_B$ 还原为十进制 $(11)_D$（来源：第 1 讲 PPT 第 29 页）</figcaption>
+        </figure>
 
         <figure class="figure-card">
           <svg viewBox="0 0 540 270" width="100%" height="270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="25 的竖式短除法求二进制示意图">
@@ -520,7 +602,40 @@ endmodule</code></pre>
         </div>
 
         <h3>5.2 十进制小数转二进制：乘 2 取整与截断精度</h3>
-        <p>理解了整数为什么“除 2 取余”，小数部分“乘 2 取整”就完全对称。设纯小数 $F = (0.k_{-1}k_{-2}k_{-3}\cdots)_2 = k_{-1}\cdot 2^{-1} + k_{-2}\cdot 2^{-2} + k_{-3}\cdot 2^{-3} + \cdots$。如果把两边同时乘以 $2$，得到 $2F = k_{-1} + (k_{-2}\cdot 2^{-1} + k_{-3}\cdot 2^{-2} + \cdots)$。由于括号里所有负数次幂加起来严格小于 $1$，所以 $2F$ 的<strong>整数部分</strong>恰好就是第一位小数 $k_{-1}$！把整数部分 $k_{-1}$ 摘走后，拿剩下的纯小数部分继续乘以 $2$，得到的整数部分就是 $k_{-2}$……以此类推，直到小数部分变成 $0$ 或达到题目要求的精度位数为止。因为最先摘出来的是 $k_{-1}$，所以小数部分必须<strong>从上往下顺序排列</strong>。</p>
+        <p>理解了整数为什么“除 2 取余”，小数部分“乘 2 取整”就完全对称。设纯小数 $F = (0.k_{-1}k_{-2}k_{-3}\cdots)_2 = k_{-1}\cdot 2^{-1} + k_{-2}\cdot 2^{-2} + k_{-3}\cdot 2^{-3} + \cdots$。如果把两边同时乘以 $2$，得到 $2F = k_{-1} + (k_{-2}\cdot 2^{-1} + k_{-3}\cdot 2^{-2} + \cdots)$。由于括号里所有负数次幂加起来严格小于 $1$，所以 $2F$ 的<strong>整数部分</strong>恰好就是第一位小数 $k_{-1}$！把整数部分 $k_{-1}$ 摘走后，拿剩下的纯小数部分继续乘以 $2$，得到的整数部分就是 $k_{-2}$……以此类推，直到小数部分变成 $0$ 或达到题目要求的精度位数为止。因为最先摘出来的是 $k_{-1}$，所以小数部分必须<strong>从上往下顺序排列</strong>。图 1-15 用阶梯流程直观标出了 $(0.625)_{10}$ 的每一步乘 2 剥离过程。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 720 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="乘2取整小数转换阶梯图">
+            <rect x="24" y="26" width="128" height="36" rx="6" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="88" y="49" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13" font-weight="bold">0.625 × 2 = 1.25</text>
+            <line x1="152" y1="44" x2="210" y2="44" stroke="#16a34a" stroke-width="1.8" />
+            <rect x="210" y="26" width="110" height="36" rx="6" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="265" y="49" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="13" font-weight="bold">整数 k₋₁ = 1</text>
+
+            <line x1="88" y1="62" x2="88" y2="88" stroke="currentColor" stroke-dasharray="3 2" />
+            <rect x="24" y="88" width="128" height="36" rx="6" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="88" y="111" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13" font-weight="bold">0.25 × 2 = 0.50</text>
+            <line x1="152" y1="106" x2="210" y2="106" stroke="#16a34a" stroke-width="1.8" />
+            <rect x="210" y="88" width="110" height="36" rx="6" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="265" y="111" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="13" font-weight="bold">整数 k₋₂ = 0</text>
+
+            <line x1="88" y1="124" x2="88" y2="150" stroke="currentColor" stroke-dasharray="3 2" />
+            <rect x="24" y="150" width="128" height="36" rx="6" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="88" y="173" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13" font-weight="bold">0.50 × 2 = 1.00</text>
+            <line x1="152" y1="168" x2="210" y2="168" stroke="#16a34a" stroke-width="1.8" />
+            <rect x="210" y="150" width="110" height="36" rx="6" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="265" y="173" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="13" font-weight="bold">整数 k₋₃ = 1</text>
+
+            <line x1="350" y1="30" x2="350" y2="180" stroke="#dc2626" stroke-width="2.4" />
+            <polygon points="350,188 344,174 356,174" fill="#dc2626" />
+            <text x="366" y="108" fill="#dc2626" font-size="12" font-weight="bold">从上往下顺读</text>
+
+            <rect x="470" y="64" width="224" height="86" rx="8" fill="none" stroke="#d97706" stroke-width="1.8" />
+            <text x="582" y="92" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">小数归零，停止计算</text>
+            <text x="582" y="122" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="15" font-weight="bold">(0.625)₁₀ = (0.101)₂</text>
+          </svg>
+          <figcaption>图 1-15：乘 2 取整小数转换阶梯图——每次摘出整数位后仅留纯小数继续乘 2，最终从上往下顺读结果</figcaption>
+        </figure>
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 3：有限小数 0.625 与无限循环小数 0.3 的乘 2 取整演算</div>
@@ -551,7 +666,43 @@ endmodule</code></pre>
         </div>
 
         <h3>5.3 二进制与八进制、十六进制的分组速算</h3>
-        <p>二进制与八进制、十六进制之间不需要先转成十进制当跳板，因为 $8 = 2^3$、$16 = 2^4$，恰好存在“3 位二进制对应 1 位八进制”“4 位二进制对应 1 位十六进制”的天然整数倍映射关系。分组时只有一条铁律必须刻在脑子里：<strong>以小数点为分界线，整数部分从右往左分组，不足 3 位（或 4 位）在最左边补 $0$；小数部分从左往右分组，不足 3 位（或 4 位）在最右边补 $0$。</strong>绝对不能把小数末尾的补 $0$ 补到小数点紧挨着的那一侧，否则整个小数值会缩小 2 倍甚至 4 倍！</p>
+        <p>二进制与八进制、十六进制之间不需要先转成十进制当跳板，因为 $8 = 2^3$、$16 = 2^4$，恰好存在“3 位二进制对应 1 位八进制”“4 位二进制对应 1 位十六进制”的天然整数倍映射关系。分组时只有一条铁律必须刻在脑子里：<strong>以小数点为分界线，整数部分从右往左分组，不足 3 位（或 4 位）在最左边补 $0$；小数部分从左往右分组，不足 3 位（或 4 位）在最右边补 $0$。</strong>绝对不能把小数末尾的补 $0$ 补到小数点紧挨着的那一侧，否则整个小数值会缩小 2 倍甚至 4 倍！图 1-16 用切块对齐的方式同时对比了 3 位（八进制）与 4 位（十六进制）的补零方向。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 760 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二进制转八进制和十六进制分组切块对齐图">
+            <text x="380" y="26" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="14" font-weight="bold">原二进制数：1011011 . 1011</text>
+            <line x1="416" y1="36" x2="416" y2="206" stroke="#dc2626" stroke-dasharray="4 3" stroke-width="1.6" />
+            <text x="416" y="216" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="bold">小数点分界线</text>
+
+            <text x="24" y="72" fill="#0284c7" font-size="12" font-weight="bold">转八进制 (3位一组):</text>
+            <rect x="190" y="50" width="66" height="32" rx="4" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="223" y="71" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="13" font-weight="bold">001 → 1</text>
+            <rect x="266" y="50" width="66" height="32" rx="4" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="299" y="71" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="13" font-weight="bold">011 → 3</text>
+            <rect x="342" y="50" width="66" height="32" rx="4" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="375" y="71" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="13" font-weight="bold">011 → 3</text>
+            <text x="416" y="72" text-anchor="middle" fill="#dc2626" font-family="monospace" font-size="16" font-weight="bold">.</text>
+            <rect x="426" y="50" width="66" height="32" rx="4" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="459" y="71" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="13" font-weight="bold">101 → 5</text>
+            <rect x="502" y="50" width="66" height="32" rx="4" fill="none" stroke="#0284c7" stroke-width="1.8" />
+            <text x="535" y="71" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="13" font-weight="bold">100 → 4</text>
+            <text x="650" y="71" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13" font-weight="bold">= (133.54)₈</text>
+
+            <text x="24" y="148" fill="#16a34a" font-size="12" font-weight="bold">转十六进制 (4位一组):</text>
+            <rect x="218" y="126" width="88" height="32" rx="4" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="262" y="147" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="13" font-weight="bold">0101 → 5</text>
+            <rect x="318" y="126" width="88" height="32" rx="4" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="362" y="147" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="13" font-weight="bold">1011 → B</text>
+            <text x="416" y="148" text-anchor="middle" fill="#dc2626" font-family="monospace" font-size="16" font-weight="bold">.</text>
+            <rect x="426" y="126" width="88" height="32" rx="4" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="470" y="147" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="13" font-weight="bold">1011 → B</text>
+            <text x="650" y="147" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13" font-weight="bold">= (5B.B)₁₆</text>
+
+            <text x="300" y="192" text-anchor="middle" fill="currentColor" font-size="11">← 整数从右往左分组，左端补 0</text>
+            <text x="530" y="192" text-anchor="middle" fill="currentColor" font-size="11">小数从左往右分组，右端补 0 →</text>
+          </svg>
+          <figcaption>图 1-16：二↔八/十六进制分组切块对齐图——以小数点为基准向两侧扩展分组，分别在最左端和最右端补零</figcaption>
+        </figure>
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 4：带小数点的二、八、十六进制混合互转</div>
@@ -598,7 +749,12 @@ endmodule</code></pre>
         <h3>6.1 原码与反码：为什么它们满足不了现代芯片？</h3>
         <p><strong>原码（Sign-Magnitude）</strong>最符合人类直觉：符号位写 $0$ 或 $1$，后面 $n-1$ 位老老实实写该数绝对值的二进制。以 4 位二进制为例，$+5$ 的原码是 <code>0101</code>，$-5$ 的原码是 <code>1101</code>。但原码有两个让硬件设计师头疼欲裂的毛病：第一，数字 $0$ 竟然长出两张脸——<code>0000</code>（$+0$）和 <code>1000</code>（$-0$），不仅浪费了一个宝贵的编码名额，判零电路还得写两个条件；第二，如果直接把 $+5$（<code>0101</code>）和 $-5$（<code>1101</code>）送进二进制加法器相加，得到 $10010$（截断 4 位是 <code>0010</code>，即 $+2$），而不是 $0$！这意味着用原码做加减法必须先比较两个数的符号和绝对值大小，再决定做加还是做减，硬件电路瞬间复杂一倍。</p>
 
-        <p>为了挽救原码，人们曾尝试过<strong>反码（One's Complement）</strong>：正数的反码和原码完全相同；负数的反码则是<strong>保留符号位为 $1$ 不变，数值位逐位取反</strong>（$0$ 变 $1$、$1$ 变 $0$）。比如 4 位 $-5$ 的原码是 <code>1101</code>，反码就变成 <code>1010</code>。反码虽然让部分减法能转成加法，但依然遗留着 $+0$（<code>0000</code>）和 $-0$（<code>1111</code>）两个零，而且相加产生最高位进位时还要手动绕回来加到最低位（循环进位），依然不够干脆。</p>
+        <p>为了挽救原码，人们曾尝试过<strong>反码（One's Complement）</strong>：正数的反码和原码完全相同；负数的反码则是<strong>保留符号位为 $1$ 不变，数值位逐位取反</strong>（$0$ 变 $1$、$1$ 变 $0$）。比如 4 位 $-5$ 的原码是 <code>1101</code>，反码就变成 <code>1010</code>。反码虽然让部分减法能转成加法，但依然遗留着 $+0$（<code>0000</code>）和 $-0$（<code>1111</code>）两个零，而且相加产生最高位进位时还要手动绕回来加到最低位（循环进位），依然不够干脆。图 1-17 摘自 PPT 第 31 页，直接点明了现代数字系统改用补码的核心工程动机。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec01/s031_img1.png" alt="为何数字系统采用补码而不用原码的说明" />
+          <figcaption>图 1-17：PPT 第 31 页指出原码直接做负数运算电路复杂，改用补码即可把减法直接转化为加法（来源：第 1 讲 PPT 第 31 页）</figcaption>
+        </figure>
 
         <h3>6.2 补码的时钟圆环本质：为什么减法能直接变加法？</h3>
         <p>真正彻底统一加减法的天才设计是<strong>补码（Two's Complement）</strong>。初学补码时，很多人死记硬背“负数补码就是取反加 1”，却一直纳闷：凭什么取反再加 $1$ 就能代表负数？答案就藏在你每天都会看的手表圆盘里！</p>
@@ -677,6 +833,13 @@ endmodule</code></pre>
           <figcaption>图 1-6：4 位有符号二进制数的补码完整对照表（来源：第 1 讲 PPT 第 32 页）</figcaption>
         </figure>
 
+        <p>结合图 1-18 的模 $2^n$ 数学定义公式，可以更深刻地理解为什么 $-3$ 在 4 位体系下恰好存成 $16 - 3 = 13$（即 <code>1101</code>）。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec01/s031_img3.png" alt="补码的模2^n数学定义公式" />
+          <figcaption>图 1-18：补码的模 $2^n$ 数学定义——负数 $-a$ 映射为 $2^n - a$，于是 4 位下 $-3$ 编码为 $16-3=13=1101$（来源：第 1 讲 PPT 第 31 页）</figcaption>
+        </figure>
+
         <h3>6.3 原码 ↔ 反码 ↔ 补码互转黄金法则</h3>
         <p>主讲老师在考前复习课中专门点名强调：“进制转换大家一般都会，但原码、反码、补码互转最容易忘，以后考试肯定会考到这个！”转换规则其实可以浓缩成两句极好记的话。对于<strong>正数</strong>，原码、反码和补码三者一模一样，最高位填 $0$、后面填绝对值即可。对于<strong>负数</strong>，请牢记老师的原话口诀：<strong>“符号位保持 1 不变，数值位逐位取反得反码，反码末位加 1 得补码。”</strong></p>
 
@@ -706,6 +869,40 @@ endmodule</code></pre>
           <li><strong>实算例 3（8 位补码 <code>11100100</code> 逆推原码）：</strong>从右往左找到第一个 <code>1</code> 并连同其右侧的两个 <code>0</code> 一起照抄（即 <code>100</code>），左边数值位 <code>1100</code> 逐位取反成 <code>0011</code>，符号位 <code>1</code> 不变，秒得原码 <code>10011100</code>（$-28$）。</li>
         </ul>
 
+        <p>图 1-19 以 8 位负数 $-22$（原码 <code>10010110</code>）为例，把“找分界线 → 左边取反、右边照抄”的过程画成了一目了然的比特流水线；同时图 1-20 给出了 PPT 第 35 页的完整 4 位补码正负全集对照表供考前速查。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从右向左找第一个1取反速算补码图">
+            <text x="20" y="28" fill="currentColor" font-size="12.5" font-weight="bold">示例：8 位 -22 原码 → 补码（符号位不动，从右找首个 1）</text>
+            <rect x="40" y="48" width="52" height="38" rx="5" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="66" y="72" text-anchor="middle" fill="#dc2626" font-family="monospace" font-size="16" font-weight="bold">1</text>
+            <rect x="104" y="48" width="280" height="38" rx="5" fill="none" stroke="#0284c7" stroke-width="2" />
+            <text x="244" y="72" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="16" font-weight="bold">0  0  1  0  1</text>
+            <rect x="396" y="48" width="110" height="38" rx="5" fill="none" stroke="#16a34a" stroke-width="2" />
+            <text x="451" y="72" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="16" font-weight="bold">1  0</text>
+            <line x1="390" y1="40" x2="390" y2="165" stroke="#d97706" stroke-dasharray="4 3" stroke-width="2" />
+            <text x="530" y="72" fill="#16a34a" font-size="11.5" font-weight="bold">← 从右找首个 1</text>
+
+            <text x="66" y="108" text-anchor="middle" fill="#dc2626" font-size="11">不变</text>
+            <text x="244" y="108" text-anchor="middle" fill="#0284c7" font-size="11">逐位取反</text>
+            <text x="451" y="108" text-anchor="middle" fill="#16a34a" font-size="11">含该 1 照抄</text>
+
+            <rect x="40" y="122" width="52" height="38" rx="5" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="66" y="146" text-anchor="middle" fill="#dc2626" font-family="monospace" font-size="16" font-weight="bold">1</text>
+            <rect x="104" y="122" width="280" height="38" rx="5" fill="none" stroke="#0284c7" stroke-width="2" />
+            <text x="244" y="146" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="16" font-weight="bold">1  1  0  1  0</text>
+            <rect x="396" y="122" width="110" height="38" rx="5" fill="none" stroke="#16a34a" stroke-width="2" />
+            <text x="451" y="146" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="16" font-weight="bold">1  0</text>
+            <text x="530" y="146" fill="currentColor" font-family="monospace" font-size="13" font-weight="bold">= 11101010 (-22补码)</text>
+          </svg>
+          <figcaption>图 1-19：“从右找第一个 1”免进位速算图——符号位保持不变，首个 1 及右侧照抄，首个 1 左侧数值位逐位取反</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec01/s035_img1.png" alt="4位十进制数与补码完整对照表" style="max-height:340px;width:auto;" />
+          <figcaption>图 1-20：PPT 第 35 页展示的 4 位补码全集（+7 到 -8 共 16 个编码），可直观验证对称负数的互补关系（来源：第 1 讲 PPT 第 35 页）</figcaption>
+        </figure>
+
         <h4>6.3.2 边界深挖：补码唯一的 0 与最小负数 $-2^{n-1}$（8 位 $-128$）</h4>
         <p>学习有符号数编码时，有两个高频概念判断题几乎年年出现在选择和填空题里：<strong>“为什么补码的 $0$ 只有一种表示？”</strong>以及<strong>“8 位 $-128$ 的原码、反码、补码分别是什么？”</strong></p>
         <p>先看数字 $0$。在 8 位原码中，$0$ 有 <code>00000000</code>（$+0$）和 <code>10000000</code>（$-0$）两张面孔；在 8 位反码中，$0$ 同样有 <code>00000000</code>（$+0$）和 <code>11111111</code>（$-0$）两个编码。但到了补码体系里，如果把 $-0$（原码 <code>10000000</code>）按补码规则转化——保持符号位之外的数值位 <code>0000000</code> 取反得 <code>1111111</code>，再加 $1$ 会向符号位产生进位并自然溢出丢弃，结果恰好变成 <code>00000000</code>（全过程相当于模 $2^8$ 下 $256 - 0 \equiv 0$）！因此，<strong>补码世界里的 $+0$ 与 $-0$ 合并为唯一的 <code>00000000</code></strong>。</p>
@@ -718,7 +915,36 @@ endmodule</code></pre>
         <h3>6.4 补码加减法与溢出判断（单符号位 vs 双符号位）</h3>
         <p>把两个数都变成补码之后，无论是加法还是减法（$[A - B]_{\text{补}} = [A]_{\text{补}} + [-B]_{\text{补}}$），<strong>符号位都可以像普通数值位一样直接参与二进制相加，超过最高位的进位直接自然丢弃！</strong>不过，在有限的位宽里做运算，必须时刻警惕<strong>溢出（Overflow）</strong>——当两个同号数相加的结果超出了当前位宽所能表示的极限范围时，结果就会从时钟圆环的这头“撞穿”跑到另一头，导致正数相加变成负数，或负数相加变成正数。</p>
 
-        <p>判断溢出有两种考场实用利器。第一种是<strong>单符号位判别法</strong>：两个加数符号相同，而相加结果的符号位却与它们相反（即“正 + 正 = 负”或“负 + 负 = 正”），就一定发生了溢出；异号相加绝不可能溢出。第二种是更不容易出错的<strong>双符号位法（变形补码）</strong>：给每个数额外配两位相同的符号位（正数用 <code>00</code>，负数用 <code>11</code>）一起参与相加并丢弃第 2 符号位以上的进位，只要结果的双符号位变成 <code>01</code>（正溢出）或 <code>10</code>（负溢出），就说明结果已经溢出！</p>
+        <p>判断溢出有两种考场实用利器。第一种是<strong>单符号位判别法</strong>：两个加数符号相同，而相加结果的符号位却与它们相反（即“正 + 正 = 负”或“负 + 负 = 正”），就一定发生了溢出；异号相加绝不可能溢出。第二种是更不容易出错的<strong>双符号位法（变形补码）</strong>：给每个数额外配两位相同的符号位（正数用 <code>00</code>，负数用 <code>11</code>）一起参与相加并丢弃第 2 符号位以上的进位，只要结果的双符号位变成 <code>01</code>（正溢出）或 <code>10</code>（负溢出），就说明结果已经溢出！图 1-21 把双符号位的四种状态与硬件异或告警电路画成了直观判决表。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 760 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="双符号位溢出判别图">
+            <rect x="20" y="20" width="165" height="150" rx="8" fill="none" stroke="#16a34a" stroke-width="2" />
+            <text x="102" y="54" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="22" font-weight="bold">00</text>
+            <text x="102" y="88" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">正数 · 无溢出</text>
+            <text x="102" y="116" text-anchor="middle" fill="currentColor" font-size="11">Sf1 = Sf2 = 0</text>
+            <text x="102" y="144" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">Sf1 ⊕ Sf2 = 0 (正常)</text>
+
+            <rect x="205" y="20" width="165" height="150" rx="8" fill="none" stroke="#16a34a" stroke-width="2" />
+            <text x="287" y="54" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="22" font-weight="bold">11</text>
+            <text x="287" y="88" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">负数 · 无溢出</text>
+            <text x="287" y="116" text-anchor="middle" fill="currentColor" font-size="11">Sf1 = Sf2 = 1</text>
+            <text x="287" y="144" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">Sf1 ⊕ Sf2 = 0 (正常)</text>
+
+            <rect x="390" y="20" width="165" height="150" rx="8" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="472" y="54" text-anchor="middle" fill="#dc2626" font-family="monospace" font-size="22" font-weight="bold">01</text>
+            <text x="472" y="88" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">正溢出 (+超上限)</text>
+            <text x="472" y="116" text-anchor="middle" fill="currentColor" font-size="11">最高符号位仍为 0</text>
+            <text x="472" y="144" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">Sf1 ⊕ Sf2 = 1 (告警!)</text>
+
+            <rect x="575" y="20" width="165" height="150" rx="8" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="657" y="54" text-anchor="middle" fill="#dc2626" font-family="monospace" font-size="22" font-weight="bold">10</text>
+            <text x="657" y="88" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">负溢出 (-超下限)</text>
+            <text x="657" y="116" text-anchor="middle" fill="currentColor" font-size="11">最高符号位仍为 1</text>
+            <text x="657" y="144" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">Sf1 ⊕ Sf2 = 1 (告警!)</text>
+          </svg>
+          <figcaption>图 1-21：双符号位（变形补码）溢出判别图——00/11 表示结果合法，01/10 表示正/负溢出，硬件仅需异或门 Sf1⊕Sf2 即可检测</figcaption>
+        </figure>
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 6：4 位补码加减法与溢出实算演示</div>
@@ -787,7 +1013,45 @@ endmodule</code></pre>
           </table>
         </div>
 
-        <p>当题目要求把一个多位数（如 $2025$）写成 8421 BCD 码时，千万不要像进制转换那样拿 $2025$ 去短除 2！正确做法是<strong>按十进制的每一位单独翻译成 4 位 8421 码</strong>，再按顺序拼接：$(2025)_{10} \to 0010\;0000\;0010\;0101$（共 16 位），而二进制数只有 $(11111101001)_2$（11 位），两者切忌混为一谈。</p>
+        <p>当题目要求把一个多位数（如 $2025$）写成 8421 BCD 码时，千万不要像进制转换那样拿 $2025$ 去短除 2！正确做法是<strong>按十进制的每一位单独翻译成 4 位 8421 码</strong>，再按顺序拼接：$(2025)_{10} \to 0010\;0000\;0010\;0101$（共 16 位），而二进制数只有 $(11111101001)_2$（11 位），两者切忌混为一谈。图 1-22 展示了 PPT 第 40 页用 8421 码按位编码 $(692.41)_{10}$ 的标准写法；而图 1-23 则揭示了 8421 码整体加上 $3$（<code>0011</code>）平滑过渡到余 3 码后，为何能自然获得对称自补特性。</p>
+
+        <figure class="figure-card">
+          <img src="../assets/ppt_img/lec01/s040_img4.png" alt="8421BCD码表示十进制小数692.41原图" />
+          <figcaption>图 1-22：PPT 第 40 页展示的多位十进制小数 $(692.41)_{10}$ 逐位编码为 8421 BCD 码的标准写法（来源：第 1 讲 PPT 第 40 页）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 760 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8421码向余3码平移映射与自补对称图">
+            <text x="380" y="24" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="bold">8421 码 + 0011 (+3 平移) → 余 3 码（两端削去 3 个组合，居中形成自补对称）</text>
+            <rect x="40" y="44" width="140" height="36" rx="5" fill="none" stroke="#0284c7" stroke-width="1.6" />
+            <text x="110" y="67" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="12">0: 0000 (8421)</text>
+            <line x1="180" y1="62" x2="250" y2="62" stroke="#d97706" stroke-width="1.8" />
+            <text x="215" y="54" text-anchor="middle" fill="#d97706" font-size="10.5">+0011</text>
+            <rect x="250" y="44" width="150" height="36" rx="5" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="325" y="67" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="12" font-weight="bold">0: 0011 (余3码)</text>
+
+            <rect x="40" y="96" width="140" height="36" rx="5" fill="none" stroke="#0284c7" stroke-width="1.6" />
+            <text x="110" y="119" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="12">4: 0100 (8421)</text>
+            <line x1="180" y1="114" x2="250" y2="114" stroke="#d97706" stroke-width="1.8" />
+            <text x="215" y="106" text-anchor="middle" fill="#d97706" font-size="10.5">+0011</text>
+            <rect x="250" y="96" width="150" height="36" rx="5" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="325" y="119" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="12" font-weight="bold">4: 0111 (余3码)</text>
+
+            <rect x="40" y="148" width="140" height="36" rx="5" fill="none" stroke="#0284c7" stroke-width="1.6" />
+            <text x="110" y="171" text-anchor="middle" fill="#0284c7" font-family="monospace" font-size="12">9: 1001 (8421)</text>
+            <line x1="180" y1="166" x2="250" y2="166" stroke="#d97706" stroke-width="1.8" />
+            <text x="215" y="158" text-anchor="middle" fill="#d97706" font-size="10.5">+0011</text>
+            <rect x="250" y="148" width="150" height="36" rx="5" fill="none" stroke="#16a34a" stroke-width="1.8" />
+            <text x="325" y="171" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="12" font-weight="bold">9: 1100 (余3码)</text>
+
+            <rect x="440" y="48" width="290" height="136" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="585" y="76" text-anchor="middle" fill="#7c3aed" font-size="12.5" font-weight="bold">自补对称性：D₁ + D₂ = 9</text>
+            <text x="585" y="106" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="12">0 (0011) ↔ 按位取反 ↔ 9 (1100)</text>
+            <text x="585" y="132" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="12">4 (0111) ↔ 按位取反 ↔ 5 (1000)</text>
+            <text x="585" y="162" text-anchor="middle" fill="#16a34a" font-size="11">同时消灭了全 0 (0000) 与全 1 (1111) 伪码</text>
+          </svg>
+          <figcaption>图 1-23：8421 BCD 码向余 3 码平移映射图——整体加 3 后在 16 个状态中居中对齐，天然满足对 9 互补按位取反</figcaption>
+        </figure>
 
         <h3>7.2 格雷码：抗干扰原理与逐位异或互转</h3>
         <p>在表 1-2 最后一列，有一种在后续第 3 讲卡诺图化简里会反复用到的无权码——<strong>格雷码（Gray Code，又称循环码）</strong>。为什么工程师放着好好的自然二进制不用，非要折腾出格雷码呢？假设一台电机转轴上装着一个 4 位光电编码盘用来测角度，当转轴从第 7 格（自然二进制 <code>0111</code>）转到第 8 格（<code>1000</code>）时，竟然有<strong>4 个比特同时发生翻转</strong>！由于机械加工误差和光电传感器响应快慢不可能绝对同步，如果最高位先翻成了 <code>1</code>，而后三位还没来得及变成 <code>0</code>，系统在那一微秒瞬间就会读出一个荒谬的假角度 <code>1111</code>（第 15 格），导致控制系统剧烈抖动甚至失控。</p>
