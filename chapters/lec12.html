@@ -199,6 +199,54 @@ end</code></pre>
             <li><strong>$t=25\text{ns}$（第 3 个时钟上升沿）</strong>：此时 <code>rst_n = 1</code>，<code>d = 1</code>，两个触发器同时重新采样 $d=1$，$Q_{\text{sync}} = 1$，$Q_{\text{async}} = 1$，并在 $t=35\text{ns}$ 继续保持 $1$。</li>
           </ol>
           <p><strong>结论：</strong>异步复位响应最快（不看时钟脸色立即清零），但容易受复位引脚毛刺干扰；同步复位必须等时钟沿，虽然晚半拍清零，但能天然过滤掉时钟沿之外的毛刺。</p>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题1：同步复位与异步复位逐拍波形对比图">
+              <rect x="0" y="0" width="740" height="250" fill="none" />
+              <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例题 1 逐拍波形对比（t = 0 ~ 40 ns，时钟周期 10 ns，d 恒为 1）</text>
+
+              <!-- 时间网格 (1ns = 15px, t=0 at x=95, t=40 at x=695) -->
+              <line x1="95" y1="32" x2="95" y2="218" stroke="currentColor" stroke-opacity="0.15" />
+              <line x1="170" y1="32" x2="170" y2="218" stroke="#2563eb" stroke-opacity="0.35" stroke-dasharray="3 3" />
+              <line x1="275" y1="32" x2="275" y2="218" stroke="#dc2626" stroke-opacity="0.5" stroke-dasharray="3 3" />
+              <line x1="320" y1="32" x2="320" y2="218" stroke="#2563eb" stroke-opacity="0.35" stroke-dasharray="3 3" />
+              <line x1="425" y1="32" x2="425" y2="218" stroke="#059669" stroke-opacity="0.35" stroke-dasharray="3 3" />
+              <line x1="470" y1="32" x2="470" y2="218" stroke="#2563eb" stroke-opacity="0.35" stroke-dasharray="3 3" />
+              <line x1="620" y1="32" x2="620" y2="218" stroke="#2563eb" stroke-opacity="0.35" stroke-dasharray="3 3" />
+
+              <!-- 信号名 -->
+              <text x="85" y="54" text-anchor="end" fill="currentColor" font-size="12" font-family="monospace">clk</text>
+              <text x="85" y="92" text-anchor="end" fill="currentColor" font-size="12" font-family="monospace">rst_n</text>
+              <text x="85" y="136" text-anchor="end" fill="#2563eb" font-size="12" font-weight="bold" font-family="monospace">Q_sync</text>
+              <text x="85" y="182" text-anchor="end" fill="#dc2626" font-size="12" font-weight="bold" font-family="monospace">Q_async</text>
+
+              <!-- clk: 0-5(L), 5-10(H), 10-15(L), 15-20(H), 20-25(L), 25-30(H), 30-35(L), 35-40(H) -->
+              <polyline points="95,60 170,60 170,38 245,38 245,60 320,60 320,38 395,38 395,60 470,60 470,38 545,38 545,60 620,60 620,38 695,38" fill="none" stroke="currentColor" stroke-width="1.8" />
+
+              <!-- rst_n: 0-12(H), 12-22(L), 22-40(H) -->
+              <polyline points="95,76 275,76 275,98 425,98 425,76 695,76" fill="none" stroke="#d97706" stroke-width="2" />
+              <text x="350" y="92" text-anchor="middle" fill="#d97706" font-size="10.5" font-family="monospace">rst_n=0 (12~22ns)</text>
+
+              <!-- Q_sync: 0-5(0), 5-15(1), 15-25(0), 25-40(1) -->
+              <polyline points="95,144 170,144 170,120 320,120 320,144 470,144 470,120 695,120" fill="none" stroke="#2563eb" stroke-width="2.2" />
+              <circle cx="320" cy="132" r="3.5" fill="#2563eb" />
+              <text x="245" y="114" text-anchor="middle" fill="#2563eb" font-size="10.5">12ns 仍保持 1</text>
+
+              <!-- Q_async: 0-5(0), 5-12(1), 12-25(0), 25-40(1) -->
+              <polyline points="95,190 170,190 170,166 275,166 275,190 470,190 470,166 695,166" fill="none" stroke="#dc2626" stroke-width="2.2" />
+              <circle cx="275" cy="178" r="3.5" fill="#dc2626" />
+              <text x="348" y="205" text-anchor="middle" fill="#dc2626" font-size="10.5">t=12ns 立即异步清零！</text>
+
+              <!-- 时间轴刻度 -->
+              <text x="95" y="236" text-anchor="middle" fill="currentColor" font-size="10.5" font-family="monospace">0ns</text>
+              <text x="170" y="236" text-anchor="middle" fill="#2563eb" font-size="10.5" font-family="monospace">5ns↑</text>
+              <text x="275" y="236" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="bold" font-family="monospace">12ns↓</text>
+              <text x="320" y="236" text-anchor="middle" fill="#2563eb" font-size="10.5" font-family="monospace">15ns↑</text>
+              <text x="425" y="236" text-anchor="middle" fill="#059669" font-size="10.5" font-family="monospace">22ns</text>
+              <text x="470" y="236" text-anchor="middle" fill="#2563eb" font-size="10.5" font-family="monospace">25ns↑</text>
+              <text x="620" y="236" text-anchor="middle" fill="#2563eb" font-size="10.5" font-family="monospace">35ns↑</text>
+            </svg>
+            <figcaption>图 12-例1：同步复位 Q_sync（t=15ns 清零）与异步复位 Q_async（t=12ns 立即清零）精确时序波形</figcaption>
+          </figure>
         </div>
 
         <figure class="figure-card">
@@ -320,7 +368,7 @@ end</code></pre>
         </ul>
 
         <figure class="figure-card">
-          <svg viewBox="0 0 700 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3级移位寄存器用=退化为1级与用<=保3级对比图">
+          <svg viewBox="0 0 700 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3级移位寄存器用阻塞赋值退化为1级与用非阻塞赋值保3级对比图">
             <rect x="0" y="0" width="700" height="185" fill="none" />
             <rect x="14" y="14" width="326" height="156" rx="10" fill="#dc2626" fill-opacity="0.07" stroke="#dc2626" stroke-width="1.4" />
             <text x="177" y="36" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">阻塞 = 写法：3 级退化为 1 级 DFF</text>
@@ -604,6 +652,60 @@ endmodule</code></pre>
 
     assign cout = (q == 4'd9) &amp;&amp; en;
 endmodule</code></pre>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题2：BCD模10计数器逐拍时序与进位cout波形图">
+              <rect x="0" y="0" width="740" height="215" fill="none" />
+              <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例题 2：带异步复位与使能端 en 的 BCD 模 10 计数器时序波形</text>
+
+              <!-- 13 cycles, x from 85 to 710, step 48 -->
+              <text x="76" y="48" text-anchor="end" fill="currentColor" font-size="12" font-family="monospace">clk</text>
+              <text x="76" y="80" text-anchor="end" fill="#dc2626" font-size="12" font-family="monospace">rst_n</text>
+              <text x="76" y="110" text-anchor="end" fill="#059669" font-size="12" font-family="monospace">en</text>
+              <text x="76" y="146" text-anchor="end" fill="#2563eb" font-size="12" font-weight="bold" font-family="monospace">q[3:0]</text>
+              <text x="76" y="184" text-anchor="end" fill="#d97706" font-size="12" font-weight="bold" font-family="monospace">cout</text>
+
+              <!-- clk 13 pulses -->
+              <polyline points="85,52 109,52 109,34 133,34 133,52 157,52 157,34 181,34 181,52 205,52 205,34 229,34 229,52 253,52 253,34 277,34 277,52 301,52 301,34 325,34 325,52 349,52 349,34 373,34 373,52 397,52 397,34 421,34 421,52 445,52 445,34 469,34 469,52 493,52 493,34 517,34 517,52 541,52 541,34 565,34 565,52 589,52 589,34 613,34 613,52 637,52 637,34 661,34 661,52 685,52 685,34 709,34" fill="none" stroke="currentColor" stroke-width="1.5" />
+
+              <!-- rst_n: 0 at cycle 0, 1 from cycle 1 -->
+              <polyline points="85,84 133,84 133,66 709,66" fill="none" stroke="#dc2626" stroke-width="1.8" />
+              <!-- en: 1 except cycle 3-4 pause? Keep simple: en=1 from cycle 1 to 12 -->
+              <polyline points="85,114 133,114 133,96 709,96" fill="none" stroke="#059669" stroke-width="1.8" />
+
+              <!-- q[3:0] bus boxes: 0, 0(rst), 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1 -->
+              <rect x="85" y="128" width="48" height="24" fill="#dc2626" fill-opacity="0.14" stroke="#dc2626" />
+              <text x="109" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">0</text>
+              <rect x="133" y="128" width="48" height="24" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+              <text x="157" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">1</text>
+              <rect x="181" y="128" width="48" height="24" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+              <text x="205" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">2</text>
+              <rect x="229" y="128" width="48" height="24" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+              <text x="253" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">3</text>
+              <rect x="277" y="128" width="48" height="24" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+              <text x="301" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">4</text>
+              <rect x="325" y="128" width="48" height="24" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+              <text x="349" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">5</text>
+              <rect x="373" y="128" width="48" height="24" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+              <text x="397" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">6</text>
+              <rect x="421" y="128" width="48" height="24" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+              <text x="445" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">7</text>
+              <rect x="469" y="128" width="48" height="24" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+              <text x="493" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">8</text>
+              <rect x="517" y="128" width="48" height="24" fill="#d97706" fill-opacity="0.22" stroke="#d97706" stroke-width="1.5" />
+              <text x="541" y="144" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold" font-family="monospace">9</text>
+              <rect x="565" y="128" width="48" height="24" fill="#059669" fill-opacity="0.18" stroke="#059669" />
+              <text x="589" y="144" text-anchor="middle" fill="#059669" font-size="11.5" font-weight="bold" font-family="monospace">0</text>
+              <rect x="613" y="128" width="48" height="24" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+              <text x="637" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">1</text>
+              <rect x="661" y="128" width="48" height="24" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" />
+              <text x="685" y="144" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">2</text>
+
+              <!-- cout: high only when q==9 and en==1 (517 to 565) -->
+              <polyline points="85,190 517,190 517,168 565,168 565,190 709,190" fill="none" stroke="#d97706" stroke-width="2.2" />
+              <text x="541" y="205" text-anchor="middle" fill="#d97706" font-size="10.5" font-weight="bold">q=9 且 en=1 → cout=1，下一拍回绕归 0</text>
+            </svg>
+            <figcaption>图 12-例2：模 10 BCD 计数器逐拍计数与进位脉冲 cout=(q==4'd9)&amp;&amp;en 时序波形</figcaption>
+          </figure>
         </div>
 
         <h2 id="sec-4">4. 有限状态机（FSM）全攻略：Moore vs Mealy 与满分三段式 <span class="exam-tag badge-high">必考压轴</span></h2>
@@ -829,6 +931,82 @@ endmodule</code></pre>
         endcase
     end
 endmodule</code></pre>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 315" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题3：Moore型连续3个1序列检测器状态转换图与逐拍时序波形">
+              <defs>
+                <marker id="lec12-ex3-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+                </marker>
+              </defs>
+              <rect x="0" y="0" width="740" height="315" fill="none" />
+              <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例题 3：Moore 型“连续 3 个 1”状态转换图与逐拍仿真波形</text>
+
+              <!-- 上半部：状态转换图 -->
+              <circle cx="110" cy="72" r="24" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.6" />
+              <text x="110" y="70" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="bold">S0</text>
+              <text x="110" y="84" text-anchor="middle" fill="currentColor" font-size="10.5">z=0</text>
+
+              <circle cx="280" cy="72" r="24" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.6" />
+              <text x="280" y="70" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="bold">S1</text>
+              <text x="280" y="84" text-anchor="middle" fill="currentColor" font-size="10.5">z=0</text>
+
+              <circle cx="450" cy="72" r="24" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.6" />
+              <text x="450" y="70" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="bold">S2</text>
+              <text x="450" y="84" text-anchor="middle" fill="currentColor" font-size="10.5">z=0</text>
+
+              <circle cx="620" cy="72" r="24" fill="#059669" fill-opacity="0.2" stroke="#059669" stroke-width="2" />
+              <text x="620" y="70" text-anchor="middle" fill="#059669" font-size="11.5" font-weight="bold">S3</text>
+              <text x="620" y="84" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="bold">z=1</text>
+
+              <!-- 前向箭头 x=1 -->
+              <line x1="134" y1="72" x2="254" y2="72" stroke="#059669" stroke-width="1.6" marker-end="url(#lec12-ex3-arr)" />
+              <text x="195" y="65" text-anchor="middle" fill="#059669" font-size="10.5" font-family="monospace">x=1</text>
+              <line x1="304" y1="72" x2="424" y2="72" stroke="#059669" stroke-width="1.6" marker-end="url(#lec12-ex3-arr)" />
+              <text x="365" y="65" text-anchor="middle" fill="#059669" font-size="10.5" font-family="monospace">x=1</text>
+              <line x1="474" y1="72" x2="594" y2="72" stroke="#059669" stroke-width="1.6" marker-end="url(#lec12-ex3-arr)" />
+              <text x="535" y="65" text-anchor="middle" fill="#059669" font-size="10.5" font-family="monospace">x=1</text>
+
+              <!-- 自环 S0(x=0), S3(x=1) -->
+              <path d="M 92 55 C 74 30, 146 30, 128 55" fill="none" stroke="currentColor" stroke-width="1.2" marker-end="url(#lec12-ex3-arr)" />
+              <text x="110" y="34" text-anchor="middle" fill="currentColor" font-size="10" font-family="monospace">x=0</text>
+              <path d="M 602 55 C 584 30, 656 30, 638 55" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#lec12-ex3-arr)" />
+              <text x="620" y="34" text-anchor="middle" fill="#059669" font-size="10" font-family="monospace">x=1</text>
+
+              <!-- 回退 S0 虚线 x=0 -->
+              <path d="M 280 96 Q 195 125 118 95" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#lec12-ex3-arr)" />
+              <path d="M 450 96 Q 280 135 118 95" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#lec12-ex3-arr)" />
+              <path d="M 620 96 Q 365 145 118 95" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#lec12-ex3-arr)" />
+              <text x="365" y="135" text-anchor="middle" fill="#dc2626" font-size="10.5">任一状态遇到 x=0 均直接退回 S0</text>
+
+              <!-- 下半部：9 拍精确仿真波形 (x = 0,1,1,1,1,0,1,1,0) -->
+              <line x1="20" y1="150" x2="720" y2="150" stroke="currentColor" stroke-opacity="0.15" />
+              <text x="80" y="176" text-anchor="end" fill="currentColor" font-size="11.5" font-family="monospace">clk</text>
+              <text x="80" y="206" text-anchor="end" fill="#2563eb" font-size="11.5" font-family="monospace">x</text>
+              <text x="80" y="240" text-anchor="end" fill="currentColor" font-size="11.5" font-weight="bold" font-family="monospace">c_state</text>
+              <text x="80" y="276" text-anchor="end" fill="#059669" font-size="11.5" font-weight="bold" font-family="monospace">z (Moore)</text>
+
+              <!-- 9 cycles: x0=90, step=68 -->
+              <polyline points="90,180 124,180 124,162 158,162 158,180 192,180 192,162 226,162 226,180 260,180 260,162 294,162 294,180 328,180 328,162 362,162 362,180 396,180 396,162 430,162 430,180 464,180 464,162 498,162 498,180 532,180 532,162 566,162 566,180 600,180 600,162 634,162 634,180 668,180 668,162 702,162" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <!-- x: T0=0, T1..T4=1, T5=0, T6..T7=1, T8=0 -->
+              <polyline points="90,210 158,210 158,192 430,192 430,210 498,210 498,192 634,192 634,210 702,210" fill="none" stroke="#2563eb" stroke-width="2" />
+
+              <!-- c_state boxes: S0, S0, S1, S2, S3, S3, S0, S1, S2 -->
+              <rect x="90" y="224" width="68" height="22" fill="#475569" fill-opacity="0.1" stroke="#475569" /><text x="124" y="239" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">S0</text>
+              <rect x="158" y="224" width="68" height="22" fill="#475569" fill-opacity="0.1" stroke="#475569" /><text x="192" y="239" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">S0</text>
+              <rect x="226" y="224" width="68" height="22" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" /><text x="260" y="239" text-anchor="middle" fill="#2563eb" font-size="11" font-family="monospace">S1</text>
+              <rect x="294" y="224" width="68" height="22" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" /><text x="328" y="239" text-anchor="middle" fill="#2563eb" font-size="11" font-family="monospace">S2</text>
+              <rect x="362" y="224" width="68" height="22" fill="#059669" fill-opacity="0.2" stroke="#059669" /><text x="396" y="239" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold" font-family="monospace">S3</text>
+              <rect x="430" y="224" width="68" height="22" fill="#059669" fill-opacity="0.2" stroke="#059669" /><text x="464" y="239" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold" font-family="monospace">S3</text>
+              <rect x="498" y="224" width="68" height="22" fill="#475569" fill-opacity="0.1" stroke="#475569" /><text x="532" y="239" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">S0</text>
+              <rect x="566" y="224" width="68" height="22" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" /><text x="600" y="239" text-anchor="middle" fill="#2563eb" font-size="11" font-family="monospace">S1</text>
+              <rect x="634" y="224" width="68" height="22" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" /><text x="668" y="239" text-anchor="middle" fill="#2563eb" font-size="11" font-family="monospace">S2</text>
+
+              <!-- z: high during T4, T5 (362 to 498) -->
+              <polyline points="90,282 362,282 362,262 498,262 498,282 702,282" fill="none" stroke="#059669" stroke-width="2.2" />
+              <text x="430" y="302" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="bold">仅当 c_state==S3 时 z=1（比第3个1晚一拍对齐时钟沿，无毛刺）</text>
+            </svg>
+            <figcaption>图 12-例3：Moore 型“连续 3 个 1”状态转换图与逐拍时序波形（x=011110110）</figcaption>
+          </figure>
         </div>
 
         <div class="example-box">
@@ -883,6 +1061,41 @@ endmodule</code></pre>
             dout = 1'b1;
     end
 endmodule</code></pre>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 225" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题4：Mealy型101重叠序列检测器三段式仿真波形">
+              <rect x="0" y="0" width="740" height="225" fill="none" />
+              <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例题 4：Mealy 型“101”重叠检测仿真波形（输入 din = 10101101，三次命中）</text>
+
+              <text x="80" y="52" text-anchor="end" fill="currentColor" font-size="12" font-family="monospace">clk</text>
+              <text x="80" y="86" text-anchor="end" fill="#2563eb" font-size="12" font-family="monospace">din</text>
+              <text x="80" y="124" text-anchor="end" fill="currentColor" font-size="12" font-weight="bold" font-family="monospace">c_state</text>
+              <text x="80" y="166" text-anchor="end" fill="#059669" font-size="12" font-weight="bold" font-family="monospace">dout</text>
+
+              <!-- 8 cycles: x0=92, step=76 -->
+              <polyline points="92,56 130,56 130,36 168,36 168,56 206,56 206,36 244,36 244,56 282,56 282,36 320,36 320,56 358,56 358,36 396,36 396,56 434,56 434,36 472,36 472,56 510,56 510,36 548,36 548,56 586,56 586,36 624,36 624,56 662,56 662,36 700,36" fill="none" stroke="currentColor" stroke-width="1.5" />
+
+              <!-- din: 1, 0, 1, 0, 1, 1, 0, 1 -->
+              <polyline points="92,70 168,70 168,90 244,90 244,70 320,70 320,90 396,90 396,70 548,70 548,90 624,90 624,70 700,70" fill="none" stroke="#2563eb" stroke-width="2" />
+
+              <!-- c_state: IDLE, S1, S10, S1, S10, S1, S1, S10 -->
+              <rect x="92" y="106" width="76" height="24" fill="#475569" fill-opacity="0.1" stroke="#475569" /><text x="130" y="122" text-anchor="middle" fill="currentColor" font-size="11" font-family="monospace">IDLE</text>
+              <rect x="168" y="106" width="76" height="24" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" /><text x="206" y="122" text-anchor="middle" fill="#2563eb" font-size="11" font-family="monospace">S1</text>
+              <rect x="244" y="106" width="76" height="24" fill="#d97706" fill-opacity="0.16" stroke="#d97706" /><text x="282" y="122" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold" font-family="monospace">S10</text>
+              <rect x="320" y="106" width="76" height="24" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" /><text x="358" y="122" text-anchor="middle" fill="#2563eb" font-size="11" font-family="monospace">S1</text>
+              <rect x="396" y="106" width="76" height="24" fill="#d97706" fill-opacity="0.16" stroke="#d97706" /><text x="434" y="122" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold" font-family="monospace">S10</text>
+              <rect x="472" y="106" width="76" height="24" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" /><text x="510" y="122" text-anchor="middle" fill="#2563eb" font-size="11" font-family="monospace">S1</text>
+              <rect x="548" y="106" width="76" height="24" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" /><text x="586" y="122" text-anchor="middle" fill="#2563eb" font-size="11" font-family="monospace">S1</text>
+              <rect x="624" y="106" width="76" height="24" fill="#d97706" fill-opacity="0.16" stroke="#d97706" /><text x="662" y="122" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold" font-family="monospace">S10</text>
+
+              <!-- dout: high at T2(244..320), T4(396..472), T7(624..700) -->
+              <polyline points="92,172 244,172 244,150 320,150 320,172 396,172 396,150 472,150 472,172 624,172 624,150 700,150" fill="none" stroke="#059669" stroke-width="2.2" />
+              <text x="282" y="192" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="bold">命中1</text>
+              <text x="434" y="192" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="bold">重叠命中2</text>
+              <text x="662" y="192" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="bold">命中3</text>
+              <text x="396" y="212" text-anchor="middle" fill="currentColor" font-size="11">Mealy 输出：当拍 c_state==S10 且 din==1 时 dout 立即变 1，并转入 S1 复用末尾的 1</text>
+            </svg>
+            <figcaption>图 12-例4：Mealy 型“101”重叠序列检测器三段式逐拍仿真波形</figcaption>
+          </figure>
         </div>
 
         <h3>4.4 工业级进阶：三段式 FSM 第三段“用 <code>n_state</code> 做时序输出”消除晚一拍延迟</h3>
@@ -1038,6 +1251,42 @@ end</code></pre>
     // 下降沿检测：稳定按下的那一拍输出 1 个时钟周期高脉冲
     assign key_press_pulse = ~key_clean &amp; key_clean_d1;
 endmodule</code></pre>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题5：按键两拍同步、边沿清零、20ms计数消抖与单周期脉冲波形">
+              <rect x="0" y="0" width="740" height="245" fill="none" />
+              <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例题 5：两拍同步 + 边沿清零 (key_edge) + 20 ms 消抖时序波形</text>
+
+              <text x="108" y="50" text-anchor="end" fill="#dc2626" font-size="11.5" font-family="monospace">key_in</text>
+              <text x="108" y="84" text-anchor="end" fill="#2563eb" font-size="11.5" font-family="monospace">key_r1(2拍)</text>
+              <text x="108" y="116" text-anchor="end" fill="#d97706" font-size="11.5" font-family="monospace">key_edge</text>
+              <text x="108" y="152" text-anchor="end" fill="currentColor" font-size="11.5" font-family="monospace">cnt</text>
+              <text x="108" y="186" text-anchor="end" fill="#059669" font-size="11.5" font-weight="bold" font-family="monospace">key_clean</text>
+              <text x="108" y="218" text-anchor="end" fill="#7c3aed" font-size="11.5" font-weight="bold" font-family="monospace">press_pulse</text>
+
+              <!-- key_in: 抖动段 150~270，之后稳定低电平 -->
+              <polyline points="118,38 155,38 155,58 175,58 175,38 200,38 200,58 225,58 225,38 250,38 250,58 705,58" fill="none" stroke="#dc2626" stroke-width="1.8" />
+              <text x="205" y="33" text-anchor="middle" fill="#dc2626" font-size="10">机械抖动区</text>
+
+              <!-- key_r1: 延迟两拍后同步 -->
+              <polyline points="118,72 175,72 175,92 195,92 195,72 220,72 220,92 245,92 245,72 270,72 270,92 705,92" fill="none" stroke="#2563eb" stroke-width="1.8" />
+
+              <!-- key_edge: 每次跳变产生窄脉冲 -->
+              <polyline points="118,122 175,122 175,104 185,104 185,122 195,122 195,104 205,104 205,122 220,122 220,104 230,104 230,122 245,122 245,104 255,104 255,122 270,122 270,104 280,104 280,122 705,122" fill="none" stroke="#d97706" stroke-width="1.8" />
+
+              <!-- cnt: 抖动期清零，280起线性递增到560到达CNT_MAX -->
+              <polyline points="118,158 280,158 560,134 705,134" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <line x1="560" y1="130" x2="560" y2="226" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" />
+              <text x="420" y="142" text-anchor="middle" fill="currentColor" font-size="10.5">稳定满 20ms (CNT_MAX=999_999)</text>
+
+              <!-- key_clean: 560 之前为1，560 之后变0 -->
+              <polyline points="118,172 560,172 560,192 705,192" fill="none" stroke="#059669" stroke-width="2.2" />
+
+              <!-- key_press_pulse: 560..585 单周期高脉冲 -->
+              <polyline points="118,224 560,224 560,204 586,204 586,224 705,224" fill="none" stroke="#7c3aed" stroke-width="2.2" />
+              <text x="645" y="216" text-anchor="middle" fill="#7c3aed" font-size="10.5" font-weight="bold">单周期脉冲</text>
+            </svg>
+            <figcaption>图 12-例5：两拍同步、双沿清零、20 ms 稳定计数与单周期按下脉冲生成波形</figcaption>
+          </figure>
         </div>
 
         <h2 id="sec-5">5. Verilog Testbench 测试平台与 ModelSim 仿真读图 <span class="exam-tag badge-mid">实验必会</span></h2>
@@ -1192,6 +1441,59 @@ module tb_counter();
         $monitor("time=%0t ns | rst=%b | dout=%d (%b)", $time, rst, dout, dout);
     end
 endmodule</code></pre>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题5：tb_counter Testbench仿真激励与异步清零计数波形">
+              <rect x="0" y="0" width="740" height="220" fill="none" />
+              <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">tb_counter 仿真激励波形（0 ~ 145 ns，周期 20 ns，t=15 ns 异步清零）</text>
+
+              <!-- t=0 at x=85, 1ns = 4.2px (145ns -> 85 + 609 = 694) -->
+              <text x="76" y="54" text-anchor="end" fill="currentColor" font-size="12" font-family="monospace">clk</text>
+              <text x="76" y="92" text-anchor="end" fill="#d97706" font-size="12" font-family="monospace">rst</text>
+              <text x="76" y="138" text-anchor="end" fill="#2563eb" font-size="12" font-weight="bold" font-family="monospace">dout</text>
+
+              <!-- clk: 0-10(0), 10-20(1), 20-30(0), 30-40(1), 40-50(0), 50-60(1), 60-70(0), 70-80(1), 80-90(0), 90-100(1), 100-110(0), 110-120(1), 120-130(0), 130-140(1), 140-145(0) -->
+              <polyline points="85,60 127,60 127,38 169,38 169,60 211,60 211,38 253,38 253,60 295,60 295,38 337,38 337,60 379,60 379,38 421,38 421,60 463,60 463,38 505,38 505,60 547,60 547,38 589,38 589,60 631,60 631,38 673,38 673,60 694,60" fill="none" stroke="currentColor" stroke-width="1.5" />
+
+              <!-- rst: 0-15ns(1 -> 85..148), 15-25ns(0 -> 148..190), 25-145ns(1 -> 190..694) -->
+              <polyline points="85,76 148,76 148,98 190,98 190,76 694,76" fill="none" stroke="#d97706" stroke-width="2" />
+              <line x1="148" y1="34" x2="148" y2="164" stroke="#dc2626" stroke-dasharray="3 3" />
+
+              <!-- dout: 0-15ns X (red), 15-30ns 0, 30-50ns 1, 50-70ns 2, 70-90ns 3, 90-110ns 4, 110-130ns 5, 130-145ns 6 -->
+              <rect x="85" y="120" width="63" height="26" fill="#dc2626" fill-opacity="0.2" stroke="#dc2626" />
+              <text x="116" y="137" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="bold" font-family="monospace">X</text>
+
+              <rect x="148" y="120" width="63" height="26" fill="#059669" fill-opacity="0.16" stroke="#059669" />
+              <text x="179" y="137" text-anchor="middle" fill="#059669" font-size="11.5" font-weight="bold" font-family="monospace">0</text>
+
+              <rect x="211" y="120" width="84" height="26" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" />
+              <text x="253" y="137" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">1</text>
+
+              <rect x="295" y="120" width="84" height="26" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" />
+              <text x="337" y="137" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">2</text>
+
+              <rect x="379" y="120" width="84" height="26" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" />
+              <text x="421" y="137" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">3</text>
+
+              <rect x="463" y="120" width="84" height="26" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" />
+              <text x="505" y="137" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">4</text>
+
+              <rect x="547" y="120" width="84" height="26" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" />
+              <text x="589" y="137" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">5</text>
+
+              <rect x="631" y="120" width="63" height="26" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" />
+              <text x="662" y="137" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">6</text>
+
+              <line x1="694" y1="34" x2="694" y2="164" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 2" />
+              <text x="85" y="182" text-anchor="middle" fill="currentColor" font-size="10" font-family="monospace">0ns</text>
+              <text x="148" y="182" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold" font-family="monospace">15ns清零</text>
+              <text x="211" y="182" text-anchor="middle" fill="currentColor" font-size="10" font-family="monospace">30ns</text>
+              <text x="379" y="182" text-anchor="middle" fill="currentColor" font-size="10" font-family="monospace">70ns</text>
+              <text x="547" y="182" text-anchor="middle" fill="currentColor" font-size="10" font-family="monospace">110ns</text>
+              <text x="694" y="182" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="bold" font-family="monospace">145ns($stop)</text>
+              <text x="370" y="205" text-anchor="middle" fill="currentColor" font-size="11">复位前 dout 为红色未知态 X，t=15ns 异步清零为 0，t=25ns 释放后每个上升沿加 1</text>
+            </svg>
+            <figcaption>图 12-例5b：tb_counter Testbench 时钟、异步复位激励与 dout 计数波形</figcaption>
+          </figure>
         </div>
 
         <h3>5.3 ModelSim 仿真操作五步走与波形读图指南</h3>
@@ -1538,6 +1840,32 @@ endmodule</code></pre>
             <li><strong>确定最小位宽</strong>：计数器从 $0$ 数到 $99,999,999$。计算 $2$ 的幂次：$2^{26} = 67,108,864 \lt 99,999,999$（不够），$2^{27} = 134,217,728 \gt 99,999,999$（足够）。因此最小需要 <strong>27 位</strong>，声明为 <code>reg [26:0] cnt;</code>。</li>
             <li><strong>确定清零条件</strong>：从 $0$ 开始数，判断条件为 <code>cnt == 99_999_999</code>（即 <code>HALF_CYCLES - 1</code>），绝不能写 <code>100_000_000</code>。</li>
           </ol>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题6：50MHz分频至0.25Hz计数上限与27位宽时序图">
+              <rect x="0" y="0" width="740" height="205" fill="none" />
+              <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例题 6：50 MHz → 0.25 Hz（周期 4 s）分频器计数与位宽图解</text>
+
+              <text x="96" y="64" text-anchor="end" fill="#2563eb" font-size="12" font-weight="bold" font-family="monospace">cnt[26:0]</text>
+              <text x="96" y="128" text-anchor="end" fill="#059669" font-size="12" font-weight="bold" font-family="monospace">clk_out</text>
+
+              <!-- 锯齿波 cnt: 0 -> 99,999,999 (2s) -> 0 -> 99,999,999 (4s) -->
+              <polyline points="108,82 396,38 396,82 684,38 684,82" fill="none" stroke="#2563eb" stroke-width="2" />
+              <line x1="396" y1="34" x2="396" y2="152" stroke="#d97706" stroke-dasharray="4 3" />
+              <line x1="684" y1="34" x2="684" y2="152" stroke="#d97706" stroke-dasharray="4 3" />
+              <text x="252" y="50" text-anchor="middle" fill="#2563eb" font-size="10.5" font-family="monospace">0 → 99,999,999 (1亿拍)</text>
+              <text x="540" y="50" text-anchor="middle" fill="#2563eb" font-size="10.5" font-family="monospace">0 → 99,999,999 (1亿拍)</text>
+
+              <!-- clk_out: 0~2s (1, 亮), 2~4s (0, 灭) -->
+              <polyline points="108,110 396,110 396,138 684,138 684,110" fill="none" stroke="#059669" stroke-width="2.4" />
+              <text x="252" y="128" text-anchor="middle" fill="#059669" font-size="11.5" font-weight="bold">高电平亮 2 s</text>
+              <text x="540" y="128" text-anchor="middle" fill="currentColor" font-size="11.5">低电平灭 2 s</text>
+
+              <!-- 底部总结栏 -->
+              <rect x="108" y="158" width="576" height="34" rx="6" fill="#7c3aed" fill-opacity="0.08" stroke="#7c3aed" />
+              <text x="396" y="179" text-anchor="middle" fill="currentColor" font-size="11.5" font-family="monospace">2^26 (67,108,864) &lt; 99,999,999 &lt; 2^27 (134,217,728) ⇒ 最小 27 位 reg [26:0] cnt</text>
+            </svg>
+            <figcaption>图 12-例6：50 MHz 分频至 0.25 Hz（T=4 s）的半周期计数、清零条件与 27 位位宽推导</figcaption>
+          </figure>
         </div>
 
         <h2 id="sec-7">7. 考前冲刺清单：手写 Verilog 满分自查与常见扣分点</h2>

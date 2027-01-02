@@ -309,6 +309,49 @@
             <li><strong>求下降阶段穿过 $V_{T-}$ 的相位 $\theta_2$：</strong>注意正弦波在 $[90^\circ, 270^\circ]$ 处于下降沿。令 $4.5 + 4.5\sin\theta_2 = 3$，解得 $\sin\theta_2 = -\frac{1}{3}$。因为是下降沿且进入负半周，所以 $\theta_2 = 180^\circ + \arcsin\left(\frac{1}{3}\right) \approx 199.47^\circ$。此时输出从 $U_{OL}$ 跳变回 $U_{OH}$。</li>
             <li><strong>计算占空比 $q$（高电平持续时间占总周期的比例）：</strong>在一周期 $360^\circ$ 内，低电平持续角度为 $\theta_2 - \theta_1 = 199.47^\circ - 19.47^\circ = 180^\circ$！因此高电平持续角度也是 $360^\circ - 180^\circ = 180^\circ$，故输出方波的占空比 $q = \frac{180^\circ}{360^\circ} = 50\%$。（因为阈值 $3\text{V}$ 和 $6\text{V}$ 恰好关于正弦波直流偏置 $4.5\text{V}$ 上下对称！）</li>
           </ol>
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 235" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题1：带直流偏置正弦波经反相施密特触发器整形波形图">
+              <text x="340" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">例题 1 图解：uI(t)=4.5+4.5sin(ωt) 整形为 50% 占空比方波</text>
+              <!-- 上图：uI -->
+              <line x1="55" y1="28" x2="55" y2="120" stroke="currentColor" stroke-width="1.3" />
+              <line x1="55" y1="114" x2="640" y2="114" stroke="currentColor" stroke-width="1.2" opacity="0.6" />
+              <text x="26" y="40" fill="currentColor" font-size="12" font-weight="bold">uI(V)</text>
+              <text x="38" y="118" fill="currentColor" font-size="10">0V</text>
+              <!-- 偏置线 4.5V (y=74), VT+=6V (y=61), VT-=3V (y=87) -->
+              <line x1="55" y1="74" x2="635" y2="74" stroke="currentColor" stroke-width="1" stroke-dasharray="2,3" opacity="0.45" />
+              <text x="22" y="78" fill="currentColor" font-size="10" opacity="0.8">4.5V</text>
+              <line x1="55" y1="61" x2="635" y2="61" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="5,4" />
+              <text x="16" y="64" fill="#2563eb" font-size="10" font-weight="bold">VT+=6V</text>
+              <line x1="55" y1="87" x2="635" y2="87" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5,4" />
+              <text x="16" y="91" fill="#dc2626" font-size="10" font-weight="bold">VT-=3V</text>
+              <!-- 正弦波两周期 (T=260px: 55..315..575) -->
+              <path d="M 55,74 C 98,14 142,14 185,74 C 228,134 272,134 315,74 C 358,14 402,14 445,74 C 488,134 532,134 575,74 L 615,44" fill="none" stroke="currentColor" stroke-width="2.2" />
+              <!-- 交点：θ1=19.47° (x=69), θ2=199.47° (x=199), θ3=379.47° (x=329), θ4=559.47° (x=459) -->
+              <circle cx="69" cy="61" r="3.5" fill="#2563eb" />
+              <circle cx="199" cy="87" r="3.5" fill="#dc2626" />
+              <circle cx="329" cy="61" r="3.5" fill="#2563eb" />
+              <circle cx="459" cy="87" r="3.5" fill="#dc2626" />
+              <circle cx="589" cy="61" r="3.5" fill="#2563eb" />
+              <line x1="69" y1="61" x2="69" y2="205" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.7" />
+              <line x1="199" y1="87" x2="199" y2="205" stroke="#dc2626" stroke-dasharray="3,3" opacity="0.7" />
+              <line x1="329" y1="61" x2="329" y2="205" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.7" />
+              <line x1="459" y1="87" x2="459" y2="205" stroke="#dc2626" stroke-dasharray="3,3" opacity="0.7" />
+              <line x1="589" y1="61" x2="589" y2="205" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.7" />
+              <!-- 下图：uO -->
+              <line x1="55" y1="140" x2="55" y2="210" stroke="currentColor" stroke-width="1.3" />
+              <line x1="55" y1="205" x2="640" y2="205" stroke="currentColor" stroke-width="1.3" />
+              <text x="24" y="168" fill="currentColor" font-size="12" font-weight="bold">uO(V)</text>
+              <text x="38" y="158" fill="#059669" font-size="10">9V</text>
+              <text x="38" y="208" fill="currentColor" font-size="10">0V</text>
+              <text x="642" y="218" fill="currentColor" font-size="11">ωt</text>
+              <polyline points="55,154 69,154 69,205 199,205 199,154 329,154 329,205 459,205 459,154 589,154 589,205 620,205" fill="none" stroke="#059669" stroke-width="2.5" />
+              <text x="134" y="222" fill="#dc2626" font-size="11" text-anchor="middle">低电平 180° (θ2-θ1)</text>
+              <text x="264" y="147" fill="#059669" font-size="11" text-anchor="middle">高电平 180° (q=50%)</text>
+              <text x="394" y="222" fill="#dc2626" font-size="11" text-anchor="middle">180°</text>
+              <text x="524" y="147" fill="#059669" font-size="11" text-anchor="middle">180°</text>
+            </svg>
+            <figcaption>图 13-1c：例题 1 波形对齐图——$V_{T+}=6\text{V}$ 与 $V_{T-}=3\text{V}$ 关于 $4.5\text{V}$ 对称，输出占空比严格为 $50\%$</figcaption>
+          </figure>
         </div>
 
         <!-- ==================== 第二节 ==================== -->
@@ -501,6 +544,48 @@
               因此输出合并为 <strong>2 个</strong>脉冲：$[0, 11]\text{ms}$（被连续展宽为 $11\text{ms}$）和 $[14, 19]\text{ms}$。
             </li>
           </ol>
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 235" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题2：不可重复触发与可重复触发单稳态波形对比">
+              <text x="340" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">例题 2 图解：不可重复触发 (74LS121) vs 可重复触发 (74LS123)（tw = 5ms）</text>
+              <!-- 坐标轴：x = 80 + t * 28 (t: 0..20ms -> 80..640) -->
+              <text x="16" y="56" fill="currentColor" font-size="11" font-weight="bold">触发 uI</text>
+              <line x1="75" y1="64" x2="645" y2="64" stroke="currentColor" stroke-width="1.2" />
+              <!-- 触发脉冲 t=0(80), 3(164), 6(248), 14(472) -->
+              <polyline points="75,64 80,64 80,36 86,36 86,64 164,64 164,36 170,36 170,64 248,64 248,36 254,36 254,64 472,64 472,36 478,36 478,64 640,64" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="83" y="32" fill="#2563eb" font-size="9" text-anchor="middle">0</text>
+              <text x="167" y="32" fill="#2563eb" font-size="9" text-anchor="middle">3ms</text>
+              <text x="251" y="32" fill="#2563eb" font-size="9" text-anchor="middle">6ms</text>
+              <text x="475" y="32" fill="#2563eb" font-size="9" text-anchor="middle">14ms</text>
+              <!-- 垂直对齐虚线 -->
+              <line x1="80" y1="36" x2="80" y2="210" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.5" />
+              <line x1="164" y1="36" x2="164" y2="210" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.5" />
+              <line x1="248" y1="36" x2="248" y2="210" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.5" />
+              <line x1="472" y1="36" x2="472" y2="210" stroke="#2563eb" stroke-dasharray="3,3" opacity="0.5" />
+              <!-- 不可重复触发 Q1: [0,5]->80..220, [6,11]->248..388, [14,19]->472..612 -->
+              <text x="12" y="114" fill="#dc2626" font-size="11" font-weight="bold">不可重复 Q1</text>
+              <line x1="75" y1="130" x2="645" y2="130" stroke="currentColor" stroke-width="1.2" />
+              <polyline points="75,130 80,130 80,96 220,96 220,130 248,130 248,96 388,96 388,130 472,130 472,96 612,96 612,130 640,130" fill="none" stroke="#dc2626" stroke-width="2.4" />
+              <text x="164" y="88" fill="#dc2626" font-size="10" text-anchor="middle">× 忽略</text>
+              <text x="150" y="118" fill="#dc2626" font-size="10" text-anchor="middle">[0, 5]ms</text>
+              <text x="318" y="118" fill="#dc2626" font-size="10" text-anchor="middle">[6, 11]ms</text>
+              <text x="542" y="118" fill="#dc2626" font-size="10" text-anchor="middle">[14, 19]ms</text>
+              <!-- 可重复触发 Q2: [0,11]->80..388, [14,19]->472..612 -->
+              <text x="12" y="182" fill="#059669" font-size="11" font-weight="bold">可重复 Q2</text>
+              <line x1="75" y1="198" x2="645" y2="198" stroke="currentColor" stroke-width="1.2" />
+              <polyline points="75,198 80,198 80,162 388,162 388,198 472,198 472,162 612,162 612,198 640,198" fill="none" stroke="#059669" stroke-width="2.4" />
+              <text x="164" y="155" fill="#059669" font-size="9" text-anchor="middle">重计+5ms</text>
+              <text x="248" y="155" fill="#059669" font-size="9" text-anchor="middle">重计+5ms</text>
+              <text x="234" y="184" fill="#059669" font-size="10" text-anchor="middle">合并展宽 [0, 11]ms (总宽 11ms)</text>
+              <text x="542" y="184" fill="#059669" font-size="10" text-anchor="middle">[14, 19]ms</text>
+              <!-- 时间轴刻度 -->
+              <text x="80" y="220" fill="currentColor" font-size="10" text-anchor="middle">0</text>
+              <text x="220" y="220" fill="currentColor" font-size="10" text-anchor="middle">5</text>
+              <text x="388" y="220" fill="currentColor" font-size="10" text-anchor="middle">11</text>
+              <text x="472" y="220" fill="currentColor" font-size="10" text-anchor="middle">14</text>
+              <text x="612" y="220" fill="currentColor" font-size="10" text-anchor="middle">19ms</text>
+            </svg>
+            <figcaption>图 13-3b：例题 2 波形对比——不可重复触发输出 3 个脉冲，可重复触发因在暂稳态内被连续重触发而合并为 2 个脉冲</figcaption>
+          </figure>
         </div>
 
         <!-- ==================== 第三节 ==================== -->
@@ -600,6 +685,58 @@
             $$f = \frac{1}{T} = \frac{1}{0.220 \times 10^{-3}\text{s}} \approx 4.55\text{kHz}$$</li>
             <li><strong>$R_S$ 的作用：</strong>在 $u_{O1}$ 跳变导致 $u_A$ 高于 $V_{DD}$ 或低于 $0\text{V}$ 时，限制流入/流出门电路 $G_3$ 输入端内部钳位保护二极管的电流，既保护芯片不损坏，又防止钳位电流严重干扰定时电容 $C$ 的正常充放电时间。</li>
           </ol>
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题3：CMOS RC 环形振荡器电路与保护电阻 Rs 原理图">
+              <text x="340" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">例题 3 图解：CMOS RC 环形振荡器（R=10kΩ, C=0.01μF, Rs=100kΩ）</text>
+              <!-- 三个反相器 G3, G1, G2 串联成环 -->
+              <!-- G3 输入节点 A(200,120) -> Rs(140..190) -> G3(210..255) -->
+              <circle cx="130" cy="120" r="3" fill="#dc2626" />
+              <text x="122" y="114" fill="#dc2626" font-size="11" font-weight="bold">A</text>
+              <!-- 保护电阻 Rs -->
+              <line x1="130" y1="120" x2="150" y2="120" stroke="currentColor" stroke-width="1.8" />
+              <rect x="150" y="112" width="42" height="16" fill="none" stroke="#dc2626" stroke-width="1.8" />
+              <text x="171" y="106" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">Rs=100kΩ</text>
+              <line x1="192" y1="120" x2="220" y2="120" stroke="currentColor" stroke-width="1.8" />
+              <!-- G3 内部钳位二极管示意 -->
+              <line x1="206" y1="120" x2="206" y2="85" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="3,2" />
+              <text x="206" y="78" fill="#dc2626" font-size="9" text-anchor="middle">钳位二极管→VDD/GND</text>
+              <!-- G3 -->
+              <polygon points="220,100 220,140 258,120" fill="none" stroke="currentColor" stroke-width="2" />
+              <circle cx="263" cy="120" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <text x="234" y="124" fill="currentColor" font-size="10" font-weight="bold">G3</text>
+              <!-- G3 -> G1 -->
+              <line x1="267" y1="120" x2="320" y2="120" stroke="currentColor" stroke-width="1.8" />
+              <polygon points="320,100 320,140 358,120" fill="none" stroke="currentColor" stroke-width="2" />
+              <circle cx="363" cy="120" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <text x="334" y="124" fill="currentColor" font-size="10" font-weight="bold">G1</text>
+              <!-- G1 输出 uO1(385,120) -> G2 -->
+              <line x1="367" y1="120" x2="430" y2="120" stroke="currentColor" stroke-width="1.8" />
+              <circle cx="395" cy="120" r="3" fill="#2563eb" />
+              <text x="395" y="111" fill="#2563eb" font-size="10" text-anchor="middle">uO1</text>
+              <polygon points="430,100 430,140 468,120" fill="none" stroke="currentColor" stroke-width="2" />
+              <circle cx="473" cy="120" r="4" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <text x="444" y="124" fill="currentColor" font-size="10" font-weight="bold">G2</text>
+              <line x1="477" y1="120" x2="515" y2="120" stroke="currentColor" stroke-width="1.8" />
+              <text x="522" y="124" fill="#059669" font-size="10" font-weight="bold">uO2(输出)</text>
+              <!-- 上反馈支路：uO1 -> C -> A -->
+              <polyline points="395,120 395,55 278,55" fill="none" stroke="#2563eb" stroke-width="1.8" />
+              <line x1="278" y1="43" x2="278" y2="67" stroke="#2563eb" stroke-width="2.2" />
+              <line x1="268" y1="43" x2="268" y2="67" stroke="#2563eb" stroke-width="2.2" />
+              <text x="273" y="37" fill="#2563eb" font-size="10" font-weight="bold" text-anchor="middle">C=0.01μF</text>
+              <polyline points="268,55 130,55 130,120" fill="none" stroke="#2563eb" stroke-width="1.8" />
+              <!-- 下反馈支路：uO2 -> R -> A -->
+              <polyline points="500,120 500,175 335,175" fill="none" stroke="#059669" stroke-width="1.8" />
+              <rect x="290" y="167" width="45" height="16" fill="none" stroke="#059669" stroke-width="1.8" />
+              <text x="312" y="198" fill="#059669" font-size="10" font-weight="bold" text-anchor="middle">R=10kΩ</text>
+              <polyline points="290,175 130,175 130,120" fill="none" stroke="#059669" stroke-width="1.8" />
+              <!-- 结论框 -->
+              <rect x="520" y="42" width="145" height="58" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+              <text x="592" y="60" fill="currentColor" font-size="10" font-weight="bold" text-anchor="middle">Rs ≫ R 近似公式</text>
+              <text x="592" y="76" fill="#2563eb" font-size="10" text-anchor="middle">T = 2RC·ln3 ≈ 0.220ms</text>
+              <text x="592" y="92" fill="#059669" font-size="10" font-weight="bold" text-anchor="middle">f ≈ 4.55 kHz</text>
+            </svg>
+            <figcaption>图 13-4b：例题 3 电路图——保护电阻 $R_S = 100\text{k}\Omega \gg R$ 既限制钳位电流，又保证 $T \approx 2RC\ln 3$</figcaption>
+          </figure>
         </div>
 
         <!-- ==================== 第四节 ==================== -->
@@ -1040,6 +1177,58 @@
             $$R_1 = 0.25 \times 144.27\text{k}\Omega \approx 36.1\text{k}\Omega, \qquad R_2 = 144.27\text{k}\Omega - 36.1\text{k}\Omega \approx 108.2\text{k}\Omega$$
             （工程上可选标称值 $R_1 = 36\text{k}\Omega$、$R_2 = 110\text{k}\Omega$ 串联微调电位器。）</li>
           </ol>
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题4：占空比25%、频率1kHz的555多谐振荡器电路与波形">
+              <text x="340" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">例题 4 图解：加导向二极管 D1 实现 25% 占空比、1kHz 脉冲发生器</text>
+              <!-- 左侧：充放电回路示意 -->
+              <rect x="20" y="34" width="245" height="172" rx="6" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5" />
+              <text x="142" y="52" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">定时网络 (C=0.01μF)</text>
+              <text x="142" y="70" fill="#dc2626" font-size="10" text-anchor="middle">VCC</text>
+              <line x1="142" y1="74" x2="142" y2="88" stroke="currentColor" stroke-width="1.6" />
+              <rect x="128" y="88" width="28" height="26" fill="none" stroke="#059669" stroke-width="1.8" />
+              <text x="164" y="105" fill="#059669" font-size="10" font-weight="bold">R1=36.1kΩ</text>
+              <line x1="142" y1="114" x2="142" y2="128" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="142" cy="128" r="3" fill="currentColor" />
+              <text x="180" y="132" fill="currentColor" font-size="10">7脚 (DIS)</text>
+              <!-- R2 与 D1 并联 -->
+              <line x1="142" y1="128" x2="102" y2="128" stroke="currentColor" stroke-width="1.5" />
+              <rect x="88" y="136" width="28" height="26" fill="none" stroke="#2563eb" stroke-width="1.8" />
+              <text x="58" y="152" fill="#2563eb" font-size="10" font-weight="bold">R2=108.2kΩ</text>
+              <line x1="102" y1="128" x2="102" y2="136" stroke="currentColor" stroke-width="1.5" />
+              <line x1="102" y1="162" x2="102" y2="170" stroke="currentColor" stroke-width="1.5" />
+              <!-- D1 向下导通 -->
+              <line x1="142" y1="128" x2="142" y2="140" stroke="#059669" stroke-width="1.6" />
+              <polygon points="133,140 151,140 142,156" fill="none" stroke="#059669" stroke-width="1.8" />
+              <line x1="133" y1="156" x2="151" y2="156" stroke="#059669" stroke-width="1.8" />
+              <text x="172" y="152" fill="#059669" font-size="10" font-weight="bold">D1 旁路</text>
+              <line x1="142" y1="156" x2="142" y2="170" stroke="#059669" stroke-width="1.6" />
+              <line x1="102" y1="170" x2="142" y2="170" stroke="currentColor" stroke-width="1.5" />
+              <text x="142" y="186" fill="currentColor" font-size="10" text-anchor="middle">接 6/2 脚与 C=0.01μF</text>
+              <text x="142" y="200" fill="#059669" font-size="9.5" text-anchor="middle">充电仅经 R1·D1 | 放电仅经 R2</text>
+              <!-- 右侧：uC 与 uO 波形 -->
+              <line x1="305" y1="40" x2="305" y2="195" stroke="currentColor" stroke-width="1.3" />
+              <line x1="305" y1="115" x2="655" y2="115" stroke="currentColor" stroke-width="1.1" opacity="0.5" />
+              <line x1="305" y1="54" x2="650" y2="54" stroke="#2563eb" stroke-dasharray="4,3" />
+              <text x="272" y="58" fill="#2563eb" font-size="10">2/3VCC</text>
+              <line x1="305" y1="92" x2="650" y2="92" stroke="#dc2626" stroke-dasharray="4,3" />
+              <text x="272" y="96" fill="#dc2626" font-size="10">1/3VCC</text>
+              <text x="280" y="78" fill="currentColor" font-size="11" font-weight="bold">uC</text>
+              <!-- T=160px: tH=40px (25%), tL=120px (75%) -->
+              <path d="M 305,92 Q 322,68 345,54 Q 395,78 465,92 Q 482,68 505,54 Q 555,78 625,92" fill="none" stroke="#2563eb" stroke-width="2.2" />
+              <line x1="345" y1="54" x2="345" y2="195" stroke="currentColor" stroke-dasharray="3,3" opacity="0.5" />
+              <line x1="465" y1="92" x2="465" y2="195" stroke="currentColor" stroke-dasharray="3,3" opacity="0.5" />
+              <line x1="505" y1="54" x2="505" y2="195" stroke="currentColor" stroke-dasharray="3,3" opacity="0.5" />
+              <line x1="625" y1="92" x2="625" y2="195" stroke="currentColor" stroke-dasharray="3,3" opacity="0.5" />
+              <!-- uO -->
+              <line x1="305" y1="195" x2="655" y2="195" stroke="currentColor" stroke-width="1.3" />
+              <text x="280" y="168" fill="currentColor" font-size="11" font-weight="bold">uO</text>
+              <polyline points="305,142 345,142 345,195 465,195 465,142 505,142 505,195 625,195 625,142 645,142" fill="none" stroke="#059669" stroke-width="2.4" />
+              <text x="325" y="135" fill="#059669" font-size="9.5" text-anchor="middle">0.25ms</text>
+              <text x="405" y="210" fill="#dc2626" font-size="9.5" text-anchor="middle">0.75ms (75%)</text>
+              <text x="545" y="210" fill="currentColor" font-size="10" text-anchor="middle">T = 1.0ms (f = 1kHz, q = 25%)</text>
+            </svg>
+            <figcaption>图 13-7b：例题 4 电路与波形——利用二极管 $D_1$ 将充电支路与放电支路解耦，实现 $q=25\%$ 窄脉冲输出</figcaption>
+          </figure>
         </div>
 
         <!-- ==================== 第五节 ==================== -->
@@ -1164,6 +1353,47 @@
                 $$U_{T+} = 5\text{V}, \quad U_{T-} = \frac{1}{2}\times 5\text{V} = 2.5\text{V}, \quad \Delta U_T = 5 - 2.5 = 2.5\text{V}$$</li>
             </ol>
             <p><strong>评分要点：</strong>画电压传输特性曲线时，必须标出横轴两个跳变点（4V/8V 或 2.5V/5V）、纵轴 $U_{OH}/U_{OL}$，并且<strong>必须画出滞回环上的方向箭头</strong>（上行右移、下行左移，构成逆时针滞回环）。</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 680 225" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题9.2解答：两种控制电压下的555施密特滞回特性曲线">
+                <text x="340" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">习题 9.2 解答：5 脚不同接法下的反相施密特滞回特性对比</text>
+                <!-- 左图：(1) 5脚经电容接地 UCO=8V -> UT-=4V, UT+=8V -->
+                <text x="170" y="38" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">(1) 5脚电容接地：UT-=4V, UT+=8V (ΔUT=4V)</text>
+                <line x1="45" y1="185" x2="310" y2="185" stroke="currentColor" stroke-width="1.3" />
+                <line x1="55" y1="195" x2="55" y2="48" stroke="currentColor" stroke-width="1.3" />
+                <text x="38" y="60" fill="currentColor" font-size="11">uO</text>
+                <text x="302" y="200" fill="currentColor" font-size="11">uI</text>
+                <text x="30" y="74" fill="#059669" font-size="10">UOH</text>
+                <text x="30" y="182" fill="currentColor" font-size="10">UOL</text>
+                <!-- 滞回环 x: UT-=125(4V), UT+=205(8V) -->
+                <polyline points="55,70 205,70 205,180 295,180" fill="none" stroke="#2563eb" stroke-width="2.2" />
+                <polyline points="205,180 125,180 125,70 55,70" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3" />
+                <!-- 箭头 -->
+                <polygon points="150,66 158,70 150,74" fill="#2563eb" />
+                <polygon points="201,125 205,133 209,125" fill="#2563eb" />
+                <polygon points="168,176 160,180 168,184" fill="#dc2626" />
+                <polygon points="121,125 125,117 129,125" fill="#dc2626" />
+                <text x="125" y="202" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">4V</text>
+                <text x="205" y="202" fill="#2563eb" font-size="10" font-weight="bold" text-anchor="middle">8V</text>
+                <text x="275" y="202" fill="currentColor" font-size="10" text-anchor="middle">12V</text>
+                <!-- 右图：(2) 5脚接+5V -> UT-=2.5V, UT+=5V -->
+                <text x="510" y="38" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">(2) 5脚接+5V：UT-=2.5V, UT+=5V (ΔUT=2.5V)</text>
+                <line x1="385" y1="185" x2="650" y2="185" stroke="currentColor" stroke-width="1.3" />
+                <line x1="395" y1="195" x2="395" y2="48" stroke="currentColor" stroke-width="1.3" />
+                <text x="378" y="60" fill="currentColor" font-size="11">uO</text>
+                <text x="642" y="200" fill="currentColor" font-size="11">uI</text>
+                <!-- 滞回环 x: UT-=455(2.5V), UT+=515(5V) -->
+                <polyline points="395,70 515,70 515,180 635,180" fill="none" stroke="#2563eb" stroke-width="2.2" />
+                <polyline points="515,180 455,180 455,70 395,70" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5,3" />
+                <polygon points="480,66 488,70 480,74" fill="#2563eb" />
+                <polygon points="511,125 515,133 519,125" fill="#2563eb" />
+                <polygon points="488,176 480,180 488,184" fill="#dc2626" />
+                <polygon points="451,125 455,117 459,125" fill="#dc2626" />
+                <text x="455" y="202" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">2.5V</text>
+                <text x="515" y="202" fill="#2563eb" font-size="10" font-weight="bold" text-anchor="middle">5V</text>
+                <text x="615" y="202" fill="currentColor" font-size="10" text-anchor="middle">12V</text>
+              </svg>
+              <figcaption>图 13-9b：习题 9.2 解答——逆时针滞回环，外接 $+5\text{V}$ 后阈值与回差同步按比例缩小</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1193,6 +1423,51 @@
               </li>
             </ul>
             <p><strong>评分要点：</strong>作图时务必用垂直虚线将 $u_I$ 与阈值线的交点准确对齐到 $u_O$ 的跳变沿上；特别注意第 2 个脉冲里的“深毛刺”不能忽略。</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 680 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题9.3解答：半波整形与深浅毛刺抗干扰输出波形">
+                <text x="340" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">习题 9.3 解答：反相施密特波形对齐（左：半波整形；右：浅毛刺滤除 vs 深毛刺误触发）</text>
+                <!-- 左侧：半波脉冲 (x: 45..285) -->
+                <text x="165" y="36" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">(b) 正向半波整形</text>
+                <line x1="40" y1="108" x2="290" y2="108" stroke="currentColor" stroke-width="1.1" />
+                <line x1="40" y1="54" x2="285" y2="54" stroke="#2563eb" stroke-dasharray="4,3" />
+                <text x="16" y="58" fill="#2563eb" font-size="9.5">UT+</text>
+                <line x1="40" y1="80" x2="285" y2="80" stroke="#dc2626" stroke-dasharray="4,3" />
+                <text x="16" y="84" fill="#dc2626" font-size="9.5">UT-</text>
+                <path d="M 45,108 Q 75,34 105,108 L 115,108 Q 145,34 175,108 L 185,108 Q 215,34 245,108 L 280,108" fill="none" stroke="currentColor" stroke-width="2" />
+                <!-- 对齐虚线 -->
+                <line x1="58" y1="54" x2="58" y2="215" stroke="#2563eb" stroke-dasharray="2,3" opacity="0.65" />
+                <line x1="87" y1="80" x2="87" y2="215" stroke="#dc2626" stroke-dasharray="2,3" opacity="0.65" />
+                <line x1="128" y1="54" x2="128" y2="215" stroke="#2563eb" stroke-dasharray="2,3" opacity="0.65" />
+                <line x1="157" y1="80" x2="157" y2="215" stroke="#dc2626" stroke-dasharray="2,3" opacity="0.65" />
+                <line x1="198" y1="54" x2="198" y2="215" stroke="#2563eb" stroke-dasharray="2,3" opacity="0.65" />
+                <line x1="227" y1="80" x2="227" y2="215" stroke="#dc2626" stroke-dasharray="2,3" opacity="0.65" />
+                <line x1="40" y1="215" x2="290" y2="215" stroke="currentColor" stroke-width="1.2" />
+                <text x="18" y="185" fill="currentColor" font-size="11" font-weight="bold">uO</text>
+                <polyline points="40,162 58,162 58,212 87,212 87,162 128,162 128,212 157,212 157,162 198,162 198,212 227,212 227,162 280,162" fill="none" stroke="#059669" stroke-width="2.2" />
+                <!-- 右侧：带毛刺脉冲 (x: 330..655) -->
+                <text x="495" y="36" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">(c) 浅毛刺抗干扰 vs 深毛刺产生窄脉冲</text>
+                <line x1="330" y1="108" x2="655" y2="108" stroke="currentColor" stroke-width="1.1" />
+                <line x1="330" y1="54" x2="650" y2="54" stroke="#2563eb" stroke-dasharray="4,3" />
+                <line x1="330" y1="80" x2="650" y2="80" stroke="#dc2626" stroke-dasharray="4,3" />
+                <!-- 脉冲1(浅毛刺不过UT-) + 浅正毛刺(不过UT+) + 脉冲2(深毛刺跌破UT-) + 深正毛刺(冲过UT+) -->
+                <polyline points="335,108 355,108 355,44 378,44 383,68 388,44 415,44 415,108 438,108 442,82 446,108 475,108 475,44 500,44 505,94 510,44 538,44 538,108 575,108 580,40 585,108 645,108" fill="none" stroke="currentColor" stroke-width="2" />
+                <text x="383" y="38" fill="#059669" font-size="9" text-anchor="middle">浅毛刺(滤除)</text>
+                <text x="505" y="38" fill="#dc2626" font-size="9" text-anchor="middle">深毛刺(跌破UT-)</text>
+                <text x="580" y="34" fill="#dc2626" font-size="9" text-anchor="middle">尖峰(过UT+)</text>
+                <!-- 对齐虚线 -->
+                <line x1="355" y1="54" x2="355" y2="215" stroke="#2563eb" stroke-dasharray="2,3" opacity="0.6" />
+                <line x1="415" y1="80" x2="415" y2="215" stroke="#dc2626" stroke-dasharray="2,3" opacity="0.6" />
+                <line x1="475" y1="54" x2="475" y2="215" stroke="#2563eb" stroke-dasharray="2,3" opacity="0.6" />
+                <line x1="502" y1="80" x2="502" y2="215" stroke="#dc2626" stroke-dasharray="2,3" opacity="0.6" />
+                <line x1="508" y1="54" x2="508" y2="215" stroke="#2563eb" stroke-dasharray="2,3" opacity="0.6" />
+                <line x1="538" y1="80" x2="538" y2="215" stroke="#dc2626" stroke-dasharray="2,3" opacity="0.6" />
+                <line x1="578" y1="54" x2="578" y2="215" stroke="#2563eb" stroke-dasharray="2,3" opacity="0.6" />
+                <line x1="583" y1="80" x2="583" y2="215" stroke="#dc2626" stroke-dasharray="2,3" opacity="0.6" />
+                <line x1="330" y1="215" x2="655" y2="215" stroke="currentColor" stroke-width="1.2" />
+                <polyline points="335,162 355,162 355,212 415,212 415,162 475,162 475,212 502,212 502,162 508,162 508,212 538,212 538,162 578,162 578,212 583,212 583,162 645,162" fill="none" stroke="#059669" stroke-width="2.2" />
+              </svg>
+              <figcaption>图 13-10b：习题 9.3 解答——凡越过对应阈值线的深毛刺都会导致输出产生窄误触发脉冲</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1223,6 +1498,35 @@
                 $$q = \frac{t_1}{T} = \frac{R_1 + R_2}{R_1 + 2R_2} = \frac{5.1 + 5.1}{5.1 + 2\times 5.1} = \frac{2}{3} \approx 66.7\%$$</li>
             </ol>
             <p><strong>评分要点：</strong>画 $u_C$ 与 $u_O$ 波形时，$u_C$ 应在 $\frac{1}{3}V_{CC}$ 与 $\frac{2}{3}V_{CC}$ 之间呈指数曲线变化，且高电平时间 $t_1$ 恰好是低电平时间 $t_2$ 的 2 倍。</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 680 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题9.8解答：555多谐振荡器uC与uO对齐波形图">
+                <text x="340" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">习题 9.8 解答：R1=R2=5.1kΩ, C=0.01μF 对齐波形（q = 2/3 ≈ 66.7%）</text>
+                <!-- uC -->
+                <line x1="65" y1="30" x2="65" y2="195" stroke="currentColor" stroke-width="1.3" />
+                <line x1="65" y1="112" x2="640" y2="112" stroke="currentColor" stroke-width="1.1" opacity="0.5" />
+                <line x1="65" y1="48" x2="635" y2="48" stroke="#2563eb" stroke-dasharray="4,3" />
+                <text x="18" y="52" fill="#2563eb" font-size="10" font-weight="bold">2/3 VCC</text>
+                <line x1="65" y1="88" x2="635" y2="88" stroke="#dc2626" stroke-dasharray="4,3" />
+                <text x="18" y="92" fill="#dc2626" font-size="10" font-weight="bold">1/3 VCC</text>
+                <text x="36" y="72" fill="currentColor" font-size="11" font-weight="bold">uC</text>
+                <!-- t1=160px, t2=80px, T=240px -->
+                <path d="M 65,88 Q 130,62 225,48 Q 260,72 305,88 Q 370,62 465,48 Q 500,72 545,88 L 605,70" fill="none" stroke="#2563eb" stroke-width="2.2" />
+                <line x1="225" y1="48" x2="225" y2="195" stroke="currentColor" stroke-dasharray="3,3" opacity="0.55" />
+                <line x1="305" y1="88" x2="305" y2="195" stroke="currentColor" stroke-dasharray="3,3" opacity="0.55" />
+                <line x1="465" y1="48" x2="465" y2="195" stroke="currentColor" stroke-dasharray="3,3" opacity="0.55" />
+                <line x1="545" y1="88" x2="545" y2="195" stroke="currentColor" stroke-dasharray="3,3" opacity="0.55" />
+                <!-- uO -->
+                <line x1="65" y1="195" x2="640" y2="195" stroke="currentColor" stroke-width="1.3" />
+                <text x="36" y="165" fill="currentColor" font-size="11" font-weight="bold">uO</text>
+                <polyline points="65,136 225,136 225,195 305,195 305,136 465,136 465,195 545,195 545,136 605,136" fill="none" stroke="#059669" stroke-width="2.4" />
+                <text x="145" y="129" fill="#059669" font-size="10" font-weight="bold" text-anchor="middle">t1 = 70.70 μs (2/3 T)</text>
+                <text x="265" y="210" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">t2 = 35.35 μs</text>
+                <text x="385" y="129" fill="#059669" font-size="10" text-anchor="middle">t1 = 70.70 μs</text>
+                <text x="505" y="210" fill="#dc2626" font-size="10" text-anchor="middle">t2</text>
+                <text x="425" y="210" fill="currentColor" font-size="10" text-anchor="middle">T = 106.05 μs (f = 9.43 kHz)</text>
+              </svg>
+              <figcaption>图 13-11b：习题 9.8 解答——$R_1 = R_2$ 时充电时间 $t_1$ 恰好是放电时间 $t_2$ 的 2 倍，占空比为 $2/3$</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1253,6 +1557,42 @@
                 在 $0 \lt u_I \lt V_{CC}$ 内对 $t_1$ 求导：$\frac{\mathrm{d}t_1}{\mathrm{d}u_I} = (R_1+R_2)C\cdot\frac{V_{CC}}{(2V_{CC}-u_I)(V_{CC}-u_I)} \gt 0$，而 $\frac{\mathrm{d}t_2}{\mathrm{d}u_I} = 0$，故 $u_I$ 升高时周期 $T$ 增大，<strong>振荡频率 $f$ 降低</strong>。</li>
             </ol>
             <p><strong>评分要点：</strong>必须写出 $0 \lt u_I \lt V_{CC}$ 的起振前提，并清晰展示 $t_1$ 与 $t_2$ 的三要素推导过程以及单调性结论。</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 680 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题9.11解答：5脚控制电压uI增大时波形周期变长、频率降低">
+                <text x="340" y="18" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">习题 9.11 解答：控制电压 uI 升高时，t1 显著增大而 t2=R2C·ln2 不变，故 f 降低</text>
+                <!-- 左侧：uI 较小 -->
+                <text x="180" y="38" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">(a) uI 较小时：t1 较短，f 较高</text>
+                <line x1="45" y1="45" x2="45" y2="195" stroke="currentColor" stroke-width="1.2" />
+                <line x1="45" y1="115" x2="315" y2="115" stroke="currentColor" stroke-width="1" opacity="0.45" />
+                <line x1="45" y1="74" x2="310" y2="74" stroke="#2563eb" stroke-dasharray="4,3" />
+                <text x="20" y="78" fill="#2563eb" font-size="10">uI</text>
+                <line x1="45" y1="95" x2="310" y2="95" stroke="#dc2626" stroke-dasharray="4,3" />
+                <text x="12" y="99" fill="#dc2626" font-size="9.5">0.5uI</text>
+                <path d="M 45,95 Q 72,82 110,74 Q 130,86 155,95 Q 182,82 220,74 Q 240,86 265,95 L 300,82" fill="none" stroke="#2563eb" stroke-width="2" />
+                <line x1="110" y1="74" x2="110" y2="195" stroke="currentColor" stroke-dasharray="2,3" opacity="0.5" />
+                <line x1="155" y1="95" x2="155" y2="195" stroke="currentColor" stroke-dasharray="2,3" opacity="0.5" />
+                <line x1="45" y1="195" x2="315" y2="195" stroke="currentColor" stroke-width="1.2" />
+                <polyline points="45,142 110,142 110,195 155,195 155,142 220,142 220,195 265,195 265,142 300,142" fill="none" stroke="#059669" stroke-width="2.2" />
+                <text x="77" y="136" fill="#059669" font-size="9.5" text-anchor="middle">t1</text>
+                <text x="132" y="210" fill="#dc2626" font-size="9.5" text-anchor="middle">t2(恒定)</text>
+                <!-- 右侧：uI 较大 -->
+                <text x="505" y="38" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">(b) uI 升高时：t1 变长，T 增大 → f 降低</text>
+                <line x1="365" y1="45" x2="365" y2="195" stroke="currentColor" stroke-width="1.2" />
+                <line x1="365" y1="115" x2="645" y2="115" stroke="currentColor" stroke-width="1" opacity="0.45" />
+                <line x1="365" y1="54" x2="640" y2="54" stroke="#2563eb" stroke-dasharray="4,3" />
+                <text x="336" y="58" fill="#2563eb" font-size="10">uI'</text>
+                <line x1="365" y1="84" x2="640" y2="84" stroke="#dc2626" stroke-dasharray="4,3" />
+                <text x="330" y="88" fill="#dc2626" font-size="9.5">0.5uI'</text>
+                <path d="M 365,84 Q 425,64 510,54 Q 530,72 555,84 Q 585,72 630,62" fill="none" stroke="#2563eb" stroke-width="2" />
+                <line x1="510" y1="54" x2="510" y2="195" stroke="currentColor" stroke-dasharray="2,3" opacity="0.5" />
+                <line x1="555" y1="84" x2="555" y2="195" stroke="currentColor" stroke-dasharray="2,3" opacity="0.5" />
+                <line x1="365" y1="195" x2="645" y2="195" stroke="currentColor" stroke-width="1.2" />
+                <polyline points="365,142 510,142 510,195 555,195 555,142 630,142" fill="none" stroke="#059669" stroke-width="2.2" />
+                <text x="437" y="136" fill="#059669" font-size="9.5" text-anchor="middle">t1' 显著变长</text>
+                <text x="532" y="210" fill="#dc2626" font-size="9.5" text-anchor="middle">t2(仍不变)</text>
+              </svg>
+              <figcaption>图 13-12b：习题 9.11 解答——控制电压 $u_I$ 增大使充电上限逼近 $V_{CC}$，导致 $t_1$ 变长、振荡频率 $f$ 单调降低</figcaption>
+            </figure>
           </details>
         </div>
         <!-- 章节页脚：打卡与上下讲导航 -->

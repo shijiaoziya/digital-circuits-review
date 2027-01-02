@@ -404,6 +404,60 @@
             </li>
           </ol>
           <p><strong>思考延伸：</strong>如果题目改成“$A$ 最大（允许和 $B$ 或 $C$ 并列最大）”怎么办？只需把条件放宽为 $(A\ge B) \cdot (A\ge C)$ 即可，即 $[(A\gt B)_1 + (A=B)_1] \cdot [(A\gt C)_2 + (A=C)_2]$，或者直接用 $\overline{(A\lt B)_1} \cdot \overline{(A\lt C)_2}$（只要 $A$ 既不比 $B$ 小、又不比 $C$ 小，它就是并列或严格最大）！</p>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两片74LS85构成三数比较综合电路">
+              <rect x="0" y="0" width="680" height="230" fill="none" />
+              <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">两片 74LS85 构成三数（A, B, C）比较综合电路</text>
+              <!-- U1 -->
+              <rect x="95" y="38" width="150" height="80" rx="6" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.8" />
+              <text x="170" y="58" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">U1: 74LS85 (A vs B)</text>
+              <text x="170" y="78" fill="currentColor" font-size="10.5" text-anchor="middle">P=A[3:0], Q=B[3:0]</text>
+              <text x="170" y="98" fill="#059669" font-size="10" text-anchor="middle">I(A=B)=1, I(A&gt;B)=I(A&lt;B)=0</text>
+              <!-- U2 -->
+              <rect x="95" y="132" width="150" height="80" rx="6" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.8" />
+              <text x="170" y="152" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">U2: 74LS85 (A vs C)</text>
+              <text x="170" y="172" fill="currentColor" font-size="10.5" text-anchor="middle">P=A[3:0], Q=C[3:0]</text>
+              <text x="170" y="192" fill="#059669" font-size="10" text-anchor="middle">I(A=B)=1, I(A&gt;B)=I(A&lt;B)=0</text>
+              <!-- Inputs -->
+              <text x="25" y="65" fill="#dc2626" font-size="11.5" font-weight="bold">A[3:0]</text>
+              <line x1="65" y1="61" x2="95" y2="61" stroke="#dc2626" stroke-width="1.8" />
+              <polyline points="75,61 75,155 95,155" fill="none" stroke="#dc2626" stroke-width="1.8" />
+              <text x="25" y="90" fill="#2563eb" font-size="11.5" font-weight="bold">B[3:0]</text>
+              <line x1="65" y1="86" x2="95" y2="86" stroke="#2563eb" stroke-width="1.8" />
+              <text x="25" y="185" fill="#059669" font-size="11.5" font-weight="bold">C[3:0]</text>
+              <line x1="65" y1="181" x2="95" y2="181" stroke="#059669" stroke-width="1.8" />
+              <!-- 3 AND gates -->
+              <path d="M430,44 L455,44 A15,15 0 0,1 455,74 L430,74 Z" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8" />
+              <text x="444" y="63" fill="currentColor" font-size="10" text-anchor="middle">&amp;</text>
+              <path d="M430,104 L455,104 A15,15 0 0,1 455,134 L430,134 Z" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="1.8" />
+              <text x="444" y="123" fill="currentColor" font-size="10" text-anchor="middle">&amp;</text>
+              <path d="M430,164 L455,164 A15,15 0 0,1 455,194 L430,194 Z" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.8" />
+              <text x="444" y="183" fill="currentColor" font-size="10" text-anchor="middle">&amp;</text>
+              <!-- Wires U1/U2 -> AND -->
+              <line x1="245" y1="53" x2="430" y2="53" stroke="#2563eb" stroke-width="1.4" />
+              <text x="315" y="48" fill="#2563eb" font-size="9.5">(A&gt;B)₁</text>
+              <polyline points="245,75 360,75 360,113 430,113" fill="none" stroke="#d97706" stroke-width="1.4" />
+              <text x="315" y="71" fill="#d97706" font-size="9.5">(A=B)₁</text>
+              <polyline points="245,98 340,98 340,173 430,173" fill="none" stroke="#dc2626" stroke-width="1.4" />
+              <text x="315" y="94" fill="#dc2626" font-size="9.5">(A&lt;B)₁</text>
+
+              <polyline points="245,148 380,148 380,66 430,66" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="3,2" />
+              <text x="315" y="144" fill="#2563eb" font-size="9.5">(A&gt;C)₂</text>
+              <polyline points="245,170 400,170 400,126 430,126" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="3,2" />
+              <text x="315" y="166" fill="#d97706" font-size="9.5">(A=C)₂</text>
+              <line x1="245" y1="190" x2="430" y2="190" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2" />
+              <text x="315" y="202" fill="#dc2626" font-size="9.5">(A&lt;C)₂</text>
+              <!-- Outputs -->
+              <line x1="470" y1="59" x2="545" y2="59" stroke="#2563eb" stroke-width="2" />
+              <text x="552" y="63" fill="#2563eb" font-size="11.5" font-weight="bold">F_A最大</text>
+              <line x1="470" y1="119" x2="545" y2="119" stroke="#d97706" stroke-width="2" />
+              <text x="552" y="123" fill="#d97706" font-size="11.5" font-weight="bold">F_相等 (A=B=C)</text>
+              <line x1="470" y1="179" x2="545" y2="179" stroke="#dc2626" stroke-width="2" />
+              <text x="552" y="183" fill="#dc2626" font-size="11.5" font-weight="bold">F_A最小</text>
+            </svg>
+            <figcaption>图 6-4a：两片 74LS85 + 3 个与门实现三数比较（相等 / A 最大 / A 最小）</figcaption>
+          </figure>
         </div>
 
         <!-- 小节 3：编码器 -->
@@ -452,6 +506,53 @@
             <li>若指针指向“东南”（接在 $\overline{I}_3$）时，$\overline{I}_3 = 0$，其余为 $1$，74LS148 输出 $\overline{Y}_2\overline{Y}_1\overline{Y}_0 = 100$（即 $011$ 的反码）。</li>
             <li>为了给后端单片机或显示电路提供正逻辑的 3 位原码 $A_2A_1A_0$（$000\sim 111$），只需在 $\overline{Y}_2, \overline{Y}_1, \overline{Y}_0$ 后面各接一个反相器即可；而 $\overline{Y}_{EX}$ 取反后可作为“传感器接触有效”指示信号。</li>
           </ol>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS148风向传感器8方向编码接线图">
+              <rect x="0" y="0" width="680" height="220" fill="none" />
+              <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">74LS148 风向传感器 8 方向编码与反相原码输出电路</text>
+              <!-- Sensor circle -->
+              <circle cx="95" cy="115" r="56" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.8" />
+              <circle cx="95" cy="115" r="5" fill="#dc2626" />
+              <line x1="95" y1="115" x2="132" y2="148" stroke="#dc2626" stroke-width="2.5" />
+              <text x="95" y="52" fill="currentColor" font-size="10" text-anchor="middle">北 I₀'</text>
+              <text x="158" y="152" fill="#dc2626" font-size="10" font-weight="bold">东南 I₃'=0</text>
+              <text x="95" y="190" fill="currentColor" font-size="10" text-anchor="middle">接地指针 (其余上拉 +5V=1)</text>
+              <!-- Wires to 74LS148 -->
+              <line x1="151" y1="78" x2="240" y2="78" stroke="currentColor" stroke-width="1.4" />
+              <line x1="151" y1="100" x2="240" y2="100" stroke="currentColor" stroke-width="1.4" />
+              <line x1="151" y1="122" x2="240" y2="122" stroke="#dc2626" stroke-width="1.8" />
+              <line x1="151" y1="144" x2="240" y2="144" stroke="currentColor" stroke-width="1.4" />
+              <text x="195" y="72" fill="currentColor" font-size="9.5" text-anchor="middle">I₀'~I₇'</text>
+              <!-- 74LS148 Box -->
+              <rect x="240" y="46" width="145" height="145" rx="6" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.8" />
+              <text x="312" y="68" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">74LS148</text>
+              <text x="312" y="88" fill="currentColor" font-size="10.5" text-anchor="middle">HPRI / BIN</text>
+              <text x="312" y="114" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">东南(I₃'=0)→100</text>
+              <text x="312" y="138" fill="currentColor" font-size="10" text-anchor="middle">Ei' = 0 (接地常使能)</text>
+              <text x="312" y="160" fill="currentColor" font-size="10" text-anchor="middle">输出反码 Y₂'Y₁'Y₀'</text>
+              <!-- Inverters -->
+              <line x1="385" y1="75" x2="440" y2="75" stroke="currentColor" stroke-width="1.6" />
+              <line x1="385" y1="105" x2="440" y2="105" stroke="currentColor" stroke-width="1.6" />
+              <line x1="385" y1="135" x2="440" y2="135" stroke="currentColor" stroke-width="1.6" />
+              <line x1="385" y1="168" x2="440" y2="168" stroke="#d97706" stroke-width="1.6" />
+              <text x="412" y="69" fill="currentColor" font-size="9.5" text-anchor="middle">Y₂'</text>
+              <text x="412" y="99" fill="currentColor" font-size="9.5" text-anchor="middle">Y₁'</text>
+              <text x="412" y="129" fill="currentColor" font-size="9.5" text-anchor="middle">Y₀'</text>
+              <text x="412" y="162" fill="#d97706" font-size="9.5" text-anchor="middle">Y_EX'</text>
+              <!-- 4 NOT gates -->
+              <polygon points="440,65 440,85 462,75" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.5" /><circle cx="466" cy="75" r="3.5" fill="#fff" stroke="#2563eb" stroke-width="1.5" />
+              <polygon points="440,95 440,115 462,105" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.5" /><circle cx="466" cy="105" r="3.5" fill="#fff" stroke="#2563eb" stroke-width="1.5" />
+              <polygon points="440,125 440,145 462,135" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.5" /><circle cx="466" cy="135" r="3.5" fill="#fff" stroke="#2563eb" stroke-width="1.5" />
+              <polygon points="440,158 440,178 462,168" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="1.5" /><circle cx="466" cy="168" r="3.5" fill="#fff" stroke="#d97706" stroke-width="1.5" />
+              <!-- Outputs -->
+              <line x1="470" y1="75" x2="530" y2="75" stroke="#2563eb" stroke-width="1.8" /><text x="538" y="79" fill="#2563eb" font-size="11" font-weight="bold">A₂ (原码 MSB=0)</text>
+              <line x1="470" y1="105" x2="530" y2="105" stroke="#2563eb" stroke-width="1.8" /><text x="538" y="109" fill="#2563eb" font-size="11" font-weight="bold">A₁ (1)</text>
+              <line x1="470" y1="135" x2="530" y2="135" stroke="#2563eb" stroke-width="1.8" /><text x="538" y="139" fill="#2563eb" font-size="11" font-weight="bold">A₀ (LSB=1)</text>
+              <line x1="470" y1="168" x2="530" y2="168" stroke="#d97706" stroke-width="1.8" /><text x="538" y="172" fill="#d97706" font-size="11" font-weight="bold">Valid = 1 (接触有效)</text>
+            </svg>
+            <figcaption>图 6-6a：74LS148 方向传感器编码电路及正逻辑原码反相输出接线</figcaption>
+          </figure>
         </div>
 
         <figure class="figure-card">
@@ -694,6 +795,46 @@
             </li>
             <li><strong>引脚接线：</strong>令 $(A_2, A_1, A_0) = (A, B, C)$，使能端接 $G_1 = 1, \overline{G}_{2A} = \overline{G}_{2B} = 0$，按上述公式连接门电路即可。</li>
           </ol>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS138实现F1和F2双输出电路">
+              <rect x="0" y="0" width="680" height="220" fill="none" />
+              <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">一片 74LS138 实现双 3 变量函数 F₁ = Σm(1,3,6,7) 与 F₂ = (Y₁'·Y₃')</text>
+              <!-- 74LS138 -->
+              <rect x="115" y="38" width="140" height="162" rx="6" fill="rgba(37,99,235,0.07)" stroke="#2563eb" stroke-width="1.8" />
+              <text x="185" y="58" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">74LS138</text>
+              <text x="185" y="76" fill="currentColor" font-size="10" text-anchor="middle">A₂=A, A₁=B, A₀=C</text>
+              <text x="185" y="94" fill="#059669" font-size="10" text-anchor="middle">G₁=+5V, G₂A'=G₂B'=0</text>
+              <text x="242" y="114" fill="currentColor" font-size="10" text-anchor="end">Y₁'</text>
+              <text x="242" y="136" fill="currentColor" font-size="10" text-anchor="end">Y₃'</text>
+              <text x="242" y="158" fill="currentColor" font-size="10" text-anchor="end">Y₆'</text>
+              <text x="242" y="180" fill="currentColor" font-size="10" text-anchor="end">Y₇'</text>
+              <!-- Inputs -->
+              <text x="35" y="68" fill="#2563eb" font-size="11" font-weight="bold">A, B, C</text>
+              <line x1="80" y1="64" x2="115" y2="64" stroke="#2563eb" stroke-width="1.8" />
+              <text x="35" y="98" fill="#059669" font-size="10.5">使能 +5V/0</text>
+              <line x1="92" y1="94" x2="115" y2="94" stroke="#059669" stroke-width="1.6" />
+              <!-- Wires to F1 (4-NAND) -->
+              <polyline points="255,110 340,110 340,62 395,62" fill="none" stroke="#2563eb" stroke-width="1.4" />
+              <polyline points="255,132 352,132 352,72 395,72" fill="none" stroke="#2563eb" stroke-width="1.4" />
+              <polyline points="255,154 364,154 364,82 395,82" fill="none" stroke="#2563eb" stroke-width="1.4" />
+              <polyline points="255,176 376,176 376,92 395,92" fill="none" stroke="#2563eb" stroke-width="1.4" />
+              <path d="M395,54 L424,54 A22,23 0 0,1 424,100 L395,100 Z" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8" />
+              <circle cx="451" cy="77" r="4.5" fill="#fff" stroke="#2563eb" stroke-width="1.8" />
+              <text x="415" y="81" fill="currentColor" font-size="10" text-anchor="middle">4-NAND</text>
+              <line x1="456" y1="77" x2="560" y2="77" stroke="#2563eb" stroke-width="2" />
+              <text x="568" y="81" fill="#2563eb" font-size="12" font-weight="bold">F₁ = AB + ĀC</text>
+              <!-- Wires to F2 (2-AND = 2-NAND + NOT) -->
+              <polyline points="255,110 320,110 320,148 395,148" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2" />
+              <polyline points="255,132 328,132 328,166 395,166" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3,2" />
+              <path d="M395,140 L422,140 A17,17 0 0,1 422,174 L395,174 Z" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.8" />
+              <text x="412" y="161" fill="currentColor" font-size="10" text-anchor="middle">AND</text>
+              <line x1="439" y1="157" x2="560" y2="157" stroke="#dc2626" stroke-width="2" />
+              <text x="568" y="161" fill="#dc2626" font-size="12" font-weight="bold">F₂ = Σm(0,2,4,5,6,7)</text>
+              <text x="465" y="196" fill="currentColor" font-size="10" text-anchor="middle">（反函数法：仅取缺项 Y₁' 与 Y₃' 相与）</text>
+            </svg>
+            <figcaption>图 6-7b：74LS138 实现 F₁（最小项与非）与 F₂（反函数巧用与门）的接线图</figcaption>
+          </figure>
         </div>
 
         <div class="example-box">
@@ -716,6 +857,47 @@
             $$F = D \cdot (m_0' + m_4' + m_6' + m_7') + \overline{D} \cdot (m_1' + m_2' + m_3' + m_5')$$
             （其中 $m'_k$ 表示关于 $A,B,C$ 的 3 变量最小项）。<br />
             用 74LS138 的输出表示：$m'_0+m'_4+m'_6+m'_7 = \overline{\overline{Y}_0 \overline{Y}_4 \overline{Y}_6 \overline{Y}_7}$，其余四项同理；再配门电路与 $D, \overline{D}$ 组合即可（实际上，当只剩 1 个残余变量时，后面会学到用 8 选 1 数据选择器 74LS151 实现 4 变量函数往往比 74LS138 更省门！）。</p>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 225" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一片74LS138实现4变量函数降维接线图">
+              <rect x="0" y="0" width="680" height="225" fill="none" />
+              <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">一片 74LS138 实现 4 变量函数 F(A,B,C,D) 的“3+1 降维”结构图</text>
+              <!-- 74LS138 -->
+              <rect x="75" y="42" width="130" height="158" rx="6" fill="rgba(37,99,235,0.07)" stroke="#2563eb" stroke-width="1.8" />
+              <text x="140" y="64" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">74LS138</text>
+              <text x="140" y="84" fill="currentColor" font-size="10.5" text-anchor="middle">A₂A₁A₀ = ABC</text>
+              <text x="140" y="104" fill="#059669" font-size="10" text-anchor="middle">G₁=1, G₂A'=G₂B'=0</text>
+              <text x="140" y="135" fill="currentColor" font-size="10" text-anchor="middle">D=1 组: Y₀',Y₄',Y₆',Y₇'</text>
+              <text x="140" y="160" fill="currentColor" font-size="10" text-anchor="middle">D=0 组: Y₁',Y₂',Y₃',Y₅'</text>
+              <!-- Two 4-NANDs -->
+              <line x1="205" y1="84" x2="275" y2="84" stroke="#2563eb" stroke-width="1.6" />
+              <text x="240" y="78" fill="#2563eb" font-size="9.5" text-anchor="middle">0,4,6,7</text>
+              <rect x="275" y="62" width="95" height="44" rx="5" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.6" />
+              <text x="322" y="82" fill="currentColor" font-size="10.5" text-anchor="middle">4-NAND</text>
+              <text x="322" y="98" fill="#2563eb" font-size="9.5" text-anchor="middle">输出组₁ (配 D)</text>
+
+              <line x1="205" y1="158" x2="275" y2="158" stroke="#059669" stroke-width="1.6" />
+              <text x="240" y="152" fill="#059669" font-size="9.5" text-anchor="middle">1,2,3,5</text>
+              <rect x="275" y="136" width="95" height="44" rx="5" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="1.6" />
+              <text x="322" y="156" fill="currentColor" font-size="10.5" text-anchor="middle">4-NAND</text>
+              <text x="322" y="172" fill="#059669" font-size="9.5" text-anchor="middle">输出组₂ (配 D̄)</text>
+              <!-- Multiply with D and Dbar -->
+              <rect x="420" y="62" width="75" height="44" rx="5" fill="rgba(217,119,6,0.1)" stroke="#d97706" stroke-width="1.6" />
+              <text x="457" y="88" fill="currentColor" font-size="10.5" text-anchor="middle">· D (与门)</text>
+              <line x1="370" y1="84" x2="420" y2="84" stroke="currentColor" stroke-width="1.5" />
+              <rect x="420" y="136" width="75" height="44" rx="5" fill="rgba(217,119,6,0.1)" stroke="#d97706" stroke-width="1.6" />
+              <text x="457" y="162" fill="currentColor" font-size="10.5" text-anchor="middle">· D̄ (与门)</text>
+              <line x1="370" y1="158" x2="420" y2="158" stroke="currentColor" stroke-width="1.5" />
+              <!-- Final OR -->
+              <polyline points="495,84 525,84 525,112 548,112" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <polyline points="495,158 525,158 525,130 548,130" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <rect x="548" y="98" width="52" height="46" rx="6" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.8" />
+              <text x="574" y="125" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">OR</text>
+              <line x1="600" y1="121" x2="645" y2="121" stroke="#dc2626" stroke-width="2" />
+              <text x="652" y="125" fill="#dc2626" font-size="12" font-weight="bold">F</text>
+            </svg>
+            <figcaption>图 6-7c：一片 74LS138 实现 4 变量函数 F(A,B,C,D) 的降维分组与 D/D̄ 合成框图</figcaption>
+          </figure>
         </div>
 
         <figure class="figure-card">
@@ -1111,6 +1293,45 @@
             <li><strong>结论：</strong>仅用 1 片 74LS151 和 1 个非门（产生 $\overline{D}$），按 $D_0=D_7=1$，$D_1=D_3=D_5=D$，$D_2=D_4=D_6=\overline{D}$ 接线即可，输出端 $Y = F$！</li>
           </ol>
           <p><strong>代数法验算第 $D_2$ 项：</strong>当 $A=0, B=1, C=0$ 时，$F = \overline{A}B\overline{C}(\overline{D}+0) = \overline{A}B\overline{C}\overline{D} = m_4$，与特征方程中 $m'_2 \cdot D_2 = \overline{A}B\overline{C} \cdot \overline{D}$ 严丝合缝！</p>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 235" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS151实现4变量逻辑函数配对与接线图">
+              <rect x="0" y="0" width="680" height="235" fill="none" />
+              <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">74LS151 实现 4 变量函数 F = Σm(0,1,3,4,7,8,11,12,14,15) 的配对表与接线</text>
+              <!-- Left: pairing table -->
+              <rect x="20" y="38" width="245" height="178" rx="6" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.5" />
+              <text x="142" y="58" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="middle">最小项两两配对速查表</text>
+              <line x1="32" y1="66" x2="253" y2="66" stroke="#2563eb" stroke-width="1" opacity="0.35" />
+              <text x="142" y="84" fill="currentColor" font-size="10.5" text-anchor="middle">D₀ (0,1): 0,1 全有 → D₀ = 1</text>
+              <text x="142" y="102" fill="currentColor" font-size="10.5" text-anchor="middle">D₁ (2,3): 仅 3 (D=1) → D₁ = D</text>
+              <text x="142" y="120" fill="currentColor" font-size="10.5" text-anchor="middle">D₂ (4,5): 仅 4 (D=0) → D₂ = D̄</text>
+              <text x="142" y="138" fill="currentColor" font-size="10.5" text-anchor="middle">D₃ (6,7): 仅 7 (D=1) → D₃ = D</text>
+              <text x="142" y="156" fill="currentColor" font-size="10.5" text-anchor="middle">D₄ (8,9): 仅 8 (D=0) → D₄ = D̄</text>
+              <text x="142" y="174" fill="currentColor" font-size="10.5" text-anchor="middle">D₅ (10,11): 仅 11 (D=1) → D₅ = D</text>
+              <text x="142" y="192" fill="currentColor" font-size="10.5" text-anchor="middle">D₆ (12,13): 仅 12 → D̄ | D₇ (14,15) → 1</text>
+              <!-- Right: 74LS151 -->
+              <rect x="405" y="40" width="145" height="175" rx="6" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.8" />
+              <text x="477" y="62" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">74LS151</text>
+              <text x="477" y="80" fill="currentColor" font-size="10" text-anchor="middle">MUX 8选1</text>
+              <text x="477" y="110" fill="currentColor" font-size="10.5" text-anchor="middle">A₂A₁A₀ = ABC</text>
+              <text x="477" y="132" fill="currentColor" font-size="10" text-anchor="middle">S' = 0 (接地)</text>
+              <text x="477" y="162" fill="currentColor" font-size="10" text-anchor="middle">D₀,D₇ = +5V (1)</text>
+              <text x="477" y="180" fill="currentColor" font-size="10" text-anchor="middle">D₁,D₃,D₅ = D</text>
+              <text x="477" y="198" fill="currentColor" font-size="10" text-anchor="middle">D₂,D₄,D₆ = D̄</text>
+              <!-- D and NOT D -->
+              <text x="292" y="130" fill="#dc2626" font-size="11.5" font-weight="bold">D</text>
+              <line x1="308" y1="126" x2="405" y2="126" stroke="#dc2626" stroke-width="1.6" />
+              <polyline points="328,126 328,166 348,166" fill="none" stroke="#dc2626" stroke-width="1.6" />
+              <polygon points="348,156 348,176 368,166" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.5" />
+              <circle cx="372" cy="166" r="3.5" fill="#fff" stroke="#dc2626" stroke-width="1.5" />
+              <line x1="376" y1="166" x2="405" y2="166" stroke="#dc2626" stroke-width="1.6" />
+              <text x="390" y="158" fill="#dc2626" font-size="10">D̄</text>
+              <!-- Output -->
+              <line x1="550" y1="126" x2="615" y2="126" stroke="#059669" stroke-width="2" />
+              <text x="622" y="130" fill="#059669" font-size="12" font-weight="bold">Y = F</text>
+            </svg>
+            <figcaption>图 6-13a：74LS151 实现 4 变量逻辑函数的配对降维表与外围接线图</figcaption>
+          </figure>
         </div>
 
         <div class="example-box">
@@ -1275,6 +1496,46 @@
                 U5 的级联输入端接 $(I_{A=B})=1$、$(I_{A\gt B})=(I_{A\lt B})=0$，U5 的三个输出即为 16 位最终比较结果。</li>
             </ul>
             <p><strong>评分要点：</strong>最低位片（及并行方案所有芯片）的级联输入 $I_{A=B}=1, I_{A\gt B}=I_{A\lt B}=0$ 不可漏画；串行方案连线方向必须由低位片输出指向高位片级联输入。</p>
+
+            <figure class="figure-card">
+              <svg viewBox="0 0 700 225" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题6.12两种16位数值比较器级联方案">
+                <rect x="0" y="0" width="700" height="225" fill="none" />
+                <text x="350" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">习题 6.12 用 74LS85 扩展 16 位数值比较器的两种级联方案</text>
+                <!-- Scheme 1: Serial -->
+                <text x="350" y="42" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="middle">方案一：4 片串行级联（低位输出 → 高位级联输入）</text>
+                <rect x="40" y="52" width="120" height="44" rx="5" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.5" />
+                <text x="100" y="71" fill="currentColor" font-size="10.5" font-weight="bold" text-anchor="middle">U1 (A₃₋₀, B₃₋₀)</text>
+                <text x="100" y="88" fill="#059669" font-size="9.5" text-anchor="middle">I(=)=1, I(&gt;)=I(&lt;)=0</text>
+                <line x1="160" y1="74" x2="195" y2="74" stroke="#dc2626" stroke-width="1.8" />
+                <rect x="195" y="52" width="120" height="44" rx="5" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.5" />
+                <text x="255" y="71" fill="currentColor" font-size="10.5" font-weight="bold" text-anchor="middle">U2 (A₇₋₄, B₇₋₄)</text>
+                <text x="255" y="88" fill="currentColor" font-size="9.5" text-anchor="middle">接 U1 三输出</text>
+                <line x1="315" y1="74" x2="350" y2="74" stroke="#dc2626" stroke-width="1.8" />
+                <rect x="350" y="52" width="120" height="44" rx="5" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.5" />
+                <text x="410" y="71" fill="currentColor" font-size="10.5" font-weight="bold" text-anchor="middle">U3 (A₁₁₋₈, B₁₁₋₈)</text>
+                <text x="410" y="88" fill="currentColor" font-size="9.5" text-anchor="middle">接 U2 三输出</text>
+                <line x1="470" y1="74" x2="505" y2="74" stroke="#dc2626" stroke-width="1.8" />
+                <rect x="505" y="52" width="125" height="44" rx="5" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.8" />
+                <text x="567" y="71" fill="currentColor" font-size="10.5" font-weight="bold" text-anchor="middle">U4 (A₁₅₋₁₂, B₁₅₋₁₂)</text>
+                <text x="567" y="88" fill="#dc2626" font-size="9.5" font-weight="bold" text-anchor="middle">→ 最终输出</text>
+                <!-- Scheme 2: Parallel -->
+                <text x="350" y="122" fill="#059669" font-size="11.5" font-weight="bold" text-anchor="middle">方案二：5 片两级并行级联（高速）</text>
+                <rect x="40" y="134" width="95" height="40" rx="5" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.4" />
+                <text x="87" y="158" fill="currentColor" font-size="10" text-anchor="middle">U1 (段 0)</text>
+                <rect x="150" y="134" width="95" height="40" rx="5" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.4" />
+                <text x="197" y="158" fill="currentColor" font-size="10" text-anchor="middle">U2 (段 1)</text>
+                <rect x="260" y="134" width="95" height="40" rx="5" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.4" />
+                <text x="307" y="158" fill="currentColor" font-size="10" text-anchor="middle">U3 (段 2)</text>
+                <rect x="370" y="134" width="95" height="40" rx="5" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.4" />
+                <text x="417" y="158" fill="currentColor" font-size="10" text-anchor="middle">U4 (段 3)</text>
+                <line x1="465" y1="154" x2="505" y2="154" stroke="#059669" stroke-width="1.8" />
+                <rect x="505" y="132" width="150" height="48" rx="5" fill="rgba(217,119,6,0.1)" stroke="#d97706" stroke-width="1.8" />
+                <text x="580" y="152" fill="#d97706" font-size="10.5" font-weight="bold" text-anchor="middle">U5 汇总 (F&gt;→Aᵢ, F&lt;→Bᵢ)</text>
+                <text x="580" y="170" fill="currentColor" font-size="9.5" text-anchor="middle">I(=)=1 → 最终 16 位结果</text>
+                <text x="252" y="198" fill="currentColor" font-size="10" text-anchor="middle">注：并行方案 U1~U5 级联输入均接 I(=)=1, I(&gt;)=I(&lt;)=0</text>
+              </svg>
+              <figcaption>图 6-15 解析：16 位数值比较器的 4 片串行级联与 5 片两级并行级联架构</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1300,6 +1561,44 @@
             </ol>
             <p><strong>硬件实现：</strong>选用 1 片 74LS154 和 3 个与非门（两个 4 输入与非门分别接出 $F_1, F_3$，一个 5 输入与非门接出 $F_2$），使能端 $\overline{S}_1, \overline{S}_2$ 接地，其余未用译码输出端悬空。</p>
             <p><strong>评分要点：</strong>注意 $F_2$ 中 $\overline{A}B\overline{C}$ 已经包含了 $m_4$ 和 $m_5$，不要重复列项；必须明确标注使能端 $\overline{S}_1 = \overline{S}_2 = 0$。</p>
+
+            <figure class="figure-card">
+              <svg viewBox="0 0 680 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题6.17用74LS154实现多输出组合逻辑">
+                <rect x="0" y="0" width="680" height="215" fill="none" />
+                <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">习题 6.17 用 4-16 线译码器 74LS154 与 3 个与非门实现 F₁, F₂, F₃</text>
+                <!-- 74LS154 -->
+                <rect x="90" y="38" width="150" height="158" rx="6" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.8" />
+                <text x="165" y="60" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">74LS154 (4→16)</text>
+                <text x="165" y="80" fill="currentColor" font-size="10.5" text-anchor="middle">A₃A₂A₁A₀ = ABCD</text>
+                <text x="165" y="100" fill="#059669" font-size="10" text-anchor="middle">S₁' = S₂' = 0 (接地)</text>
+                <text x="165" y="128" fill="currentColor" font-size="10" text-anchor="middle">低有效输出 Y₀'~Y₁₅'</text>
+                <text x="165" y="150" fill="currentColor" font-size="10" text-anchor="middle">Yᵢ' = (mᵢ)̄</text>
+                <text x="30" y="78" fill="#2563eb" font-size="11" font-weight="bold">A,B,C,D</text>
+                <line x1="76" y1="74" x2="90" y2="74" stroke="#2563eb" stroke-width="1.8" />
+                <!-- 3 NAND gates -->
+                <line x1="240" y1="68" x2="365" y2="68" stroke="#2563eb" stroke-width="1.6" />
+                <text x="302" y="62" fill="#2563eb" font-size="9.5" text-anchor="middle">Y₂', Y₃', Y₆', Y₇'</text>
+                <rect x="365" y="48" width="110" height="38" rx="5" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.6" />
+                <text x="420" y="71" fill="currentColor" font-size="10.5" text-anchor="middle">4-NAND</text>
+                <line x1="475" y1="67" x2="545" y2="67" stroke="#2563eb" stroke-width="2" />
+                <text x="552" y="71" fill="#2563eb" font-size="11.5" font-weight="bold">F₁ = Σm(2,3,6,7)</text>
+
+                <line x1="240" y1="118" x2="365" y2="118" stroke="#059669" stroke-width="1.6" />
+                <text x="302" y="112" fill="#059669" font-size="9.5" text-anchor="middle">Y₁', Y₄', Y₅', Y₁₃', Y₁₅'</text>
+                <rect x="365" y="98" width="110" height="38" rx="5" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="1.6" />
+                <text x="420" y="121" fill="currentColor" font-size="10.5" text-anchor="middle">5-NAND</text>
+                <line x1="475" y1="117" x2="545" y2="117" stroke="#059669" stroke-width="2" />
+                <text x="552" y="121" fill="#059669" font-size="11.5" font-weight="bold">F₂ = Σm(1,4,5,13,15)</text>
+
+                <line x1="240" y1="168" x2="365" y2="168" stroke="#dc2626" stroke-width="1.6" />
+                <text x="302" y="162" fill="#dc2626" font-size="9.5" text-anchor="middle">Y₁', Y₉', Y₁₃', Y₁₅'</text>
+                <rect x="365" y="148" width="110" height="38" rx="5" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.6" />
+                <text x="420" y="171" fill="currentColor" font-size="10.5" text-anchor="middle">4-NAND</text>
+                <line x1="475" y1="167" x2="545" y2="167" stroke="#dc2626" stroke-width="2" />
+                <text x="552" y="171" fill="#dc2626" font-size="11.5" font-weight="bold">F₃ = Σm(1,9,13,15)</text>
+              </svg>
+              <figcaption>图 6-16 解析：74LS154 配 3 个与非门实现多输出函数 F₁, F₂, F₃</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1332,6 +1631,44 @@
               $$Y_0 = \sum m(1, 2, 4, 6) = \overline{\overline{Y}_1 \cdot \overline{Y}_2 \cdot \overline{Y}_4 \cdot \overline{Y}_6}$$
             </div>
             <p><strong>评分要点：</strong>注意 74LS138 符号中输出端字母也常用 $\overline{Y}_i$，为了避免与题目输出 $Y_2Y_1Y_0$ 混淆，书写时建议明确区分译码器输出引脚编号与最终电路输出端口。</p>
+
+            <figure class="figure-card">
+              <svg viewBox="0 0 680 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题6.20用74LS138实现分段算术关系">
+                <rect x="0" y="0" width="680" height="215" fill="none" />
+                <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">习题 6.20 用 74LS138 与 3 个与非门实现分段算术映射 Y(X)</text>
+                <!-- 74LS138 -->
+                <rect x="85" y="40" width="145" height="154" rx="6" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.8" />
+                <text x="157" y="62" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">74LS138</text>
+                <text x="157" y="82" fill="currentColor" font-size="10.5" text-anchor="middle">A₂A₁A₀ = X₂X₁X₀</text>
+                <text x="157" y="102" fill="#059669" font-size="10" text-anchor="middle">S₁=+5V, S₂'=S₃'=0</text>
+                <text x="157" y="132" fill="currentColor" font-size="10" text-anchor="middle">0,1→X | 2~5→X+1</text>
+                <text x="157" y="152" fill="currentColor" font-size="10" text-anchor="middle">6,7→X-3</text>
+                <text x="25" y="80" fill="#2563eb" font-size="11" font-weight="bold">X₂,X₁,X₀</text>
+                <line x1="74" y1="76" x2="85" y2="76" stroke="#2563eb" stroke-width="1.8" />
+                <!-- 3 NAND gates -->
+                <line x1="230" y1="68" x2="365" y2="68" stroke="#2563eb" stroke-width="1.6" />
+                <text x="297" y="62" fill="#2563eb" font-size="9.5" text-anchor="middle">Y₃', Y₄', Y₅', Y₇'</text>
+                <rect x="365" y="48" width="105" height="38" rx="5" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.6" />
+                <text x="417" y="71" fill="currentColor" font-size="10.5" text-anchor="middle">4-NAND</text>
+                <line x1="470" y1="67" x2="545" y2="67" stroke="#2563eb" stroke-width="2" />
+                <text x="552" y="71" fill="#2563eb" font-size="11.5" font-weight="bold">Y₂ = Σm(3,4,5,7)</text>
+
+                <line x1="230" y1="118" x2="365" y2="118" stroke="#059669" stroke-width="1.6" />
+                <text x="297" y="112" fill="#059669" font-size="9.5" text-anchor="middle">Y₂', Y₅', Y₆'</text>
+                <rect x="365" y="98" width="105" height="38" rx="5" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="1.6" />
+                <text x="417" y="121" fill="currentColor" font-size="10.5" text-anchor="middle">3-NAND</text>
+                <line x1="470" y1="117" x2="545" y2="117" stroke="#059669" stroke-width="2" />
+                <text x="552" y="121" fill="#059669" font-size="11.5" font-weight="bold">Y₁ = Σm(2,5,6)</text>
+
+                <line x1="230" y1="168" x2="365" y2="168" stroke="#dc2626" stroke-width="1.6" />
+                <text x="297" y="162" fill="#dc2626" font-size="9.5" text-anchor="middle">Y₁', Y₂', Y₄', Y₆'</text>
+                <rect x="365" y="148" width="105" height="38" rx="5" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.6" />
+                <text x="417" y="171" fill="currentColor" font-size="10.5" text-anchor="middle">4-NAND</text>
+                <line x1="470" y1="167" x2="545" y2="167" stroke="#dc2626" stroke-width="2" />
+                <text x="552" y="171" fill="#dc2626" font-size="11.5" font-weight="bold">Y₀ = Σm(1,2,4,6)</text>
+              </svg>
+              <figcaption>图 6-17 解析：74LS138 配 3 个与非门实现分段算术函数 Y₂Y₁Y₀</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1358,6 +1695,41 @@
               <li>$CD = 11$（对应 $D_{13}$）：$F|_{C=1,D=1} = B + \overline{A}\,\overline{B} = \overline{A} + B$（利用吸收律 $X + \overline{X}Y = X + Y$）$\implies D_{13} = \overline{A} + B$。</li>
             </ul>
             <p><strong>结论：</strong>仅需 1/2 片 74LS153，外加 1 个非门和 1 个或门产生 $\overline{A}+B$ 接到 $D_{13}$，即可实现该 4 变量函数。（注：选 $A, B$ 接地址端同样可行，但选 $C, D$ 化简后所需外部门最少。）</p>
+
+            <figure class="figure-card">
+              <svg viewBox="0 0 680 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题6.22用1/2片74LS153实现4变量函数">
+                <rect x="0" y="0" width="680" height="215" fill="none" />
+                <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">习题 6.22 用 1/2 片 74LS153 (4 选 1 MUX) 实现 4 变量函数</text>
+                <!-- Left: Abar + B -->
+                <text x="35" y="64" fill="#2563eb" font-size="11.5" font-weight="bold">B</text>
+                <line x1="55" y1="60" x2="335" y2="60" stroke="#2563eb" stroke-width="1.6" />
+                <text x="35" y="96" fill="#059669" font-size="11.5" font-weight="bold">A</text>
+                <line x1="55" y1="92" x2="335" y2="92" stroke="#059669" stroke-width="1.6" />
+                <polyline points="85,60 85,124 335,124" fill="none" stroke="#2563eb" stroke-width="1.6" />
+                <polyline points="105,92 105,156 135,156" fill="none" stroke="#059669" stroke-width="1.6" />
+                <polygon points="135,146 135,166 155,156" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.5" />
+                <circle cx="159" cy="156" r="3.5" fill="#fff" stroke="#059669" stroke-width="1.5" />
+                <line x1="163" y1="156" x2="215" y2="156" stroke="#059669" stroke-width="1.5" />
+                <polyline points="180,124 180,172 215,172" fill="none" stroke="#2563eb" stroke-width="1.4" />
+                <rect x="215" y="146" width="58" height="34" rx="5" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="1.6" />
+                <text x="244" y="167" fill="currentColor" font-size="10.5" text-anchor="middle">OR (≥1)</text>
+                <line x1="273" y1="163" x2="335" y2="163" stroke="#d97706" stroke-width="1.6" />
+                <text x="304" y="154" fill="#d97706" font-size="10" text-anchor="middle">Ā+B</text>
+                <!-- 74LS153 -->
+                <rect x="335" y="42" width="175" height="145" rx="6" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.8" />
+                <text x="422" y="64" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">1/2 74LS153 (MUX)</text>
+                <text x="352" y="64" fill="currentColor" font-size="10">D₁₀=B</text>
+                <text x="352" y="96" fill="currentColor" font-size="10">D₁₁=A</text>
+                <text x="352" y="128" fill="currentColor" font-size="10">D₁₂=B</text>
+                <text x="352" y="166" fill="currentColor" font-size="10">D₁₃=Ā+B</text>
+                <text x="445" y="105" fill="currentColor" font-size="10.5" text-anchor="middle">A₁=C, A₀=D</text>
+                <text x="445" y="125" fill="#dc2626" font-size="10" text-anchor="middle">S₁'=0 (接地)</text>
+                <!-- Output -->
+                <line x1="510" y1="115" x2="585" y2="115" stroke="#2563eb" stroke-width="2" />
+                <text x="592" y="119" fill="#2563eb" font-size="12" font-weight="bold">Y₁ = F</text>
+              </svg>
+              <figcaption>图 6-18 解析：1/2 片 74LS153（A₁=C, A₀=D）配 1 非门 + 1 或门实现 F</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1388,6 +1760,39 @@
               <li>$111\ (S_1S_0=11, A=1)$：功能为 $A = 1 \implies D_7 = 1$。</li>
             </ul>
             <p><strong>结论：</strong>只需 1 片 74LS151 和 1 个反相器（产生 $\overline{B}$ 接到 $D_5$），原码输出端 $Y$ 即为所求逻辑函数 $F$（反码输出 $\overline{Y}$ 悬空不用）。</p>
+
+            <figure class="figure-card">
+              <svg viewBox="0 0 680 225" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题6.23用74LS151实现多功能逻辑单元">
+                <rect x="0" y="0" width="680" height="225" fill="none" />
+                <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">习题 6.23 用 74LS151 实现四功能逻辑单元（A·B / A+B / A⊕B / A）</text>
+                <!-- Left: S1,S0,A and B -->
+                <rect x="20" y="42" width="185" height="162" rx="6" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.5" />
+                <text x="112" y="62" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">数据端赋值表（余变量 B）</text>
+                <text x="112" y="84" fill="currentColor" font-size="10.5" text-anchor="middle">D₀ = 0,  D₁ = B (S₁S₀=00)</text>
+                <text x="112" y="106" fill="currentColor" font-size="10.5" text-anchor="middle">D₂ = B,  D₃ = 1 (S₁S₀=01)</text>
+                <text x="112" y="128" fill="currentColor" font-size="10.5" text-anchor="middle">D₄ = B,  D₅ = B̄ (S₁S₀=10)</text>
+                <text x="112" y="150" fill="currentColor" font-size="10.5" text-anchor="middle">D₆ = 0,  D₇ = 1 (S₁S₀=11)</text>
+                <text x="112" y="180" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">地址端 A₂A₁A₀ = S₁S₀A</text>
+                <!-- B -> NOT -> Bbar -->
+                <text x="242" y="128" fill="#059669" font-size="11.5" font-weight="bold">B</text>
+                <line x1="258" y1="124" x2="365" y2="124" stroke="#059669" stroke-width="1.6" />
+                <polyline points="278,124 278,164 298,164" fill="none" stroke="#059669" stroke-width="1.6" />
+                <polygon points="298,154 298,174 318,164" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.5" />
+                <circle cx="322" cy="164" r="3.5" fill="#fff" stroke="#059669" stroke-width="1.5" />
+                <line x1="326" y1="164" x2="365" y2="164" stroke="#059669" stroke-width="1.6" />
+                <text x="345" y="156" fill="#059669" font-size="10">B̄→D₅</text>
+                <!-- 74LS151 -->
+                <rect x="365" y="42" width="165" height="162" rx="6" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.8" />
+                <text x="447" y="64" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">74LS151 (8选1)</text>
+                <text x="447" y="88" fill="currentColor" font-size="10.5" text-anchor="middle">A₂=S₁, A₁=S₀, A₀=A</text>
+                <text x="447" y="108" fill="#dc2626" font-size="10" text-anchor="middle">S' = 0 (接地)</text>
+                <text x="447" y="136" fill="currentColor" font-size="10" text-anchor="middle">D₀,D₆=0 | D₃,D₇=+5V</text>
+                <text x="447" y="156" fill="currentColor" font-size="10" text-anchor="middle">D₁,D₂,D₄=B | D₅=B̄</text>
+                <line x1="530" y1="120" x2="600" y2="120" stroke="#059669" stroke-width="2" />
+                <text x="608" y="124" fill="#059669" font-size="12" font-weight="bold">Y = F</text>
+              </svg>
+              <figcaption>图 6-20 解析：74LS151 配 1 个非门实现四功能可编程逻辑单元</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1416,6 +1821,42 @@
               <li><strong>第二级加 6 修正（U2）：</strong>将 U1 的 $S'_3S'_2S'_1S'_0$ 接至 U2 的 $A_3A_2A_1A_0$ 端；U2 的 $B$ 组输入接为 $B_3 = 0,\; B_2 = CO,\; B_1 = CO,\; B_0 = 0$，进位输入 $CI = 0$（接地）。U2 的和输出 $S_3S_2S_1S_0$ 即为最终 8421-BCD 码和（U2 的 $CO$ 悬空不用）。</li>
             </ol>
             <p><strong>评分要点：</strong>必须写出 $CO = C'_3 + S'_3(S'_2 + S'_1)$ 的表达式，明确 U2 的 $B=(0, CO, CO, 0)$ 与 $CI=0$，且向高位的进位端引自门电路的 $CO$（不能引自 U2 的 $CO$）。</p>
+
+            <figure class="figure-card">
+              <svg viewBox="0 0 700 225" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题6.27两片74LS283构成1位8421-BCD全加器">
+                <rect x="0" y="0" width="700" height="225" fill="none" />
+                <text x="350" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">习题 6.27 两片 74LS283 构成 1 位 8421-BCD 码全加器（含低位进位 C₋₁）</text>
+                <!-- U1 -->
+                <rect x="55" y="42" width="150" height="105" rx="6" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.8" />
+                <text x="130" y="64" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">U1: 74LS283</text>
+                <text x="130" y="84" fill="currentColor" font-size="10.5" text-anchor="middle">A₃₋₀ + B₃₋₀ + C₋₁</text>
+                <text x="130" y="106" fill="currentColor" font-size="10.5" text-anchor="middle">→ S'₃₋₀, C'₃</text>
+                <text x="20" y="75" fill="#2563eb" font-size="10.5" font-weight="bold">A,B</text>
+                <line x1="44" y1="71" x2="55" y2="71" stroke="#2563eb" stroke-width="1.6" />
+                <text x="20" y="105" fill="#059669" font-size="10.5" font-weight="bold">C₋₁</text>
+                <line x1="44" y1="101" x2="55" y2="101" stroke="#059669" stroke-width="1.6" />
+                <!-- S' -> U2 -->
+                <line x1="205" y1="84" x2="415" y2="84" stroke="#2563eb" stroke-width="1.8" />
+                <text x="310" y="76" fill="#2563eb" font-size="10" text-anchor="middle">S'₃S'₂S'₁S'₀ → U2 A₃₋₀</text>
+                <!-- Correction logic -->
+                <rect x="240" y="132" width="145" height="68" rx="6" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.6" />
+                <text x="312" y="154" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">进位/加6判别门电路</text>
+                <text x="312" y="174" fill="currentColor" font-size="10.5" text-anchor="middle">CO = C'₃ + S'₃(S'₂+S'₁)</text>
+                <polyline points="205,116 225,116 225,166 240,166" fill="none" stroke="#dc2626" stroke-width="1.6" />
+                <polyline points="385,166 402,166 402,126 415,126" fill="none" stroke="#dc2626" stroke-width="1.8" />
+                <line x1="385" y1="184" x2="590" y2="184" stroke="#dc2626" stroke-width="2" />
+                <text x="598" y="188" fill="#dc2626" font-size="11.5" font-weight="bold">CO (十进制进位)</text>
+                <!-- U2 -->
+                <rect x="415" y="42" width="160" height="105" rx="6" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.8" />
+                <text x="495" y="64" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">U2: 74LS283</text>
+                <text x="495" y="84" fill="currentColor" font-size="10.5" text-anchor="middle">A = S'₃₋₀, CI = 0</text>
+                <text x="495" y="106" fill="#dc2626" font-size="10.5" text-anchor="middle">B = (0, CO, CO, 0)</text>
+                <text x="495" y="128" fill="currentColor" font-size="10" text-anchor="middle">(U2 CO 悬空不用)</text>
+                <line x1="575" y1="84" x2="625" y2="84" stroke="#059669" stroke-width="2" />
+                <text x="632" y="88" fill="#059669" font-size="11.5" font-weight="bold">S₃₋₀ (BCD和)</text>
+              </svg>
+              <figcaption>图 6-21 解析：两片 74LS283 构成 1 位 8421-BCD 码全加器的完整结构</figcaption>
+            </figure>
           </details>
         </div>
 

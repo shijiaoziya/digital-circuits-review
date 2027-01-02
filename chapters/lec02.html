@@ -255,6 +255,50 @@
             <li><strong>十进制数 $6$</strong>：8421 码为 <code>0110</code>，其中包含 <code>2</code> 个 1（偶数个 1）。同理，偶校验位 $P_{\text{even}} = 0$（编码 <code>0110 0</code>），奇校验位 $P_{\text{odd}} = 1$（编码 <code>0110 1</code>）。</li>
             <li><strong>硬件生成直觉</strong>：还记得第 2 节和第 3 节即将提到的“异或门奇偶性”吗？多个变量连续做异或运算时，只要输入中 <code>1</code> 的个数是奇数，输出就为 <code>1</code>；只要输入中 <code>1</code> 的个数是偶数，输出就为 <code>0</code>！因此，把 4 位信息位全部异或起来：$P_{\text{even}} = D_3 \oplus D_2 \oplus D_1 \oplus D_0$——如果信息位已经有奇数个 1，这个表达式正好输出 <code>1</code> 补成偶数；如果已经有偶数个 1，它正好输出 <code>0</code> 维持偶数！而奇校验位只需在它后面再加一个非门取反即可：$P_{\text{odd}} = \overline{D_3 \oplus D_2 \oplus D_1 \oplus D_0}$。</li>
           </ol>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 225" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题0奇偶校验码编码与异或门生成电路图">
+              <text x="20" y="22" fill="currentColor" font-size="13" font-weight="bold">例题 0 图解：5/6 的奇偶校验码与级联异或生成电路</text>
+              <!-- Left: 5 and 6 codes -->
+              <rect x="20" y="34" width="310" height="82" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" />
+              <text x="34" y="54" fill="#2563eb" font-size="12" font-weight="bold">十进制 5 (8421: 0101, 2个1)</text>
+              <text x="34" y="78" fill="currentColor" font-family="monospace" font-size="12">偶校验: 0101 <tspan fill="#16a34a" font-weight="bold">0</tspan> (共2个1)</text>
+              <text x="34" y="100" fill="currentColor" font-family="monospace" font-size="12">奇校验: 0101 <tspan fill="#dc2626" font-weight="bold">1</tspan> (共3个1)</text>
+
+              <rect x="20" y="126" width="310" height="82" rx="6" fill="none" stroke="#0891b2" stroke-width="1.5" />
+              <text x="34" y="146" fill="#0891b2" font-size="12" font-weight="bold">十进制 6 (8421: 0110, 2个1)</text>
+              <text x="34" y="170" fill="currentColor" font-family="monospace" font-size="12">偶校验: 0110 <tspan fill="#16a34a" font-weight="bold">0</tspan> (共2个1)</text>
+              <text x="34" y="192" fill="currentColor" font-family="monospace" font-size="12">奇校验: 0110 <tspan fill="#dc2626" font-weight="bold">1</tspan> (共3个1)</text>
+
+              <!-- Right: XOR tree circuit -->
+              <rect x="350" y="34" width="370" height="174" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5" />
+              <text x="535" y="54" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="bold">硬件生成电路：P_even = D₃⊕D₂⊕D₁⊕D₀</text>
+              <g font-family="monospace" font-size="11.5" fill="currentColor">
+                <text x="366" y="84">D₃</text><line x1="388" y1="80" x2="425" y2="80" stroke="currentColor" stroke-width="1.4" />
+                <text x="366" y="106">D₂</text><line x1="388" y1="102" x2="425" y2="102" stroke="currentColor" stroke-width="1.4" />
+                <text x="366" y="146">D₁</text><line x1="388" y1="142" x2="425" y2="142" stroke="currentColor" stroke-width="1.4" />
+                <text x="366" y="168">D₀</text><line x1="388" y1="164" x2="425" y2="164" stroke="currentColor" stroke-width="1.4" />
+              </g>
+              <!-- XOR1 & XOR2 -->
+              <rect x="425" y="72" width="36" height="38" rx="4" fill="none" stroke="#2563eb" stroke-width="1.6" />
+              <text x="443" y="96" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">=1</text>
+              <rect x="425" y="134" width="36" height="38" rx="4" fill="none" stroke="#2563eb" stroke-width="1.6" />
+              <text x="443" y="158" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">=1</text>
+              <polyline points="461,91 495,91 495,112 515,112" fill="none" stroke="currentColor" stroke-width="1.4" />
+              <polyline points="461,153 495,153 495,132 515,132" fill="none" stroke="currentColor" stroke-width="1.4" />
+              <!-- XOR3 -->
+              <rect x="515" y="102" width="38" height="40" rx="4" fill="none" stroke="#16a34a" stroke-width="1.8" />
+              <text x="534" y="127" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="bold">=1</text>
+              <line x1="553" y1="122" x2="645" y2="122" stroke="currentColor" stroke-width="1.5" />
+              <text x="652" y="126" fill="#16a34a" font-family="monospace" font-size="12" font-weight="bold">P_even</text>
+              <!-- NOT for P_odd -->
+              <polyline points="575,122 575,172 595,172" fill="none" stroke="currentColor" stroke-width="1.4" />
+              <polygon points="595,162 595,182 615,172" fill="none" stroke="#dc2626" stroke-width="1.5" />
+              <circle cx="619" cy="172" r="3.5" fill="none" stroke="#dc2626" stroke-width="1.5" />
+              <line x1="623" y1="172" x2="645" y2="172" stroke="currentColor" stroke-width="1.4" />
+              <text x="652" y="176" fill="#dc2626" font-family="monospace" font-size="12" font-weight="bold">P_odd</text>
+            </svg>
+            <figcaption>图 2-ex0：例题 0 偶/奇校验码对照与四输入异或树生成电路图</figcaption>
+          </figure>
         </div>
 
         <!-- 第 2 节：基本与复合逻辑运算 -->
@@ -829,6 +873,36 @@
             \end{aligned}$$
           </div>
           <p><strong>心得：</strong>遇到“单个变量”和“长乘积项”相加时，第一时间找它们的互补关系（比如 $A$ 配 $\overline{A}BC$），用反变量吸收律一层一层剥皮，速度最快！</p>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题1逐层剥皮逻辑代数化简流程图">
+              <text x="20" y="22" fill="currentColor" font-size="13" font-weight="bold">例题 1 图解：反变量吸收律（A + A̅X = A + X）逐层剥皮路径</text>
+              <rect x="20" y="36" width="160" height="58" rx="6" fill="none" stroke="#2563eb" stroke-width="1.6" />
+              <text x="100" y="58" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="bold">原式</text>
+              <text x="100" y="80" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="12">A + A̅BC + B̅ + C̅</text>
+
+              <line x1="180" y1="65" x2="210" y2="65" stroke="#2563eb" stroke-width="1.6" />
+              <rect x="210" y="36" width="156" height="58" rx="6" fill="none" stroke="#0891b2" stroke-width="1.6" />
+              <text x="288" y="56" text-anchor="middle" fill="#0891b2" font-size="11" font-weight="bold">① A+A̅BC → A+BC</text>
+              <text x="288" y="79" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="12">A + BC + B̅ + C̅</text>
+
+              <line x1="366" y1="65" x2="396" y2="65" stroke="#0891b2" stroke-width="1.6" />
+              <rect x="396" y="36" width="156" height="58" rx="6" fill="none" stroke="#d97706" stroke-width="1.6" />
+              <text x="474" y="56" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">② B̅+BC → B̅+C</text>
+              <text x="474" y="79" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="12">A + B̅ + C + C̅</text>
+
+              <line x1="552" y1="65" x2="582" y2="65" stroke="#16a34a" stroke-width="1.6" />
+              <rect x="582" y="36" width="138" height="58" rx="6" fill="none" stroke="#16a34a" stroke-width="1.8" />
+              <text x="651" y="56" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">③ C+C̅=1 (0-1律)</text>
+              <text x="651" y="80" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="14" font-weight="bold">Y = 1</text>
+
+              <!-- Bottom summary -->
+              <rect x="20" y="114" width="700" height="74" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.2" />
+              <text x="370" y="138" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">每步核心定律速查</text>
+              <text x="370" y="160" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11.5">反变量吸收律(消A̅)  ⇒  反变量吸收律(消B)  ⇒  互补律(C+C̅=1)  ⇒  0-1律(X+1=1)</text>
+              <text x="370" y="178" text-anchor="middle" fill="#16a34a" font-size="11">提示：单变量与长乘积项相加，优先找互补因子！</text>
+            </svg>
+            <figcaption>图 2-ex1：例题 1 逐行注明定律名称的“剥洋葱”化简路径图</figcaption>
+          </figure>
         </div>
 
         <div class="example-box">
@@ -845,6 +919,36 @@
             \end{aligned}$$
           </div>
           <p><strong>防坑提示：</strong>第 4 步“逆用摩根定律”把 $\overline{B}+\overline{C}$ 打包成 $\overline{BC}$，是代数化简里最漂亮的技巧之一，能让原本复杂的表达式瞬间触发反变量吸收律！</p>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题2摩根定律与反变量吸收律联合化简图">
+              <text x="20" y="22" fill="currentColor" font-size="13" font-weight="bold">例题 2 图解：正用摩根拆长非号 + 逆用摩根打包触发吸收律</text>
+              <rect x="20" y="38" width="160" height="64" rx="6" fill="none" stroke="#2563eb" stroke-width="1.6" />
+              <text x="100" y="58" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">原式</text>
+              <text x="100" y="82" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="12">(A̅+B)̅ + AC̅ + BC</text>
+
+              <line x1="180" y1="70" x2="206" y2="70" stroke="#2563eb" stroke-width="1.6" />
+              <rect x="206" y="38" width="162" height="64" rx="6" fill="none" stroke="#0891b2" stroke-width="1.6" />
+              <text x="287" y="56" text-anchor="middle" fill="#0891b2" font-size="11" font-weight="bold">① 拆长非号+提取A</text>
+              <text x="287" y="76" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11.5">AB̅ + AC̅ + BC</text>
+              <text x="287" y="94" text-anchor="middle" fill="#0891b2" font-family="monospace" font-size="11.5">= A(B̅+C̅) + BC</text>
+
+              <line x1="368" y1="70" x2="394" y2="70" stroke="#d97706" stroke-width="1.6" />
+              <rect x="394" y="38" width="166" height="64" rx="6" fill="none" stroke="#d97706" stroke-width="1.6" />
+              <text x="477" y="56" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">② 逆摩根打包 (BC)̅</text>
+              <text x="477" y="79" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="12">A·(BC)̅ + BC</text>
+              <text x="477" y="96" text-anchor="middle" fill="#d97706" font-size="10.5">令 X = BC → AX̅ + X</text>
+
+              <line x1="560" y1="70" x2="586" y2="70" stroke="#16a34a" stroke-width="1.6" />
+              <rect x="586" y="38" width="134" height="64" rx="6" fill="none" stroke="#16a34a" stroke-width="1.8" />
+              <text x="653" y="56" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="bold">③ 反变量吸收律</text>
+              <text x="653" y="84" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="14" font-weight="bold">F = A + BC</text>
+
+              <rect x="20" y="120" width="700" height="68" rx="6" fill="none" stroke="#dc2626" stroke-opacity="0.5" stroke-width="1.2" />
+              <text x="370" y="144" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">简化前 vs 简化后门级规模对比</text>
+              <text x="370" y="168" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="12">原式: 3个非门 + 2个与门 + 2个或门 (4级)   ━━▶   最简式 F=A+BC: 仅 1个与门 + 1个或门 (2级)</text>
+            </svg>
+            <figcaption>图 2-ex2：例题 2 摩根定律双向运用与门级电路缩减对比图</figcaption>
+          </figure>
         </div>
 
         <div class="intuition-box">
@@ -935,6 +1039,29 @@
               <div class="formula-block">$$F^* = \Bigl[\overline{(A+B) \cdot C}\Bigr] \cdot (\overline{A} + D)$$</div>
             </li>
           </ol>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题3带长非号复杂函数反演与对偶双分支图">
+              <text x="20" y="22" fill="currentColor" font-size="13" font-weight="bold">例题 3 图解：带长非号函数 F = [(A·B)+C]̅ + (A̅·D) 的反演与对偶</text>
+              <rect x="195" y="34" width="350" height="36" rx="6" fill="none" stroke="#2563eb" stroke-width="1.6" />
+              <text x="370" y="57" text-anchor="middle" fill="#2563eb" font-family="monospace" font-size="12.5" font-weight="bold">先添括号保护: F = [(A·B)+C]̅ + (A̅·D)</text>
+              <line x1="280" y1="70" x2="185" y2="96" stroke="#dc2626" stroke-width="1.6" />
+              <line x1="460" y1="70" x2="555" y2="96" stroke="#16a34a" stroke-width="1.6" />
+
+              <!-- Left: Inversion -->
+              <rect x="20" y="96" width="335" height="110" rx="8" fill="none" stroke="#dc2626" stroke-width="1.6" />
+              <text x="187" y="118" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="bold">反演式 F̅ (长非号保留, 变量+符号全反)</text>
+              <text x="187" y="144" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="12">F̅ = [(A̅+B̅)·C̅]̅ · (A+D̅)</text>
+              <text x="187" y="170" text-anchor="middle" fill="#dc2626" font-family="monospace" font-size="11.5">摩根验算: [(A̅+B̅)·C̅]̅ = AB+C</text>
+              <text x="187" y="192" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="11.5">⇒ (AB+C)(A+D̅) 完全一致 ✓</text>
+
+              <!-- Right: Dual -->
+              <rect x="385" y="96" width="335" height="110" rx="8" fill="none" stroke="#16a34a" stroke-width="1.6" />
+              <text x="552" y="118" text-anchor="middle" fill="#16a34a" font-size="12.5" font-weight="bold">对偶式 F* (只换 · ↔ +, 原反不动)</text>
+              <text x="552" y="148" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="12.5">F* = [(A+B)·C]̅ · (A̅+D)</text>
+              <text x="552" y="178" text-anchor="middle" fill="currentColor" font-size="11">注意：A̅ 仍保持 A̅，长非号仍保留</text>
+            </svg>
+            <figcaption>图 2-ex3：例题 3 括号保护、长非号保留及摩根验算对比图</figcaption>
+          </figure>
         </div>
 
         <!-- 第 5 节：逻辑函数的 5 种表示法与手把手互转 -->
@@ -1041,6 +1168,42 @@
               看，这个化简结果简直太有生活直觉了——“三人中任意两人赞成（$AB$ 或 $BC$ 或 $AC$），表决就通过”！</li>
             <li><strong>画逻辑图与逐段画波形图</strong>：由 $F = AB + BC + AC$ 可知，需要 3 个两输入与门分别算 $AB, BC, AC$，再把它们的输出送入 1 个三输入或门即可。画波形图时，<strong>拿一把直尺沿时间轴垂直切开</strong>，在每一个时钟区间里读出 $(A, B, C)$ 的高/低电平，查真值表看有几个 1（$\ge 2$ 个 1 则 $F$ 拉高，否则拉低），如下图所示。</li>
           </ol>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题4三人表决器最小项重叠合并与化简图">
+              <text x="20" y="22" fill="currentColor" font-size="13" font-weight="bold">例题 4 图解：4 个赞成最小项 (m₃,m₅,m₆,m₇) 重叠合并为 AB + BC + AC</text>
+              <!-- 4 minterms -->
+              <rect x="20" y="38" width="185" height="152" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5" />
+              <text x="112" y="58" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">真值表 F=1 的 4 行</text>
+              <g font-family="monospace" font-size="11.5" fill="currentColor">
+                <text x="36" y="84">行3 (011): m₃ = A̅BC</text>
+                <text x="36" y="108">行5 (101): m₅ = AB̅C</text>
+                <text x="36" y="132">行6 (110): m₆ = ABC̅</text>
+                <text x="36" y="158" fill="#dc2626" font-weight="bold">行7 (111): m₇ = ABC</text>
+                <text x="36" y="178" fill="#dc2626" font-size="10.5">(m₇ 复制 3 份配对合并)</text>
+              </g>
+
+              <!-- Pairwise merges -->
+              <line x1="205" y1="80" x2="255" y2="62" stroke="#0891b2" stroke-width="1.5" />
+              <line x1="205" y1="104" x2="255" y2="114" stroke="#0891b2" stroke-width="1.5" />
+              <line x1="205" y1="128" x2="255" y2="166" stroke="#0891b2" stroke-width="1.5" />
+              <rect x="255" y="42" width="215" height="40" rx="5" fill="none" stroke="#0891b2" stroke-width="1.5" />
+              <text x="362" y="67" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11.5">m₃ + m₇ = (A̅+A)BC = <tspan fill="#0891b2" font-weight="bold">BC</tspan></text>
+              <rect x="255" y="94" width="215" height="40" rx="5" fill="none" stroke="#0891b2" stroke-width="1.5" />
+              <text x="362" y="119" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11.5">m₅ + m₇ = A(B̅+B)C = <tspan fill="#0891b2" font-weight="bold">AC</tspan></text>
+              <rect x="255" y="146" width="215" height="40" rx="5" fill="none" stroke="#0891b2" stroke-width="1.5" />
+              <text x="362" y="171" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="11.5">m₆ + m₇ = AB(C̅+C) = <tspan fill="#0891b2" font-weight="bold">AB</tspan></text>
+
+              <!-- Final result -->
+              <polyline points="470,62 505,62 505,114 530,114" fill="none" stroke="#16a34a" stroke-width="1.5" />
+              <line x1="470" y1="114" x2="530" y2="114" stroke="#16a34a" stroke-width="1.5" />
+              <polyline points="470,166 505,166 505,114" fill="none" stroke="#16a34a" stroke-width="1.5" />
+              <rect x="530" y="72" width="190" height="84" rx="8" fill="none" stroke="#16a34a" stroke-width="1.8" />
+              <text x="625" y="98" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="bold">最简与或式</text>
+              <text x="625" y="124" text-anchor="middle" fill="#16a34a" font-family="monospace" font-size="14" font-weight="bold">F = AB + BC + AC</text>
+              <text x="625" y="146" text-anchor="middle" fill="currentColor" font-size="10.5">3个2输入与门 + 1个或门</text>
+            </svg>
+            <figcaption>图 2-ex4：例题 4 三人表决器真值表最小项重叠加法化简原理图（配套电路与波形见下方图 2-6）</figcaption>
+          </figure>
         </div>
 
         <figure class="figure-card">
@@ -1241,6 +1404,44 @@
             </li>
             <li><strong>填入三变量卡诺图</strong>：在编号为 <code>1, 3, 4, 5, 7</code> 的格子里填 <code>1</code>，在编号为 <code>0, 2, 6</code> 的格子里填 <code>0</code>（见图 2-7 的三变量网格映射）。图 2-28 展示了 PPT 第 33 页对单个非最小项 $\overline{A}$ 配齐缺项后一口气拆成 4 个最小项的经典写法。</li>
           </ol>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 225" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例题5非标准式展开最小项最大项并填入三变量卡诺图">
+              <text x="20" y="22" fill="currentColor" font-size="13" font-weight="bold">例题 5 图解：F(A,B,C) = AB̅ + C 展开为 ∑m、∏M 并填入卡诺图</text>
+              <!-- Left: Expansion -->
+              <rect x="20" y="34" width="380" height="176" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5" />
+              <text x="36" y="56" fill="#2563eb" font-size="12" font-weight="bold">① 配齐缺项 (X+X̅=1) 与互补转换</text>
+              <g font-family="monospace" font-size="11.5" fill="currentColor">
+                <text x="36" y="82">AB̅ = AB̅(C+C̅) = AB̅C + AB̅C̅ = m₅ + m₄</text>
+                <text x="36" y="106">C  = C(A+A̅)(B+B̅) = m₇ + m₅ + m₃ + m₁</text>
+                <line x1="36" y1="118" x2="380" y2="118" stroke="currentColor" stroke-opacity="0.25" />
+                <text x="36" y="142" fill="#16a34a" font-weight="bold">最小项之和: F = ∑m(1, 3, 4, 5, 7)</text>
+                <text x="36" y="168" fill="#dc2626" font-weight="bold">最大项之积: F = ∏M(0, 2, 6)</text>
+                <text x="36" y="192" font-size="10.5" opacity="0.85">= (A+B+C)(A+B̅+C)(A̅+B̅+C)</text>
+              </g>
+
+              <!-- Right: 3-var K-map -->
+              <rect x="420" y="34" width="300" height="176" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5" />
+              <text x="570" y="54" text-anchor="middle" fill="#16a34a" font-size="12" font-weight="bold">② 对应 3 变量卡诺图 (注意 11 在 10 前)</text>
+              <g transform="translate(462,70)" font-family="monospace" font-size="12" text-anchor="middle">
+                <text x="-16" y="18" fill="currentColor" font-size="11">A\BC</text>
+                <text x="26" y="14" fill="currentColor">00</text><text x="76" y="14" fill="currentColor">01</text>
+                <text x="126" y="14" fill="#d97706" font-weight="bold">11</text><text x="176" y="14" fill="currentColor">10</text>
+                <text x="-16" y="48" fill="currentColor">0</text><text x="-16" y="92" fill="currentColor">1</text>
+                <rect x="2" y="24" width="200" height="88" fill="none" stroke="currentColor" stroke-width="1.5" />
+                <line x1="52" y1="24" x2="52" y2="112" stroke="currentColor" />
+                <line x1="102" y1="24" x2="102" y2="112" stroke="currentColor" />
+                <line x1="152" y1="24" x2="152" y2="112" stroke="currentColor" />
+                <line x1="2" y1="68" x2="202" y2="68" stroke="currentColor" />
+                <!-- Row A=0: m0=0, m1=1, m3=1, m2=0 -->
+                <text x="27" y="52" fill="#dc2626">0 (m₀)</text><text x="77" y="52" fill="#16a34a" font-weight="bold">1 (m₁)</text>
+                <text x="127" y="52" fill="#16a34a" font-weight="bold">1 (m₃)</text><text x="177" y="52" fill="#dc2626">0 (m₂)</text>
+                <!-- Row A=1: m4=1, m5=1, m7=1, m6=0 -->
+                <text x="27" y="96" fill="#16a34a" font-weight="bold">1 (m₄)</text><text x="77" y="96" fill="#16a34a" font-weight="bold">1 (m₅)</text>
+                <text x="127" y="96" fill="#16a34a" font-weight="bold">1 (m₇)</text><text x="177" y="96" fill="#dc2626">0 (m₆)</text>
+              </g>
+            </svg>
+            <figcaption>图 2-ex5：例题 5 缺项配齐展开、∑m/∏M 互补转换及三变量卡诺图填表结果</figcaption>
+          </figure>
         </div>
 
         <figure class="figure-card">
@@ -1419,6 +1620,20 @@
               <li>$(110.101)_2 = 1\times 2^2 + 1\times 2^1 + 1\times 2^{-1} + 1\times 2^{-3} = 4 + 2 + 0.5 + 0.125 = \mathbf{(6.625)_{10}}$</li>
             </ol>
             <p><strong>防坑要点：</strong>数清小数点左边的位数，最靠近小数点左边那一位的权重是 $2^0=1$，不是 $2^1$！</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 740 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="hw02习题1.1二进制转十进制位权展开图">
+                <text x="20" y="22" fill="currentColor" font-size="13" font-weight="bold">习题 1.1 解答图解：二进制按 2ⁱ 位权展开对照</text>
+                <rect x="20" y="34" width="700" height="36" rx="5" fill="none" stroke="#2563eb" stroke-width="1.4" />
+                <text x="34" y="57" fill="currentColor" font-family="monospace" font-size="12">(1) (10011010)₂ = 2⁷+2⁴+2³+2¹ = 128+16+8+2 = <tspan fill="#16a34a" font-weight="bold">(154)₁₀</tspan></text>
+                <rect x="20" y="76" width="700" height="36" rx="5" fill="none" stroke="#0891b2" stroke-width="1.4" />
+                <text x="34" y="99" fill="currentColor" font-family="monospace" font-size="12">(2) (11010001)₂ = 2⁷+2⁶+2⁴+2⁰ = 128+64+16+1 = <tspan fill="#16a34a" font-weight="bold">(209)₁₀</tspan></text>
+                <rect x="20" y="118" width="700" height="36" rx="5" fill="none" stroke="#d97706" stroke-width="1.4" />
+                <text x="34" y="141" fill="currentColor" font-family="monospace" font-size="12">(3) (10011.011)₂ = 16+2+1 + 0.25+0.125 = <tspan fill="#16a34a" font-weight="bold">(19.375)₁₀</tspan></text>
+                <rect x="20" y="160" width="700" height="32" rx="5" fill="none" stroke="#dc2626" stroke-width="1.4" />
+                <text x="34" y="181" fill="currentColor" font-family="monospace" font-size="12">(4) (110.101)₂ = 4+2 + 0.5+0.125 = <tspan fill="#16a34a" font-weight="bold">(6.625)₁₀</tspan></text>
+              </svg>
+              <figcaption>图 2-hw1：hw02 第 1 题（习题 1.1）4 小题按 2ⁱ 位权展开与十进制结果汇总</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1440,6 +1655,20 @@
               <li>$(8\mathrm{D}.7\mathrm{E})_{16} = 8\times 16^1 + 13\times 16^0 + 7\times 16^{-1} + 14\times 16^{-2} = 128 + 13 + 0.4375 + 0.0546875 = \mathbf{(141.4921875)_{10}}$</li>
             </ol>
             <p><strong>防坑要点：</strong>记住常用幂次：$8^3=512$、$16^2=256$、$16^3=4096$、$16^{-2}=1/256=0.00390625$，计算小数时注意保留完整精度。</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 740 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="hw02习题1.2八进制十六进制转十进制图">
+                <text x="20" y="22" fill="currentColor" font-size="13" font-weight="bold">习题 1.2 解答图解：八进制 (8ⁱ) 与十六进制 (16ⁱ) 按权展开</text>
+                <rect x="20" y="34" width="700" height="36" rx="5" fill="none" stroke="#2563eb" stroke-width="1.4" />
+                <text x="34" y="57" fill="currentColor" font-family="monospace" font-size="11.5">(1) (3710)₈ = 3×512 + 7×64 + 1×8 = 1536+448+8 = <tspan fill="#16a34a" font-weight="bold">(1992)₁₀</tspan></text>
+                <rect x="20" y="76" width="700" height="36" rx="5" fill="none" stroke="#0891b2" stroke-width="1.4" />
+                <text x="34" y="99" fill="currentColor" font-family="monospace" font-size="11.5">(2) (41.36)₈ = 4×8 + 1×1 + 3×0.125 + 6×0.015625 = <tspan fill="#16a34a" font-weight="bold">(33.46875)₁₀</tspan></text>
+                <rect x="20" y="118" width="700" height="36" rx="5" fill="none" stroke="#d97706" stroke-width="1.4" />
+                <text x="34" y="141" fill="currentColor" font-family="monospace" font-size="11.5">(3) (2CA9)₁₆ = 2×4096 + 12×256 + 10×16 + 9 = <tspan fill="#16a34a" font-weight="bold">(11433)₁₀</tspan></text>
+                <rect x="20" y="160" width="700" height="36" rx="5" fill="none" stroke="#dc2626" stroke-width="1.4" />
+                <text x="34" y="183" fill="currentColor" font-family="monospace" font-size="11.5">(4) (8D.7E)₁₆ = 8×16 + 13 + 7/16 + 14/256 = <tspan fill="#16a34a" font-weight="bold">(141.4921875)₁₀</tspan></text>
+              </svg>
+              <figcaption>图 2-hw2：hw02 第 2 题（习题 1.2）八/十六进制按基数幂展开与结果对照</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1465,6 +1694,20 @@
                 小数 $0.16$ 乘 $2$ 取整得 $0,0,1,0,1,0,0,0,1,1\cdots$（第 9 位为 1）。截断 8 位为 $(111101101.00101000)_2$（四舍五入为 $(111101101.00101001)_2$）；分组得 $\approx \mathbf{(755.122)_8} \approx \mathbf{(1\mathrm{ED}.29)_{16}}$。</li>
             </ol>
             <p><strong>防坑要点：</strong>小数部分分组转向八/十六进制时，必须从小数点出发<strong>向右分组</strong>，末尾缺位在<strong>最右边补 0</strong>，千万不能往小数点那边补 0！</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 740 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="hw02习题1.3十进制转二八十六进制汇总图">
+                <text x="20" y="22" fill="currentColor" font-size="13" font-weight="bold">习题 1.3 解答图解：先转二进制，再 3 位合八进制 / 4 位合十六进制</text>
+                <rect x="20" y="34" width="700" height="38" rx="5" fill="none" stroke="#2563eb" stroke-width="1.4" />
+                <text x="32" y="57" fill="currentColor" font-family="monospace" font-size="11">(1) 2578  →  (101000010010)₂  →  3位:<tspan fill="#0891b2" font-weight="bold">(5022)₈</tspan>  |  4位:<tspan fill="#d97706" font-weight="bold">(A12)₁₆</tspan></text>
+                <rect x="20" y="78" width="700" height="38" rx="5" fill="none" stroke="#0891b2" stroke-width="1.4" />
+                <text x="32" y="101" fill="currentColor" font-family="monospace" font-size="11">(2) 184.273 → (10111000.01000101)₂(舍入..0110) → <tspan fill="#0891b2" font-weight="bold">(270.214)₈</tspan> | <tspan fill="#d97706" font-weight="bold">(B8.46)₁₆</tspan></text>
+                <rect x="20" y="122" width="700" height="38" rx="5" fill="none" stroke="#16a34a" stroke-width="1.4" />
+                <text x="32" y="145" fill="currentColor" font-family="monospace" font-size="11">(3) 16.3125 → (10000.0101)₂ (小数右补0: .010 100) → <tspan fill="#0891b2" font-weight="bold">(20.24)₈</tspan> | <tspan fill="#d97706" font-weight="bold">(10.5)₁₆</tspan></text>
+                <rect x="20" y="166" width="700" height="38" rx="5" fill="none" stroke="#dc2626" stroke-width="1.4" />
+                <text x="32" y="189" fill="currentColor" font-family="monospace" font-size="11">(4) 493.16 → (111101101.00101000)₂(舍入..1001) → <tspan fill="#0891b2" font-weight="bold">(755.122)₈</tspan> | <tspan fill="#d97706" font-weight="bold">(1ED.29)₁₆</tspan></text>
+              </svg>
+              <figcaption>图 2-hw3：hw02 第 3 题（习题 1.3）十进制→二进制→八/十六进制分组转换总览</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1486,6 +1729,22 @@
               <li><strong>(4) 错误。</strong>格雷码确实是单位距离码、无权值码，但格雷码有多种构造形式（编码方案不唯一），因此<strong>不是明码</strong>。</li>
               <li><strong>(5) 正确。</strong>奇/偶校验位可以放在 4 位 8421 信息位的最前面，也可以放在最后面，编码方案不唯一，故都不是明码。</li>
             </ol>
+            <figure class="figure-card">
+              <svg viewBox="0 0 740 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="hw02习题1.7明码与编码概念判断矩阵图">
+                <text x="20" y="22" fill="currentColor" font-size="13" font-weight="bold">习题 1.7 解答图解：“明码（方案唯一）”5 题判别矩阵与反例</text>
+                <rect x="20" y="34" width="700" height="32" rx="4" fill="none" stroke="#16a34a" stroke-width="1.4" />
+                <text x="34" y="55" fill="currentColor" font-size="11.5"><tspan fill="#16a34a" font-weight="bold">(1) ✓ 正确</tspan>：BCD 码即 4 位二进制码元表示 1 位十进制数 (0~9)</text>
+                <rect x="20" y="70" width="700" height="32" rx="4" fill="none" stroke="#dc2626" stroke-width="1.4" />
+                <text x="34" y="91" fill="currentColor" font-size="11.5"><tspan fill="#dc2626" font-weight="bold">(2) ✗ 错误</tspan>：反例 2421 码(有权)的 5 有 1011/0101 两解；余3码(无权)却是明码</text>
+                <rect x="20" y="106" width="700" height="32" rx="4" fill="none" stroke="#16a34a" stroke-width="1.4" />
+                <text x="34" y="127" fill="currentColor" font-size="11.5"><tspan fill="#16a34a" font-weight="bold">(3) ✓ 正确</tspan>：任何有权值码 0·w₃+0·w₂+0·w₁+0·w₀ = 0，必用 0000 表示 0</text>
+                <rect x="20" y="142" width="700" height="32" rx="4" fill="none" stroke="#dc2626" stroke-width="1.4" />
+                <text x="34" y="163" fill="currentColor" font-size="11.5"><tspan fill="#dc2626" font-weight="bold">(4) ✗ 错误</tspan>：格雷码是单位距离码、无权码，但构造方案不唯一，不是明码</text>
+                <rect x="20" y="178" width="700" height="30" rx="4" fill="none" stroke="#16a34a" stroke-width="1.4" />
+                <text x="34" y="198" fill="currentColor" font-size="11.5"><tspan fill="#16a34a" font-weight="bold">(5) ✓ 正确</tspan>：8421 奇/偶校验位可放最前或最后，方案不唯一，均非明码</text>
+              </svg>
+              <figcaption>图 2-hw4：hw02 第 4 题（习题 1.7）编码明码性 5 题判别矩阵与核心反例</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1507,6 +1766,27 @@
               <li><strong>$(-13)_{10}$</strong>：6 位原码为 <code>101101</code> → 符号位不变，后 5 位取反得反码 <code>110010</code> → 末位加 1 得补码 <strong><code>110011</code></strong>。</li>
             </ol>
             <p><strong>考场快速验算技巧：</strong>把最高位权重当成 $-32$，后面各位当成正权重 $+16, +8, +4, +2, +1$。检查 <code>100100</code>：$-32 + 4 = -28$；检查 <code>110011</code>：$-32 + 16 + 2 + 1 = -13$，100% 准确！</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 740 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="hw02习题1.13六位二进制补码位权尺与验证图">
+                <text x="20" y="22" fill="currentColor" font-size="13" font-weight="bold">习题 1.13 解答图解：6 位补码位权尺 (-32, +16, +8, +4, +2, +1) 与快速验算</text>
+                <rect x="20" y="34" width="340" height="74" rx="6" fill="none" stroke="#16a34a" stroke-width="1.5" />
+                <text x="34" y="56" fill="#16a34a" font-size="12" font-weight="bold">(1) (+28)₁₀ → 补码 <tspan font-family="monospace">0 11100</tspan></text>
+                <text x="34" y="82" fill="currentColor" font-family="monospace" font-size="11.5">验算: 0 + 16 + 8 + 4 = +28</text>
+
+                <rect x="380" y="34" width="340" height="74" rx="6" fill="none" stroke="#2563eb" stroke-width="1.5" />
+                <text x="394" y="56" fill="#2563eb" font-size="12" font-weight="bold">(2) (+13)₁₀ → 补码 <tspan font-family="monospace">0 01101</tspan></text>
+                <text x="394" y="82" fill="currentColor" font-family="monospace" font-size="11.5">验算: 0 + 8 + 4 + 1 = +13</text>
+
+                <rect x="20" y="118" width="340" height="74" rx="6" fill="none" stroke="#dc2626" stroke-width="1.5" />
+                <text x="34" y="140" fill="#dc2626" font-size="12" font-weight="bold">(3) (-28)₁₀: 原 111100 → 反 100011 → 补 <tspan font-family="monospace">1 00100</tspan></text>
+                <text x="34" y="166" fill="currentColor" font-family="monospace" font-size="11.5">补码权验算: -32 + 4 = -28 ✓</text>
+
+                <rect x="380" y="118" width="340" height="74" rx="6" fill="none" stroke="#d97706" stroke-width="1.5" />
+                <text x="394" y="140" fill="#d97706" font-size="12" font-weight="bold">(4) (-13)₁₀: 原 101101 → 反 110010 → 补 <tspan font-family="monospace">1 10011</tspan></text>
+                <text x="394" y="166" fill="currentColor" font-family="monospace" font-size="11.5">补码权验算: -32 + 16 + 2 + 1 = -13 ✓</text>
+              </svg>
+              <figcaption>图 2-hw5：hw02 第 5 题（习题 1.13）6 位补码转换路径与最高位 -32 位权速验图</figcaption>
+            </figure>
           </details>
         </div>
 

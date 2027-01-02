@@ -457,6 +457,70 @@
             <li><strong>自启动判定</strong>：剩下的两个无效状态 <code>010</code> 和 <code>101</code>，它们俩互相指向对方（$010 \leftrightarrow 101$），形成了一个<strong>独立的两态死循环</strong>！如果电路上电时不幸落入了 <code>010</code> 或 <code>101</code>，它就永远在里面打转，再也进不去六进制主循环。因此，该电路<strong>不能自启动</strong>！</li>
           </ul>
           <p><em>（注：PPT 第 27 页顺带展示了一个“能自启动的六进制计数器”对比图——如果把结构改成让无效态 $010 \to 101 \to 000$，那么就能自启动，后面第 5 节我们会专门教你如何通过修改卡诺图把死循环破掉！）</em></p>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例1 3-JK扭环形模6计数器完整8状态转换图（含010与101死循环）">
+              <defs>
+                <marker id="lec10-ex1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                </marker>
+                <marker id="lec10-ex1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                </marker>
+              </defs>
+              <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例 1 完整 8 状态转换图：6 态主循环（蓝）与 2 态独立死循环（红）</text>
+              <!-- 主循环框 -->
+              <rect x="20" y="38" width="460" height="192" rx="10" fill="none" stroke="#2563eb" stroke-opacity="0.25" stroke-width="1.5" />
+              <text x="250" y="56" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">有效主循环：模 6 扭环形计数（Moore 型 Q2Q1Q0 / Y）</text>
+              <!-- 6 states -->
+              <circle cx="95" cy="96" r="24" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="95" y="94" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">000</text>
+              <text x="95" y="109" text-anchor="middle" fill="#059669" font-size="10">Y=1</text>
+
+              <circle cx="250" cy="96" r="24" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="250" y="94" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">001</text>
+              <text x="250" y="109" text-anchor="middle" fill="#059669" font-size="10">Y=1</text>
+
+              <circle cx="405" cy="96" r="24" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="405" y="94" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">011</text>
+              <text x="405" y="109" text-anchor="middle" fill="#059669" font-size="10">Y=1</text>
+
+              <circle cx="405" cy="186" r="24" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="405" y="184" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">111</text>
+              <text x="405" y="199" text-anchor="middle" fill="#059669" font-size="10">Y=1</text>
+
+              <circle cx="250" cy="186" r="24" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="250" y="184" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">110</text>
+              <text x="250" y="199" text-anchor="middle" fill="#059669" font-size="10">Y=1</text>
+
+              <circle cx="95" cy="186" r="24" fill="#ecfdf5" stroke="#059669" stroke-width="2.4" />
+              <text x="95" y="184" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">100</text>
+              <text x="95" y="199" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">Y=0</text>
+
+              <!-- arrows -->
+              <line x1="120" y1="96" x2="224" y2="96" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex1-arr)" />
+              <line x1="275" y1="96" x2="379" y2="96" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex1-arr)" />
+              <line x1="405" y1="121" x2="405" y2="160" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex1-arr)" />
+              <line x1="380" y1="186" x2="276" y2="186" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex1-arr)" />
+              <line x1="225" y1="186" x2="121" y2="186" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex1-arr)" />
+              <line x1="95" y1="161" x2="95" y2="122" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex1-arr)" />
+
+              <!-- 死循环框 -->
+              <rect x="502" y="38" width="218" height="192" rx="10" fill="#fef2f2" fill-opacity="0.35" stroke="#dc2626" stroke-dasharray="5,4" stroke-width="1.6" />
+              <text x="611" y="58" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">无效态独立死循环</text>
+              <circle cx="555" cy="136" r="24" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+              <text x="555" y="134" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">010</text>
+              <text x="555" y="149" text-anchor="middle" fill="#dc2626" font-size="10">Y=1</text>
+
+              <circle cx="667" cy="136" r="24" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+              <text x="667" y="134" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">101</text>
+              <text x="667" y="149" text-anchor="middle" fill="#dc2626" font-size="10">Y=1</text>
+
+              <path d="M 575,118 Q 611,94 647,118" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-ex1-red)" />
+              <path d="M 647,154 Q 611,178 575,154" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-ex1-red)" />
+              <text x="611" y="210" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">永不入主环 → 不能自启动</text>
+            </svg>
+            <figcaption>例 1 专属状态转换图：主循环 6 态（实线）与无效态 010↔101 死循环（红色虚线框）</figcaption>
+          </figure>
         </div>
 
         <figure class="figure-card">
@@ -553,6 +617,52 @@
             </tbody>
           </table>
           <p><strong>第 5~6 步（结论与自启动）：</strong>当 $X=0$ 时，电路按 $00 \to 01 \to 10 \to 11 \to 00$ 作<strong>两位二进制加法计数</strong>，$Y$ 是进位信号；当 $X=1$ 时，电路按 $00 \to 11 \to 10 \to 01 \to 00$ 作<strong>两位二进制减法计数</strong>，$Y$ 是借位信号。所以这是一个<strong>模 4 同步可逆（加/减）计数器</strong>。全部 4 个状态都在有效循环内，不存在无效状态，因此<strong>可自启动</strong>。</p>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例2 Mealy型模4可逆计数器状态转换图（X=0加法与X=1减法）">
+              <defs>
+                <marker id="lec10-ex2-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                </marker>
+                <marker id="lec10-ex2-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+                </marker>
+              </defs>
+              <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例 2 Mealy 型模 4 可逆计数器状态图（箭头标注：输入 X / 输出 Y）</text>
+              <!-- 4 states in diamond/square -->
+              <circle cx="240" cy="70" r="24" fill="none" stroke="currentColor" stroke-width="2.2" />
+              <text x="240" y="75" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">00</text>
+              <circle cx="500" cy="70" r="24" fill="none" stroke="currentColor" stroke-width="2.2" />
+              <text x="500" y="75" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">01</text>
+              <circle cx="500" cy="190" r="24" fill="none" stroke="currentColor" stroke-width="2.2" />
+              <text x="500" y="195" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">10</text>
+              <circle cx="240" cy="190" r="24" fill="none" stroke="currentColor" stroke-width="2.2" />
+              <text x="240" y="195" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">11</text>
+
+              <!-- Outer clockwise: X=0 (Blue) -->
+              <path d="M 264,58 Q 370,36 476,58" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-ex2-blue)" />
+              <text x="370" y="42" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">0 / 0</text>
+              <path d="M 516,92 Q 538,130 516,168" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-ex2-blue)" />
+              <text x="548" y="134" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">0 / 0</text>
+              <path d="M 476,202 Q 370,224 264,202" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-ex2-blue)" />
+              <text x="370" y="224" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">0 / 0</text>
+              <path d="M 224,168 Q 202,130 224,92" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-ex2-blue)" />
+              <text x="176" y="134" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">0 / 1 (进位)</text>
+
+              <!-- Inner counter-clockwise: X=1 (Amber) -->
+              <path d="M 254,92 Q 272,130 254,168" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#lec10-ex2-amber)" />
+              <text x="296" y="134" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">1 / 1 (借位)</text>
+              <path d="M 264,178 Q 370,156 476,178" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#lec10-ex2-amber)" />
+              <text x="370" y="160" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">1 / 0</text>
+              <path d="M 484,168 Q 464,130 484,92" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#lec10-ex2-amber)" />
+              <text x="452" y="134" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">1 / 0</text>
+              <path d="M 476,82 Q 370,104 264,82" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#lec10-ex2-amber)" />
+              <text x="370" y="102" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">1 / 0</text>
+
+              <!-- 图例 -->
+              <text x="370" y="240" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">蓝色外圈：X=0 加法计数 | 橙色内圈：X=1 减法计数 | 无无效态，可自启动</text>
+            </svg>
+            <figcaption>例 2 专属 Mealy 状态转换图：X=0 顺时针加法（11→00 产生进位 Y=1），X=1 逆时针减法（00→11 产生借位 Y=1）</figcaption>
+          </figure>
         </div>
 
         <figure class="figure-card">
@@ -702,6 +812,47 @@
             <li><strong>现态 $Q_1 Q_0 = 10$</strong> $\xrightarrow{\text{第3个 }CLK\downarrow}$：$Q_0^{n+1} = \overline{1}\cdot\overline{0} = 0$。$Q_0$ 本来就是 $0$，现在还是 $0$，根本没有跳变沿，所以 $\mathrm{FF}_1$ 保持……等等！如果 $\mathrm{FF}_1$ 保持，那岂不是卡死在 <code>10</code>？<strong>再看一眼 $CP_1$ 的接法！</strong>如果 $\mathrm{FF}_1$ 接的是异步清零或 $J_1=K_1=1$ 且 $CP_1 = \overline{CLK}$ 才会继续翻；在本题 $CP_1 = Q_0$ 的接法下，<code>10</code> 就会因为 $Q_0$ 始终为 $0$ 而死锁在 <code>10</code>！如果要让它成为健康的异步模 3 计数器，工程上会把 $CP_1$ 改接成 $CLK$（即同步模 3），或者在异步架构下把 $J_0=1, K_0=1$ 并用门控异步清零（即下讲 74LS90/74LS161 的反馈清零法）。</li>
           </ul>
           <p>你看，通过“先判 $CP_i$ 有效沿，再追状态跳变”，我们一眼就能看穿异步电路到底会不会卡死、谁在哪个瞬间翻转，绝不会被表面的驱动方程忽悠！</p>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例3 异步电路CP1=Q0导致状态10死锁的状态图与时序波形">
+              <defs>
+                <marker id="lec10-ex3-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                </marker>
+                <marker id="lec10-ex3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                </marker>
+              </defs>
+              <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例 3 异步陷阱解析：CP1 = Q0（↓有效）导致 10 状态死锁</text>
+              <!-- 左：状态转换图 -->
+              <rect x="16" y="34" width="330" height="168" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.2" />
+              <text x="181" y="54" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">状态演变轨迹 (Q1 Q0)</text>
+              <circle cx="70" cy="115" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="70" y="120" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">00</text>
+              <circle cx="170" cy="115" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="170" y="120" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">01</text>
+              <circle cx="270" cy="115" r="22" fill="#fef2f2" stroke="#dc2626" stroke-width="2.4" />
+              <text x="270" y="120" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">10</text>
+              <line x1="92" y1="115" x2="146" y2="115" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex3-arr)" />
+              <text x="119" y="105" text-anchor="middle" fill="#2563eb" font-size="10">Q0:0→1</text>
+              <line x1="192" y1="115" x2="246" y2="115" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex3-arr)" />
+              <text x="219" y="105" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">Q0↓触发FF1</text>
+              <path d="M 288,100 C 330,70 330,160 288,130" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#lec10-ex3-red)" />
+              <text x="270" y="170" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">Q0=0 无下降沿，死锁在 10！</text>
+
+              <!-- 右：波形图 -->
+              <rect x="364" y="34" width="360" height="168" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.2" />
+              <text x="544" y="54" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">逐拍波形（CLK 下降沿有效）</text>
+              <text x="380" y="84" fill="currentColor" font-size="11" font-family="monospace" font-weight="bold">CLK</text>
+              <polyline points="415,88 435,88 435,66 470,66 470,88 505,88 505,66 540,66 540,88 575,88 575,66 610,66 610,88 680,88" fill="none" stroke="currentColor" stroke-width="1.8" />
+              <text x="380" y="124" fill="#2563eb" font-size="11" font-family="monospace" font-weight="bold">Q0</text>
+              <polyline points="415,128 470,128 470,106 540,106 540,128 680,128" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="540" y="142" text-anchor="middle" fill="#059669" font-size="10">Q0↓</text>
+              <text x="380" y="164" fill="#dc2626" font-size="11" font-family="monospace" font-weight="bold">Q1</text>
+              <polyline points="415,168 540,168 540,146 680,146" fill="none" stroke="#dc2626" stroke-width="2" />
+              <text x="615" y="185" text-anchor="middle" fill="#dc2626" font-size="11">10 后 Q0 恒为 0，FF1 永不翻转</text>
+            </svg>
+            <figcaption>例 3 专属图解：异步级联中 CP1=Q0 导致 10 状态无法产生下降沿从而死锁</figcaption>
+          </figure>
         </div>
 
         <h3 id="sec-3-2">3.2 同步时序 vs 异步时序：考前对比速记表</h3>
@@ -893,6 +1044,56 @@
             <li><strong>第 3 步（再查一轮，收敛合并等价类）：</strong>
               再扫一轮，剩下的 $(B, C)$ 和 $(D, F)$ 互相依赖且均未被叉掉，过程收敛！结论：<strong>$B \equiv C$</strong>（合并为 $B$，删去 $C$）、<strong>$D \equiv F$</strong>（合并为 $D$，删去 $F$），原 6 状态电路成功化简为 4 状态 $\{A, B, D, E\}$！</li>
           </ol>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="6状态Mealy状态表经隐含表化简后的4状态等价转换图">
+              <defs>
+                <marker id="lec10-ex4-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+                </marker>
+              </defs>
+              <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">隐含表化简后最终 4 状态 Mealy 转换图（B≡C 合并为 B，D≡F 合并为 D）</text>
+              <!-- 4 states: A(170,115), D(370,70), B(370,170), E(570,115) -->
+              <circle cx="170" cy="115" r="24" fill="none" stroke="#2563eb" stroke-width="2.2" />
+              <text x="170" y="120" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">A</text>
+
+              <circle cx="370" cy="70" r="24" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+              <text x="370" y="68" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">D</text>
+              <text x="370" y="83" text-anchor="middle" fill="#059669" font-size="10">(≡F)</text>
+
+              <circle cx="370" cy="175" r="24" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+              <text x="370" y="173" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">B</text>
+              <text x="370" y="188" text-anchor="middle" fill="#059669" font-size="10">(≡C)</text>
+
+              <circle cx="570" cy="115" r="24" fill="none" stroke="#d97706" stroke-width="2.2" />
+              <text x="570" y="120" text-anchor="middle" fill="currentColor" font-size="14" font-weight="bold">E</text>
+
+              <!-- A self-loop 1/1 -->
+              <path d="M 150,100 C 105,65 105,165 150,130" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-ex4-arr)" />
+              <text x="102" y="119" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">1/1</text>
+              <!-- A -> D (0/0) -->
+              <line x1="193" y1="108" x2="345" y2="75" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-ex4-arr)" />
+              <text x="265" y="84" text-anchor="middle" fill="currentColor" font-size="11">0/0</text>
+              <!-- D self-loop 1/1 -->
+              <path d="M 356,49 C 340,22 400,22 384,49" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-ex4-arr)" />
+              <text x="415" y="42" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">1/1</text>
+              <!-- D -> B (0/0) -->
+              <line x1="370" y1="94" x2="370" y2="149" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-ex4-arr)" />
+              <text x="385" y="124" text-anchor="middle" fill="currentColor" font-size="11">0/0</text>
+              <!-- B -> D (0/0) curved left -->
+              <path d="M 352,158 Q 320,122 352,86" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-ex4-arr)" />
+              <text x="318" y="124" text-anchor="middle" fill="currentColor" font-size="11">0/0</text>
+              <!-- B -> E (1/0) -->
+              <line x1="393" y1="168" x2="546" y2="122" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-ex4-arr)" />
+              <text x="475" y="156" text-anchor="middle" fill="currentColor" font-size="11">1/0</text>
+              <!-- E -> D (1/0) -->
+              <line x1="546" y1="108" x2="395" y2="75" stroke="currentColor" stroke-width="1.6" marker-end="url(#lec10-ex4-arr)" />
+              <text x="475" y="84" text-anchor="middle" fill="currentColor" font-size="11">1/0</text>
+              <!-- E -> A (0/1) bottom -->
+              <path d="M 556,136 Q 370,235 184,136" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#lec10-ex4-arr)" />
+              <text x="370" y="212" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">0/1</text>
+            </svg>
+            <figcaption>步进演练专属状态图：6 状态化简为 4 状态后的完整 Mealy 状态转换图</figcaption>
+          </figure>
         </div>
 
         <figure class="figure-card">
@@ -1002,6 +1203,62 @@
             <li>当现态为 <code>111</code>：$Q_0=1$，所以 $J_2K_2 = 11$（$Q_2$ 翻转成 0），$J_1K_1 = 01$（$Q_1$ 置 0），$J_0K_0 = 11$（$Q_0$ 翻转成 0）。于是 <strong><code>111</code> $\to$ <code>000</code></strong>！</li>
           </ul>
           <p>两个无效状态走了一条 <code>110 → 111 → 000</code> 的路径，最多经过 2 个时钟周期就稳稳回到有效主循环！因此本设计<strong>能够自启动</strong>！（注：如果采用 PPT 第 35 页未完全化简的 $K_2 = Q_0\overline{Q_1}$，则会得出 <code>111 → 100</code>，同样 2 拍入环，均可自启动。）</p>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例4 6状态JK同步计数器完整8态转换图（含110到111到000自启动路径）">
+              <defs>
+                <marker id="lec10-ex5-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                </marker>
+                <marker id="lec10-ex5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                </marker>
+              </defs>
+              <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例 4 完整 8 状态转换图：6 态主循环（实线）+ 无效态 110→111→000 自启动（虚线）</text>
+              <!-- Main 6 states -->
+              <circle cx="95" cy="82" r="24" fill="#ecfdf5" stroke="#059669" stroke-width="2.4" />
+              <text x="95" y="80" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">000</text>
+              <text x="95" y="95" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">Y=1</text>
+
+              <circle cx="245" cy="82" r="24" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="245" y="80" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">001</text>
+              <text x="245" y="95" text-anchor="middle" fill="currentColor" font-size="10">Y=0</text>
+
+              <circle cx="395" cy="82" r="24" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="395" y="80" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">010</text>
+              <text x="395" y="95" text-anchor="middle" fill="currentColor" font-size="10">Y=0</text>
+
+              <circle cx="395" cy="172" r="24" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="395" y="170" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">011</text>
+              <text x="395" y="185" text-anchor="middle" fill="currentColor" font-size="10">Y=0</text>
+
+              <circle cx="245" cy="172" r="24" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="245" y="170" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">100</text>
+              <text x="245" y="185" text-anchor="middle" fill="currentColor" font-size="10">Y=0</text>
+
+              <circle cx="95" cy="172" r="24" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="95" y="170" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">101</text>
+              <text x="95" y="185" text-anchor="middle" fill="currentColor" font-size="10">Y=0</text>
+
+              <line x1="120" y1="82" x2="219" y2="82" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex5-blue)" />
+              <line x1="270" y1="82" x2="369" y2="82" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex5-blue)" />
+              <line x1="395" y1="107" x2="395" y2="146" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex5-blue)" />
+              <line x1="370" y1="172" x2="271" y2="172" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex5-blue)" />
+              <line x1="220" y1="172" x2="121" y2="172" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex5-blue)" />
+              <line x1="95" y1="147" x2="95" y2="108" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex5-blue)" />
+
+              <!-- Invalid states -->
+              <circle cx="645" cy="172" r="22" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+              <text x="645" y="176" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">110</text>
+
+              <circle cx="535" cy="82" r="22" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+              <text x="535" y="86" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">111</text>
+
+              <line x1="628" y1="156" x2="553" y2="98" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#lec10-ex5-red)" />
+              <path d="M 522,63 Q 310,18 114,65" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#lec10-ex5-red)" />
+              <text x="580" y="216" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">最简式：110 → 111 → 000（≤2 拍入环，可自启动）</text>
+            </svg>
+            <figcaption>例 4 专属状态转换图：6 态主循环（实线）与无效态 110→111→000 自启动入环路径（红色虚线）</figcaption>
+          </figure>
         </div>
 
         <div class="example-box">
@@ -1048,6 +1305,47 @@
             <li>若 $X=1$：$J_1 K_1 = 00$（$Q_1$ 保持 1），$J_0 K_0 = 10$（$Q_0$ 置 1），故 <strong><code>10</code> $\xrightarrow{1/1}$ <code>11</code> ($S_2$)</strong>（入环！）。</li>
           </ul>
           <p>无论输入是 <code>0</code> 还是 <code>1</code>，无效状态 <code>10</code> 都在 <strong>1 个时钟周期内</strong>立刻进入有效循环！电路<strong>完全可以自启动</strong>！</p>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例5 111序列检测器卡诺图化简与JK激励方程汇总图">
+              <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例 5 核心化简图解：次态/输出卡诺图（左）与激励方程/自启动校验（右）</text>
+              <!-- 左：3变量卡诺图 Y = X*Q1 -->
+              <rect x="24" y="40" width="320" height="158" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.25" />
+              <text x="184" y="60" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">3 变量卡诺图（行 X，列 Q1Q0）</text>
+              <text x="64" y="96" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">X=0</text>
+              <text x="64" y="136" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">X=1</text>
+              <text x="120" y="78" text-anchor="middle" fill="currentColor" font-size="11">00</text>
+              <text x="175" y="78" text-anchor="middle" fill="currentColor" font-size="11">01</text>
+              <text x="230" y="78" text-anchor="middle" fill="currentColor" font-size="11">11</text>
+              <text x="285" y="78" text-anchor="middle" fill="#dc2626" font-size="11">10(×)</text>
+              <rect x="92" y="84" width="220" height="72" fill="none" stroke="currentColor" stroke-opacity="0.4" />
+              <line x1="92" y1="120" x2="312" y2="120" stroke="currentColor" stroke-opacity="0.3" />
+              <line x1="147" y1="84" x2="147" y2="156" stroke="currentColor" stroke-opacity="0.3" />
+              <line x1="202" y1="84" x2="202" y2="156" stroke="currentColor" stroke-opacity="0.3" />
+              <line x1="257" y1="84" x2="257" y2="156" stroke="currentColor" stroke-opacity="0.3" />
+              <!-- Y values -->
+              <text x="120" y="106" text-anchor="middle" fill="currentColor" font-size="11">0</text>
+              <text x="175" y="106" text-anchor="middle" fill="currentColor" font-size="11">0</text>
+              <text x="230" y="106" text-anchor="middle" fill="currentColor" font-size="11">0</text>
+              <text x="285" y="106" text-anchor="middle" fill="#dc2626" font-size="11">×</text>
+              <text x="120" y="142" text-anchor="middle" fill="currentColor" font-size="11">0</text>
+              <text x="175" y="142" text-anchor="middle" fill="currentColor" font-size="11">0</text>
+              <text x="230" y="142" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">1</text>
+              <text x="285" y="142" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">×</text>
+              <rect x="206" y="123" width="102" height="30" rx="8" fill="#059669" fill-opacity="0.14" stroke="#059669" stroke-width="2" />
+              <text x="184" y="182" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">输出 Y = X·Q1（圈 11 与 10 无关项）</text>
+
+              <!-- 右：驱动方程与自启动 -->
+              <rect x="364" y="40" width="352" height="158" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.25" />
+              <text x="540" y="62" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">JK 激励方程与无效态 10 检验</text>
+              <text x="382" y="88" fill="currentColor" font-size="12">• J1 = X·Q0 ， K1 = ¬X</text>
+              <text x="382" y="110" fill="currentColor" font-size="12">• J0 = X    ， K0 = ¬X</text>
+              <line x1="382" y1="124" x2="698" y2="124" stroke="currentColor" stroke-opacity="0.15" />
+              <text x="382" y="146" fill="#dc2626" font-size="11.5" font-weight="bold">无效态 10 (X=0) → J1K1=01, J0K0=01 → 00 (S0)</text>
+              <text x="382" y="168" fill="#dc2626" font-size="11.5" font-weight="bold">无效态 10 (X=1) → J1K1=00, J0K0=10 → 11 (S2)</text>
+              <text x="540" y="188" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">1 拍入环，完美自启动！</text>
+            </svg>
+            <figcaption>例 5 专属图解：3 变量卡诺图圈选输出 Y=X·Q1 及无效态 10 的双分支自启动路径</figcaption>
+          </figure>
         </div>
 
         <figure class="figure-card">
@@ -1312,6 +1610,57 @@
             <li>对于 <code>110</code>：$D_2 = 0 + 1 = 1$，$D_1 = 0$，$D_0 = 1 + 1 = 1$ $\implies$ <code>110</code> $\to$ <code>101</code>（若 <code>101</code> $\to$ <code>110</code> 就形成 <strong><code>110</code> $\leftrightarrow$ <code>101</code> 死循环</strong>！）。</li>
             <li><strong>破局操作</strong>：此时立刻在卡诺图里找到 <code>110</code> 那一格，把导致 $D_2=1$ 的那个 <code>×</code> <strong>强行改成 <code>0</code></strong>（要求 <code>110</code> 必须跳向 <code>0xx</code>，比如 <code>000</code>）！这样一来，$D_2$ 卡诺图里原本包含 <code>110</code> 的圈必须收缩（把 $Q_2 Q_1$ 缩掉或加上 $\overline{Q_1}$ 约束），修改后 <code>110</code> $\to$ <code>000</code>，从而让 <code>101</code> $\to$ <code>110</code> $\to$ <code>000</code> 两拍入环，死循环瞬间被打破！</li>
           </ul>
+          <figure class="figure-card">
+            <svg viewBox="0 0 740 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例6 模5计数器110与101死循环及改x破局后状态转换图">
+              <defs>
+                <marker id="lec10-ex7-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                </marker>
+                <marker id="lec10-ex7-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                </marker>
+                <marker id="lec10-ex7-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+                </marker>
+              </defs>
+              <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">例 6 模 5 计数器状态图：主循环（蓝）与无效态“改 × 破局”路径（绿）</text>
+              <!-- 5 valid states -->
+              <circle cx="80" cy="110" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="80" y="114" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">000</text>
+              <circle cx="170" cy="65" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="170" y="69" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">001</text>
+              <circle cx="270" cy="65" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="270" y="69" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">010</text>
+              <circle cx="270" cy="155" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="270" y="159" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">011</text>
+              <circle cx="170" cy="155" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="170" y="159" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">100</text>
+
+              <line x1="100" y1="100" x2="149" y2="75" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex7-blue)" />
+              <line x1="193" y1="65" x2="246" y2="65" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex7-blue)" />
+              <line x1="270" y1="88" x2="270" y2="131" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex7-blue)" />
+              <line x1="247" y1="155" x2="194" y2="155" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex7-blue)" />
+              <line x1="149" y1="145" x2="100" y2="120" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-ex7-blue)" />
+
+              <!-- Invalid states 101, 110, 111 -->
+              <circle cx="460" cy="155" r="22" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+              <text x="460" y="159" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">101</text>
+              <circle cx="590" cy="155" r="22" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+              <text x="590" y="159" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">110</text>
+              <circle cx="590" cy="65" r="22" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+              <text x="590" y="69" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">111</text>
+
+              <line x1="483" y1="155" x2="566" y2="155" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#lec10-ex7-red)" />
+              <path d="M 568,166 Q 525,185 482,166" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#lec10-ex7-red)" />
+              <text x="525" y="192" text-anchor="middle" fill="#dc2626" font-size="10">改前死锁 (110→101)</text>
+              <!-- 改 × 破局路径 -->
+              <path d="M 590,132 Q 460,28 96,92" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#lec10-ex7-green)" />
+              <text x="410" y="54" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">改 ×→0：强令 110 → 000（打破死循环）</text>
+              <path d="M 567,65 Q 370,110 194,150" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#lec10-ex7-green)" />
+              <text x="460" y="102" text-anchor="middle" fill="#059669" font-size="10">111 → 100</text>
+            </svg>
+            <figcaption>例 6 专属状态图：强令 110 格由 × 改为 0 后，101→110→000 两拍入环</figcaption>
+          </figure>
         </div>
 
         <figure class="figure-card">
@@ -1502,6 +1851,62 @@
             </table>
             <p><strong>5. 逻辑功能与自启动结论：</strong>该电路为 <strong>3 位右移型环形计数器</strong>（移位寄存器首尾相连），共有 4 个互不相交的闭环：两个单态自循环（$000$、$111$）和两个独立的三态循环（$100 \to 010 \to 001 \to 100$ 与 $110 \to 011 \to 101 \to 110$）。若选定其中任一循环作为工作循环，其余状态永远无法进入该循环，因此该电路<strong>不能自启动</strong>。</p>
             <p><strong>评分要点：</strong>方程写对、8 个状态穷举无遗漏、明确指出 4 个独立闭环并给出“不能自启动”结论。</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 740 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题8.2 3位右移环形计数器4个互不相交闭环状态图">
+                <defs>
+                  <marker id="lec10-hw1-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                  </marker>
+                  <marker id="lec10-hw1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                  </marker>
+                </defs>
+                <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">习题 8.2 完整状态转换图：4 个互不相交闭环（不能自启动）</text>
+                <!-- C1: 000 -->
+                <circle cx="80" cy="80" r="22" fill="none" stroke="#dc2626" stroke-width="2" />
+                <text x="80" y="78" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">000</text>
+                <text x="80" y="92" text-anchor="middle" fill="#059669" font-size="9">Y=1</text>
+                <path d="M 66,62 C 50,30 110,30 94,62" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#lec10-hw1-red)" />
+                <text x="80" y="120" text-anchor="middle" fill="#dc2626" font-size="10">C1 单态自环</text>
+                <!-- C4: 111 -->
+                <circle cx="80" cy="175" r="22" fill="none" stroke="#dc2626" stroke-width="2" />
+                <text x="80" y="173" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">111</text>
+                <text x="80" y="187" text-anchor="middle" fill="#059669" font-size="9">Y=1</text>
+                <path d="M 66,157 C 50,125 110,125 94,157" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#lec10-hw1-red)" />
+                <text x="80" y="214" text-anchor="middle" fill="#dc2626" font-size="10">C4 单态自环</text>
+                <!-- C2: 100 -> 010 -> 001 -> 100 -->
+                <rect x="160" y="38" width="265" height="176" rx="10" fill="none" stroke="#2563eb" stroke-opacity="0.3" />
+                <text x="292" y="56" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">C2 三态循环（如作工作循环）</text>
+                <circle cx="292" cy="92" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="292" y="90" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">100</text>
+                <text x="292" y="104" text-anchor="middle" fill="#059669" font-size="9">Y=1</text>
+                <circle cx="220" cy="175" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="220" y="173" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">001</text>
+                <text x="220" y="187" text-anchor="middle" fill="currentColor" font-size="9">Y=0</text>
+                <circle cx="364" cy="175" r="22" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="364" y="173" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">010</text>
+                <text x="364" y="187" text-anchor="middle" fill="#059669" font-size="9">Y=1</text>
+                <line x1="308" y1="108" x2="348" y2="157" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw1-arr)" />
+                <line x1="341" y1="175" x2="244" y2="175" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw1-arr)" />
+                <line x1="236" y1="157" x2="276" y2="108" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw1-arr)" />
+                <!-- C3: 110 -> 011 -> 101 -> 110 -->
+                <rect x="450" y="38" width="265" height="176" rx="10" fill="none" stroke="#d97706" stroke-opacity="0.35" stroke-dasharray="4,3" />
+                <text x="582" y="56" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">C3 独立三态循环（互不连通）</text>
+                <circle cx="582" cy="92" r="22" fill="none" stroke="#d97706" stroke-width="2" />
+                <text x="582" y="90" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">110</text>
+                <text x="582" y="104" text-anchor="middle" fill="#059669" font-size="9">Y=1</text>
+                <circle cx="510" cy="175" r="22" fill="none" stroke="#d97706" stroke-width="2" />
+                <text x="510" y="173" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">101</text>
+                <text x="510" y="187" text-anchor="middle" fill="#059669" font-size="9">Y=1</text>
+                <circle cx="654" cy="175" r="22" fill="none" stroke="#d97706" stroke-width="2" />
+                <text x="654" y="173" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">011</text>
+                <text x="654" y="187" text-anchor="middle" fill="currentColor" font-size="9">Y=0</text>
+                <line x1="598" y1="108" x2="638" y2="157" stroke="#d97706" stroke-width="1.8" marker-end="url(#lec10-hw1-red)" />
+                <line x1="631" y1="175" x2="534" y2="175" stroke="#d97706" stroke-width="1.8" marker-end="url(#lec10-hw1-red)" />
+                <line x1="526" y1="157" x2="566" y2="108" stroke="#d97706" stroke-width="1.8" marker-end="url(#lec10-hw1-red)" />
+              </svg>
+              <figcaption>习题 8.2 解答状态转换图：4 个互不连通闭环（C1, C2, C3, C4），不能自启动</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1546,6 +1951,60 @@
               </tbody>
             </table>
             <p><strong>5. 结论：</strong>主循环为 $000 \to 001 \to 010 \to 011 \to 100 \to 000$，是一个<strong>模 5（五进制）同步加法计数器</strong>（输出 $Y=Q_2$ 仅在 <code>100</code> 时为 1，占空比 $1/5$）。全部 3 个无效状态（$101 \to 011$、$110 \to 010$、$111 \to 001$）均在 1 个时钟周期内直接回到主循环，因此<strong>能够自启动</strong>。（你也可以在上面第 5.3 节的互动实验室里选择“作业 8.3”亲自单步验证！）</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 740 230" width="100%" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题8.3 模5同步加法计数器完整8态转换图（含3个无效态1拍自启动）">
+                <defs>
+                  <marker id="lec10-hw2-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                  </marker>
+                  <marker id="lec10-hw2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                  </marker>
+                </defs>
+                <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">习题 8.3 完整 8 状态转换图：5 态主循环（实线）+ 3 个无效态 1 拍入环（红色虚线）</text>
+                <!-- 5 valid states -->
+                <circle cx="90" cy="115" r="23" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="90" y="113" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">000</text>
+                <text x="90" y="127" text-anchor="middle" fill="currentColor" font-size="9">Y=0</text>
+
+                <circle cx="205" cy="70" r="23" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="205" y="68" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">001</text>
+                <text x="205" y="82" text-anchor="middle" fill="currentColor" font-size="9">Y=0</text>
+
+                <circle cx="345" cy="70" r="23" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="345" y="68" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">010</text>
+                <text x="345" y="82" text-anchor="middle" fill="currentColor" font-size="9">Y=0</text>
+
+                <circle cx="345" cy="170" r="23" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="345" y="168" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">011</text>
+                <text x="345" y="182" text-anchor="middle" fill="currentColor" font-size="9">Y=0</text>
+
+                <circle cx="205" cy="170" r="23" fill="#ecfdf5" stroke="#059669" stroke-width="2.4" />
+                <text x="205" y="168" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">100</text>
+                <text x="205" y="182" text-anchor="middle" fill="#059669" font-size="9" font-weight="bold">Y=1</text>
+
+                <line x1="112" y1="106" x2="182" y2="79" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw2-blue)" />
+                <line x1="229" y1="70" x2="320" y2="70" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw2-blue)" />
+                <line x1="345" y1="94" x2="345" y2="145" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw2-blue)" />
+                <line x1="321" y1="170" x2="230" y2="170" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw2-blue)" />
+                <line x1="183" y1="160" x2="112" y2="125" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw2-blue)" />
+
+                <!-- 3 invalid states -->
+                <circle cx="560" cy="60" r="21" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+                <text x="560" y="64" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">111</text>
+                <circle cx="560" cy="120" r="21" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+                <text x="560" y="124" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">110</text>
+                <circle cx="560" cy="180" r="21" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" />
+                <text x="560" y="184" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">101</text>
+
+                <path d="M 538,56 Q 380,25 228,62" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#lec10-hw2-red)" />
+                <line x1="538" y1="115" x2="369" y2="75" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#lec10-hw2-red)" />
+                <line x1="538" y1="179" x2="370" y2="171" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#lec10-hw2-red)" />
+                <text x="645" y="124" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">全部 1 拍入环</text>
+                <text x="645" y="142" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">可自启动！</text>
+              </svg>
+              <figcaption>习题 8.3 解答状态转换图：模 5 主循环及 3 个无效态（111→001, 110→010, 101→011）1 拍自启动</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1587,6 +2046,48 @@
               </tbody>
             </table>
             <p><strong>5. 结论：</strong>该电路为<strong>模 4（四进制）同步可逆二进制计数器</strong>：$A=0$ 时作加法计数（$00 \to 01 \to 10 \to 11 \to 00$），仅在现态为 $00$ 时输出 $Y=1$；$A=1$ 时作减法计数（$00 \to 11 \to 10 \to 01 \to 00$），仅在现态为 $11$ 时输出 $Y=1$。全部 4 个状态均位于有效循环内，无无效状态，<strong>能够自启动</strong>。</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 740 235" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题8.5 模4同步可逆二进制计数器Mealy状态转换图">
+                <defs>
+                  <marker id="lec10-hw3-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                  </marker>
+                  <marker id="lec10-hw3-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706" />
+                  </marker>
+                </defs>
+                <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">习题 8.5 Mealy 状态转换图（标注：A / Y，无无效状态，可自启动）</text>
+                <circle cx="235" cy="68" r="23" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <text x="235" y="73" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">00</text>
+                <circle cx="505" cy="68" r="23" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <text x="505" y="73" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">01</text>
+                <circle cx="505" cy="182" r="23" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <text x="505" y="187" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">10</text>
+                <circle cx="235" cy="182" r="23" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <text x="235" y="187" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">11</text>
+
+                <!-- A=0 clockwise (blue) -->
+                <path d="M 258,56 Q 370,34 482,56" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-hw3-blue)" />
+                <text x="370" y="40" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">0 / 1 (00现态)</text>
+                <path d="M 521,88 Q 542,125 521,162" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-hw3-blue)" />
+                <text x="554" y="129" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">0 / 0</text>
+                <path d="M 482,194 Q 370,216 258,194" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-hw3-blue)" />
+                <text x="370" y="216" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">0 / 0</text>
+                <path d="M 219,162 Q 198,125 219,88" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-hw3-blue)" />
+                <text x="184" y="129" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">0 / 0</text>
+
+                <!-- A=1 counter-clockwise (amber) -->
+                <path d="M 250,88 Q 268,125 250,162" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#lec10-hw3-amber)" />
+                <text x="284" y="129" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">1 / 0</text>
+                <path d="M 258,170 Q 370,150 482,170" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#lec10-hw3-amber)" />
+                <text x="370" y="153" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">1 / 1 (11现态)</text>
+                <path d="M 489,162 Q 470,125 489,88" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#lec10-hw3-amber)" />
+                <text x="456" y="129" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">1 / 0</text>
+                <path d="M 482,80 Q 370,100 258,80" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#lec10-hw3-amber)" />
+                <text x="370" y="98" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">1 / 0</text>
+              </svg>
+              <figcaption>习题 8.5 解答状态转换图：A=0 顺时针加 1（00 时 Y=1），A=1 逆时针减 1（11 时 Y=1）</figcaption>
+            </figure>
           </details>
         </div>
 
@@ -1641,6 +2142,78 @@
               <li><code>1111</code>：$J_3 K_3=11,\; J_2 K_2=01$（$Q_2^{n+1}=0$）$,\; J_1 K_1=11,\; J_0 K_0=11 \implies$ <strong><code>1111</code> $\to$ <code>0000</code> $\to$ <code>0001</code></strong>（2 拍入环）。</li>
             </ul>
             <p>全部 4 个无效状态均能在至多 2 个时钟周期内进入有效主循环，故电路<strong>具有自启动能力</strong>！</p>
+            <figure class="figure-card">
+              <svg viewBox="0 0 740 255" width="100%" height="255" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="习题8.25 十二进制同步计数器完整16态转换图（含4个无效态自启动路径）">
+                <defs>
+                  <marker id="lec10-hw4-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
+                  </marker>
+                  <marker id="lec10-hw4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626" />
+                  </marker>
+                </defs>
+                <text x="370" y="20" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">习题 8.25 完整 16 状态转换图：12 态主循环（蓝）+ 4 个无效态自启动（红虚线）</text>
+                <!-- 上排 6 个状态: 0001..0110 -->
+                <rect x="40" y="42" width="52" height="28" rx="14" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="66" y="60" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">0001</text>
+                <rect x="135" y="42" width="52" height="28" rx="14" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="161" y="60" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">0010</text>
+                <rect x="230" y="42" width="52" height="28" rx="14" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="256" y="60" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">0011</text>
+                <rect x="325" y="42" width="52" height="28" rx="14" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="351" y="60" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">0100</text>
+                <rect x="420" y="42" width="52" height="28" rx="14" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="446" y="60" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">0101</text>
+                <rect x="515" y="42" width="52" height="28" rx="14" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="541" y="60" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">0110</text>
+
+                <!-- 下排 6 个状态: 1110..1001 (右到左) -->
+                <rect x="515" y="138" width="52" height="28" rx="14" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="541" y="156" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">1001</text>
+                <rect x="420" y="138" width="52" height="28" rx="14" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="446" y="156" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">1010</text>
+                <rect x="325" y="138" width="52" height="28" rx="14" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="351" y="156" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">1011</text>
+                <rect x="230" y="138" width="52" height="28" rx="14" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="256" y="156" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">1100</text>
+                <rect x="135" y="138" width="52" height="28" rx="14" fill="none" stroke="#2563eb" stroke-width="2" />
+                <text x="161" y="156" text-anchor="middle" fill="currentColor" font-size="11" font-weight="bold">1101</text>
+                <rect x="40" y="138" width="52" height="28" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2.4" />
+                <text x="66" y="156" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">1110</text>
+
+                <!-- 主循环箭头 -->
+                <line x1="92" y1="56" x2="133" y2="56" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw4-blue)" />
+                <line x1="187" y1="56" x2="228" y2="56" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw4-blue)" />
+                <line x1="282" y1="56" x2="323" y2="56" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw4-blue)" />
+                <line x1="377" y1="56" x2="418" y2="56" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw4-blue)" />
+                <line x1="472" y1="56" x2="513" y2="56" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw4-blue)" />
+                <line x1="541" y1="70" x2="541" y2="136" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw4-blue)" />
+                <line x1="515" y1="152" x2="474" y2="152" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw4-blue)" />
+                <line x1="420" y1="152" x2="379" y2="152" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw4-blue)" />
+                <line x1="325" y1="152" x2="284" y2="152" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw4-blue)" />
+                <line x1="230" y1="152" x2="189" y2="152" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw4-blue)" />
+                <line x1="135" y1="152" x2="94" y2="152" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-hw4-blue)" />
+                <line x1="66" y1="138" x2="66" y2="72" stroke="#059669" stroke-width="2" marker-end="url(#lec10-hw4-blue)" />
+                <text x="40" y="106" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">C=1</text>
+
+                <!-- 4 无效状态（右侧 + 底部） -->
+                <rect x="640" y="42" width="56" height="28" rx="14" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" />
+                <text x="668" y="60" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">0111</text>
+                <rect x="640" y="138" width="56" height="28" rx="14" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" />
+                <text x="668" y="156" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">1000</text>
+                <line x1="668" y1="70" x2="668" y2="136" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#lec10-hw4-red)" />
+                <line x1="640" y1="152" x2="569" y2="152" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#lec10-hw4-red)" />
+
+                <rect x="135" y="198" width="56" height="28" rx="14" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" />
+                <text x="163" y="216" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">1111</text>
+                <rect x="40" y="198" width="56" height="28" rx="14" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" />
+                <text x="68" y="216" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">0000</text>
+                <line x1="135" y1="212" x2="98" y2="212" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#lec10-hw4-red)" />
+                <path d="M 40,212 Q 14,135 40,60" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#lec10-hw4-red)" />
+                <text x="415" y="220" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">0111→1000→1001 | 1111→0000→0001（≤2 拍全入环，可自启动）</text>
+              </svg>
+              <figcaption>习题 8.25 解答状态转换图：12 态主循环与 4 个无效态（0111, 1000, 1111, 0000）的自启动路径</figcaption>
+            </figure>
           </details>
         </div>
 
