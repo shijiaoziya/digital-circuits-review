@@ -159,12 +159,159 @@
           <figcaption>图 5-1：组合逻辑电路（左）与时序逻辑电路（右）的结构本质对比</figcaption>
         </figure>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="组合逻辑无反馈单向拓扑与非法反馈环路对比">
+            <rect x="0" y="0" width="700" height="220" fill="none" />
+            <text x="350" y="22" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">组合逻辑无反馈物理拓扑（左：合法 DAG）vs 非法反馈环路（右：退化锁存/振荡）</text>
+            <line x1="350" y1="34" x2="350" y2="208" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+            <!-- Left: Valid DAG -->
+            <text x="175" y="46" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">✓ 单向无环传播（纯组合逻辑）</text>
+            <text x="28" y="82" fill="currentColor" font-size="12">A</text>
+            <text x="28" y="114" fill="currentColor" font-size="12">B</text>
+            <text x="28" y="158" fill="currentColor" font-size="12">C</text>
+            <rect x="65" y="68" width="64" height="52" rx="6" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8" />
+            <text x="97" y="98" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">门 G₁</text>
+            <line x1="42" y1="78" x2="65" y2="78" stroke="currentColor" stroke-width="1.6" />
+            <line x1="42" y1="110" x2="65" y2="110" stroke="currentColor" stroke-width="1.6" />
+            <rect x="180" y="96" width="64" height="56" rx="6" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.8" />
+            <text x="212" y="128" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">门 G₂</text>
+            <polyline points="129,94 155,94 155,112 180,112" fill="none" stroke="#2563eb" stroke-width="1.6" />
+            <polyline points="42,154 155,154 155,138 180,138" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <line x1="244" y1="124" x2="295" y2="124" stroke="#059669" stroke-width="2" />
+            <polygon points="295,124 287,120 287,128" fill="#059669" />
+            <text x="304" y="128" fill="#059669" font-size="12" font-weight="bold">Y</text>
+            <text x="175" y="192" fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">信号严格从左向右，无任何回连</text>
+            <!-- Right: Illegal Feedback -->
+            <text x="525" y="46" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">✗ 非法反馈环路（产生记忆/振荡）</text>
+            <text x="382" y="92" fill="currentColor" font-size="12">X</text>
+            <rect x="420" y="76" width="68" height="52" rx="6" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="454" y="106" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">门 M₁</text>
+            <line x1="396" y1="88" x2="420" y2="88" stroke="currentColor" stroke-width="1.6" />
+            <rect x="538" y="76" width="68" height="52" rx="6" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="572" y="106" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">门 M₂</text>
+            <line x1="488" y1="102" x2="538" y2="102" stroke="#dc2626" stroke-width="1.6" />
+            <line x1="606" y1="102" x2="655" y2="102" stroke="#dc2626" stroke-width="2" />
+            <text x="664" y="106" fill="#dc2626" font-size="12" font-weight="bold">Q</text>
+            <polyline points="628,102 628,162 402,162 402,116 420,116" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" />
+            <polygon points="420,116 412,112 412,120" fill="#dc2626" />
+            <text x="525" y="192" fill="#dc2626" font-size="11" text-anchor="middle">输出拉回前级输入 → 违背组合逻辑铁律</text>
+          </svg>
+          <figcaption>图 5-1s1：组合逻辑单向无反馈拓扑（左）与非法反馈环路（右）物理对比</figcaption>
+        </figure>
+
         <p><strong>工程实战中的三条组合逻辑铁律：</strong></p>
         <ul>
           <li><strong>严禁普通推挽输出直接“线与”</strong>：两个普通与非门的输出端绝对不能直接拧在一起连到同一根导线上，否则一个输出高电平、一个输出低电平会造成电源到地直接短路烧毁芯片（只有第 4 讲学过的 OC 门/OD 门配合上拉电阻才可以线与）。</li>
-          <li><strong>多余输入端绝不能随意悬空</strong>：虽然实验中 TTL 芯片悬空通常等效于高电平，但极易拾取空间电磁干扰引发误翻转；而 CMOS 芯片悬空输入端更是会因为栅极感应电荷漂移导致功耗剧增甚至烧毁！标准做法是：与门/与非门多余端接高电平 $V_{CC}$（或与有效端并接），或门/或非门多余端接地 $\mathrm{GND}$（或与有效端并接）。</li>
+          <li><strong>多余输入端绝不能随意悬空</strong>：虽然实验中 TTL 芯片悬空通常等效于高电平，但极易拾取空间电磁干扰引发误翻转；而 CMOS 芯片悬空输入端更是会因为栅极感应电荷漂移导致功耗剧增甚至烧毁！标准做法是：与门/与非门多余端接高电平 <span class="sym-ref" data-sym="V_CC">$V_{CC}$</span>（或与有效端并接），或门/或非门多余端接地 <span class="sym-ref" data-sym="GND">$\mathrm{GND}$</span>（或与有效端并接）。</li>
           <li><strong>传输延迟的级联累加效应</strong>：虽然组合逻辑理想上没有时钟限制，但信号从输入端经过 $k$ 级门电路到达输出端，总传播延迟为 $t_{pd\_total} = \sum_{i=1}^k t_{pd,i}$。在设计高速电路时，逻辑级数（即从输入到输出经过的最长门路径，称为“关键路径”）越少越好，这也是为什么后面我们要把 2 级与-或结构变换成 2 级与非-与非结构，而不是用 4、5 级门层层串联。</li>
         </ul>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="推挽线与短路危险与OC门合法线与对比">
+            <rect x="0" y="0" width="700" height="220" fill="none" />
+            <text x="350" y="22" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">工程铁律 1：普通推挽门严禁直接“线与”（左） vs OC/OD 门上拉合法“线与”（右）</text>
+            <line x1="350" y1="34" x2="350" y2="208" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+            <!-- Left: Push-pull short -->
+            <text x="175" y="46" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">✗ 推挽输出直连：低阻直通烧毁</text>
+            <rect x="45" y="64" width="80" height="44" rx="5" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="85" y="90" fill="currentColor" font-size="11" text-anchor="middle">门1 (输出 H)</text>
+            <rect x="45" y="132" width="80" height="44" rx="5" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="85" y="158" fill="currentColor" font-size="11" text-anchor="middle">门2 (输出 L)</text>
+            <polyline points="125,86 195,86 195,154 125,154" fill="none" stroke="#dc2626" stroke-width="2.2" />
+            <line x1="195" y1="120" x2="275" y2="120" stroke="#dc2626" stroke-width="2" />
+            <circle cx="195" cy="120" r="5" fill="#dc2626" />
+            <text x="235" y="106" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">大电流短路!</text>
+            <text x="175" y="200" fill="#dc2626" font-size="10.5" text-anchor="middle">Vcc 经门1上管直灌门2下管入地</text>
+            <!-- Right: OC + Pullup -->
+            <text x="525" y="46" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">✓ OC/OD 门 + 上拉电阻：安全线与</text>
+            <rect x="395" y="64" width="84" height="44" rx="5" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="1.8" />
+            <text x="437" y="90" fill="currentColor" font-size="11" text-anchor="middle">OC 门1 (Y₁)</text>
+            <rect x="395" y="132" width="84" height="44" rx="5" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="1.8" />
+            <text x="437" y="158" fill="currentColor" font-size="11" text-anchor="middle">OC 门2 (Y₂)</text>
+            <polyline points="479,86 545,86 545,154 479,154" fill="none" stroke="#059669" stroke-width="2" />
+            <line x1="545" y1="120" x2="645" y2="120" stroke="#059669" stroke-width="2" />
+            <line x1="575" y1="62" x2="575" y2="82" stroke="#d97706" stroke-width="1.8" />
+            <rect x="567" y="82" width="16" height="24" fill="rgba(217,119,6,0.15)" stroke="#d97706" stroke-width="1.6" />
+            <line x1="575" y1="106" x2="575" y2="120" stroke="#d97706" stroke-width="1.8" />
+            <text x="575" y="57" fill="#d97706" font-size="11" font-weight="bold" text-anchor="middle">+Vcc</text>
+            <text x="604" y="98" fill="#d97706" font-size="11">Rₚ</text>
+            <text x="645" y="108" fill="#059669" font-size="11" font-weight="bold" text-anchor="end">Y = Y₁ · Y₂</text>
+            <text x="525" y="200" fill="#059669" font-size="10.5" text-anchor="middle">任一输出低则拉低总线，全截止则上拉为高</text>
+          </svg>
+          <figcaption>图 5-1s2：普通推挽输出线与短路危险（左）与 OC/OD 门上拉电阻线与（右）对比</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="多余输入端标准接法">
+            <rect x="0" y="0" width="700" height="205" fill="none" />
+            <text x="350" y="22" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">工程铁律 2：多余输入端标准接法（严禁 CMOS 悬空）</text>
+            <!-- Left: AND/NAND -->
+            <rect x="25" y="42" width="205" height="145" rx="8" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.5" />
+            <text x="127" y="62" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">与门 / 与非门多余端</text>
+            <path d="M95,82 L120,82 A16,18 0 0,1 120,118 L95,118 Z" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8" />
+            <circle cx="140" cy="100" r="4" fill="#fff" stroke="#2563eb" stroke-width="1.8" />
+            <line x1="45" y1="90" x2="95" y2="90" stroke="currentColor" stroke-width="1.6" />
+            <text x="40" y="94" fill="currentColor" font-size="11" text-anchor="end">A</text>
+            <line x1="65" y1="110" x2="95" y2="110" stroke="#059669" stroke-width="1.6" />
+            <text x="60" y="114" fill="#059669" font-size="11" font-weight="bold" text-anchor="end">Vcc</text>
+            <line x1="144" y1="100" x2="180" y2="100" stroke="#2563eb" stroke-width="1.8" />
+            <text x="127" y="148" fill="currentColor" font-size="10.5" text-anchor="middle">接高电平 Vcc 或与有效端并接</text>
+            <text x="127" y="168" fill="currentColor" font-size="10.5" text-anchor="middle">（因 A · 1 = A，逻辑不变）</text>
+            <!-- Middle: OR/NOR -->
+            <rect x="248" y="42" width="205" height="145" rx="8" fill="rgba(5,150,105,0.06)" stroke="#059669" stroke-width="1.5" />
+            <text x="350" y="62" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">或门 / 或非门多余端</text>
+            <path d="M318,82 Q328,100 318,118 L342,118 Q360,118 370,100 Q360,82 342,82 Z" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.8" />
+            <circle cx="374" cy="100" r="4" fill="#fff" stroke="#059669" stroke-width="1.8" />
+            <line x1="268" y1="90" x2="322" y2="90" stroke="currentColor" stroke-width="1.6" />
+            <text x="263" y="94" fill="currentColor" font-size="11" text-anchor="end">A</text>
+            <line x1="288" y1="110" x2="322" y2="110" stroke="#d97706" stroke-width="1.6" />
+            <text x="283" y="114" fill="#d97706" font-size="11" font-weight="bold" text-anchor="end">GND</text>
+            <line x1="378" y1="100" x2="412" y2="100" stroke="#059669" stroke-width="1.8" />
+            <text x="350" y="148" fill="currentColor" font-size="10.5" text-anchor="middle">接地 GND 或与有效端并接</text>
+            <text x="350" y="168" fill="currentColor" font-size="10.5" text-anchor="middle">（因 A + 0 = A，逻辑不变）</text>
+            <!-- Right: Warning -->
+            <rect x="470" y="42" width="205" height="145" rx="8" fill="rgba(220,38,38,0.06)" stroke="#dc2626" stroke-width="1.5" />
+            <text x="572" y="62" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">✗ 悬空 (Floating) 危害</text>
+            <text x="572" y="92" fill="currentColor" font-size="11" text-anchor="middle">1. TTL 悬空等效为高电平，</text>
+            <text x="572" y="110" fill="currentColor" font-size="11" text-anchor="middle">极易拾取电磁干扰误翻转</text>
+            <text x="572" y="142" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">2. CMOS 悬空使上下管同导通</text>
+            <text x="572" y="162" fill="#dc2626" font-size="11" text-anchor="middle">导致静态功耗剧增甚至烧毁！</text>
+          </svg>
+          <figcaption>图 5-1s3：与/与非门、或/或非门多余输入端标准处理与悬空危害</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="多级门传输延迟累加与关键路径">
+            <rect x="0" y="0" width="700" height="195" fill="none" />
+            <text x="350" y="22" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">工程铁律 3：关键路径（Critical Path）与两级门延迟优化</text>
+            <!-- Top: 4-stage cascade -->
+            <text x="20" y="62" fill="#dc2626" font-size="11.5" font-weight="bold">4 级串联</text>
+            <rect x="95" y="42" width="65" height="32" rx="4" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.5" />
+            <text x="127" y="62" fill="currentColor" font-size="10.5" text-anchor="middle">级1 (t_pd)</text>
+            <line x1="160" y1="58" x2="185" y2="58" stroke="#dc2626" stroke-width="1.6" />
+            <rect x="185" y="42" width="65" height="32" rx="4" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.5" />
+            <text x="217" y="62" fill="currentColor" font-size="10.5" text-anchor="middle">级2 (t_pd)</text>
+            <line x1="250" y1="58" x2="275" y2="58" stroke="#dc2626" stroke-width="1.6" />
+            <rect x="275" y="42" width="65" height="32" rx="4" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.5" />
+            <text x="307" y="62" fill="currentColor" font-size="10.5" text-anchor="middle">级3 (t_pd)</text>
+            <line x1="340" y1="58" x2="365" y2="58" stroke="#dc2626" stroke-width="1.6" />
+            <rect x="365" y="42" width="65" height="32" rx="4" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.5" />
+            <text x="397" y="62" fill="currentColor" font-size="10.5" text-anchor="middle">级4 (t_pd)</text>
+            <line x1="430" y1="58" x2="465" y2="58" stroke="#dc2626" stroke-width="1.8" />
+            <text x="475" y="62" fill="#dc2626" font-size="11.5" font-weight="bold">总延迟 = 4 · t_pd（慢！）</text>
+            <!-- Bottom: 2-stage NAND-NAND -->
+            <text x="20" y="132" fill="#059669" font-size="11.5" font-weight="bold">2 级与非</text>
+            <rect x="95" y="112" width="85" height="32" rx="4" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.6" />
+            <text x="137" y="132" fill="currentColor" font-size="10.5" text-anchor="middle">前级与非 (t_pd)</text>
+            <line x1="180" y1="128" x2="215" y2="128" stroke="#059669" stroke-width="1.8" />
+            <rect x="215" y="112" width="85" height="32" rx="4" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.6" />
+            <text x="257" y="132" fill="currentColor" font-size="10.5" text-anchor="middle">末级与非 (t_pd)</text>
+            <line x1="300" y1="128" x2="465" y2="128" stroke="#059669" stroke-width="1.8" />
+            <text x="475" y="132" fill="#059669" font-size="11.5" font-weight="bold">总延迟 = 2 · t_pd（快 1 倍！）</text>
+            <text x="350" y="176" fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">两级积之和（SOP）与两级与非-与非结构可将关键路径压缩至最短</text>
+          </svg>
+          <figcaption>图 5-1s4：多级门传输延迟级联累加（4 级串联 vs 2 级与非-与非关键路径）</figcaption>
+        </figure>
 
         <!-- 小节 2 -->
         <h2 id="sec-2">2. 组合逻辑电路分析四步法 <span class="exam-tag badge-mid">基础必会</span></h2>
@@ -178,11 +325,42 @@
           <li><strong>第 4 步（总结功能）</strong>：用精炼、准确的中文或专业术语描述电路功能（例如“两输入异或门”、“2选1数据选择器”、“1位数值比较器”等）。</li>
         </ol>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 175" width="100%" height="175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="组合逻辑分析四步标准流水线">
+            <rect x="0" y="0" width="700" height="175" fill="none" />
+            <text x="350" y="22" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">组合逻辑电路分析四步标准流水线（黑盒拆解防错流程）</text>
+            <rect x="18" y="45" width="142" height="92" rx="8" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.8" />
+            <text x="89" y="68" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">① 由图写式</text>
+            <text x="89" y="92" fill="currentColor" font-size="10.5" text-anchor="middle">逐级标中间变量 G₁,G₂</text>
+            <text x="89" y="114" fill="currentColor" font-size="10.5" text-anchor="middle">自左向右写出 F</text>
+            <line x1="160" y1="91" x2="188" y2="91" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="188,91 180,87 180,95" fill="currentColor" />
+            <rect x="188" y="45" width="142" height="92" rx="8" fill="rgba(217,119,6,0.1)" stroke="#d97706" stroke-width="1.8" />
+            <text x="259" y="68" fill="#d97706" font-size="12" font-weight="bold" text-anchor="middle">② 化简变换</text>
+            <text x="259" y="92" fill="currentColor" font-size="10.5" text-anchor="middle">摩根定律拆多层反号</text>
+            <text x="259" y="114" fill="currentColor" font-size="10.5" text-anchor="middle">化为最简与或 / 异或</text>
+            <line x1="330" y1="91" x2="358" y2="91" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="358,91 350,87 350,95" fill="currentColor" />
+            <rect x="358" y="45" width="142" height="92" rx="8" fill="rgba(124,58,237,0.1)" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="429" y="68" fill="#7c3aed" font-size="12" font-weight="bold" text-anchor="middle">③ 列真值表</text>
+            <text x="429" y="92" fill="currentColor" font-size="10.5" text-anchor="middle">代入全部 2ⁿ 输入组合</text>
+            <text x="429" y="114" fill="currentColor" font-size="10.5" text-anchor="middle">核对输入输出映射</text>
+            <line x1="500" y1="91" x2="528" y2="91" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="528,91 520,87 520,95" fill="currentColor" />
+            <rect x="528" y="45" width="152" height="92" rx="8" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="1.8" />
+            <text x="604" y="68" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">④ 总结功能</text>
+            <text x="604" y="92" fill="currentColor" font-size="10.5" text-anchor="middle">归纳电路物理意义</text>
+            <text x="604" y="114" fill="currentColor" font-size="10.5" text-anchor="middle">如异或/同或/选择器</text>
+            <text x="350" y="160" fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">口诀：写式 → 化简 → 列表 → 定性，步步可核验，绝不凭直觉跳步</text>
+          </svg>
+          <figcaption>图 5-2s1：组合逻辑电路分析四步标准流水线</figcaption>
+        </figure>
+
         <div class="example-box">
           <div class="box-title">📝 经典例题 1：全或非门与全与非门电路分析（PPT Slide 005 &amp; 006）</div>
           <p><strong>题目：</strong>分析下面两个由单一门电路构成的组合逻辑电路，分别求出输出 $F$ 的最简逻辑表达式并说明其逻辑功能：</p>
           <ul>
-            <li><strong>电路（a）</strong>：由 4 个或非门组成（对应 PPT Slide 005）。输入 $A, B$ 接第 1 个或非门 $G_1$；$A$ 与 $G_1$ 接第 2 个或非门 $G_2$；$B$ 与 $G_1$ 接第 3 个或非门 $G_3$；$G_2$ 与 $G_3$ 接第 4 个或非门输出 $F$。</li>
+            <li><strong>电路（a）</strong>：由 4 个或非门组成（对应 PPT Slide 005）。输入 $A, B$ 接第 1 个或非门 <span class="sym-ref" data-sym="G1">$G_1$</span>；$A$ 与 <span class="sym-ref" data-sym="G1">$G_1$</span> 接第 2 个或非门 $G_2$；$B$ 与 $G_1$ 接第 3 个或非门 $G_3$；$G_2$ 与 $G_3$ 接第 4 个或非门输出 $F$。</li>
             <li><strong>电路（b）</strong>：由 4 个与非门组成（对应 PPT Slide 006）。输入 $A, B$ 接第 1 个与非门 $H_1$；$A$ 与 $H_1$ 接第 2 个与非门 $H_2$；$B$ 与 $H_1$ 接第 3 个与非门 $H_3$；$H_2$ 与 $H_3$ 接第 4 个与非门输出 $F$。</li>
           </ul>
           <p><strong>解（零跳步逐级推导）：</strong></p>
@@ -296,6 +474,75 @@
             </svg>
             <figcaption>图 5-1a：4 个或非门实现同或（左）与 4 个与非门实现异或（右）的逐级逻辑结构对比</figcaption>
           </figure>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 700 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全或非门同或与全与非门异或逐级电平推演">
+              <rect x="0" y="0" width="700" height="220" fill="none" />
+              <text x="350" y="22" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">例题 1 逐级电平推演对照：4 或非门同或（左） vs 4 与非门异或（右）</text>
+              <line x1="350" y1="34" x2="350" y2="206" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+              <!-- Left: 4 NOR XNOR -->
+              <text x="175" y="44" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">电路(a) 4 或非门：F = A ⊙ B</text>
+              <rect x="25" y="60" width="300" height="125" rx="6" fill="rgba(37,99,235,0.06)" stroke="#2563eb" stroke-width="1.4" />
+              <text x="58" y="80" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">AB</text>
+              <text x="115" y="80" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">G₁</text>
+              <text x="175" y="80" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">G₂=ĀB</text>
+              <text x="235" y="80" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">G₃=AB̄</text>
+              <text x="292" y="80" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">F</text>
+              <line x1="35" y1="88" x2="315" y2="88" stroke="currentColor" stroke-width="1" opacity="0.35" />
+              <text x="58" y="108" fill="currentColor" font-size="11" text-anchor="middle">00</text>
+              <text x="115" y="108" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="175" y="108" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="235" y="108" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="292" y="108" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+              <text x="58" y="130" fill="currentColor" font-size="11" text-anchor="middle">01</text>
+              <text x="115" y="130" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="175" y="130" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="235" y="130" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="292" y="130" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">0</text>
+              <text x="58" y="152" fill="currentColor" font-size="11" text-anchor="middle">10</text>
+              <text x="115" y="152" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="175" y="152" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="235" y="152" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="292" y="152" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">0</text>
+              <text x="58" y="174" fill="currentColor" font-size="11" text-anchor="middle">11</text>
+              <text x="115" y="174" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="175" y="174" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="235" y="174" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="292" y="174" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+              <text x="175" y="204" fill="currentColor" font-size="10.5" text-anchor="middle">相同出 1，相异出 0（同或门）</text>
+              <!-- Right: 4 NAND XOR -->
+              <text x="525" y="44" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">电路(b) 4 与非门：F = A ⊕ B</text>
+              <rect x="375" y="60" width="300" height="125" rx="6" fill="rgba(220,38,38,0.06)" stroke="#dc2626" stroke-width="1.4" />
+              <text x="408" y="80" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">AB</text>
+              <text x="465" y="80" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">H₁</text>
+              <text x="525" y="80" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">H₂</text>
+              <text x="585" y="80" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">H₃</text>
+              <text x="642" y="80" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">F</text>
+              <line x1="385" y1="88" x2="665" y2="88" stroke="currentColor" stroke-width="1" opacity="0.35" />
+              <text x="408" y="108" fill="currentColor" font-size="11" text-anchor="middle">00</text>
+              <text x="465" y="108" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="525" y="108" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="585" y="108" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="642" y="108" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">0</text>
+              <text x="408" y="130" fill="currentColor" font-size="11" text-anchor="middle">01</text>
+              <text x="465" y="130" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="525" y="130" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="585" y="130" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="642" y="130" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+              <text x="408" y="152" fill="currentColor" font-size="11" text-anchor="middle">10</text>
+              <text x="465" y="152" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="525" y="152" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="585" y="152" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="642" y="152" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+              <text x="408" y="174" fill="currentColor" font-size="11" text-anchor="middle">11</text>
+              <text x="465" y="174" fill="currentColor" font-size="11" text-anchor="middle">0</text>
+              <text x="525" y="174" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="585" y="174" fill="currentColor" font-size="11" text-anchor="middle">1</text>
+              <text x="642" y="174" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">0</text>
+              <text x="525" y="204" fill="currentColor" font-size="10.5" text-anchor="middle">相异出 1，相同出 0（异或门）</text>
+            </svg>
+            <figcaption>图 5-2s2：例题 1 两种 4 门对称结构的逐级电平真值推演对照</figcaption>
+          </figure>
         </div>
 
         <div class="example-box">
@@ -355,7 +602,7 @@
               <circle cx="401" cy="107" r="4.5" fill="#fff" stroke="#dc2626" stroke-width="2" />
               <text x="372" y="111" fill="currentColor" font-size="10" text-anchor="middle">G₄</text>
               <line x1="406" y1="107" x2="455" y2="107" stroke="#dc2626" stroke-width="2" />
-              <text x="462" y="111" fill="#dc2626" font-size="12" font-weight="bold">F = MA + M̄B</text>
+              <text x="430" y="94" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">F = MA + M̄B</text>
               <!-- Mode Box -->
               <rect x="490" y="55" width="170" height="105" rx="6" fill="rgba(37,99,235,0.06)" stroke="currentColor" stroke-width="1.2" opacity="0.9" />
               <text x="575" y="76" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">控制端 M 选通表</text>
@@ -364,6 +611,25 @@
               <text x="575" y="134" fill="#059669" font-size="11" text-anchor="middle">M = 0 → F = B（选通 B）</text>
             </svg>
             <figcaption>图 5-1b：二选一信号选通电路原理图与控制端 M 选通逻辑</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2选1数据选择器等效波形选通示意图">
+              <rect x="0" y="0" width="700" height="185" fill="none" />
+              <text x="350" y="22" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">二选一选通电路（F = MA + M̄B）时序波形验证</text>
+              <text x="38" y="54" fill="#d97706" font-size="12" font-weight="bold">M</text>
+              <polyline points="68,42 350,42 350,64 650,64" fill="none" stroke="#d97706" stroke-width="2.2" />
+              <text x="210" y="36" fill="#d97706" font-size="10.5" text-anchor="middle">M=1 (选通 A 路)</text>
+              <text x="500" y="56" fill="#d97706" font-size="10.5" text-anchor="middle">M=0 (选通 B 路)</text>
+              <text x="38" y="92" fill="#2563eb" font-size="12" font-weight="bold">A</text>
+              <polyline points="68,98 130,98 130,78 210,78 210,98 280,98 280,78 650,78" fill="none" stroke="#2563eb" stroke-width="1.8" />
+              <text x="38" y="130" fill="#059669" font-size="12" font-weight="bold">B</text>
+              <polyline points="68,116 420,116 420,136 500,136 500,116 580,116 580,136 650,136" fill="none" stroke="#059669" stroke-width="1.8" />
+              <text x="38" y="168" fill="#dc2626" font-size="12" font-weight="bold">F</text>
+              <polyline points="68,172 130,172 130,152 210,152 210,172 280,172 280,152 350,152 420,152 420,172 500,172 500,152 580,152 580,172 650,172" fill="none" stroke="#dc2626" stroke-width="2.4" />
+              <line x1="350" y1="34" x2="350" y2="178" stroke="currentColor" stroke-width="1" stroke-dasharray="4,3" opacity="0.45" />
+            </svg>
+            <figcaption>图 5-2s3：二选一信号选通电路（MUX）在不同控制端 M 下的输出波形追踪</figcaption>
           </figure>
         </div>
 
@@ -409,6 +675,70 @@
         </figure>
         <p>观察图 5-1a 可以看出，分析任何组合逻辑电路都遵循“先逐级写中间变量、再整体求反化简、最后按控制端分类归纳功能”的固定路径，避免一上来就死算 8 行真值表。</p>
 
+        
+        <div class="anim-card" id="lec05-anim-1" data-anim-mode="circuit"
+             data-captions='["状态 1 (M=1, A=0, B=1)：M=1 开启 G₂ 与非门，A=0 使 (MA)&#39;=1；同时 M&#39;=0 封锁 G₃ 使 (M&#39;B)&#39;=1，最终 G₄ 输出 F=0（成功选通 A）。","状态 2 (M=1, A=1, B=0)：M=1 且 A=1 使 (MA)&#39;=0；M&#39;=0 封锁 G₃ 使 (M&#39;B)&#39;=1，G₄ 有一端为 0 立即输出 F=1（选通 A）。","状态 3 (M=0, A=1, B=0)：M=0 封锁 G₂ 使 (MA)&#39;=1；M&#39;=1 开启 G₃，B=0 使 (M&#39;B)&#39;=1，最终 G₄ 输出 F=0（成功选通 B）。","状态 4 (M=0, A=0, B=1)：M=0 封锁 G₂ 使 (MA)&#39;=1；M&#39;=1 且 B=1 使 (M&#39;B)&#39;=0，G₄ 有一端为 0 输出 F=1（选通 B）。"]'>
+          <div class="box-title">🌊 交互动画：二选一电路逐级传值与控制端选通演示</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="二选一电路逐级传值交互动画">
+              <rect x="0" y="0" width="640" height="200" fill="#f8fafc" rx="8" />
+              <text x="320" y="22" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">组合分析逐级传值：F = MA + M̄B 信号流</text>
+              <text x="30" y="58" fill="#2563eb" font-size="12" font-weight="bold" data-sym="D0">A</text>
+              <text x="30" y="104" fill="#d97706" font-size="12" font-weight="bold" data-sym="S0">M</text>
+              <text x="30" y="158" fill="#059669" font-size="12" font-weight="bold" data-sym="D1">B</text>
+              <!-- Static gates -->
+              <polygon points="105,90 105,114 130,102" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+              <circle cx="135" cy="102" r="4" fill="#fff" stroke="#d97706" stroke-width="1.6" />
+              <text x="118" y="82" fill="#92400e" font-size="10" text-anchor="middle">G1</text>
+              <rect x="200" y="42" width="54" height="36" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+              <text x="227" y="64" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">G2 &amp;</text>
+              <rect x="200" y="132" width="54" height="36" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+              <text x="227" y="154" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">G3 &amp;</text>
+              <rect x="345" y="84" width="58" height="40" rx="5" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+              <text x="374" y="108" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">G4 &amp;</text>
+              <!-- Flow wires per state -->
+              <g transform="translate(0,0)" data-step="1">
+                <path class="flow-wire" d="M48,54 L200,54 M48,100 L82,100 L82,68 L200,68 M254,60 L315,60 L315,96 L345,96" fill="none" stroke="#2563eb" stroke-width="2.2" />
+                <text x="295" y="48" fill="#2563eb" font-size="10.5" font-weight="bold">(MA)&#39;=1</text>
+                <text x="295" y="168" fill="#64748b" font-size="10.5">(M&#39;B)&#39;=1</text>
+                <rect x="445" y="82" width="165" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4" />
+                <text x="527" y="101" fill="#1e40af" font-size="11.5" font-weight="bold" text-anchor="middle">F = (1·1)&#39; = 0</text>
+                <text x="527" y="118" fill="#475569" font-size="10" text-anchor="middle">M=1 选通 A=0</text>
+              </g>
+              <g transform="translate(0,0)" data-step="2">
+                <path class="flow-wire" d="M48,54 L200,54 M48,100 L82,100 L82,68 L200,68 M254,60 L315,60 L315,96 L345,96 M403,104 L445,104" fill="none" stroke="#dc2626" stroke-width="2.4" />
+                <text x="295" y="48" fill="#dc2626" font-size="10.5" font-weight="bold">(MA)&#39;=0</text>
+                <text x="295" y="168" fill="#64748b" font-size="10.5">(M&#39;B)&#39;=1</text>
+                <rect x="445" y="82" width="165" height="44" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+                <text x="527" y="101" fill="#991b1b" font-size="11.5" font-weight="bold" text-anchor="middle">F = (0·1)&#39; = 1</text>
+                <text x="527" y="118" fill="#475569" font-size="10" text-anchor="middle">M=1 选通 A=1</text>
+              </g>
+              <g transform="translate(0,0)" data-step="3">
+                <path class="flow-wire" d="M48,100 L105,100 M139,102 L170,102 L170,142 L200,142 M48,156 L200,156 M254,150 L315,150 L315,112 L345,112" fill="none" stroke="#059669" stroke-width="2.2" />
+                <text x="295" y="48" fill="#64748b" font-size="10.5">(MA)&#39;=1</text>
+                <text x="295" y="168" fill="#059669" font-size="10.5" font-weight="bold">(M&#39;B)&#39;=1</text>
+                <rect x="445" y="82" width="165" height="44" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
+                <text x="527" y="101" fill="#065f46" font-size="11.5" font-weight="bold" text-anchor="middle">F = (1·1)&#39; = 0</text>
+                <text x="527" y="118" fill="#475569" font-size="10" text-anchor="middle">M=0 选通 B=0</text>
+              </g>
+              <g transform="translate(0,0)" data-step="4">
+                <path class="flow-wire" d="M48,100 L105,100 M139,102 L170,102 L170,142 L200,142 M48,156 L200,156 M254,150 L315,150 L315,112 L345,112 M403,104 L445,104" fill="none" stroke="#dc2626" stroke-width="2.4" />
+                <text x="295" y="48" fill="#64748b" font-size="10.5">(MA)&#39;=1</text>
+                <text x="295" y="168" fill="#dc2626" font-size="10.5" font-weight="bold">(M&#39;B)&#39;=0</text>
+                <rect x="445" y="82" width="165" height="44" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" />
+                <text x="527" y="101" fill="#991b1b" font-size="11.5" font-weight="bold" text-anchor="middle">F = (1·0)&#39; = 1</text>
+                <text x="527" y="118" fill="#475569" font-size="10" text-anchor="middle">M=0 选通 B=1</text>
+              </g>
+            </svg>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="anim-btn active" data-circuit-switch="1">M=1, A=0, B=1</button>
+              <button type="button" class="anim-btn" data-circuit-switch="2">M=1, A=1, B=0</button>
+              <button type="button" class="anim-btn" data-circuit-switch="3">M=0, A=1, B=0</button>
+              <button type="button" class="anim-btn" data-circuit-switch="4">M=0, A=0, B=1</button>
+            </div>
+          </div>
+        </div>
+
         <!-- 小节 3 -->
         <h2 id="sec-3">3. 组合逻辑电路设计六步法（必考大题） <span class="exam-tag badge-high">期末必考</span></h2>
 
@@ -424,8 +754,47 @@
             </ul>
           </li>
           <li><strong>第 5 步（绘制标准逻辑电路图）</strong>：对照变换后的表达式画出规范的逻辑图（建议使用国标矩形框符号：与非门框内写 <code>&amp;</code> 加输出小圆圈，或非门写 <code>≥1</code> 加输出小圆圈，输入输出标号清晰）。</li>
-          <li><strong>第 6 步（芯片选型与引脚连线，实验/工程题必做）</strong>：如果题目指定用某型号芯片（如 74LS00 四2输入与非门、74LS20 双4输入与非门），则清点所需门的数量与扇入数，查引脚图在逻辑图上标出具体管脚号，并接好电源 $V_{CC}$ 与地 $\mathrm{GND}$。</li>
+          <li><strong>第 6 步（芯片选型与引脚连线，实验/工程题必做）</strong>：如果题目指定用某型号芯片（如 74LS00 四2输入与非门、74LS20 双4输入与非门），则清点所需门的数量与扇入数，查引脚图在逻辑图上标出具体管脚号，并接好电源 <span class="sym-ref" data-sym="V_CC">$V_{CC}$</span> 与地 <span class="sym-ref" data-sym="GND">$\mathrm{GND}$</span>。</li>
         </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="组合逻辑设计六步闭环流程">
+            <rect x="0" y="0" width="700" height="205" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">组合逻辑电路设计六步闭环流程图（考场 10 分大题满分路线）</text>
+            <!-- Row 1: 1 -> 2 -> 3 -->
+            <rect x="25" y="38" width="185" height="58" rx="7" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.6" />
+            <text x="117" y="58" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="middle">① 逻辑抽象</text>
+            <text x="117" y="78" fill="currentColor" font-size="10.5" text-anchor="middle">定义输入输出变量与 0/1 含义</text>
+            <line x1="210" y1="67" x2="255" y2="67" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="255,67 247,63 247,71" fill="currentColor" />
+            <rect x="255" y="38" width="185" height="58" rx="7" fill="rgba(217,119,6,0.1)" stroke="#d97706" stroke-width="1.6" />
+            <text x="347" y="58" fill="#d97706" font-size="11.5" font-weight="bold" text-anchor="middle">② 列真值表</text>
+            <text x="347" y="78" fill="currentColor" font-size="10.5" text-anchor="middle">列出 2ⁿ 组合与无关项 ×</text>
+            <line x1="440" y1="67" x2="485" y2="67" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="485,67 477,63 477,71" fill="currentColor" />
+            <rect x="485" y="38" width="185" height="58" rx="7" fill="rgba(124,58,237,0.1)" stroke="#7c3aed" stroke-width="1.6" />
+            <text x="577" y="58" fill="#7c3aed" font-size="11.5" font-weight="bold" text-anchor="middle">③ 卡诺图化简</text>
+            <text x="577" y="78" fill="currentColor" font-size="10.5" text-anchor="middle">格雷码排布，求最简与或式</text>
+            <!-- Down arrow -->
+            <line x1="577" y1="96" x2="577" y2="122" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="577,122 573,114 581,114" fill="currentColor" />
+            <!-- Row 2: 6 <- 5 <- 4 -->
+            <rect x="485" y="122" width="185" height="58" rx="7" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.6" />
+            <text x="577" y="142" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">④ 门型等效变换</text>
+            <text x="577" y="162" fill="currentColor" font-size="10.5" text-anchor="middle">摩根定律 / 双泡泡转全与非</text>
+            <line x1="485" y1="151" x2="440" y2="151" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="440,151 448,147 448,155" fill="currentColor" />
+            <rect x="255" y="122" width="185" height="58" rx="7" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="1.6" />
+            <text x="347" y="142" fill="#059669" font-size="11.5" font-weight="bold" text-anchor="middle">⑤ 画标准逻辑图</text>
+            <text x="347" y="162" fill="currentColor" font-size="10.5" text-anchor="middle">国标符号，标清信号与反相</text>
+            <line x1="255" y1="151" x2="210" y2="151" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="210,151 218,147 218,155" fill="currentColor" />
+            <rect x="25" y="122" width="185" height="58" rx="7" fill="rgba(14,116,144,0.1)" stroke="#0e7490" stroke-width="1.6" />
+            <text x="117" y="142" fill="#0e7490" font-size="11.5" font-weight="bold" text-anchor="middle">⑥ 选芯片与查验证</text>
+            <text x="117" y="162" fill="currentColor" font-size="10.5" text-anchor="middle">配引脚/Vcc/GND 并防冒险</text>
+          </svg>
+          <figcaption>图 5-3s1：组合逻辑电路设计六步闭环流程图</figcaption>
+        </figure>
 
         <div class="pitfall-box">
           <div class="box-title">⚠️ 防坑警示：全用与非门/或非门变换的 3 大经典丢分点</div>
@@ -541,6 +910,45 @@
           <figcaption>图 5-1b：加双泡泡（Bubble Pushing）直觉图解法——利用摩根定律 5 秒完成与-或到全与非门变换</figcaption>
         </figure>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="或门与与门推泡泡等价变换对照">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">推泡泡（Bubble Pushing）两大核心等价变形（摩根定律图形版）</text>
+            <line x1="350" y1="32" x2="350" y2="172" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+            <!-- Left: OR with input bubbles == NAND -->
+            <text x="175" y="42" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">变形 A：输入带泡泡或门 ≡ 与非门</text>
+            <path d="M85,68 Q94,88 85,108 L112,108 Q130,108 140,88 Q130,68 112,68 Z" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.8" />
+            <circle cx="80" cy="78" r="4" fill="#fff" stroke="#dc2626" stroke-width="1.8" />
+            <circle cx="80" cy="98" r="4" fill="#fff" stroke="#dc2626" stroke-width="1.8" />
+            <line x1="45" y1="78" x2="76" y2="78" stroke="currentColor" stroke-width="1.5" />
+            <line x1="45" y1="98" x2="76" y2="98" stroke="currentColor" stroke-width="1.5" />
+            <line x1="140" y1="88" x2="165" y2="88" stroke="currentColor" stroke-width="1.5" />
+            <text x="182" y="93" fill="currentColor" font-size="16" font-weight="bold" text-anchor="middle">≡</text>
+            <path d="M215,68 L240,68 A18,20 0 0,1 240,108 L215,108 Z" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.8" />
+            <circle cx="263" cy="88" r="4.5" fill="#fff" stroke="#059669" stroke-width="1.8" />
+            <line x1="195" y1="78" x2="215" y2="78" stroke="currentColor" stroke-width="1.5" />
+            <line x1="195" y1="98" x2="215" y2="98" stroke="currentColor" stroke-width="1.5" />
+            <line x1="268" y1="88" x2="295" y2="88" stroke="currentColor" stroke-width="1.5" />
+            <text x="175" y="148" fill="currentColor" font-size="11.5" text-anchor="middle">X̄ + Ȳ = (X · Y)̄（把两级与-或变全与非）</text>
+            <!-- Right: AND with input bubbles == NOR -->
+            <text x="525" y="42" fill="#d97706" font-size="12" font-weight="bold" text-anchor="middle">变形 B：输入带泡泡与门 ≡ 或非门</text>
+            <path d="M435,68 L460,68 A18,20 0 0,1 460,108 L435,108 Z" fill="rgba(217,119,6,0.1)" stroke="#d97706" stroke-width="1.8" />
+            <circle cx="430" cy="78" r="4" fill="#fff" stroke="#dc2626" stroke-width="1.8" />
+            <circle cx="430" cy="98" r="4" fill="#fff" stroke="#dc2626" stroke-width="1.8" />
+            <line x1="395" y1="78" x2="426" y2="78" stroke="currentColor" stroke-width="1.5" />
+            <line x1="395" y1="98" x2="426" y2="98" stroke="currentColor" stroke-width="1.5" />
+            <line x1="478" y1="88" x2="505" y2="88" stroke="currentColor" stroke-width="1.5" />
+            <text x="522" y="93" fill="currentColor" font-size="16" font-weight="bold" text-anchor="middle">≡</text>
+            <path d="M555,68 Q564,88 555,108 L582,108 Q600,108 610,88 Q600,68 582,68 Z" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="1.8" />
+            <circle cx="615" cy="88" r="4.5" fill="#fff" stroke="#7c3aed" stroke-width="1.8" />
+            <line x1="535" y1="78" x2="559" y2="78" stroke="currentColor" stroke-width="1.5" />
+            <line x1="535" y1="98" x2="559" y2="98" stroke="currentColor" stroke-width="1.5" />
+            <line x1="620" y1="88" x2="648" y2="88" stroke="currentColor" stroke-width="1.5" />
+            <text x="525" y="148" fill="currentColor" font-size="11.5" text-anchor="middle">X̄ · Ȳ = (X + Y)̄（把两级或-与变全或非）</text>
+          </svg>
+          <figcaption>图 5-3s2：双泡泡变换核心等价变形——输入带泡泡的或门/与门与与非/或非门互换</figcaption>
+        </figure>
+
         <div class="example-box">
           <div class="box-title">📝 经典例题 3：三人表决器设计与 74LS00/74LS20 芯片实现（PPT Slide 010~014）</div>
           <p><strong>题目：</strong>设计一个三人表决电路（表决人 $A, B, C$）。每人一个按键，同意则按下，不同意则不按。结果用指示灯表示：“通过”（多数同意，即至少 2 人同意）则绿灯亮，“否决”则红灯亮。要求画出逻辑图，并转化为<strong>全与非门</strong>实现，给出基于 74LS00 和 74LS20 的芯片实现方案。</p>
@@ -558,6 +966,45 @@
           <figure class="figure-card">
             <img src="../assets/ppt_img/lec05/s011_img1.png" alt="三人表决电路卡诺图化简网格" />
             <figcaption>图 5-2b：三人表决电路三变量卡诺图化简网格与相邻最小项圈选示意（来源：第 5 讲 PPT 第 11 页）</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三人表决器卡诺图三个两两重叠圈解析">
+              <rect x="0" y="0" width="680" height="195" fill="none" />
+              <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">三人表决器卡诺图三圈重叠覆盖解析：Y = AB + AC + BC</text>
+              <!-- K-map grid -->
+              <rect x="95" y="55" width="240" height="100" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <line x1="95" y1="105" x2="335" y2="105" stroke="currentColor" stroke-width="1" />
+              <line x1="155" y1="55" x2="155" y2="155" stroke="currentColor" stroke-width="1" />
+              <line x1="215" y1="55" x2="215" y2="155" stroke="currentColor" stroke-width="1" />
+              <line x1="275" y1="55" x2="275" y2="155" stroke="currentColor" stroke-width="1" />
+              <text x="72" y="84" fill="currentColor" font-size="11" text-anchor="end">A=0</text>
+              <text x="72" y="134" fill="currentColor" font-size="11" text-anchor="end">A=1</text>
+              <text x="125" y="46" fill="currentColor" font-size="11" text-anchor="middle">00</text>
+              <text x="185" y="46" fill="currentColor" font-size="11" text-anchor="middle">01</text>
+              <text x="245" y="46" fill="currentColor" font-size="11" text-anchor="middle">11</text>
+              <text x="305" y="46" fill="currentColor" font-size="11" text-anchor="middle">10</text>
+              <!-- Values -->
+              <text x="125" y="85" fill="currentColor" font-size="12" opacity="0.5" text-anchor="middle">0</text>
+              <text x="185" y="85" fill="currentColor" font-size="12" opacity="0.5" text-anchor="middle">0</text>
+              <text x="245" y="85" fill="#059669" font-size="13" font-weight="bold" text-anchor="middle">1 (m₃)</text>
+              <text x="305" y="85" fill="currentColor" font-size="12" opacity="0.5" text-anchor="middle">0</text>
+              <text x="125" y="135" fill="currentColor" font-size="12" opacity="0.5" text-anchor="middle">0</text>
+              <text x="185" y="135" fill="#2563eb" font-size="13" font-weight="bold" text-anchor="middle">1 (m₅)</text>
+              <text x="245" y="135" fill="#dc2626" font-size="13" font-weight="bold" text-anchor="middle">1 (m₇)</text>
+              <text x="305" y="135" fill="#d97706" font-size="13" font-weight="bold" text-anchor="middle">1 (m₆)</text>
+              <!-- Loops -->
+              <rect x="223" y="62" width="44" height="86" rx="8" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2" />
+              <rect x="163" y="112" width="104" height="36" rx="8" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="2" />
+              <rect x="225" y="115" width="102" height="30" rx="8" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="2" stroke-dasharray="4,2" />
+              <!-- Legend -->
+              <rect x="370" y="55" width="285" height="100" rx="8" fill="rgba(37,99,235,0.05)" stroke="currentColor" stroke-width="1.2" />
+              <text x="385" y="80" fill="#059669" font-size="11.5" font-weight="bold">● 绿圈 (m₃, m₇) → BC（B,C 均同意）</text>
+              <text x="385" y="106" fill="#2563eb" font-size="11.5" font-weight="bold">● 蓝圈 (m₅, m₇) → AC（A,C 均同意）</text>
+              <text x="385" y="132" fill="#d97706" font-size="11.5" font-weight="bold">● 橙圈 (m₆, m₇) → AB（A,B 均同意）</text>
+              <text x="340" y="178" fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">m₇(111) 被三个圈重复覆盖，保证任意两人同意即输出 1</text>
+            </svg>
+            <figcaption>图 5-3s3：三人多数表决器卡诺图三圈重叠覆盖与物理含义解析</figcaption>
           </figure>
 
           <ol start="3">
@@ -726,11 +1173,50 @@
             </svg>
             <figcaption>图 5-3c：交通灯故障监测完整全与非门电路图（3 路反相 + 3 路前级与非 + 末级 3 输入与非输出报警）</figcaption>
           </figure>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="交通灯故障监测卡诺图圈选推导">
+              <rect x="0" y="0" width="680" height="195" fill="none" />
+              <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">例题 4 交通灯故障报警卡诺图圈选：Z = RY + RG + R̄ȲḠ</text>
+              <rect x="75" y="55" width="240" height="100" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <line x1="75" y1="105" x2="315" y2="105" stroke="currentColor" stroke-width="1" />
+              <line x1="135" y1="55" x2="135" y2="155" stroke="currentColor" stroke-width="1" />
+              <line x1="195" y1="55" x2="195" y2="155" stroke="currentColor" stroke-width="1" />
+              <line x1="255" y1="55" x2="255" y2="155" stroke="currentColor" stroke-width="1" />
+              <text x="56" y="84" fill="currentColor" font-size="11" text-anchor="end">R=0</text>
+              <text x="56" y="134" fill="currentColor" font-size="11" text-anchor="end">R=1</text>
+              <text x="105" y="46" fill="currentColor" font-size="11" text-anchor="middle">YG=00</text>
+              <text x="165" y="46" fill="currentColor" font-size="11" text-anchor="middle">01</text>
+              <text x="225" y="46" fill="currentColor" font-size="11" text-anchor="middle">11</text>
+              <text x="285" y="46" fill="currentColor" font-size="11" text-anchor="middle">10</text>
+              <!-- Row R=0 -->
+              <text x="105" y="85" fill="#7c3aed" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+              <text x="165" y="85" fill="#059669" font-size="12" text-anchor="middle">0 (绿)</text>
+              <text x="225" y="85" fill="#059669" font-size="12" text-anchor="middle">0 (黄绿)</text>
+              <text x="285" y="85" fill="#059669" font-size="12" text-anchor="middle">0 (黄)</text>
+              <!-- Row R=1 -->
+              <text x="105" y="135" fill="#059669" font-size="12" text-anchor="middle">0 (红)</text>
+              <text x="165" y="135" fill="#dc2626" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+              <text x="225" y="135" fill="#dc2626" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+              <text x="285" y="135" fill="#dc2626" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+              <!-- Loops -->
+              <rect x="85" y="63" width="40" height="34" rx="7" fill="rgba(124,58,237,0.14)" stroke="#7c3aed" stroke-width="2" />
+              <rect x="145" y="113" width="100" height="34" rx="7" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="2" />
+              <rect x="205" y="116" width="100" height="28" rx="7" fill="rgba(217,119,6,0.14)" stroke="#d97706" stroke-width="2" stroke-dasharray="4,2" />
+              <!-- Legend -->
+              <rect x="350" y="55" width="305" height="100" rx="8" fill="rgba(220,38,38,0.05)" stroke="currentColor" stroke-width="1.2" />
+              <text x="365" y="80" fill="#7c3aed" font-size="11.5" font-weight="bold">● 紫圈 (000) → R̄ȲḠ（三灯全灭故障）</text>
+              <text x="365" y="106" fill="#dc2626" font-size="11.5" font-weight="bold">● 红圈 (101,111) → RG（红绿同亮故障）</text>
+              <text x="365" y="132" fill="#d97706" font-size="11.5" font-weight="bold">● 橙圈 (111,110) → RY（红黄同亮故障）</text>
+              <text x="340" y="178" fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">4 种正常状态置 0，其余 4 种故障状态圈为 3 个最简与项</text>
+            </svg>
+            <figcaption>图 5-3s4：交通灯故障监测卡诺图化简与故障状态物理对应</figcaption>
+          </figure>
         </div>
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 5：含约束项的 8421 BCD 检码电路设计（PPT Slide 018）</div>
-          <p><strong>题目：</strong>设计一个检码电路，输入是 8421 BCD 码的四位二进制数 $D, C, B, A$（$D$ 为最高位，$A$ 为最低位）。当输入的十进制数<strong>能被 2 或 3 整除</strong>时，输出 $F=1$，否则 $F=0$。要求：列出真值表，用卡诺图化简，写出最简与或式和全与非表达式。</p>
+          <p><strong>题目：</strong>设计一个检码电路，输入是 8421 BCD 码的四位二进制数 $D, C, B, A$（<span class="sym-ref" data-sym="D">$D$</span> 为最高位，$A$ 为最低位）。当输入的十进制数<strong>能被 2 或 3 整除</strong>时，输出 $F=1$，否则 $F=0$。要求：列出真值表，用卡诺图化简，写出最简与或式和全与非表达式。</p>
           <p><strong>解：</strong></p>
           <ol>
             <li><strong>分析有效输入与约束项</strong>：
@@ -758,7 +1244,7 @@
                 <li>第 1 列（$BA=00$）四个格（0, 4, 12, 8）构成一个 4 格大圈 → $\overline{B}\overline{A}$；</li>
                 <li>第 4 列（$BA=10$）四个格（2, 6, 14, 10）与第 1 列不合圈，但第 4 列自身 4 格成圈 → $B\overline{A}$；进一步看，第 1 列与第 4 列左右相邻，居然可以合并成 <strong>8 格超大圈</strong>！消去 $D, C, B$，只剩 $\overline{A}$（物理含义：凡是最低位 $A=0$ 的偶数都能被 2 整除！）；</li>
                 <li>第 3、4 行（$DC=11, 10$）共 8 个格（其中 8, 9 为 1，其余 6 个均为 $\times$）也可以直接圈成 <strong>8 格超大圈</strong>？不对，先看剩下没被 $\overline{A}$ 覆盖的 1：还剩 $m_3(0011)$ 和 $m_9(1001)$！</li>
-                <li>把 $m_9(1001)$ 所在的下两行全圈（8, 9, 11, 10, 12, 13, 15, 14 共 8 格）→ 得到项 $D$；</li>
+                <li>把 $m_9(1001)$ 所在的下两行全圈（8, 9, 11, 10, 12, 13, 15, 14 共 8 格）→ 得到项 <span class="sym-ref" data-sym="D">$D$</span>；</li>
                 <li>剩下 $m_3(0011)$ 只能与旁边的 $m_2(0010)$ 圈成 2 格圈 → 得到项 $\overline{D}\overline{C}B$。</li>
               </ul>
               因此最简与或式为：
@@ -803,6 +1289,57 @@
               <text x="518" y="87" fill="#2563eb" font-size="12" font-weight="bold">输出 F（整除 2 或 3）</text>
             </svg>
             <figcaption>图 5-3d：8421 BCD 码整除 2 或 3 检码器最简全与非门电路图（利用约束项化简为仅 4 个门）</figcaption>
+          </figure>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 680 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8421 BCD整除2或3约束项卡诺图大圈化简">
+              <rect x="0" y="0" width="680" height="215" fill="none" />
+              <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">例题 5：巧用 6 个无效伪码（×）扩大卡诺圈 → F = Ā + D + C̄B</text>
+              <rect x="75" y="52" width="240" height="128" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <line x1="75" y1="84" x2="315" y2="84" stroke="currentColor" stroke-width="1" />
+              <line x1="75" y1="116" x2="315" y2="116" stroke="currentColor" stroke-width="1" />
+              <line x1="75" y1="148" x2="315" y2="148" stroke="currentColor" stroke-width="1" />
+              <line x1="135" y1="52" x2="135" y2="180" stroke="currentColor" stroke-width="1" />
+              <line x1="195" y1="52" x2="195" y2="180" stroke="currentColor" stroke-width="1" />
+              <line x1="255" y1="52" x2="255" y2="180" stroke="currentColor" stroke-width="1" />
+              <text x="58" y="72" fill="currentColor" font-size="10.5" text-anchor="end">DC=00</text>
+              <text x="58" y="104" fill="currentColor" font-size="10.5" text-anchor="end">01</text>
+              <text x="58" y="136" fill="currentColor" font-size="10.5" text-anchor="end">11</text>
+              <text x="58" y="168" fill="currentColor" font-size="10.5" text-anchor="end">10</text>
+              <text x="105" y="44" fill="currentColor" font-size="10.5" text-anchor="middle">BA=00</text>
+              <text x="165" y="44" fill="currentColor" font-size="10.5" text-anchor="middle">01</text>
+              <text x="225" y="44" fill="currentColor" font-size="10.5" text-anchor="middle">11</text>
+              <text x="285" y="44" fill="currentColor" font-size="10.5" text-anchor="middle">10</text>
+              <!-- Cells -->
+              <text x="105" y="73" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+              <text x="165" y="73" fill="currentColor" font-size="12" opacity="0.45" text-anchor="middle">0</text>
+              <text x="225" y="73" fill="#d97706" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+              <text x="285" y="73" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+              <text x="105" y="105" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+              <text x="165" y="105" fill="currentColor" font-size="12" opacity="0.45" text-anchor="middle">0</text>
+              <text x="225" y="105" fill="currentColor" font-size="12" opacity="0.45" text-anchor="middle">0</text>
+              <text x="285" y="105" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+              <text x="105" y="137" fill="#7c3aed" font-size="12" text-anchor="middle">×</text>
+              <text x="165" y="137" fill="#7c3aed" font-size="12" text-anchor="middle">×</text>
+              <text x="225" y="137" fill="#7c3aed" font-size="12" text-anchor="middle">×</text>
+              <text x="285" y="137" fill="#7c3aed" font-size="12" text-anchor="middle">×</text>
+              <text x="105" y="169" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+              <text x="165" y="169" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">1</text>
+              <text x="225" y="169" fill="#7c3aed" font-size="12" text-anchor="middle">×</text>
+              <text x="285" y="169" fill="#7c3aed" font-size="12" text-anchor="middle">×</text>
+              <!-- Loops -->
+              <rect x="82" y="120" width="226" height="56" rx="8" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="2" />
+              <rect x="202" y="56" width="106" height="24" rx="6" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="1.8" />
+              <rect x="82" y="56" width="46" height="120" rx="6" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,2" />
+              <rect x="262" y="56" width="46" height="120" rx="6" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,2" />
+              <!-- Legend -->
+              <rect x="348" y="52" width="310" height="128" rx="8" fill="rgba(124,58,237,0.05)" stroke="currentColor" stroke-width="1.2" />
+              <text x="364" y="78" fill="#2563eb" font-size="11.5" font-weight="bold">● 蓝圈 (第1列+第4列 8格) → Ā（偶数）</text>
+              <text x="364" y="106" fill="#059669" font-size="11.5" font-weight="bold">● 绿圈 (下两行 8格含×) → D（8 与 9）</text>
+              <text x="364" y="134" fill="#d97706" font-size="11.5" font-weight="bold">● 橙圈 (m₂,m₃ 与 m₁₀,m₁₁) → C̄B（含 3）</text>
+              <text x="364" y="162" fill="currentColor" font-size="10.5" opacity="0.85">若不利用 ×，则无法合并成 8 格大圈！</text>
+            </svg>
+            <figcaption>图 5-3s5：利用无效伪码约束项（×）将孤立最小项扩大为 8 格/4 格超大卡诺圈</figcaption>
           </figure>
 
           <figure class="figure-card">
@@ -908,6 +1445,32 @@
             </svg>
             <figcaption>图 5-4b：8421 BCD 码转余 3 码四路输出的卡诺图画圈化简总览</figcaption>
           </figure>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8421 BCD转余3码加3算术映射原理图">
+              <rect x="0" y="0" width="700" height="185" fill="none" />
+              <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">8421 BCD 转余 3 码的算术本质：E = B + 0011₂（自补码对称性）</text>
+              <rect x="35" y="45" width="170" height="105" rx="8" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6" />
+              <text x="120" y="68" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">输入 8421 BCD</text>
+              <text x="120" y="94" fill="currentColor" font-size="11" text-anchor="middle">0 → 0000</text>
+              <text x="120" y="114" fill="currentColor" font-size="11" text-anchor="middle">5 → 0101</text>
+              <text x="120" y="134" fill="currentColor" font-size="11" text-anchor="middle">9 → 1001</text>
+              <line x1="205" y1="97" x2="275" y2="97" stroke="currentColor" stroke-width="2" />
+              <polygon points="275,97 267,93 267,101" fill="currentColor" />
+              <rect x="275" y="55" width="150" height="84" rx="8" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="1.8" />
+              <text x="350" y="88" fill="#d97706" font-size="12.5" font-weight="bold" text-anchor="middle">固定加常数 3</text>
+              <text x="350" y="114" fill="currentColor" font-size="12" font-family="monospace" text-anchor="middle">+ 0011₂</text>
+              <line x1="425" y1="97" x2="495" y2="97" stroke="currentColor" stroke-width="2" />
+              <polygon points="495,97 487,93 487,101" fill="currentColor" />
+              <rect x="495" y="45" width="170" height="105" rx="8" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.6" />
+              <text x="580" y="68" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">输出 余 3 码</text>
+              <text x="580" y="94" fill="currentColor" font-size="11" text-anchor="middle">0011 (十进制 3)</text>
+              <text x="580" y="114" fill="currentColor" font-size="11" text-anchor="middle">1000 (十进制 8)</text>
+              <text x="580" y="134" fill="currentColor" font-size="11" text-anchor="middle">1100 (十进制 12)</text>
+              <text x="350" y="172" fill="currentColor" font-size="11" opacity="0.85" text-anchor="middle">0 与 9 编码按位互反（0011 ↔ 1100），天然具备“对 9 自补”特性</text>
+            </svg>
+            <figcaption>图 5-3s6：8421 BCD 转余 3 码的二进制加 3 算术映射与自补特性</figcaption>
+          </figure>
         </div>
 
         <p><strong>关于“简易真值表”（PPT Slide 024）的审慎提示：</strong>在部分简单问题中，有些同学喜欢把几个无关紧要的输入条件合并写成带有 <code>×</code> 的“压缩/简易真值表”以减少行数。但老师在 PPT 第 24 页特别提醒：<em>“并不是所有的问题都能容易地建立简易真值表，切忌把捷径当成万能公式。”</em>对于初学者和考场大题，老老实实按自然二进制顺序列全 $2^n$ 行标准真值表（4 变量最多也就 16 行，不到 1 分钟就能写完），是最稳妥、零漏项、且阅卷老师最认可的做法。</p>
@@ -920,6 +1483,109 @@
           <li><strong>指定门电路变换正确（2 分）</strong>：若题目指定“全用与非门”或“全用或非门”，必须给出完整的摩根定律变换式，不可只写与或式就完事。</li>
           <li><strong>逻辑图标准整洁（2 分）</strong>：门符号与变换后的表达式逐项一一对应，输入端不漏反相处理，输出端标号清晰。</li>
         </ol>
+
+        
+        <div class="anim-card" id="lec05-anim-2" data-anim-mode="stepper"
+             data-captions='["第 1 步：写出最简与或式 F = AB + CD，对应前级两个与门 + 后级一个或门。","第 2 步：在每根内部连线上成对插入“双泡泡”（两次求反等价不变，逻辑功能丝毫未变）。","第 3 步：推动右端泡泡进入或门，依据摩根定律“输入带泡泡的或门 ≡ 与非门”完成整体替换！","第 4 步：全部转化为 3 个两输入与非门实现，零手工代数拆括号！"]'>
+          <div class="box-title">🫧 交互动画：双泡泡（Bubble Pushing）逐步推送变全与非门</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="双泡泡逐步推送动画">
+              <rect x="0" y="0" width="640" height="190" fill="#f8fafc" rx="8" />
+              <text x="320" y="22" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">Bubble Pushing 四步直观变换：F = AB + CD → 全与非门</text>
+              <g transform="translate(0,0)" data-step="1" data-cumulative>
+                <rect x="55" y="46" width="62" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+                <text x="86" y="68" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">AND₁</text>
+                <rect x="55" y="114" width="62" height="36" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+                <text x="86" y="136" fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle">AND₂</text>
+                <line x1="117" y1="64" x2="210" y2="86" stroke="#475569" stroke-width="1.8" />
+                <line x1="117" y1="132" x2="210" y2="110" stroke="#475569" stroke-width="1.8" />
+                <rect x="210" y="76" width="68" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+                <text x="244" y="102" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">OR (≥1)</text>
+              </g>
+              <g transform="translate(0,0)" data-step="2">
+                <circle cx="123" cy="64" r="5" fill="#fff" stroke="#dc2626" stroke-width="2" />
+                <circle cx="165" cy="75" r="5" fill="#fff" stroke="#dc2626" stroke-width="2" />
+                <circle cx="123" cy="132" r="5" fill="#fff" stroke="#dc2626" stroke-width="2" />
+                <circle cx="165" cy="121" r="5" fill="#fff" stroke="#dc2626" stroke-width="2" />
+                <text x="148" y="45" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">加双泡泡 (X&#39;&#39;=X)</text>
+              </g>
+              <g transform="translate(0,0)" data-step="3">
+                <circle cx="123" cy="64" r="5" fill="#fff" stroke="#dc2626" stroke-width="2" />
+                <circle cx="204" cy="86" r="5" fill="#fff" stroke="#059669" stroke-width="2" />
+                <circle cx="123" cy="132" r="5" fill="#fff" stroke="#dc2626" stroke-width="2" />
+                <circle cx="204" cy="110" r="5" fill="#fff" stroke="#059669" stroke-width="2" />
+                <text x="244" y="142" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">反相输入或 ≡ 与非门！</text>
+              </g>
+              <g transform="translate(0,0)" data-step="4">
+                <rect x="380" y="46" width="66" height="36" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+                <text x="413" y="68" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">NAND₁</text>
+                <circle cx="451" cy="64" r="4.5" fill="#fff" stroke="#059669" stroke-width="1.8" />
+                <rect x="380" y="114" width="66" height="36" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+                <text x="413" y="136" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">NAND₂</text>
+                <circle cx="451" cy="132" r="4.5" fill="#fff" stroke="#059669" stroke-width="1.8" />
+                <line x1="456" y1="64" x2="515" y2="88" stroke="#059669" stroke-width="1.8" />
+                <line x1="456" y1="132" x2="515" y2="108" stroke="#059669" stroke-width="1.8" />
+                <rect x="515" y="76" width="70" height="44" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+                <text x="550" y="102" fill="#065f46" font-size="11" font-weight="bold" text-anchor="middle">NAND₃</text>
+                <circle cx="590" cy="98" r="4.5" fill="#fff" stroke="#059669" stroke-width="1.8" />
+                <text x="485" y="168" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">全与非门定型！</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+
+        <div class="anim-card" id="lec05-anim-3" data-anim-mode="circuit"
+             data-captions='["正常工况 (R,Y,G = 0,0,1)：只有绿灯亮，互不冲突，报警输出 F = 0（绿灯安全通行）。","故障工况 1 (R,Y,G = 1,1,0)：红灯与黄灯同时亮起！多灯同亮触发报警 F = 1（警报拉响）。","故障工况 2 (R,Y,G = 0,0,0)：三灯全灭断电故障！触发报警 F = 1（立即检修）。","正常工况 (R,Y,G = 1,0,0)：只有红灯亮，合法状态，报警输出 F = 0。"]'>
+          <div class="box-title">🚦 交互动画：交通灯故障报警电路点击模拟</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="交通灯故障报警点击模拟">
+              <rect x="0" y="0" width="640" height="190" fill="#f8fafc" rx="8" />
+              <text x="320" y="22" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">交通灯合法状态判别：仅单灯亮时 F=0，其余全报警 F=1</text>
+              <rect x="40" y="42" width="52" height="122" rx="10" fill="#1e293b" />
+              <circle cx="66" cy="66" r="14" fill="#ef4444" opacity="0.25" />
+              <circle cx="66" cy="103" r="14" fill="#f59e0b" opacity="0.25" />
+              <circle cx="66" cy="140" r="14" fill="#10b981" opacity="0.25" />
+              <rect x="210" y="64" width="175" height="72" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8" />
+              <text x="297" y="94" fill="#0369a1" font-size="11.5" font-weight="bold" text-anchor="middle">F = RY + RG + YG</text>
+              <text x="297" y="114" fill="#0369a1" font-size="11" text-anchor="middle">+ R&#39;Y&#39;G&#39;</text>
+              <g transform="translate(0,0)" data-step="1">
+                <circle cx="66" cy="140" r="14" fill="#10b981" />
+                <path class="flow-wire" d="M92,140 L210,140 M385,100 L455,100" fill="none" stroke="#10b981" stroke-width="2.4" />
+                <rect x="455" y="74" width="145" height="52" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+                <text x="527" y="97" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">F = 0 (正常)</text>
+                <text x="527" y="115" fill="#047857" font-size="10.5" text-anchor="middle">R=0, Y=0, G=1</text>
+              </g>
+              <g transform="translate(0,0)" data-step="2">
+                <circle cx="66" cy="66" r="14" fill="#ef4444" />
+                <circle cx="66" cy="103" r="14" fill="#f59e0b" />
+                <path class="flow-wire" d="M92,66 L210,78 M92,103 L210,103 M385,100 L455,100" fill="none" stroke="#dc2626" stroke-width="2.6" />
+                <rect x="455" y="74" width="145" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+                <text x="527" y="97" fill="#991b1b" font-size="12" font-weight="bold" text-anchor="middle">F = 1 (报警!)</text>
+                <text x="527" y="115" fill="#b91c1c" font-size="10.5" text-anchor="middle">红黄双亮 RY=1</text>
+              </g>
+              <g transform="translate(0,0)" data-step="3">
+                <path class="flow-wire" d="M92,103 L210,103 M385,100 L455,100" fill="none" stroke="#dc2626" stroke-width="2.6" />
+                <rect x="455" y="74" width="145" height="52" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+                <text x="527" y="97" fill="#991b1b" font-size="12" font-weight="bold" text-anchor="middle">F = 1 (报警!)</text>
+                <text x="527" y="115" fill="#b91c1c" font-size="10.5" text-anchor="middle">三灯全灭 R&#39;Y&#39;G&#39;=1</text>
+              </g>
+              <g transform="translate(0,0)" data-step="4">
+                <circle cx="66" cy="66" r="14" fill="#ef4444" />
+                <path class="flow-wire" d="M92,66 L210,78 M385,100 L455,100" fill="none" stroke="#10b981" stroke-width="2.4" />
+                <rect x="455" y="74" width="145" height="52" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+                <text x="527" y="97" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">F = 0 (正常)</text>
+                <text x="527" y="115" fill="#047857" font-size="10.5" text-anchor="middle">R=1, Y=0, G=0</text>
+              </g>
+            </svg>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="anim-btn active" data-circuit-switch="1">单亮绿灯 (001)</button>
+              <button type="button" class="anim-btn" data-circuit-switch="2">红黄同亮 (110)</button>
+              <button type="button" class="anim-btn" data-circuit-switch="3">三灯全灭 (000)</button>
+              <button type="button" class="anim-btn" data-circuit-switch="4">单亮红灯 (100)</button>
+            </div>
+          </div>
+        </div>
 
         <!-- 小节 4 -->
         <h2 id="sec-4">4. 竞争-冒险现象与消除方法 <span class="exam-tag badge-trap">高频陷阱</span></h2>
@@ -995,6 +1661,45 @@
           <figcaption>图 5-5：门延迟差异导致 0 型冒险（负毛刺）与 1 型冒险（正毛刺）的逐纳秒波形推演</figcaption>
         </figure>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="静态0型与1型冒险路径延迟差电路结构图">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">静态冒险的物理根源：快路径（直通）vs 慢路径（多过反相器）</text>
+            <line x1="350" y1="32" x2="350" y2="172" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+            <!-- Left: 0-type -->
+            <text x="175" y="44" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">0 型冒险电路（F = A + Ā）</text>
+            <text x="32" y="98" fill="#2563eb" font-size="12" font-weight="bold">A</text>
+            <line x1="48" y1="94" x2="80" y2="94" stroke="#2563eb" stroke-width="1.8" />
+            <polyline points="80,94 80,68 205,68" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="142" y="61" fill="#059669" font-size="10.5" text-anchor="middle">快路径 (0 ns)</text>
+            <polyline points="80,94 80,122 108,122" fill="none" stroke="#d97706" stroke-width="1.8" />
+            <polygon points="108,108 108,136 138,122" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="1.6" />
+            <circle cx="143" cy="122" r="4" fill="#fff" stroke="#d97706" stroke-width="1.6" />
+            <line x1="147" y1="122" x2="205" y2="122" stroke="#d97706" stroke-width="1.8" />
+            <text x="175" y="142" fill="#d97706" font-size="10.5" text-anchor="middle">慢路径 (+3 ns)</text>
+            <path d="M205,62 Q215,95 205,128 L235,128 Q255,128 265,95 Q255,62 235,62 Z" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.8" />
+            <line x1="265" y1="95" x2="305" y2="95" stroke="#dc2626" stroke-width="2" />
+            <text x="312" y="99" fill="#dc2626" font-size="12" font-weight="bold">F</text>
+            <text x="175" y="168" fill="currentColor" font-size="10.5" text-anchor="middle">A:1→0 时两路短暂同为 0 → 负毛刺</text>
+            <!-- Right: 1-type -->
+            <text x="525" y="44" fill="#d97706" font-size="12" font-weight="bold" text-anchor="middle">1 型冒险电路（F = A · Ā）</text>
+            <text x="382" y="98" fill="#2563eb" font-size="12" font-weight="bold">A</text>
+            <line x1="398" y1="94" x2="430" y2="94" stroke="#2563eb" stroke-width="1.8" />
+            <polyline points="430,94 430,68 555,68" fill="none" stroke="#059669" stroke-width="1.8" />
+            <text x="492" y="61" fill="#059669" font-size="10.5" text-anchor="middle">快路径 (0 ns)</text>
+            <polyline points="430,94 430,122 458,122" fill="none" stroke="#d97706" stroke-width="1.8" />
+            <polygon points="458,108 458,136 488,122" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="1.6" />
+            <circle cx="493" cy="122" r="4" fill="#fff" stroke="#d97706" stroke-width="1.6" />
+            <line x1="497" y1="122" x2="555" y2="122" stroke="#d97706" stroke-width="1.8" />
+            <text x="525" y="142" fill="#d97706" font-size="10.5" text-anchor="middle">慢路径 (+3 ns)</text>
+            <path d="M555,62 L582,62 A24,33 0 0,1 582,128 L555,128 Z" fill="rgba(217,119,6,0.12)" stroke="#d97706" stroke-width="1.8" />
+            <line x1="606" y1="95" x2="655" y2="95" stroke="#d97706" stroke-width="2" />
+            <text x="662" y="99" fill="#d97706" font-size="12" font-weight="bold">F</text>
+            <text x="525" y="168" fill="currentColor" font-size="10.5" text-anchor="middle">A:0→1 时两路短暂同为 1 → 正毛刺</text>
+          </svg>
+          <figcaption>图 5-4s1：静态 0 型与 1 型冒险的双路径延迟差物理电路模型</figcaption>
+        </figure>
+
         <div class="tip-box">
           <div class="box-title">🔍 概念辨析：静态冒险（Static 0/1 Hazard）vs 动态冒险（Dynamic Hazard）</div>
           <p>很多同学在刷题时会见到“动态冒险”这个词，其实它和静态冒险的区别非常直白，只看<strong>输入单次跳变后，输出稳态本来该不该变，以及抖动了几次</strong>：</p>
@@ -1045,6 +1750,89 @@
           <figcaption>图 5-5b：静态冒险（Static 1/0 Hazard）与动态冒险（Dynamic Hazard）输出波形对比</figcaption>
         </figure>
 
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="动态冒险三路径不等延迟拓扑与多次跳变">
+            <rect x="0" y="0" width="700" height="205" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">动态冒险成因：单输入经 3 条不同延迟路径（t₁ &lt; t₂ &lt; t₃）在多级门汇合</text>
+            <!-- Left: 3 paths -->
+            <text x="28" y="110" fill="#2563eb" font-size="12" font-weight="bold">X</text>
+            <line x1="42" y1="106" x2="72" y2="106" stroke="#2563eb" stroke-width="2" />
+            <polyline points="72,106 72,56 120,56" fill="none" stroke="#059669" stroke-width="1.8" />
+            <rect x="120" y="42" width="95" height="28" rx="4" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="1.6" />
+            <text x="167" y="60" fill="#059669" font-size="10.5" font-weight="bold" text-anchor="middle">路径 1 (t₁=4ns)</text>
+            <line x1="72" y1="106" x2="120" y2="106" stroke="#d97706" stroke-width="1.8" />
+            <rect x="120" y="92" width="95" height="28" rx="4" fill="rgba(217,119,6,0.1)" stroke="#d97706" stroke-width="1.6" />
+            <text x="167" y="110" fill="#d97706" font-size="10.5" font-weight="bold" text-anchor="middle">路径 2 (t₂=8ns)</text>
+            <polyline points="72,106 72,156 120,156" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <rect x="120" y="142" width="95" height="28" rx="4" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.6" />
+            <text x="167" y="160" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">路径 3 (t₃=12ns)</text>
+            <polyline points="215,56 260,56 260,96 290,96" fill="none" stroke="#059669" stroke-width="1.6" />
+            <line x1="215" y1="106" x2="290" y2="106" stroke="#d97706" stroke-width="1.6" />
+            <polyline points="215,156 260,156 260,116 290,116" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <rect x="290" y="80" width="76" height="52" rx="6" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="328" y="103" fill="#7c3aed" font-size="11" font-weight="bold" text-anchor="middle">多级汇合</text>
+            <text x="328" y="120" fill="currentColor" font-size="10" text-anchor="middle">输出 F</text>
+            <!-- Right: Waveform -->
+            <line x1="395" y1="40" x2="395" y2="180" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+            <text x="545" y="48" fill="#7c3aed" font-size="12" font-weight="bold" text-anchor="middle">输出端 F 出现 3 次跳变振荡</text>
+            <polyline points="420,126 470,126 470,76 520,76 520,126 570,126 570,76 665,76" fill="none" stroke="#7c3aed" stroke-width="2.4" />
+            <text x="470" y="146" fill="#059669" font-size="10" text-anchor="middle">t₁=4ns</text>
+            <text x="520" y="146" fill="#d97706" font-size="10" text-anchor="middle">t₂=8ns</text>
+            <text x="570" y="146" fill="#dc2626" font-size="10" text-anchor="middle">t₃=12ns</text>
+            <text x="545" y="176" fill="currentColor" font-size="10.5" text-anchor="middle">两级门最多 2 条路径，故不会有动态冒险</text>
+          </svg>
+          <figcaption>图 5-4s2：动态冒险 3 路径不等延迟拓扑与输出端 3 次跳变振荡机理</figcaption>
+        </figure>
+
+        
+        <div class="anim-card" id="lec05-anim-4" data-anim-mode="waveform"
+             data-cursor-x="110,195,245,305,430"
+             data-captions='["t₁ 稳定态：A=1, A&#39;=0，此时 F=A+A&#39;=1，G=A·A&#39;=0，两路均安全稳定。","t₂ 瞬间：A 突然从 1 跌落到 0，但反相器存在传输延迟 t_pd，A&#39; 仍未来得及变 1！","t₃ 危险重叠区（宽度 Δt = t_pd）：A=0 且 A&#39;=0 同时出现！F=0+0=0 产生 0 型负向毛刺！","t₄ 延迟结束：A&#39; 终于翻转为 1（若先升后降则 A·A&#39; 会出现 1 型正向毛刺），F 恢复为 1。","t₅ 稳定后：A=0, A&#39;=1，毛刺消失，但若后接边沿触发器，刚刚的毛刺可能已经误触发！"]'>
+          <div class="box-title">📈 交互动画：静态 0 型与 1 型冒险毛刺扫频读数</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="静态冒险毛刺波形扫频">
+              <rect x="0" y="0" width="640" height="200" fill="#f8fafc" rx="8" />
+              <text x="320" y="20" fill="#0f172a" font-size="12.5" font-weight="bold" text-anchor="middle">非门延迟 t_pd 引发的静态 0 型毛刺（A+Ā）与 1 型毛刺（A·Ā）</text>
+              <text x="34" y="56" fill="#2563eb" font-size="11.5" font-weight="bold">A</text>
+              <polyline points="68,42 195,42 195,64 580,64" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="34" y="96" fill="#d97706" font-size="11.5" font-weight="bold" data-sym="t_pd">A&#39;</text>
+              <polyline points="68,104 295,104 295,82 580,82" fill="none" stroke="#d97706" stroke-width="2" />
+              <rect x="195" y="34" width="100" height="150" fill="#fee2e2" opacity="0.45" />
+              <text x="245" y="136" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">重叠延迟 t_pd</text>
+              <text x="34" y="142" fill="#dc2626" font-size="11" font-weight="bold">F=A+A&#39;</text>
+              <polyline points="68,128 195,128 195,150 295,150 295,128 580,128" fill="none" stroke="#dc2626" stroke-width="2.2" />
+              <text x="34" y="180" fill="#059669" font-size="11" font-weight="bold">G=A·A&#39;</text>
+              <polyline points="68,184 360,184 360,162 425,162 425,184 580,184" fill="none" stroke="#059669" stroke-width="2.2" />
+              <line class="wave-cursor" x1="110" y1="28" x2="110" y2="190" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3" />
+            </svg>
+          </div>
+        </div>
+
+
+        <div class="anim-card" id="lec05-anim-5" data-anim-mode="waveform"
+             data-cursor-x="95,180,255,330,420"
+             data-captions='["t₁ 初始稳态：多条路径信号都处于旧稳态，输出稳稳保持在 0。","t₂ 最快路径 τ₁ 先到：输出第 1 次跳变（0 → 1）。","t₃ 中速路径 τ₂ 到达：把输出拉回 0，形成第 2 次跳变（1 → 0）。","t₄ 最慢路径 τ₃ 到达：最终稳定到目标值 1，形成第 3 次跳变（0 → 1）！","总结：同一输入跳变引起输出 3 次以上振荡，这就是至少 3 级门电路特有的“动态冒险”！"]'>
+          <div class="box-title">⚡ 交互动画：动态冒险 3 路径不等延迟振荡扫频</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="动态冒险振荡波形扫频">
+              <rect x="0" y="0" width="640" height="185" fill="#f8fafc" rx="8" />
+              <text x="320" y="22" fill="#0f172a" font-size="12.5" font-weight="bold" text-anchor="middle">动态冒险（Dynamic Hazard）：三路径延迟 τ₁ &lt; τ₂ &lt; τ₃ 触发三次跳变</text>
+              <text x="32" y="54" fill="#2563eb" font-size="11" font-weight="bold">输入 A</text>
+              <polyline points="80,60 155,60 155,40 580,40" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="32" y="96" fill="#059669" font-size="10.5">快路径 τ₁</text>
+              <line x1="180" y1="74" x2="180" y2="168" stroke="#94a3b8" stroke-dasharray="3,3" />
+              <text x="32" y="122" fill="#d97706" font-size="10.5">中路径 τ₂</text>
+              <line x1="255" y1="74" x2="255" y2="168" stroke="#94a3b8" stroke-dasharray="3,3" />
+              <text x="32" y="148" fill="#dc2626" font-size="10.5">慢路径 τ₃</text>
+              <line x1="330" y1="74" x2="330" y2="168" stroke="#94a3b8" stroke-dasharray="3,3" />
+              <text x="32" y="172" fill="#991b1b" font-size="11.5" font-weight="bold">输出 F</text>
+              <polyline points="80,165 180,165 180,120 255,120 255,165 330,165 330,120 580,120" fill="none" stroke="#dc2626" stroke-width="2.4" />
+              <text x="255" y="102" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">0 → 1 → 0 → 1 三次振荡！</text>
+              <line class="wave-cursor" x1="95" y1="28" x2="95" y2="176" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,3" />
+            </svg>
+          </div>
+        </div>
+
         <h3>4.2 竞争-冒险的两大判别方法</h3>
         <ol>
           <li><strong>方法一：代数判别法</strong>（针对单输入变量变化）：
@@ -1060,6 +1848,31 @@
             <br />原因非常直观：当输入跨越这两个相邻方格跳变时，相当于从一个圈跳进另一个圈，旧圈灭了、新圈还没亮起的瞬间，就会出现空档毛刺！
           </li>
         </ol>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 180" width="100%" height="180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="代数判别法固定其余变量退化出互补项">
+            <rect x="0" y="0" width="700" height="180" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">代数判别法核心步骤：固定其余变量，严禁化简互补项</text>
+            <rect x="25" y="42" width="185" height="96" rx="8" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6" />
+            <text x="117" y="64" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="middle">① 保留原电路结构式</text>
+            <text x="117" y="88" fill="currentColor" font-size="11" text-anchor="middle">F = AB + ĀC</text>
+            <text x="117" y="114" fill="currentColor" font-size="10.5" text-anchor="middle">考察单变量 A 跳变</text>
+            <line x1="210" y1="90" x2="250" y2="90" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="250,90 242,86 242,94" fill="currentColor" />
+            <rect x="250" y="42" width="195" height="96" rx="8" fill="rgba(217,119,6,0.08)" stroke="#d97706" stroke-width="1.6" />
+            <text x="347" y="64" fill="#d97706" font-size="11.5" font-weight="bold" text-anchor="middle">② 固定 B=1, C=1</text>
+            <text x="347" y="88" fill="currentColor" font-size="11" text-anchor="middle">退化为 F = A + Ā</text>
+            <text x="347" y="114" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">严禁合并成 1！</text>
+            <line x1="445" y1="90" x2="485" y2="90" stroke="currentColor" stroke-width="1.8" />
+            <polygon points="485,90 477,86 477,94" fill="currentColor" />
+            <rect x="485" y="42" width="190" height="96" rx="8" fill="rgba(220,38,38,0.08)" stroke="#dc2626" stroke-width="1.6" />
+            <text x="580" y="64" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">③ 判定冒险类型</text>
+            <text x="580" y="88" fill="currentColor" font-size="11" text-anchor="middle">A+Ā → 0 型冒险</text>
+            <text x="580" y="114" fill="currentColor" font-size="11" text-anchor="middle">A·Ā → 1 型冒险</text>
+            <text x="350" y="162" fill="currentColor" font-size="10.5" opacity="0.85" text-anchor="middle">若任意固定组合下均不出现 X+X̄ 或 X·X̄，则该电路无静态冒险</text>
+          </svg>
+          <figcaption>图 5-4s3：竞争-冒险代数判别法三步流程</figcaption>
+        </figure>
 
         <h3>4.3 消除竞争-冒险的四大工程手段</h3>
         <ol>
@@ -1120,6 +1933,25 @@
         </figure>
 
         <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="冗余项BC填平毛刺的物理波形过程">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">冗余项 BC 在 B=C=1 时如何“物理填平”毛刺空档</text>
+            <text x="35" y="54" fill="#059669" font-size="11.5" font-weight="bold">AB</text>
+            <polyline points="85,42 260,42 260,64 640,64" fill="none" stroke="#059669" stroke-width="2" />
+            <text x="260" y="78" fill="#059669" font-size="10" text-anchor="middle">5ns 熄火</text>
+            <text x="35" y="102" fill="#d97706" font-size="11.5" font-weight="bold">ĀC</text>
+            <polyline points="85,112 340,112 340,90 640,90" fill="none" stroke="#d97706" stroke-width="2" />
+            <text x="340" y="126" fill="#d97706" font-size="10" text-anchor="middle">8ns 点亮</text>
+            <text x="35" y="142" fill="#7c3aed" font-size="11.5" font-weight="bold">冗余 BC</text>
+            <line x1="85" y1="134" x2="640" y2="134" stroke="#7c3aed" stroke-width="2.4" />
+            <text x="300" y="150" fill="#7c3aed" font-size="10.5" font-weight="bold" text-anchor="middle">全程恒为 1，架起接力桥梁!</text>
+            <text x="35" y="172" fill="#2563eb" font-size="11.5" font-weight="bold">总输出 F</text>
+            <line x1="85" y1="168" x2="640" y2="168" stroke="#2563eb" stroke-width="2.6" />
+          </svg>
+          <figcaption>图 5-4s4：冗余项 BC 全程保持高电平 1 填平 5ns~8ns 接力空档的物理过程</figcaption>
+        </figure>
+
+        <figure class="figure-card">
           <svg viewBox="0 0 680 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="滤波电容法与选通脉冲消毛刺波形对比图">
             <rect x="0" y="0" width="680" height="205" fill="none" />
             <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">工程消毛刺波形对比：输出并联小电容（左） vs 选通脉冲采样（右）</text>
@@ -1142,6 +1974,39 @@
             <text x="520" y="182" fill="currentColor" font-size="10.5" text-anchor="middle">仅在信号稳定窗口开启采样，彻底屏蔽毛刺区间</text>
           </svg>
           <figcaption>图 5-5d：滤波电容削峰法与选通脉冲（Strobe）窗口采样法消除毛刺波形对比图</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="滤波电容与选通门硬件消冒险电路图">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">硬件消冒险两大经典电路接法：并联小电容（左） vs 选通门封锁（右）</text>
+            <line x1="350" y1="32" x2="350" y2="172" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+            <!-- Left: Capacitor -->
+            <text x="175" y="44" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">输出端并联 pF 级滤波电容</text>
+            <rect x="45" y="68" width="105" height="48" rx="6" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.8" />
+            <text x="97" y="96" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="middle">组合逻辑 F</text>
+            <line x1="150" y1="92" x2="275" y2="92" stroke="currentColor" stroke-width="2" />
+            <text x="284" y="96" fill="#059669" font-size="12" font-weight="bold">F'</text>
+            <line x1="215" y1="92" x2="215" y2="122" stroke="#d97706" stroke-width="1.8" />
+            <line x1="201" y1="122" x2="229" y2="122" stroke="#d97706" stroke-width="2.2" />
+            <line x1="201" y1="130" x2="229" y2="130" stroke="#d97706" stroke-width="2.2" />
+            <line x1="215" y1="130" x2="215" y2="152" stroke="#d97706" stroke-width="1.8" />
+            <line x1="203" y1="152" x2="227" y2="152" stroke="currentColor" stroke-width="2" />
+            <text x="252" y="130" fill="#d97706" font-size="11" font-weight="bold">C (几~几十pF)</text>
+            <!-- Right: Strobe Gate -->
+            <text x="525" y="44" fill="#7c3aed" font-size="12" font-weight="bold" text-anchor="middle">引入选通脉冲 S（Strobe）</text>
+            <rect x="390" y="64" width="95" height="44" rx="6" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="1.8" />
+            <text x="437" y="90" fill="#2563eb" font-size="11.5" font-weight="bold" text-anchor="middle">组合逻辑 F</text>
+            <line x1="485" y1="86" x2="545" y2="86" stroke="currentColor" stroke-width="1.8" />
+            <text x="400" y="136" fill="#7c3aed" font-size="11.5" font-weight="bold">选通脉冲 S</text>
+            <line x1="472" y1="132" x2="545" y2="132" stroke="#7c3aed" stroke-width="1.8" />
+            <path d="M545,76 L575,76 A26,33 0 0,1 575,142 L545,142 Z" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="568" y="113" fill="#7c3aed" font-size="12" font-weight="bold" text-anchor="middle">&amp;</text>
+            <line x1="601" y1="109" x2="645" y2="109" stroke="#059669" stroke-width="2" />
+            <text x="652" y="113" fill="#059669" font-size="12" font-weight="bold">F·S</text>
+            <text x="525" y="168" fill="currentColor" font-size="10.5" text-anchor="middle">跳变期间 S=0 封锁输出，稳定后 S=1 采样</text>
+          </svg>
+          <figcaption>图 5-4s5：输出并联滤波电容（左）与选通脉冲门控（右）消冒险硬件电路</figcaption>
         </figure>
 
         <!-- 原生 JS 交互演示：竞争-冒险毛刺消除器 -->
@@ -1176,6 +2041,49 @@
           </div>
         </div>
 
+        
+        <div class="anim-card" id="lec05-anim-6" data-anim-mode="stepper"
+             data-captions='["第 1 步：原始最简式 F = AB + A&#39;C，卡诺图上有两个彼此相切却未连通的圈（存在孤立边界）。","第 2 步：当 B=1, C=1 且 A 从 1 跳变到 0 时，信号从蓝圈跌出、绿圈尚未接住，瞬间产生 0 型毛刺！","第 3 步：增加冗余项 +BC（红色虚线跨界桥接圈），使两相邻 1 格同属一圈，毛刺被 100% 抹平！"]'>
+          <div class="box-title">⭕ 交互动画：卡诺图增加冗余圈消除冒险毛刺</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="冗余圈消除毛刺对比动画">
+              <rect x="0" y="0" width="640" height="195" fill="#f8fafc" rx="8" />
+              <text x="320" y="22" fill="#0f172a" font-size="12.5" font-weight="bold" text-anchor="middle">卡诺图跨圈“险象环”与冗余项 +BC 桥接消刺</text>
+              <!-- K-map grid -->
+              <rect x="70" y="54" width="220" height="100" fill="#fff" stroke="#475569" stroke-width="1.5" />
+              <line x1="70" y1="104" x2="290" y2="104" stroke="#475569" stroke-width="1" />
+              <line x1="125" y1="54" x2="125" y2="154" stroke="#475569" stroke-width="1" />
+              <line x1="180" y1="54" x2="180" y2="154" stroke="#475569" stroke-width="1" />
+              <line x1="235" y1="54" x2="235" y2="154" stroke="#475569" stroke-width="1" />
+              <text x="48" y="83" fill="#334155" font-size="11" font-weight="bold">A=0</text>
+              <text x="48" y="133" fill="#334155" font-size="11" font-weight="bold">A=1</text>
+              <text x="97" y="46" fill="#334155" font-size="10.5" text-anchor="middle">00</text>
+              <text x="152" y="46" fill="#334155" font-size="10.5" text-anchor="middle">01</text>
+              <text x="207" y="46" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">11</text>
+              <text x="262" y="46" fill="#334155" font-size="10.5" text-anchor="middle">10</text>
+              <text x="152" y="84" fill="#059669" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+              <text x="207" y="84" fill="#059669" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+              <text x="207" y="134" fill="#2563eb" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+              <text x="262" y="134" fill="#2563eb" font-size="13" font-weight="bold" text-anchor="middle">1</text>
+              <g transform="translate(0,0)" data-step="1" data-cumulative>
+                <rect x="131" y="61" width="98" height="36" rx="10" fill="none" stroke="#059669" stroke-width="2.2" />
+                <rect x="186" y="111" width="98" height="36" rx="10" fill="none" stroke="#2563eb" stroke-width="2.2" />
+              </g>
+              <g transform="translate(0,0)" data-step="2">
+                <text x="455" y="75" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">B=C=1 时 A 跳变 → 掉入沟壑！</text>
+                <polyline points="340,104 420,104 420,136 475,136 475,104 585,104" fill="none" stroke="#dc2626" stroke-width="2.4" />
+                <text x="448" y="156" fill="#dc2626" font-size="11" text-anchor="middle">0 型毛刺出现</text>
+              </g>
+              <g transform="translate(0,0)" data-step="3">
+                <rect x="188" y="59" width="38" height="90" rx="12" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="5,3" />
+                <text x="455" y="75" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">加入冗余项 +BC 桥接后：</text>
+                <line x1="340" y1="104" x2="585" y2="104" stroke="#059669" stroke-width="2.8" />
+                <text x="455" y="132" fill="#059669" font-size="11.5" font-weight="bold" text-anchor="middle">恒为高电平 1，毛刺彻底消除！</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
         <!-- 小节 5 -->
         <h2 id="sec-5">5. 组合逻辑部件(1)：加法器与 8421 BCD 加 6 修正 <span class="exam-tag badge-high">期末必考</span></h2>
 
@@ -1190,12 +2098,50 @@
         <p>也就是说，一个 2 输入异或门再配一个 2 输入与门，就是一台完整的 1 位半加器。</p>
 
         <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一位半加器门电路图与真值表">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">一位半加器（HA）门级电路图（左）与标准真值表（右）</text>
+            <!-- Left: Gate circuit -->
+            <text x="35" y="66" fill="#2563eb" font-size="12" font-weight="bold">A</text>
+            <line x1="52" y1="62" x2="175" y2="62" stroke="#2563eb" stroke-width="1.8" />
+            <text x="35" y="128" fill="#059669" font-size="12" font-weight="bold">B</text>
+            <line x1="52" y1="124" x2="175" y2="124" stroke="#059669" stroke-width="1.8" />
+            <polyline points="92,62 92,114 175,114" fill="none" stroke="#2563eb" stroke-width="1.6" />
+            <polyline points="118,124 118,78 175,78" fill="none" stroke="#059669" stroke-width="1.6" />
+            <!-- XOR gate -->
+            <path d="M168,52 Q178,70 168,88" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <path d="M175,52 Q185,70 175,88 L205,88 Q224,88 234,70 Q224,52 205,52 Z" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.8" />
+            <text x="202" y="74" fill="#2563eb" font-size="10.5" font-weight="bold" text-anchor="middle">=1</text>
+            <line x1="234" y1="70" x2="295" y2="70" stroke="#2563eb" stroke-width="2" />
+            <text x="302" y="74" fill="#2563eb" font-size="11.5" font-weight="bold">S = A ⊕ B</text>
+            <!-- AND gate -->
+            <path d="M175,105 L202,105 A18,18 0 0,1 202,141 L175,141 Z" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="195" y="127" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">&amp;</text>
+            <line x1="220" y1="123" x2="295" y2="123" stroke="#dc2626" stroke-width="2" />
+            <text x="302" y="127" fill="#dc2626" font-size="11.5" font-weight="bold">C = A · B</text>
+            <!-- Right: Truth table -->
+            <line x1="415" y1="36" x2="415" y2="170" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+            <rect x="445" y="42" width="220" height="122" rx="6" fill="rgba(37,99,235,0.06)" stroke="currentColor" stroke-width="1.3" />
+            <text x="475" y="62" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">A</text>
+            <text x="520" y="62" fill="currentColor" font-size="11" font-weight="bold" text-anchor="middle">B</text>
+            <text x="575" y="62" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">S (和)</text>
+            <text x="630" y="62" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">C (进位)</text>
+            <line x1="455" y1="70" x2="655" y2="70" stroke="currentColor" stroke-width="1" opacity="0.35" />
+            <text x="475" y="90" fill="currentColor" font-size="11" text-anchor="middle">0</text><text x="520" y="90" fill="currentColor" font-size="11" text-anchor="middle">0</text><text x="575" y="90" fill="#2563eb" font-size="11" text-anchor="middle">0</text><text x="630" y="90" fill="#dc2626" font-size="11" text-anchor="middle">0</text>
+            <text x="475" y="110" fill="currentColor" font-size="11" text-anchor="middle">0</text><text x="520" y="110" fill="currentColor" font-size="11" text-anchor="middle">1</text><text x="575" y="110" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">1</text><text x="630" y="110" fill="#dc2626" font-size="11" text-anchor="middle">0</text>
+            <text x="475" y="130" fill="currentColor" font-size="11" text-anchor="middle">1</text><text x="520" y="130" fill="currentColor" font-size="11" text-anchor="middle">0</text><text x="575" y="130" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">1</text><text x="630" y="130" fill="#dc2626" font-size="11" text-anchor="middle">0</text>
+            <text x="475" y="150" fill="currentColor" font-size="11" text-anchor="middle">1</text><text x="520" y="150" fill="currentColor" font-size="11" text-anchor="middle">1</text><text x="575" y="150" fill="#2563eb" font-size="11" text-anchor="middle">0</text><text x="630" y="150" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+          </svg>
+          <figcaption>图 5-5s1：一位半加器（HA）异或门+与门内部电路与真值表</figcaption>
+        </figure>
+
+        <figure class="figure-card">
           <img src="../assets/ppt_img/lec05/s028_img1.png" alt="半加器变量定义与运算说明" />
           <figcaption>图 5-5e：半加器输入输出变量定义与不考虑低位进位规则（来源：第 5 讲 PPT 第 28 页）</figcaption>
         </figure>
 
         <h3>5.2 一位全加器（Full Adder, FA）与 74LS183</h3>
-        <p>考虑来自低位的进位 $C_{i-1}$（也常记作 $CI$ 或 $C_{in}$），将本位被加数 $A_i$、加数 $B_i$ 与低位进位 $C_{i-1}$ 三个 1 位数相加，产生本位和 $S_i$ 与向高位的进位 $C_i$（也常记作 $CO$ 或 $C_{out}$），这就是<strong>全加器</strong>。其真值表如图 5-6 所示。</p>
+        <p>考虑来自低位的进位 $C_{i-1}$（也常记作 $CI$ 或 <span class="sym-ref" data-sym="C_in">$C_{in}$</span>），将本位被加数 $A_i$、加数 $B_i$ 与低位进位 $C_{i-1}$ 三个 1 位数相加，产生本位和 $S_i$ 与向高位的进位 <span class="sym-ref" data-sym="C_in">$C_i$</span>（也常记作 $CO$ 或 <span class="sym-ref" data-sym="C_out">$C_{out}$</span>），这就是<strong>全加器</strong>。其真值表如图 5-6 所示。</p>
 
         <figure class="figure-card">
           <img src="../assets/ppt_img/lec05/s021_img1.png" alt="一位全加器真值表" />
@@ -1253,17 +2199,133 @@
         </figure>
 
         <figure class="figure-card">
+          <svg viewBox="0 0 700 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两位半加器拼装全加器门级展开图">
+            <rect x="0" y="0" width="700" height="205" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">一位全加器（FA）门级完整展开：2 异或门 + 2 与门 + 1 或门</text>
+            <text x="28" y="58" fill="#2563eb" font-size="12" font-weight="bold">Aᵢ</text>
+            <line x1="46" y1="54" x2="145" y2="54" stroke="#2563eb" stroke-width="1.6" />
+            <text x="28" y="92" fill="#059669" font-size="12" font-weight="bold">Bᵢ</text>
+            <line x1="46" y1="88" x2="145" y2="88" stroke="#059669" stroke-width="1.6" />
+            <text x="28" y="168" fill="#d97706" font-size="12" font-weight="bold">Cᵢ₋₁</text>
+            <line x1="54" y1="164" x2="295" y2="164" stroke="#d97706" stroke-width="1.6" />
+            <!-- HA1 XOR -->
+            <path d="M138,44 Q146,64 138,84" fill="none" stroke="#2563eb" stroke-width="1.6" />
+            <path d="M145,44 Q153,64 145,84 L175,84 Q192,84 202,64 Q192,44 175,44 Z" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.6" />
+            <text x="172" y="68" fill="#2563eb" font-size="10" font-weight="bold" text-anchor="middle">=1</text>
+            <!-- HA1 AND -->
+            <polyline points="85,54 85,112 145,112" fill="none" stroke="#2563eb" stroke-width="1.4" />
+            <polyline points="105,88 105,132 145,132" fill="none" stroke="#059669" stroke-width="1.4" />
+            <path d="M145,104 L172,104 A16,18 0 0,1 172,140 L145,140 Z" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.6" />
+            <text x="165" y="126" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">&amp;</text>
+            <!-- HA2 XOR -->
+            <line x1="202" y1="64" x2="315" y2="64" stroke="#2563eb" stroke-width="1.6" />
+            <polyline points="255,164 255,80 315,80" fill="none" stroke="#d97706" stroke-width="1.6" />
+            <path d="M308,52 Q316,72 308,92" fill="none" stroke="#059669" stroke-width="1.6" />
+            <path d="M315,52 Q323,72 315,92 L345,92 Q362,92 372,72 Q362,52 345,52 Z" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.8" />
+            <text x="342" y="76" fill="#059669" font-size="10" font-weight="bold" text-anchor="middle">=1</text>
+            <line x1="372" y1="72" x2="585" y2="72" stroke="#059669" stroke-width="2" />
+            <text x="595" y="76" fill="#059669" font-size="12" font-weight="bold">Sᵢ = Aᵢ⊕Bᵢ⊕Cᵢ₋₁</text>
+            <!-- HA2 AND -->
+            <polyline points="235,64 235,124 315,124" fill="none" stroke="#2563eb" stroke-width="1.4" />
+            <polyline points="295,164 295,144 315,144" fill="none" stroke="#d97706" stroke-width="1.4" />
+            <path d="M315,116 L342,116 A16,18 0 0,1 342,152 L315,152 Z" fill="rgba(220,38,38,0.1)" stroke="#dc2626" stroke-width="1.6" />
+            <text x="335" y="138" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">&amp;</text>
+            <!-- Final OR -->
+            <polyline points="188,122 212,122 212,180 445,180 445,156 465,156" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <line x1="358" y1="134" x2="465" y2="134" stroke="#dc2626" stroke-width="1.6" />
+            <path d="M465,125 Q475,145 465,165 L495,165 Q514,165 524,145 Q514,125 495,125 Z" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="1.8" />
+            <text x="492" y="149" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">≥1</text>
+            <line x1="524" y1="145" x2="585" y2="145" stroke="#dc2626" stroke-width="2" />
+            <text x="595" y="149" fill="#dc2626" font-size="12" font-weight="bold">Cᵢ (总进位)</text>
+          </svg>
+          <figcaption>图 5-5s2：一位全加器（FA）两半加器拼装的门级完整展开图</figcaption>
+        </figure>
+
+        <figure class="figure-card">
           <img src="../assets/ppt_img/lec05/s021_img3.png" alt="全加器进位反演展开式" />
           <figcaption>图 5-6d：全加器反演进位 $\overline{C}_i$ 的最小项与化简展开式（来源：第 5 讲 PPT 第 21 页）</figcaption>
         </figure>
 
-        <p>观察上面两式可以发现一个巧妙的模块化结构：先用第一级半加器算出 $A_i \oplus B_i$ 和 $A_i B_i$；再用第二级半加器把 $(A_i \oplus B_i)$ 和 $C_{i-1}$ 相加，恰好得出总和 $S_i = (A_i \oplus B_i) \oplus C_{i-1}$ 以及第二个进位项 $(A_i \oplus B_i)C_{i-1}$；最后用一个或门把两个半加器的进位输出相或，就得到总进位 $C_i$。<strong>结论：两个半加器 + 一个或门 = 一个全加器。</strong></p>
+        <p>观察上面两式可以发现一个巧妙的模块化结构：先用第一级半加器算出 $A_i \oplus B_i$ 和 $A_i B_i$；再用第二级半加器把 $(A_i \oplus B_i)$ 和 $C_{i-1}$ 相加，恰好得出总和 $S_i = (A_i \oplus B_i) \oplus C_{i-1}$ 以及第二个进位项 $(A_i \oplus B_i)C_{i-1}$；最后用一个或门把两个半加器的进位输出相或，就得到总进位 <span class="sym-ref" data-sym="C_in">$C_i$</span>。<strong>结论：两个半加器 + 一个或门 = 一个全加器。</strong></p>
 
         <p>在实际芯片中，<strong>74LS183</strong> 是一块典型的<strong>双一位全加器</strong>（14 引脚封装，内部包含两个相互独立的全加器单元 FA1 和 FA2，内部采用高速<strong>与或非结构</strong>）。为什么芯片内部不用异或门而用与或非门？因为在 TTL/CMOS 工艺中，用晶体管直接实现“与或非”只需要一级反相延迟，速度比拼装两个异或门快得多！我们来看看 PPT 第 21~22 页如何用与或非门写出全加器的反函数并求反：</p>
         <p>先看进位 $C_i$：因为 $C_i = A_i B_i + A_i C_{i-1} + B_i C_{i-1}$，它的反函数恰好就是标准的与或非形式 $\overline{C_i} = \overline{A_i B_i + A_i C_{i-1} + B_i C_{i-1}}$，再过一级非门取反即得 $C_i$。而本位和 $S_i$ 则可以巧妙地借用 $\overline{C_i}$ 写成：
         $$S_i = \overline{(A_i + B_i + C_{i-1})\overline{C_i} + A_i B_i C_{i-1}}$$
         大家可以代入几组数验证一下：当 $A_i=1, B_i=0, C_{i-1}=0$ 时，$\overline{C_i}=1$，括号内为 $1\cdot 1 + 0 = 1$，取反得 $S_i=0$？不对，注意这里 $(A_i + B_i + C_{i-1})\overline{C_i}$ 取反后是 $\overline{S_i}$！让我们仔细核对：在全加器真值表中，$S_i = 1$ 出现在 1 个 1（此时 $A_i+B_i+C_{i-1}=1, \overline{C_i}=1$）和 3 个 1（此时 $A_iB_iC_{i-1}=1$）。所以 $S_i$ 自身就等于 $(A_i + B_i + C_{i-1})\overline{C_i} + A_i B_i C_{i-1}$，对其求两次反即得 $\overline{S_i} = \overline{(A_i + B_i + C_{i-1})\overline{C_i} + A_i B_i C_{i-1}}$，再经一个非门即可输出 $S_i$！这就是 74LS183 内部高速电路的真实面貌。</p>
         <p>需要注意 74LS183 的引脚分配（作业 6.10 专门考到）：第 14 脚接 $V_{CC}$，第 7 脚接 $\mathrm{GND}$，第 2、9 脚为空脚（NC）；FA1 的输入为 <code>1A(1)</code>、<code>1B(3)</code>、<code>1CI(4)</code>，输出为 <code>1F(6)</code>、<code>1CO(5)</code>；FA2 的输入为 <code>2A(13)</code>、<code>2B(12)</code>、<code>2CI(11)</code>，输出为 <code>2F(8)</code>、<code>2CO(10)</code>。</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 680 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS183双一位全加器14引脚DIP封装图">
+            <rect x="0" y="0" width="680" height="190" fill="none" />
+            <text x="340" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">74LS183 双一位全加器（14 引脚 DIP 封装与双独立 FA 映射）</text>
+            <!-- Chip body -->
+            <rect x="130" y="54" width="420" height="86" rx="8" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="2" />
+            <path d="M130,85 A12,12 0 0,1 130,109" fill="none" stroke="#2563eb" stroke-width="2" />
+            <text x="340" y="102" fill="#2563eb" font-size="14" font-weight="bold" text-anchor="middle">74LS183 (内含 FA1 与 FA2)</text>
+            <!-- Top pins 14..8 -->
+            <text x="160" y="44" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">14 Vcc</text>
+            <text x="220" y="44" fill="currentColor" font-size="10.5" text-anchor="middle">13 2A</text>
+            <text x="280" y="44" fill="currentColor" font-size="10.5" text-anchor="middle">12 2B</text>
+            <text x="340" y="44" fill="currentColor" font-size="10.5" text-anchor="middle">11 2CI</text>
+            <text x="400" y="44" fill="#059669" font-size="10.5" text-anchor="middle">10 2CO</text>
+            <text x="460" y="44" fill="currentColor" font-size="10.5" opacity="0.5" text-anchor="middle">9 NC</text>
+            <text x="520" y="44" fill="#059669" font-size="10.5" text-anchor="middle">8 2F</text>
+            <!-- Bottom pins 1..7 -->
+            <text x="160" y="160" fill="currentColor" font-size="10.5" text-anchor="middle">1 1A</text>
+            <text x="220" y="160" fill="currentColor" font-size="10.5" opacity="0.5" text-anchor="middle">2 NC</text>
+            <text x="280" y="160" fill="currentColor" font-size="10.5" text-anchor="middle">3 1B</text>
+            <text x="340" y="160" fill="currentColor" font-size="10.5" text-anchor="middle">4 1CI</text>
+            <text x="400" y="160" fill="#059669" font-size="10.5" text-anchor="middle">5 1CO</text>
+            <text x="460" y="160" fill="#059669" font-size="10.5" text-anchor="middle">6 1F</text>
+            <text x="520" y="160" fill="#d97706" font-size="10.5" font-weight="bold" text-anchor="middle">7 GND</text>
+            <text x="340" y="180" fill="currentColor" font-size="10.5" opacity="0.85" text-anchor="middle">注：NC 为空脚；1CO→2CI 即可把单片 74LS183 级联成 2 位串行加法器</text>
+          </svg>
+          <figcaption>图 5-5s3：74LS183 双一位全加器 14 引脚 DIP 封装与引脚功能分布图</figcaption>
+        </figure>
+
+        
+        <div class="anim-card" id="lec05-anim-7" data-anim-mode="circuit"
+             data-captions='["输入 (A=0, B=1, C_in=0)：半加和 A⊕B=1，无进位，最终 S=1, C_out=0。","输入 (A=1, B=1, C_in=0)：A⊕B=0 但 A·B=1 直接产生进位！最终 S=0, C_out=1。","输入 (A=1, B=0, C_in=1)：半加和为 1 再加低位进位 C_in=1，触发进位传递！S=0, C_out=1。","输入 (A=1, B=1, C_in=1)：三 1 相加等于二进制 11，本位和 S=1 且向高位进位 C_out=1！"]'>
+          <div class="box-title">➕ 交互动画：一位全加器（FA）点击模拟</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全加器点击模拟">
+              <rect x="0" y="0" width="640" height="190" fill="#f8fafc" rx="8" />
+              <text x="320" y="22" fill="#0f172a" font-size="12.5" font-weight="bold" text-anchor="middle">全加器核心方程：S = A ⊕ B ⊕ C_in，C_out = AB + (A⊕B)C_in</text>
+              <rect x="195" y="46" width="190" height="106" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+              <text x="290" y="88" fill="#1e40af" font-size="13" font-weight="bold" text-anchor="middle">1-bit FA</text>
+              <text x="290" y="112" fill="#475569" font-size="11" text-anchor="middle">两级半加器 + 或门</text>
+              <text x="115" y="68" fill="#2563eb" font-size="11.5" font-weight="bold">A</text>
+              <text x="115" y="102" fill="#2563eb" font-size="11.5" font-weight="bold">B</text>
+              <text x="102" y="138" fill="#d97706" font-size="11.5" font-weight="bold" data-sym="C_in">C_in</text>
+              <g transform="translate(0,0)" data-step="1">
+                <path class="flow-wire" d="M136,64 L195,64 M136,98 L195,98 M385,78 L460,78" fill="none" stroke="#2563eb" stroke-width="2.2" />
+                <text x="515" y="82" fill="#2563eb" font-size="13" font-weight="bold">S = 1</text>
+                <text x="515" y="128" fill="#64748b" font-size="12">C_out = 0</text>
+              </g>
+              <g transform="translate(0,0)" data-step="2">
+                <path class="flow-wire" d="M136,64 L195,64 M136,98 L195,98 M385,124 L460,124" fill="none" stroke="#dc2626" stroke-width="2.4" />
+                <text x="515" y="82" fill="#64748b" font-size="12">S = 0</text>
+                <text x="515" y="128" fill="#dc2626" font-size="13" font-weight="bold" data-sym="C_out">C_out = 1</text>
+              </g>
+              <g transform="translate(0,0)" data-step="3">
+                <path class="flow-wire" d="M136,64 L195,64 M136,134 L195,134 M385,124 L460,124" fill="none" stroke="#d97706" stroke-width="2.4" />
+                <text x="515" y="82" fill="#64748b" font-size="12">S = 0</text>
+                <text x="515" y="128" fill="#dc2626" font-size="13" font-weight="bold">C_out = 1</text>
+              </g>
+              <g transform="translate(0,0)" data-step="4">
+                <path class="flow-wire" d="M136,64 L195,64 M136,98 L195,98 M136,134 L195,134 M385,78 L460,78 M385,124 L460,124" fill="none" stroke="#059669" stroke-width="2.6" />
+                <text x="515" y="82" fill="#059669" font-size="13" font-weight="bold">S = 1</text>
+                <text x="515" y="128" fill="#059669" font-size="13" font-weight="bold">C_out = 1</text>
+              </g>
+            </svg>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="anim-btn active" data-circuit-switch="1">0 + 1 + 0</button>
+              <button type="button" class="anim-btn" data-circuit-switch="2">1 + 1 + 0</button>
+              <button type="button" class="anim-btn" data-circuit-switch="3">1 + 0 + 1</button>
+              <button type="button" class="anim-btn" data-circuit-switch="4">1 + 1 + 1</button>
+            </div>
+          </div>
+        </div>
 
         <h3>5.3 从串行进位到超前进位（CLA）的零跳步推导</h3>
         <p>如果要算 4 位二进制数 $A_3A_2A_1A_0 + B_3B_2B_1B_0$，最直观的办法就是把 4 个一位全加器串联起来：第 0 位的进位输出 $C_0$ 接到第 1 位的进位输入，第 1 位的 $C_1$ 接到第 2 位……这就是<strong>串行进位加法器（行波进位，Ripple-Carry Adder）</strong>。</p>
@@ -1298,6 +2360,32 @@
         </figure>
 
         <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4位串行进位波纹延迟时间轴">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">4 位串行进位（RCA）“多米诺骨牌”波纹延迟时间轴</text>
+            <line x1="65" y1="145" x2="650" y2="145" stroke="currentColor" stroke-width="1.6" />
+            <polygon points="650,145 642,141 642,149" fill="currentColor" />
+            <text x="660" y="149" fill="currentColor" font-size="11">时间 t</text>
+            <!-- Stage bars -->
+            <rect x="80" y="42" width="120" height="22" rx="4" fill="rgba(37,99,235,0.2)" stroke="#2563eb" stroke-width="1.5" />
+            <text x="140" y="57" fill="#2563eb" font-size="10.5" font-weight="bold" text-anchor="middle">FA₀ 计算 (t_FA)</text>
+            <rect x="200" y="68" width="120" height="22" rx="4" fill="rgba(217,119,6,0.2)" stroke="#d97706" stroke-width="1.5" />
+            <text x="260" y="83" fill="#d97706" font-size="10.5" font-weight="bold" text-anchor="middle">FA₁ 等 C₀ (t_FA)</text>
+            <rect x="320" y="94" width="120" height="22" rx="4" fill="rgba(124,58,237,0.2)" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="380" y="109" fill="#7c3aed" font-size="10.5" font-weight="bold" text-anchor="middle">FA₂ 等 C₁ (t_FA)</text>
+            <rect x="440" y="120" width="120" height="22" rx="4" fill="rgba(220,38,38,0.2)" stroke="#dc2626" stroke-width="1.5" />
+            <text x="500" y="135" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">FA₃ 等 C₂ (t_FA)</text>
+            <!-- Ticks -->
+            <text x="80" y="162" fill="currentColor" font-size="10" text-anchor="middle">0</text>
+            <text x="200" y="162" fill="currentColor" font-size="10" text-anchor="middle">1·t_FA</text>
+            <text x="320" y="162" fill="currentColor" font-size="10" text-anchor="middle">2·t_FA</text>
+            <text x="440" y="162" fill="currentColor" font-size="10" text-anchor="middle">3·t_FA</text>
+            <text x="560" y="162" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">4·t_FA (S₃就绪)</text>
+          </svg>
+          <figcaption>图 5-5s4：4 位串行进位（RCA）逐级等待的波纹延迟阶梯时间轴（n 位耗时 n·t_FA）</figcaption>
+        </figure>
+
+        <figure class="figure-card">
           <svg viewBox="0 0 680 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="超前进位CLA二级并行生成树结构图">
             <rect x="0" y="0" width="680" height="210" fill="none" />
             <text x="340" y="20" fill="currentColor" font-size="13" font-weight="bold" text-anchor="middle">超前进位（CLA）二级并行树：Gᵢ 与 Pᵢ 同步生成所有进位</text>
@@ -1325,6 +2413,27 @@
             <text x="332" y="192" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">C₀ = G₀+P₀C₋₁ | C₁ = G₁+P₁G₀+... | C₂, C₃ 同步出炉</text>
           </svg>
           <figcaption>图 5-7b：超前进位（CLA）二级并行生成树结构图——Gᵢ 与 Pᵢ 同步并行计算全部进位</figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CLA进位产生G与传递P物理含义图">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">超前进位（CLA）两大核心信号：Gᵢ（凭空产生）与 Pᵢ（接力传递）</text>
+            <line x1="350" y1="32" x2="350" y2="172" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+            <!-- Left: G_i -->
+            <rect x="30" y="46" width="290" height="118" rx="8" fill="rgba(220,38,38,0.07)" stroke="#dc2626" stroke-width="1.6" />
+            <text x="175" y="68" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">Gᵢ = Aᵢ · Bᵢ（进位产生 Generate）</text>
+            <text x="175" y="94" fill="currentColor" font-size="11" text-anchor="middle">当 Aᵢ = 1 且 Bᵢ = 1 时，Gᵢ = 1</text>
+            <text x="175" y="118" fill="currentColor" font-size="11" text-anchor="middle">无论低位 Cᵢ₋₁ 是 0 还是 1，</text>
+            <text x="175" y="142" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">本位必然直接产生进位 Cᵢ = 1！</text>
+            <!-- Right: P_i -->
+            <rect x="380" y="46" width="290" height="118" rx="8" fill="rgba(37,99,235,0.07)" stroke="#2563eb" stroke-width="1.6" />
+            <text x="525" y="68" fill="#2563eb" font-size="12" font-weight="bold" text-anchor="middle">Pᵢ = Aᵢ ⊕ Bᵢ（进位传递 Propagate）</text>
+            <text x="525" y="94" fill="currentColor" font-size="11" text-anchor="middle">当 Aᵢ, Bᵢ 恰有一个为 1 时，Pᵢ = 1</text>
+            <text x="525" y="118" fill="currentColor" font-size="11" text-anchor="middle">本位自己不生进位，但只要低位送来 1，</text>
+            <text x="525" y="142" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">就原封不动传给下一位：Cᵢ = Cᵢ₋₁！</text>
+          </svg>
+          <figcaption>图 5-5s5：超前进位核心信号 Gᵢ（进位产生）与 Pᵢ（进位传递）物理含义对照</figcaption>
         </figure>
 
         <figure class="figure-card">
@@ -1367,7 +2476,84 @@
           <figcaption>图 5-7：4 位串行进位（左）与超前进位 CLA（右）的信号延迟机制对比</figcaption>
         </figure>
 
-        <p><strong>74LS283</strong> 就是最经典的<strong>四位超前进位二进制全加器</strong>（16 引脚封装）。它能一次完成两个 4 位二进制数 $A_3A_2A_1A_0$、$B_3B_2B_1B_0$ 与低位进位 $C_{in}$ 的超前进位求和，输出 4 位和数 $S_3S_2S_1S_0$ 以及总进位输出 $C_{out}$。回顾前面例题 6 的 8421 BCD 转余 3 码，如果用 74LS283 来做，只需将 $A_{3..0}$ 接 8421 BCD 码，$B_{3..0}$ 固定接常数 <code>0011</code>（即 $B_3=0, B_2=0, B_1=1, B_0=1$），$C_{in}$ 接地（<code>0</code>），输出端 $S_{3..0}$ 就直接是余 3 码！</p>
+        <p><strong>74LS283</strong> 就是最经典的<strong>四位超前进位二进制全加器</strong>（16 引脚封装）。它能一次完成两个 4 位二进制数 $A_3A_2A_1A_0$、$B_3B_2B_1B_0$ 与低位进位 <span class="sym-ref" data-sym="C_in">$C_{in}$</span> 的超前进位求和，输出 4 位和数 $S_3S_2S_1S_0$ 以及总进位输出 <span class="sym-ref" data-sym="C_out">$C_{out}$</span>。回顾前面例题 6 的 8421 BCD 转余 3 码，如果用 74LS283 来做，只需将 $A_{3..0}$ 接 8421 BCD 码，$B_{3..0}$ 固定接常数 <code>0011</code>（即 $B_3=0, B_2=0, B_1=1, B_0=1$），$C_{in}$ 接地（<code>0</code>），输出端 $S_{3..0}$ 就直接是余 3 码！</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="74LS283四位超前进位加法器逻辑框图与余3码应用">
+            <rect x="0" y="0" width="700" height="185" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">74LS283 四位超前进位加法器逻辑框图（左）与一线变余 3 码（右）</text>
+            <!-- Left: 74LS283 symbol -->
+            <rect x="95" y="42" width="150" height="118" rx="8" fill="rgba(37,99,235,0.1)" stroke="#2563eb" stroke-width="2" />
+            <text x="170" y="96" fill="#2563eb" font-size="14" font-weight="bold" text-anchor="middle">74LS283</text>
+            <text x="170" y="118" fill="currentColor" font-size="11" text-anchor="middle">4位 CLA 加法器</text>
+            <line x1="40" y1="64" x2="95" y2="64" stroke="currentColor" stroke-width="2" />
+            <text x="34" y="68" fill="currentColor" font-size="11" text-anchor="end">A₃..A₀</text>
+            <line x1="40" y1="100" x2="95" y2="100" stroke="currentColor" stroke-width="2" />
+            <text x="34" y="104" fill="currentColor" font-size="11" text-anchor="end">B₃..B₀</text>
+            <line x1="40" y1="136" x2="95" y2="136" stroke="#d97706" stroke-width="2" />
+            <text x="34" y="140" fill="#d97706" font-size="11" text-anchor="end">C₀(Cin)</text>
+            <line x1="245" y1="80" x2="305" y2="80" stroke="#059669" stroke-width="2" />
+            <text x="312" y="84" fill="#059669" font-size="11" font-weight="bold">S₃..S₀</text>
+            <line x1="245" y1="126" x2="305" y2="126" stroke="#dc2626" stroke-width="2" />
+            <text x="312" y="130" fill="#dc2626" font-size="11" font-weight="bold">C₄(Cout)</text>
+            <!-- Right: Excess-3 application -->
+            <line x1="380" y1="36" x2="380" y2="170" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+            <rect x="465" y="42" width="130" height="118" rx="8" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="2" />
+            <text x="530" y="96" fill="#059669" font-size="13" font-weight="bold" text-anchor="middle">74LS283</text>
+            <text x="530" y="118" fill="currentColor" font-size="10.5" text-anchor="middle">8421 → 余 3 码</text>
+            <line x1="415" y1="64" x2="465" y2="64" stroke="#2563eb" stroke-width="2" />
+            <text x="410" y="68" fill="#2563eb" font-size="10.5" text-anchor="end">BCD</text>
+            <line x1="415" y1="100" x2="465" y2="100" stroke="#d97706" stroke-width="2" />
+            <text x="410" y="104" fill="#d97706" font-size="10.5" font-weight="bold" text-anchor="end">0011</text>
+            <line x1="415" y1="136" x2="465" y2="136" stroke="currentColor" stroke-width="1.6" />
+            <text x="410" y="140" fill="currentColor" font-size="10.5" text-anchor="end">GND(0)</text>
+            <line x1="595" y1="96" x2="645" y2="96" stroke="#059669" stroke-width="2" />
+            <text x="652" y="100" fill="#059669" font-size="11" font-weight="bold">余 3 码</text>
+          </svg>
+          <figcaption>图 5-5s6：74LS283 四位超前进位加法器逻辑框图及 8421 BCD 转余 3 码硬件实现</figcaption>
+        </figure>
+
+        
+        <div class="anim-card" id="lec05-anim-8" data-anim-mode="stepper"
+             data-captions='["第 1 拍 (1Δ)：行波进位仅算出最低位 C₁；而超前进位 CLA 已同时算出所有位的生成信号 Gᵢ 与传递信号 Pᵢ！","第 2 拍 (2Δ)：行波进位刚刚传到 C₂；超前进位 CLA 仅用 2 级门延迟已把 C₁, C₂, C₃, C₄ 全部同步算完！","第 3 拍 (3Δ)：行波进位才慢吞吞传到 C₃（高两位仍在苦等低位进位）。","第 4 拍 (4Δ)：行波进位终于到达 C₄，耗时比超前进位足足慢了一倍（若 32 位则慢十多倍）！"]'>
+          <div class="box-title">🚀 交互动画：行波进位（波纹等待）vs 超前进位（CLA 同步起飞）</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="行波进位与超前进位延迟对比动画">
+              <rect x="0" y="0" width="640" height="200" fill="#f8fafc" rx="8" />
+              <text x="320" y="22" fill="#0f172a" font-size="12.5" font-weight="bold" text-anchor="middle">4 位加法器延迟对比：串行波纹（4Δ）vs 超前进位（2Δ 同步）</text>
+              <text x="32" y="66" fill="#dc2626" font-size="11.5" font-weight="bold">串行进位</text>
+              <text x="32" y="142" fill="#059669" font-size="11.5" font-weight="bold">超前进位</text>
+              <rect x="120" y="42" width="90" height="40" rx="6" fill="#fff" stroke="#94a3b8" />
+              <rect x="240" y="42" width="90" height="40" rx="6" fill="#fff" stroke="#94a3b8" />
+              <rect x="360" y="42" width="90" height="40" rx="6" fill="#fff" stroke="#94a3b8" />
+              <rect x="480" y="42" width="90" height="40" rx="6" fill="#fff" stroke="#94a3b8" />
+              <text x="165" y="66" fill="#334155" font-size="11" text-anchor="middle">FA₀ → C₁</text>
+              <text x="285" y="66" fill="#334155" font-size="11" text-anchor="middle">FA₁ → C₂</text>
+              <text x="405" y="66" fill="#334155" font-size="11" text-anchor="middle">FA₂ → C₃</text>
+              <text x="525" y="66" fill="#334155" font-size="11" text-anchor="middle">FA₃ → C₄</text>
+              <rect x="120" y="118" width="450" height="44" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+              <text x="345" y="144" fill="#065f46" font-size="11.5" font-weight="bold" text-anchor="middle">CLA 先行进位网络：Pᵢ=Aᵢ⊕Bᵢ, Gᵢ=AᵢBᵢ → 并行直算 C₁~C₄</text>
+              <g transform="translate(0,0)" data-step="1" data-cumulative>
+                <rect x="120" y="42" width="90" height="40" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+                <text x="165" y="66" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">C₁ 就绪</text>
+              </g>
+              <g transform="translate(0,0)" data-step="2" data-cumulative>
+                <rect x="240" y="42" width="90" height="40" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+                <text x="285" y="66" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">C₂ 就绪</text>
+                <rect x="120" y="118" width="450" height="44" rx="6" fill="#10b981" opacity="0.25" />
+                <text x="345" y="182" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">✅ CLA 在第 2Δ 已全部完成！</text>
+              </g>
+              <g transform="translate(0,0)" data-step="3" data-cumulative>
+                <rect x="360" y="42" width="90" height="40" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+                <text x="405" y="66" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">C₃ 就绪</text>
+              </g>
+              <g transform="translate(0,0)" data-step="4">
+                <rect x="480" y="42" width="90" height="40" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+                <text x="525" y="66" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">C₄ 终于到</text>
+              </g>
+            </svg>
+          </div>
+        </div>
 
         <h3>5.4 8421 BCD 码加法器与“加 6（<code>0110</code>）修正”零跳步推导（必考重点！）</h3>
         <p>老师在考前点题中专门指出：<strong>“8421 BCD 码加法修正——两数相加大于 9 或产生进位时加 6（<code>0110</code>）修正，必须掌握！”</strong></p>
@@ -1419,7 +2605,60 @@
         <div class="formula-block">
           $$C_{out} = C_4 + S_3 S_2 + S_3 S_1$$
         </div>
-        <p>怎么用硬件完成“当 $C_{out}=1$ 时加 <code>0110</code>，当 $C_{out}=0$ 时加 <code>0000</code>”？方法绝妙：再放第二片 74LS283，把第一片算出的 $S_3S_2S_1S_0$ 送入第二片的 $A_{3..0}$；而第二片的 $B_{3..0}$ 分别接 <code>(0, C_out, C_out, 0)</code>（即 $B_3=0, B_2=C_{out}, B_1=C_{out}, B_0=0$）！这样当 $C_{out}=1$ 时自动加 <code>0110</code>，当 $C_{out}=0$ 时自动加 <code>0000</code>！</p>
+
+        <figure class="figure-card">
+          <svg viewBox="0 0 700 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8421 BCD大于9判别卡诺图与判别门电路">
+            <rect x="0" y="0" width="700" height="190" fill="none" />
+            <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">大于 9 判别逻辑 C_out = C₄ + S₃S₂ + S₃S₁ 的卡诺图圈选与门级电路</text>
+            <!-- Left: K-map -->
+            <rect x="65" y="48" width="200" height="112" fill="none" stroke="currentColor" stroke-width="1.5" />
+            <line x1="65" y1="76" x2="265" y2="76" stroke="currentColor" stroke-width="0.9" />
+            <line x1="65" y1="104" x2="265" y2="104" stroke="currentColor" stroke-width="0.9" />
+            <line x1="65" y1="132" x2="265" y2="132" stroke="currentColor" stroke-width="0.9" />
+            <line x1="115" y1="48" x2="115" y2="160" stroke="currentColor" stroke-width="0.9" />
+            <line x1="165" y1="48" x2="165" y2="160" stroke="currentColor" stroke-width="0.9" />
+            <line x1="215" y1="48" x2="215" y2="160" stroke="currentColor" stroke-width="0.9" />
+            <text x="52" y="122" fill="currentColor" font-size="10.5" text-anchor="end">11</text>
+            <text x="52" y="150" fill="currentColor" font-size="10.5" text-anchor="end">10</text>
+            <text x="190" y="41" fill="currentColor" font-size="10.5" text-anchor="middle">11</text>
+            <text x="240" y="41" fill="currentColor" font-size="10.5" text-anchor="middle">10</text>
+            <rect x="70" y="108" width="190" height="20" rx="5" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="1.8" />
+            <rect x="170" y="108" width="90" height="48" rx="5" fill="rgba(37,99,235,0.14)" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,2" />
+            <text x="90" y="122" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+            <text x="140" y="122" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+            <text x="190" y="122" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+            <text x="240" y="122" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+            <text x="190" y="150" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+            <text x="240" y="150" fill="#2563eb" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+            <text x="165" y="176" fill="currentColor" font-size="10.5" text-anchor="middle">红圈 S₃S₂ (12~15) + 蓝圈 S₃S₁ (10,11,14,15)</text>
+            <!-- Right: Gate circuit -->
+            <line x1="315" y1="36" x2="315" y2="174" stroke="currentColor" stroke-width="1" stroke-dasharray="4,4" opacity="0.35" />
+            <text x="355" y="64" fill="#dc2626" font-size="11.5" font-weight="bold">S₃</text>
+            <line x1="376" y1="60" x2="425" y2="60" stroke="#dc2626" stroke-width="1.6" />
+            <text x="355" y="88" fill="#dc2626" font-size="11.5" font-weight="bold">S₂</text>
+            <line x1="376" y1="84" x2="425" y2="84" stroke="#dc2626" stroke-width="1.6" />
+            <text x="355" y="114" fill="#2563eb" font-size="11.5" font-weight="bold">S₁</text>
+            <line x1="376" y1="110" x2="425" y2="110" stroke="#2563eb" stroke-width="1.6" />
+            <polyline points="395,60 395,96 425,96" fill="none" stroke="#dc2626" stroke-width="1.4" />
+            <text x="355" y="152" fill="#d97706" font-size="11.5" font-weight="bold">C₄</text>
+            <line x1="376" y1="148" x2="545" y2="148" stroke="#d97706" stroke-width="1.8" />
+            <!-- AND1 -->
+            <path d="M425,52 L448,52 A14,18 0 0,1 448,88 L425,88 Z" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.6" />
+            <text x="442" y="74" fill="#dc2626" font-size="10" text-anchor="middle">&amp;</text>
+            <!-- AND2 -->
+            <path d="M425,92 L448,92 A14,16 0 0,1 448,124 L425,124 Z" fill="rgba(37,99,235,0.12)" stroke="#2563eb" stroke-width="1.6" />
+            <text x="442" y="112" fill="#2563eb" font-size="10" text-anchor="middle">&amp;</text>
+            <!-- OR -->
+            <polyline points="462,70 505,70 505,104 545,104" fill="none" stroke="#dc2626" stroke-width="1.6" />
+            <line x1="462" y1="108" x2="545" y2="118" stroke="#2563eb" stroke-width="1.6" />
+            <path d="M545,96 Q555,124 545,154 L575,154 Q594,154 604,125 Q594,96 575,96 Z" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="1.8" />
+            <text x="572" y="129" fill="#059669" font-size="10.5" font-weight="bold" text-anchor="middle">≥1</text>
+            <line x1="604" y1="125" x2="645" y2="125" stroke="#059669" stroke-width="2" />
+            <text x="652" y="129" fill="#059669" font-size="12" font-weight="bold">C_out</text>
+          </svg>
+          <figcaption>图 5-5s7：8421 BCD 加法器大于 9 判别卡诺图圈选与两级与-或判别电路</figcaption>
+        </figure>
+        <p>怎么用硬件完成“当 <span class="sym-ref" data-sym="C_out">$C_{out}=1$</span> 时加 <code>0110</code>，当 $C_{out}=0$ 时加 <code>0000</code>”？方法绝妙：再放第二片 74LS283，把第一片算出的 $S_3S_2S_1S_0$ 送入第二片的 $A_{3..0}$；而第二片的 $B_{3..0}$ 分别接 <code>(0, <span class="sym-ref" data-sym="C_out">C_out</span>, <span class="sym-ref" data-sym="C_out">C_out</span>, 0)</code>（即 $B_3=0, B_2=C_{out}, B_1=C_{out}, B_0=0$）！这样当 <span class="sym-ref" data-sym="C_out">$C_{out}=1$</span> 时自动加 <code>0110</code>，当 $C_{out}=0$ 时自动加 <code>0000</code>！</p>
 
         <figure class="figure-card">
           <svg viewBox="0 0 680 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两片74LS283构成的8421 BCD加法器电路框图">
@@ -1531,10 +2770,86 @@
             </svg>
             <figcaption>图 5-8b：8421 BCD 加法器三组实算的初步求和、判别条件与加 6 修正全流程</figcaption>
           </figure>
+
+          <figure class="figure-card">
+            <svg viewBox="0 0 700 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8421 BCD加6修正模16溢出物理演示图">
+              <rect x="0" y="0" width="700" height="185" fill="none" />
+              <text x="350" y="20" fill="currentColor" font-size="13.5" font-weight="bold" text-anchor="middle">“加 6 修正”的模 16 物理本质：跳过 6 个非法伪码，等效“减 10 进 1”</text>
+              <!-- Number bar 0..15 -->
+              <rect x="40" y="54" width="380" height="36" rx="4" fill="rgba(5,150,105,0.1)" stroke="#059669" stroke-width="1.6" />
+              <text x="230" y="76" fill="#059669" font-size="11.5" font-weight="bold" text-anchor="middle">合法 8421 BCD 区：0 ~ 9（0000 ~ 1001，共 10 个）</text>
+              <rect x="420" y="54" width="240" height="36" rx="4" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.6" />
+              <text x="540" y="76" fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle">非法伪码禁区：10 ~ 15（共 6 个）</text>
+              <!-- Example 8 + 7 = 15 -->
+              <circle cx="620" cy="112" r="5" fill="#dc2626" />
+              <text x="620" y="132" fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle">8+7=15 (1111)</text>
+              <path d="M620,106 Q540,145 250,115" fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5,3" />
+              <polygon points="250,115 259,112 257,120" fill="#d97706" />
+              <circle cx="245" cy="112" r="5" fill="#059669" />
+              <text x="245" y="134" fill="#059669" font-size="11" font-weight="bold" text-anchor="middle">溢出得个位 5 (0101) + 进位 1</text>
+              <text x="440" y="166" fill="#d97706" font-size="11.5" font-weight="bold" text-anchor="middle">加 6 (+0110)：15 + 6 = 21 ≡ 16 + 5（逢 16 进 1，自动跳过 6 个伪码！）</text>
+            </svg>
+            <figcaption>图 5-5s8：8421 BCD 加 6 修正模 16 溢出进位物理演示（以 8+7=15 为例）</figcaption>
+          </figure>
         </div>
 
         <p><strong>拓展延伸：如何把“1 位 8421 BCD 加法器”扩展成多位数（如两位数、四位数十进制加法器）？</strong></p>
         <p>方法非常简单，只需要把多个“1 位 8421 BCD 加法器模块”像普通全加器那样级联起来即可！具体做法是：把个位 BCD 加法器的修正后总进位输出 $C_{out,0}$，直接接到十位 BCD 加法器第 1 片 74LS283 的进位输入端 $C_{in,1}$（注意：<strong>绝不是接第 2 片修正级，而是接第 1 片初步求和级！</strong>）。例如计算十进制 $58 + 79$：个位 $8 + 9 = 17$，经过加 6 修正后个位输出 <code>0111</code>（7）并向十位发出进位 $C_{out,0} = 1$；十位第 1 片 74LS283 把 $5 + 7 + 1 = 13$ 算成 <code>1101</code>，触发十位的加 6 修正电路加 <code>0110</code> 后变成十位 <code>0011</code>（3）与百位进位 $C_{out,1} = 1$，最终直接输出正确的百位 <code>1</code>、十位 <code>3</code>、个位 <code>7</code>，即 <code>137</code>！这就是早年电子计算器和银行金融专用处理器底层做十进制精确运算的核心硬件电路。</p>
+
+        
+        <div class="anim-card" id="lec05-anim-9" data-anim-mode="circuit"
+             data-captions='["3 + 4 = 7 (0111)：初加和 ≤ 9 且 C₃&#39;=0，修正判别 K=0，U2 加 0000，结果 0 0111 (7)。","5 + 4 = 9 (1001)：临界合法值 9，修正判别 K=0，U2 加 0000，结果 0 1001 (9)。","6 + 7 = 13 (1101)：落入 10~15 伪码区！Z₃Z₂=1 触发 K=1，U2 强制加 0110(6)，修正为 0001 0011 (13)！","9 + 8 = 17 (1 0001)：产生二进制进位 C₃&#39;=1！触发 K=1，U2 加 0110(6)，修正为 0001 0111 (17)！"]'>
+          <div class="box-title">🧮 交互动画：8421 BCD 加 6（0110）修正实时加法器</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8421 BCD加6实时加法器">
+              <rect x="0" y="0" width="640" height="195" fill="#f8fafc" rx="8" />
+              <text x="320" y="22" fill="#0f172a" font-size="12.5" font-weight="bold" text-anchor="middle">8421 BCD 两级加法器：初加和 &gt; 9 或 C₃&#39;=1 时，K=1 触发加 0110(6)</text>
+              <rect x="40" y="54" width="130" height="80" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+              <text x="105" y="88" fill="#1e40af" font-size="12" font-weight="bold" text-anchor="middle">U1: 74LS283</text>
+              <text x="105" y="108" fill="#1e40af" font-size="10.5" text-anchor="middle">4位二进制初加</text>
+              <rect x="235" y="48" width="145" height="48" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+              <text x="307" y="70" fill="#92400e" font-size="11" font-weight="bold" text-anchor="middle">修正判别 K</text>
+              <text x="307" y="86" fill="#92400e" font-size="10" text-anchor="middle">C₃&#39; + Z₃Z₂ + Z₃Z₁</text>
+              <rect x="235" y="112" width="145" height="58" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+              <text x="307" y="138" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">U2: 74LS283</text>
+              <text x="307" y="156" fill="#065f46" font-size="10.5" text-anchor="middle">加 0000 或 0110</text>
+              <g transform="translate(0,0)" data-step="1">
+                <path class="flow-wire" d="M170,94 L235,140 M380,140 L445,140" fill="none" stroke="#059669" stroke-width="2.2" />
+                <rect x="445" y="64" width="165" height="90" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+                <text x="527" y="92" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">3 + 4 = 7 (K=0)</text>
+                <text x="527" y="116" fill="#047857" font-size="11" text-anchor="middle">初和 0111 + 0000</text>
+                <text x="527" y="138" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">输出 0 0111</text>
+              </g>
+              <g transform="translate(0,0)" data-step="2">
+                <path class="flow-wire" d="M170,94 L235,140 M380,140 L445,140" fill="none" stroke="#059669" stroke-width="2.2" />
+                <rect x="445" y="64" width="165" height="90" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+                <text x="527" y="92" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle">5 + 4 = 9 (K=0)</text>
+                <text x="527" y="116" fill="#047857" font-size="11" text-anchor="middle">初和 1001 + 0000</text>
+                <text x="527" y="138" fill="#059669" font-size="12" font-weight="bold" text-anchor="middle">输出 0 1001</text>
+              </g>
+              <g transform="translate(0,0)" data-step="3">
+                <path class="flow-wire" d="M170,84 L235,72 M307,96 L307,112 M380,140 L445,140" fill="none" stroke="#dc2626" stroke-width="2.4" />
+                <rect x="445" y="64" width="165" height="90" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+                <text x="527" y="92" fill="#991b1b" font-size="12" font-weight="bold" text-anchor="middle">6 + 7 = 13 (K=1)</text>
+                <text x="527" y="116" fill="#b91c1c" font-size="11" text-anchor="middle">1101 + 0110 (加6!)</text>
+                <text x="527" y="138" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">输出 1 0011</text>
+              </g>
+              <g transform="translate(0,0)" data-step="4">
+                <path class="flow-wire" d="M170,84 L235,72 M307,96 L307,112 M380,140 L445,140" fill="none" stroke="#dc2626" stroke-width="2.4" />
+                <rect x="445" y="64" width="165" height="90" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8" />
+                <text x="527" y="92" fill="#991b1b" font-size="12" font-weight="bold" text-anchor="middle">9 + 8 = 17 (K=1)</text>
+                <text x="527" y="116" fill="#b91c1c" font-size="11" text-anchor="middle">10001 + 0110 (加6!)</text>
+                <text x="527" y="138" fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle">输出 1 0111</text>
+              </g>
+            </svg>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="anim-btn active" data-circuit-switch="1">3 + 4 = 7</button>
+              <button type="button" class="anim-btn" data-circuit-switch="2">5 + 4 = 9</button>
+              <button type="button" class="anim-btn" data-circuit-switch="3">6 + 7 = 13</button>
+              <button type="button" class="anim-btn" data-circuit-switch="4">9 + 8 = 17</button>
+            </div>
+          </div>
+        </div>
 
         <!-- 小节 6 -->
         <h2 id="sec-6">6. 第 5 讲作业精讲（hw05 全 5 题） <span class="exam-tag badge-high">作业全解</span></h2>
@@ -1945,6 +3260,7 @@
   <script src="../assets/katex/auto-render.min.js"></script>
   <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
+  <script src="../assets/interactive_engine.js"></script>
   <script>
     (function () {
       var btnNo = document.getElementById("lec05-btn-no-red");

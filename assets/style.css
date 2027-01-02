@@ -1213,11 +1213,13 @@ tr:nth-child(even) td {
 }
 
 @media print {
-  .site-header, .sidebar, .toc-aside, .complete-bar, .prev-next-grid, .verilog-copy-btn {
+  .site-header, .sidebar, .toc-aside, .complete-bar, .prev-next-grid, .verilog-copy-btn,
+  .card-float-toolbar, .annot-toolbar, .sticky-dock, .sym-popover {
     display: none !important;
   }
   .main-container {
     margin-left: 0 !important;
+    margin-right: 0 !important;
     padding: 0 !important;
   }
   .chapter-article {
@@ -1229,3 +1231,495 @@ tr:nth-child(even) td {
     display: block !important;
   }
 }
+
+/* ==========================================================================
+   8. 核心交互引擎：动画卡片 / 钉图伴读 / Canvas 涂鸦 / 符号双向高亮
+   ========================================================================== */
+
+/* Card Top-Right Floating Toolbar (📌 钉图伴读 + ✏️ 标注) */
+.figure-card,
+.anim-card {
+  position: relative;
+}
+
+.card-float-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.card-tool-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.card-tool-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.card-tool-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.card-annot-btn.has-strokes::after {
+  content: " ●";
+  color: #ef4444;
+  font-size: 0.7rem;
+}
+
+/* Canvas Annotation Overlay */
+.figure-visual-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.annot-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+  border-radius: var(--radius-sm);
+}
+
+.annot-canvas.drawing {
+  pointer-events: auto;
+  cursor: crosshair;
+  touch-action: none;
+  box-shadow: inset 0 0 0 2px rgba(37, 99, 235, 0.45);
+}
+
+.annot-toolbar {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+}
+
+.annot-toolbar.open {
+  display: flex;
+}
+
+.annot-label {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.annot-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.annot-color.active {
+  border-color: var(--text-primary);
+  transform: scale(1.18);
+}
+
+.annot-act-btn {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 3px 9px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.annot-act-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.annot-done-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Sticky Visual Dock (📌 右侧钉图伴读分屏) */
+.sticky-dock {
+  position: fixed;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  width: var(--dock-w, 420px);
+  max-width: 92vw;
+  background: var(--bg-surface);
+  border-left: 2px solid var(--accent);
+  box-shadow: var(--shadow-lg);
+  z-index: 850;
+  display: none;
+  flex-direction: column;
+}
+
+.sticky-dock.open {
+  display: flex;
+}
+
+.sticky-dock-resizer {
+  position: absolute;
+  left: -5px;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  cursor: ew-resize;
+  z-index: 5;
+}
+
+.sticky-dock-resizer:hover {
+  background: rgba(29, 78, 216, 0.2);
+}
+
+.sticky-dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.sticky-dock-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.dock-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.dock-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.dock-close:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.sticky-dock-body {
+  flex: 1;
+  overflow: auto;
+  padding: 14px;
+  text-align: center;
+}
+
+.dock-zoom-wrap svg,
+.dock-zoom-wrap img {
+  max-width: 100%;
+  height: auto;
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.dock-caption {
+  margin-top: 10px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  text-align: left;
+  line-height: 1.55;
+}
+
+@media (min-width: 1024px) {
+  body.has-sticky-dock .main-container {
+    margin-right: var(--dock-w, 420px);
+  }
+  body.has-sticky-dock .toc-aside {
+    display: none;
+  }
+}
+
+/* Symbol-to-Diagram Spotlight (🎯 符号图文双向高亮) */
+.sym-ref {
+  display: inline-block;
+  padding: 0 4px;
+  border-radius: 4px;
+  border-bottom: 1.5px dashed var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.sym-ref:hover,
+.sym-ref.sym-active {
+  background: var(--accent);
+  color: #ffffff;
+  border-bottom-color: transparent;
+}
+
+.sym-popover {
+  position: fixed;
+  z-index: 960;
+  width: 300px;
+  max-width: calc(100vw - 24px);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 12px 14px;
+  display: none;
+  text-align: left;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.sym-popover.open {
+  display: block;
+}
+
+.sym-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.sym-pop-badge {
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.sym-pop-title {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sym-pop-plain {
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.sym-pop-formula {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--bg-elevated);
+  padding: 4px 8px;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  color: var(--accent);
+}
+
+.sym-pop-tip {
+  font-size: 0.8rem;
+  color: var(--pitfall-title);
+}
+
+.sym-pop-spot {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #15803d;
+}
+
+@keyframes dc-pulse-halo {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.95)); }
+  50% { filter: drop-shadow(0 0 12px rgba(245, 158, 11, 1)); }
+}
+
+svg .sym-spotlight {
+  animation: dc-pulse-halo 0.9s ease-in-out infinite;
+  stroke: #ef4444 !important;
+  stroke-width: 2.5px !important;
+}
+
+svg text.sym-spotlight {
+  fill: #dc2626 !important;
+  font-weight: 800 !important;
+  stroke: #fef08a !important;
+  stroke-width: 0.8px !important;
+}
+
+svg [data-sym] {
+  cursor: pointer;
+}
+
+/* 🌊 Declarative Animation Card (.anim-card) */
+.anim-card {
+  margin: 22px 0;
+  background: var(--widget-bg);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  border-left: 4px solid var(--widget-border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.anim-card .box-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--widget-title);
+  margin-bottom: 10px;
+}
+
+.anim-stage {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  text-align: center;
+  overflow-x: auto;
+}
+
+.anim-stage svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.anim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.anim-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.anim-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.anim-btn.playing,
+.anim-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.anim-step-badge {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.anim-caption {
+  margin-top: 10px;
+  padding: 9px 13px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* Layer / Flow / FSM / Waveform / Verilog Visual States */
+[data-step] {
+  transition: opacity 0.25s ease;
+}
+
+[data-step].anim-dim {
+  opacity: 0.2;
+}
+
+[data-step].anim-active {
+  opacity: 1;
+}
+
+@keyframes dc-flow-dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.flow-wire.flowing {
+  stroke-dasharray: 8 6;
+  animation: dc-flow-dash 0.7s linear infinite;
+}
+
+.flow-droplet {
+  transition: opacity 0.2s ease;
+}
+
+.wave-cursor {
+  stroke: #dc2626;
+  stroke-width: 2.2;
+  stroke-dasharray: 4 3;
+  transition: x1 0.25s ease, x2 0.25s ease;
+}
+
+.fsm-ball {
+  transition: cx 0.35s ease, cy 0.35s ease;
+}
+
+.vlog-code {
+  text-align: left;
+  background: var(--verilog-bg);
+  color: var(--verilog-fg);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.vlog-line {
+  padding: 1px 6px;
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+.vlog-line.vlog-active {
+  background: rgba(250, 204, 21, 0.22);
+  border-left: 3px solid #facc15;
+}
+

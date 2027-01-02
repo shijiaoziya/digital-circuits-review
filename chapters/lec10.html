@@ -92,8 +92,89 @@
         <h2 id="sec-1">1. 时序逻辑电路的模型与分类：Mealy vs Moore <span class="exam-tag badge-high">高频</span></h2>
 
         <h3 id="sec-1-1">1.1 生活中的“记忆”直觉与电路通用模型</h3>
-        <p>想象你在小区门口刷密码锁：正确密码是 <code>1-2-3</code>。当你按下数字 <code>3</code> 的那一刻，门锁要不要打开？这完全取决于你<strong>刚才</strong>按过什么——如果你前面按的是 <code>1-2</code>，现在按 <code>3</code> 门就开了；如果你前面按的是 <code>9-9</code>，现在按 <code>3</code> 门绝对不开。同一个当前输入 <code>3</code>，产生了完全不同的输出，原因在于电路内部记住了“历史信息”，这个历史信息在数字电路里就叫做<strong>现态（Current State，简记为 $CS$ 或 $Q^n$）</strong>。</p>
+        <p>想象你在小区门口刷密码锁：正确密码是 <code>1-2-3</code>。当你按下数字 <code>3</code> 的那一刻，门锁要不要打开？这完全取决于你<strong>刚才</strong>按过什么——如果你前面按的是 <code>1-2</code>，现在按 <code>3</code> 门就开了；如果你前面按的是 <code>9-9</code>，现在按 <code>3</code> 门绝对不开。同一个当前输入 <code>3</code>，产生了完全不同的输出，原因在于电路内部记住了“历史信息”，这个历史信息在数字电路里就叫做<strong>现态（Current State，简记为 $CS$ 或 <span class="sym-ref" data-sym="c_state">$Q^n$</span>）</strong>。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 175" width="100%" height="175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="密码锁1-2-3时序记忆状态转移直觉图">
+            <defs>
+              <marker id="lec10-add-01" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">时序“记忆”直觉：同样按下数字 3，历史状态不同结果截然不同</text>
+            <circle cx="95" cy="95" r="34" fill="#f3f4f6" stroke="#6b7280" stroke-width="2" />
+            <text x="95" y="91" text-anchor="middle" fill="#374151" font-size="12" font-weight="bold">初始态 S0</text>
+            <text x="95" y="108" text-anchor="middle" fill="#6b7280" font-size="10">未按对前缀</text>
+
+            <line x1="129" y1="95" x2="215" y2="95" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-add-01)" />
+            <text x="172" y="84" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">按 1 / 锁</text>
+
+            <circle cx="255" cy="95" r="34" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+            <text x="255" y="91" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">记住 1 (S1)</text>
+            <text x="255" y="108" text-anchor="middle" fill="#1e40af" font-size="10">等待 2</text>
+
+            <line x1="289" y1="95" x2="375" y2="95" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-add-01)" />
+            <text x="332" y="84" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">按 2 / 锁</text>
+
+            <circle cx="415" cy="95" r="34" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="415" y="91" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">记住 12 (S2)</text>
+            <text x="415" y="108" text-anchor="middle" fill="#92400e" font-size="10">只差 3</text>
+
+            <line x1="449" y1="95" x2="545" y2="95" stroke="#059669" stroke-width="2.2" marker-end="url(#lec10-add-01)" />
+            <text x="497" y="84" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">按 3 / 开门!</text>
+
+            <circle cx="590" cy="95" r="38" fill="#d1fae5" stroke="#059669" stroke-width="2.4" />
+            <text x="590" y="91" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">开锁态 S3</text>
+            <text x="590" y="108" text-anchor="middle" fill="#065f46" font-size="10">输出 Y = 1</text>
+
+            <path d="M 95 130 Q 95 162 200 162 Q 290 162 290 142" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="195" y="154" text-anchor="middle" fill="#dc2626" font-size="10">若在 S0 直接按 3：无历史记忆 → 仍拒开 (Y = 0)</text>
+          </svg>
+          <figcaption>图 10-1a：密码锁 1-2-3 状态记忆直觉——当前输出不仅取决于现行输入，还取决于历史状态</figcaption>
+        </figure>
+
         <p>在物理电路上，任何时序逻辑电路都可以拆成两大块拼在一起：<strong>存储记忆单元（一组触发器）</strong> + <strong>负责算账的组合逻辑电路</strong>。按照第 10 讲 PPT 的通用模型，整个电路包含四个核心信号组（它们都可以是一根线，也可以是多根线组成的总线向量）以及一根全局时钟线 <code>clk</code>（只有一根）：</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 210" width="100%" height="210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="时序逻辑电路通用物理结构框图：组合逻辑网络与存储阵列反馈回路">
+            <defs>
+              <marker id="lec10-add-02" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">通用时序电路物理架构：组合逻辑算账 + 存储阵列记账 + 反馈闭环</text>
+            <!-- 输入 X -->
+            <line x1="30" y1="78" x2="155" y2="78" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-add-02)" />
+            <text x="88" y="66" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">外部输入 X</text>
+
+            <!-- 组合逻辑电路 -->
+            <rect x="160" y="46" width="210" height="84" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+            <text x="265" y="76" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="bold">组合逻辑网络</text>
+            <text x="265" y="96" text-anchor="middle" fill="#1e40af" font-size="11">算输出 Y + 算激励信号</text>
+            <text x="265" y="114" text-anchor="middle" fill="#6b7280" font-size="10">(无记忆，纯门电路)</text>
+
+            <!-- 输出 Y -->
+            <line x1="370" y1="74" x2="685" y2="74" stroke="#059669" stroke-width="2" marker-end="url(#lec10-add-02)" />
+            <text x="545" y="62" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">电路输出 Y（Mealy 含直通路径）</text>
+
+            <!-- 驱动信号 -->
+            <line x1="370" y1="106" x2="445" y2="106" stroke="#d97706" stroke-width="2" marker-end="url(#lec10-add-02)" />
+            <text x="408" y="96" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">J,K / D</text>
+
+            <!-- 存储电路 -->
+            <rect x="450" y="88" width="170" height="72" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="535" y="118" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">存储阵列 (FF)</text>
+            <text x="535" y="138" text-anchor="middle" fill="#92400e" font-size="11">锁存 Q^(n) → Q^(n+1)</text>
+
+            <!-- 时钟 CLK -->
+            <line x1="535" y1="194" x2="535" y2="162" stroke="#dc2626" stroke-width="2" marker-end="url(#lec10-add-02)" />
+            <text x="595" y="186" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">时钟脉冲 CLK</text>
+
+            <!-- 反馈回路 Q^n -->
+            <polyline points="620,124 670,124 670,182 110,182 110,108 155,108" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#lec10-add-02)" />
+            <text x="370" y="174" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">状态反馈回路：现态 Q^(n) 送回组合逻辑参与下一次运算</text>
+          </svg>
+          <figcaption>图 10-1b：时序逻辑电路物理闭环框图（组合网络计算次态激励，存储阵列在 CLK 边沿更新并反馈现态）</figcaption>
+        </figure>
+
         <ul>
           <li><strong>输入向量 $IN$（常用 $X$ 表示）</strong>：外部世界送进来的实时控制信号或串行数据流。</li>
           <li><strong>现态向量 $CS$（常用 $Q^n$ 或 $Q_k^n \cdots Q_1^n Q_0^n$ 表示）</strong>：所有触发器当前时刻输出端 $Q$ 组成的二进制编码，代表电路“现在处于第几号记忆状态”。</li>
@@ -101,19 +182,51 @@
           <li><strong>输出逻辑</strong>：另一个纯粹的组合逻辑电路，负责产生最终送到电路外部的输出信号 $OUT$（常用 $Y$ 或 $Z$ 表示）。</li>
         </ul>
         <p><strong>把“时间轴”看透，才不会搞混 $Q^n$ 和 $Q^{n+1}$：</strong>很多初学者在做题时，常常分不清什么时候该用现态 $Q^n$、什么时候该写次态 $Q^{n+1}$。其实只要把时钟有效沿（比如上升沿 $CLK \uparrow$）想象成相机的“快门瞬间”就明白了：在快门按下<strong>之前的那一微秒</strong>，触发器输出端稳稳保持着的电压叫做<strong>现态 $Q^n$</strong>；组合逻辑电路趁着快门还没按下，赶紧根据此刻的输入 $IN$ 和现态 $Q^n$ 算好下一拍该变成什么（也就是驱动信号 $W$），送到触发器的门口等着；当快门咔嚓一响（有效沿到达），触发器把门口的指令吞进去，经过极短的内部传输延迟后，触发器输出端更新成的新状态就叫做<strong>次态 $Q^{n+1}$</strong>。等这一拍过去，进入下一拍准备迎接下一个快门时，刚才的“次态”就自动变成了新一轮的“现态”。整套时序电路就是这样一拍接一拍、像电影胶片一样一帧一帧往前推进的。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 185" width="100%" height="185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="现态Qn与次态Qn+1在时钟上升沿前后的时间轴对齐图">
+            <defs>
+              <marker id="lec10-add-03" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">时钟沿采样瞬间：沿前是现态 Q^(n)，沿后跃迁为次态 Q^(n+1)</text>
+            <!-- CLK 波形 -->
+            <text x="45" y="65" fill="currentColor" font-size="12" font-weight="bold">CLK</text>
+            <polyline points="85,72 220,72 220,44 370,44 370,72 510,72 510,44 670,44" fill="none" stroke="currentColor" stroke-width="2" />
+            <!-- 采样虚线 -->
+            <line x1="220" y1="36" x2="220" y2="160" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3" />
+            <line x1="510" y1="36" x2="510" y2="160" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3" />
+            <text x="220" y="172" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">第 n 个上升沿 ↑</text>
+            <text x="510" y="172" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">第 n+1 个上升沿 ↑</text>
+            <!-- 状态分区 -->
+            <rect x="90" y="96" width="124" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" />
+            <text x="152" y="116" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">现态 Q^(n)</text>
+            <text x="152" y="132" text-anchor="middle" fill="#1e40af" font-size="10">沿前稳定值</text>
+
+            <rect x="226" y="96" width="278" height="44" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+            <text x="365" y="116" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">次态 Q^(n+1)（成为下一拍的新现态）</text>
+            <text x="365" y="132" text-anchor="middle" fill="#065f46" font-size="10">在沿后保持一整拍直到第 n+1 个沿</text>
+
+            <rect x="516" y="96" width="150" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <text x="591" y="116" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">次态 Q^(n+2)</text>
+            <text x="591" y="132" text-anchor="middle" fill="#92400e" font-size="10">继续向右递推</text>
+          </svg>
+          <figcaption>图 10-1c：现态与次态的时间轴边界——触发器永远在有效沿采样沿前输入与沿前现态，沿后输出新状态</figcaption>
+        </figure>
+
 
         <h3 id="sec-1-2">1.2 两大分类维度：同步 vs 异步，Mealy vs Moore</h3>
         <p>考卷第一问几乎总是让你“判断该时序电路的类型”。请务必从<strong>两个正交的维度</strong>去回答，缺一不可：</p>
         <p><strong>维度一：按各触发器是否共用同一个时钟信号（触发时刻）分类</strong></p>
         <ul>
-          <li><strong>同步时序逻辑电路（Synchronous）</strong>：电路中所有触发器的时钟输入端（$CP$ 或 $CLK$）都直接连在同一个外部全局时钟脉冲上。一听到统一的发令枪响（例如时钟上升沿），所有触发器同时更新状态，步调完全一致。</li>
-          <li><strong>异步时序逻辑电路（Asynchronous）</strong>：各触发器的时钟输入端没有接在同一个时钟源上，例如第二个触发器的时钟来自第一个触发器的输出端 $Q_0$，或者有的触发器受门控时钟控制。它们像接力赛跑一样，前一个翻完了才轮到下一个翻。</li>
+          <li><strong>同步时序逻辑电路（Synchronous）</strong>：电路中所有触发器的时钟输入端（<span class="sym-ref" data-sym="CP">$CP$</span> 或 <span class="sym-ref" data-sym="CLK">$CLK$</span>）都直接连在同一个外部全局时钟脉冲上。一听到统一的发令枪响（例如时钟上升沿），所有触发器同时更新状态，步调完全一致。</li>
+          <li><strong>异步时序逻辑电路（Asynchronous）</strong>：各触发器的时钟输入端没有接在同一个时钟源上，例如第二个触发器的时钟来自第一个触发器的输出端 <span class="sym-ref" data-sym="Q">$Q_0$</span>，或者有的触发器受门控时钟控制。它们像接力赛跑一样，前一个翻完了才轮到下一个翻。</li>
         </ul>
 
         <p><strong>维度二：按输出信号 $OUT$ 依赖谁来决定（模型结构）分类</strong></p>
         <ul>
-          <li><strong>Mealy 型（米利型）时序电路</strong>：输出 $OUT$ 由<strong>现态 $CS$ 和外部输入 $IN$ 共同决定</strong>，即 $OUT = F(CS, IN)$。从电路图上看，存在一条从输入端 $IN$ 不经过触发器、直接绕进输出逻辑门的“直通路径”。因此，哪怕时钟沿还没来，只要现态不变、输入 $IN$ 一变，输出 $OUT$ 就可能立刻跟着变（所以 Mealy 型输出不仅和状态有关，还和输入路径有关）。</li>
-          <li><strong>Moore 型（莫尔型）时序电路</strong>：输出 $OUT$ <strong>只由现态 $CS$ 唯一决定</strong>，即 $OUT = F(CS)$。外部输入 $IN$ 只能先通过下状态逻辑去影响触发器的次态，绝对不直接连到输出逻辑门上。特别的，像各种计数器这样<strong>根本没有外部输入 $X$ 的电路</strong>，输出当然只能取决于现态 $Q$，因此无外部输入的时序电路必然属于 <strong>Moore 型</strong>！</li>
+          <li><strong>Mealy 型（米利型）时序电路</strong>：输出 $OUT$ 由<strong>现态 <span class="sym-ref" data-sym="c_state">$CS$</span> 和外部输入 $IN$ 共同决定</strong>，即 $OUT = F(CS, IN)$。从电路图上看，存在一条从输入端 $IN$ 不经过触发器、直接绕进输出逻辑门的“直通路径”。因此，哪怕时钟沿还没来，只要现态不变、输入 $IN$ 一变，输出 $OUT$ 就可能立刻跟着变（所以 Mealy 型输出不仅和状态有关，还和输入路径有关）。</li>
+          <li><strong>Moore 型（莫尔型）时序电路</strong>：输出 $OUT$ <strong>只由现态 <span class="sym-ref" data-sym="c_state">$CS$</span> 唯一决定</strong>，即 $OUT = F(CS)$。外部输入 $IN$ 只能先通过下状态逻辑去影响触发器的<span class="sym-ref" data-sym="n_state">次态</span>，绝对不直接连到输出逻辑门上。特别的，像各种计数器这样<strong>根本没有外部输入 $X$ 的电路</strong>，输出当然只能取决于现态 $Q$，因此无外部输入的时序电路必然属于 <strong>Moore 型</strong>！</li>
         </ul>
 
         <figure class="figure-card">
@@ -187,6 +300,42 @@
           </svg>
           <figcaption>图 10-1：Mealy 型与 Moore 型时序逻辑电路通用模型对比（红虚线是区分两者的唯一电路结构判据）</figcaption>
         </figure>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同步时序全局时钟与异步时序级联时钟物理连线对比图">
+            <defs>
+              <marker id="lec10-add-04" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <!-- 左：同步 -->
+            <rect x="16" y="14" width="340" height="162" rx="8" fill="none" stroke="#2563eb" stroke-width="1.8" />
+            <text x="186" y="36" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">同步时序：全员共用同一根 CLK</text>
+            <rect x="65" y="55" width="76" height="54" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+            <text x="103" y="86" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">FF0</text>
+            <rect x="225" y="55" width="76" height="54" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+            <text x="263" y="86" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">FF1</text>
+            <line x1="36" y1="142" x2="320" y2="142" stroke="#059669" stroke-width="2" />
+            <text x="54" y="134" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">CLK</text>
+            <line x1="103" y1="142" x2="103" y2="112" stroke="#059669" stroke-width="1.8" marker-end="url(#lec10-add-04)" />
+            <line x1="263" y1="142" x2="263" y2="112" stroke="#059669" stroke-width="1.8" marker-end="url(#lec10-add-04)" />
+            <text x="186" y="164" text-anchor="middle" fill="#065f46" font-size="11">同时采样、同时翻转，无级联延迟</text>
+
+            <!-- 右：异步 -->
+            <rect x="384" y="14" width="340" height="162" rx="8" fill="none" stroke="#dc2626" stroke-width="1.8" />
+            <text x="554" y="36" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">异步时序：前级输出当后级时钟</text>
+            <rect x="435" y="55" width="76" height="54" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+            <text x="473" y="86" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">FF0</text>
+            <rect x="595" y="55" width="76" height="54" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+            <text x="633" y="86" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">FF1</text>
+            <polyline points="400,142 473,142 473,112" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#lec10-add-04)" />
+            <text x="415" y="134" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">CLK</text>
+            <polyline points="511,76 555,76 555,134 633,134 633,112" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#lec10-add-04)" />
+            <text x="555" y="68" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">Q0 → CP1</text>
+            <text x="554" y="164" text-anchor="middle" fill="#991b1b" font-size="11">FF0 翻完产生有效沿才轮到 FF1</text>
+          </svg>
+          <figcaption>图 10-2b：同步时钟（共线并触发）与异步纹波时钟（前级 Q0 接后级 CP1）物理连线一眼辨别法</figcaption>
+        </figure>
+
 
         <h3 id="sec-1-3">1.3 时序电路功能的 5 种表示方法及互转铁律</h3>
         <p>描述一个有限状态机（FSM）的行为，有五种等价语言：<strong>状态转换表、状态转换图、真值表、状态/输出方程、时序波形图</strong>。其中状态表与状态图最常用，而卡诺图本质上是另一种排布顺序的真值表。考试中经常给你一个表让你画图，或者给你图让你写表，转换时务必遵守以下对应关系：</p>
@@ -208,6 +357,38 @@
         </div>
 
         <p>结合 PPT 第 9 页下方给出的对比结论（见图 10-2d 与图 10-2e），记忆状态表与状态图时只需抓住一句话：<strong>Mealy 机的输出写在转移格/箭头上（依赖现态+路径），Moore 机的输出写在行末/圆圈内（只依赖现态）</strong>。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="时序电路五种功能表示方法互转关系图">
+            <defs>
+              <marker id="lec10-add-05" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">有限状态机（FSM）五种等价描述语言的考场互转闭环</text>
+            <rect x="285" y="42" width="170" height="38" rx="7" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+            <text x="370" y="66" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">① 状态转换表</text>
+
+            <rect x="35" y="95" width="150" height="38" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+            <text x="110" y="119" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">② 真值表 / 卡诺图</text>
+
+            <rect x="555" y="95" width="150" height="38" rx="7" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+            <text x="630" y="119" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">③ 状态转换图</text>
+
+            <rect x="135" y="145" width="180" height="34" rx="7" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="225" y="167" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="bold">④ 状态与输出方程</text>
+
+            <rect x="435" y="145" width="170" height="34" rx="7" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+            <text x="520" y="167" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">⑤ 时序波形图</text>
+
+            <line x1="285" y1="68" x2="185" y2="96" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-add-05)" />
+            <line x1="455" y1="68" x2="555" y2="96" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-add-05)" />
+            <line x1="145" y1="133" x2="185" y2="145" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-add-05)" />
+            <line x1="600" y1="133" x2="555" y2="145" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-add-05)" />
+            <line x1="315" y1="162" x2="430" y2="162" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#lec10-add-05)" />
+          </svg>
+          <figcaption>图 10-2c：状态表是五种表达的“中枢神经”——向内转卡诺图求方程，向外转状态图与波形图</figcaption>
+        </figure>
+
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; margin:14px 0;">
           <figure class="figure-card" style="margin:0;">
             <img src="../assets/ppt_img/lec10/s009_img4.png" alt="Mealy与Moore输出特性对比说明" />
@@ -217,11 +398,77 @@
             <img src="../assets/ppt_img/lec10/s009_img5.png" alt="状态转换图符号规范" />
             <figcaption>图 10-2e：PPT 第 9 页原图——状态转换图的基本图元规范（圆圈表示状态，有向边标注输入与输出）</figcaption>
           </figure>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mealy与Moore状态转换图圆圈与箭头标注语法对比">
+            <defs>
+              <marker id="lec10-add-06" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <!-- 左：Mealy -->
+            <rect x="18" y="14" width="340" height="136" rx="8" fill="none" stroke="#2563eb" stroke-width="1.6" />
+            <text x="188" y="36" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="bold">Mealy 状态图：输出写在箭头上</text>
+            <circle cx="95" cy="96" r="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+            <text x="95" y="101" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="bold">S0</text>
+            <circle cx="280" cy="96" r="28" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+            <text x="280" y="101" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="bold">S1</text>
+            <line x1="125" y1="96" x2="248" y2="96" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-add-06)" />
+            <text x="186" y="84" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">X = 1 / Y = 0</text>
+            <text x="186" y="118" text-anchor="middle" fill="#6b7280" font-size="10">斜杠前是输入，斜杠后是输出</text>
+
+            <!-- 右：Moore -->
+            <rect x="382" y="14" width="340" height="136" rx="8" fill="none" stroke="#059669" stroke-width="1.6" />
+            <text x="552" y="36" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">Moore 状态图：输出写在圆圈里</text>
+            <circle cx="460" cy="96" r="30" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+            <text x="460" y="92" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">S0 / 0</text>
+            <text x="460" y="108" text-anchor="middle" fill="#059669" font-size="10">(Y=0)</text>
+            <circle cx="645" cy="96" r="30" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+            <text x="645" y="92" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">S1 / 1</text>
+            <text x="645" y="108" text-anchor="middle" fill="#059669" font-size="10">(Y=1)</text>
+            <line x1="492" y1="96" x2="612" y2="96" stroke="#059669" stroke-width="2" marker-end="url(#lec10-add-06)" />
+            <text x="552" y="84" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">X = 1</text>
+            <text x="552" y="118" text-anchor="middle" fill="#6b7280" font-size="10">箭头只写输入 X，圈内固定输出 Y</text>
+          </svg>
+          <figcaption>图 10-2f：考场画状态图防扣分语法——Mealy 标在边上（输入/输出），Moore 标在圈内（状态/输出）</figcaption>
+        </figure>
+
         </div>
 
         <h3 id="sec-1-3-1">1.3.1 实战演练：状态表 $\leftrightarrow$ 状态图 $\leftrightarrow$ 真值表 $\leftrightarrow$ 方程互转</h3>
         <p>很多同学在考场上明明会算触发器，却在“把状态表翻译成卡诺图”这一步卡住。其实<strong>状态转换表就是把卡诺图拆开写，而真值表则是把状态表按二进制自然顺序排成一竖条</strong>。我们直接拿 PPT 第 10 页和第 14 页的两道原题来手把手演练一遍：</p>
         <p><strong>第一招：真值表转状态方程与输出方程（对应 PPT 第 10 页）</strong>。当电路只有 1 个触发器 $Q$ 和 2 个输入 $x_1, x_2$ 时，PPT 直接给出了 8 行真值表（见图 10-2c）。怎么把这 8 行变成逻辑表达式？非常简单：把输入列 $(Q^n, x_1, x_2)$ 当成 3 个自变量，把次态 $Q^{n+1}$ 和输出 $Y$ 当成两个独立的组合逻辑函数，分别画一张 3 变量卡诺图！</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="真值表映射到卡诺图并写出状态与输出方程三步流程图">
+            <defs>
+              <marker id="lec10-add-07" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <rect x="24" y="24" width="195" height="115" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="121" y="50" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="bold">1. 读真值表行坐标</text>
+            <text x="121" y="76" text-anchor="middle" fill="currentColor" font-size="11">以 (现态 Qn, 输入 X, Y)</text>
+            <text x="121" y="96" text-anchor="middle" fill="currentColor" font-size="11">拼成 3 变量最小项索引</text>
+            <text x="121" y="118" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">找出 Q^(n+1)=1 与 Z=1 的行</text>
+
+            <line x1="222" y1="82" x2="262" y2="82" stroke="currentColor" stroke-width="2" marker-end="url(#lec10-add-07)" />
+
+            <rect x="268" y="24" width="205" height="115" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+            <text x="370" y="50" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">2. 格雷码对号入卡诺图</text>
+            <text x="370" y="76" text-anchor="middle" fill="currentColor" font-size="11">注意列顺序 00 - 01 - 11 - 10</text>
+            <text x="370" y="96" text-anchor="middle" fill="currentColor" font-size="11">切勿把 10 写在第三列！</text>
+            <text x="370" y="118" text-anchor="middle" fill="#d97706" font-size="11" font-weight="bold">分别填出 Q^(n+1) 与 Z 两张图</text>
+
+            <line x1="476" y1="82" x2="516" y2="82" stroke="currentColor" stroke-width="2" marker-end="url(#lec10-add-07)" />
+
+            <rect x="522" y="24" width="194" height="115" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+            <text x="619" y="50" text-anchor="middle" fill="#065f46" font-size="13" font-weight="bold">3. 圈 1 得最简方程</text>
+            <text x="619" y="76" text-anchor="middle" fill="currentColor" font-size="11">按 2^k 方格合并消元</text>
+            <text x="619" y="96" text-anchor="middle" fill="currentColor" font-size="11">写出 Q^(n+1) = f(Q,X,Y)</text>
+            <text x="619" y="118" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">再写输出 Z = g(Q,X,Y)</text>
+          </svg>
+          <figcaption>图 10-2g：真值表转状态方程与输出方程三步法（填卡诺图时务必核对 11 与 10 的格雷码顺序）</figcaption>
+        </figure>
+
         <ul>
           <li>观察图 10-2c 中的 $Y$ 列：在 $(Q^n, x_1, x_2) = 000, 011, 100, 111$ 这四行时 $Y=1$。仔细一看，这四个点恰好是 $x_1$ 和 $x_2$ 完全相等的时候（要么同为 $00$，要么同为 $11$），与 $Q^n$ 毫无关系！所以不用画卡诺图都能看出 $Y = x_1 \odot x_2 = \overline{x_1}\overline{x_2} + x_1 x_2$（同或关系）。</li>
           <li>再观察 $Q^{n+1}$ 列：当 $x_1=0, x_2=1$ 时，$Q^{n+1}$ 永远是 $0$；当 $x_1=1, x_2=0$ 时，$Q^{n+1}$ 永远是 $1$；当 $x_1=x_2=0$ 时，$Q^{n+1}=Q^n$（保持）；当 $x_1=x_2=1$ 时，$Q^{n+1}=\overline{Q^n}$（翻转）。这其实就是 <strong>JK 触发器（令 $J=x_1, K=x_2$）的完整真值表</strong>！因此 $Q^{n+1} = x_1\overline{Q^n} + \overline{x_2}Q^n$。</li>
@@ -289,14 +536,74 @@
           </svg>
           <figcaption>图 10-2j：原创对比波形——输入 X 在周期中段出现异步抖动时，Mealy 输出立即直传毛刺，而 Moore 输出仅在时钟有效沿对齐跳变</figcaption>
         </figure>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mealy输入毛刺直通输出与Moore触发器隔离毛刺物理机制对比">
+            <defs>
+              <marker id="lec10-add-08" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">为什么 Mealy 会出毛刺而 Moore 不会？——看输入信号 X 到输出 Y 的通路</text>
+            <!-- 上：Mealy -->
+            <rect x="20" y="38" width="700" height="72" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="86" y="78" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">Mealy 通路</text>
+            <rect x="145" y="54" width="110" height="38" rx="5" fill="#ffffff" stroke="#dc2626" />
+            <text x="200" y="77" text-anchor="middle" fill="#991b1b" font-size="11">输入 X 抖动毛刺</text>
+            <line x1="255" y1="73" x2="330" y2="73" stroke="#dc2626" stroke-width="2" marker-end="url(#lec10-add-08)" />
+            <rect x="335" y="54" width="145" height="38" rx="5" fill="#ffffff" stroke="#dc2626" />
+            <text x="407" y="77" text-anchor="middle" fill="#991b1b" font-size="11">输出组合逻辑 Y=f(X,Q)</text>
+            <line x1="480" y1="73" x2="555" y2="73" stroke="#dc2626" stroke-width="2" marker-end="url(#lec10-add-08)" />
+            <rect x="560" y="54" width="140" height="38" rx="5" fill="#fee2e2" stroke="#dc2626" />
+            <text x="630" y="77" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">直接穿透到输出 Y!</text>
+
+            <!-- 下：Moore -->
+            <rect x="20" y="122" width="700" height="72" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+            <text x="86" y="162" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">Moore 通路</text>
+            <rect x="145" y="138" width="110" height="38" rx="5" fill="#ffffff" stroke="#059669" />
+            <text x="200" y="161" text-anchor="middle" fill="#065f46" font-size="11">输入 X 抖动毛刺</text>
+            <line x1="255" y1="157" x2="310" y2="157" stroke="#059669" stroke-width="2" marker-end="url(#lec10-add-08)" />
+            <rect x="315" y="138" width="115" height="38" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+            <text x="372" y="155" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">触发器时钟墙</text>
+            <text x="372" y="170" text-anchor="middle" fill="#065f46" font-size="10">(仅沿采样，屏蔽毛刺)</text>
+            <line x1="430" y1="157" x2="485" y2="157" stroke="#059669" stroke-width="2" marker-end="url(#lec10-add-08)" />
+            <rect x="490" y="138" width="210" height="38" rx="5" fill="#ffffff" stroke="#059669" />
+            <text x="595" y="161" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">输出 Y=g(Q) 齐步稳稳翻转</text>
+          </svg>
+          <figcaption>图 10-2i：Mealy 输入毛刺直通输出与 Moore 触发器时钟墙隔离毛刺的物理机制对比</figcaption>
+        </figure>
+
+        <div class="anim-card" data-anim-mode="waveform" data-cursor-x="115,215,310,415,515"
+             data-captions='["第1拍：CLK↑ 到来前，输入 X 处于 0，Mealy 与 Moore 输出 Y 均稳定在 0。","第2拍（危险窗口）：CLK=1 期间输入 X 突然窜入窄毛刺 0→1→0！","第3拍（Mealy 穿透）：Mealy 输出 Y=f(X,Q) 直接把 X 的毛刺穿透到输出端！Moore 因触发器时钟墙隔离，输出稳如泰山。","第4拍（正常采样）：下一个 CLK↑ 沿采样到有效 X=1，Moore 状态翻转后输出 Y 才干净跳变。","第5拍：CLK↑ 之间无论 X 如何抖动，Moore 永远只在沿后稳定输出，彻底无毛刺。"]'>
+          <div class="box-title">🌊 交互动画 1：Moore 无毛刺 vs Mealy 穿透毛刺波形对比</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 215" width="100%" height="215" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="640" height="215" rx="8" fill="#f8fafc" />
+              <text x="320" y="20" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="bold">时序波形对比：输入 X 毛刺如何穿透 Mealy 却被 Moore 挡在门外</text>
+              <text x="18" y="54" fill="#2563eb" font-size="11" font-weight="bold" data-sym="CLK">CLK</text>
+              <polyline points="80,60 115,60 115,38 245,38 245,60 415,60 415,38 545,38 545,60 610,60" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="18" y="94" fill="#475569" font-size="11" font-weight="bold">输入 X</text>
+              <polyline points="80,100 295,100 295,78 325,78 325,100 390,100 390,78 580,78 580,100 610,100" fill="none" stroke="#475569" stroke-width="2" />
+              <rect x="290" y="74" width="40" height="30" fill="#fee2e2" fill-opacity="0.65" stroke="#dc2626" stroke-dasharray="3 2" />
+              <text x="310" y="70" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">X毛刺</text>
+              <text x="18" y="138" fill="#dc2626" font-size="11" font-weight="bold">Mealy Y</text>
+              <polyline points="80,144 295,144 295,122 325,122 325,144 390,144 390,122 580,122 580,144 610,144" fill="none" stroke="#dc2626" stroke-width="2.2" />
+              <text x="358" y="136" fill="#dc2626" font-size="10" font-weight="bold">毛刺直通!</text>
+              <text x="18" y="182" fill="#059669" font-size="11" font-weight="bold">Moore Y</text>
+              <polyline points="80,188 415,188 415,166 595,166 595,188 610,188" fill="none" stroke="#059669" stroke-width="2.2" />
+              <text x="485" y="161" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">仅沿后干净翻转</text>
+              <line class="wave-cursor" x1="115" y1="28" x2="115" y2="200" />
+            </svg>
+          </div>
+        </div>
+
 
         <div class="pitfall-box">
           <div class="box-title">⚠️ 老师考前亲口点名的防坑警示：千万别把现态 $Q$ 和输入 $X$ 搞混！</div>
           <p>任课老师在考前复习课中专门吐槽：“很多同学看状态表或者填卡诺图时，容易搞晕谁是状态、谁是输入！” 考场上有三大高频混淆点：</p>
           <ul>
-            <li><strong>混淆点 1（读图看表）</strong>：Mealy 状态图箭头上的 $0/1$，斜杠<strong>左边是输入 $X$，右边是输出 $Y$</strong>；圆圈里的 $01$ 才是<strong>现态 $Q_1^n Q_0^n$</strong>。Moore 状态图圆圈里的 $01/1$，斜杠左边是现态，右边是输出。</li>
-            <li><strong>混淆点 2（填卡诺图变量顺序）</strong>：如果有 2 个触发器 $Q_1, Q_0$ 和 1 个外部输入 $X$，那么它们合起来一共构成 3 变量函数（8 个最小项）。在画次态卡诺图 $Q_1^{n+1}$ 时，必须看清行和列分别代表谁！如果行是 $X$（0, 1），列是 $Q_1^n Q_0^n$（00, 01, 11, 10），千万别把格雷码的 <code>11</code> 和 <code>10</code> 写反，也别把 $X$ 的 0/1 行抄错到状态位上。</li>
-            <li><strong>混淆点 3（高低位顺序）</strong>：题目若写现态为 $Q_2 Q_1 Q_0$，则左边 $Q_2$ 是最高位（MSB），右边 $Q_0$ 是最低位（LSB）；但有些教材/习题（如作业 8.2 移位寄存器）会按自左向右移位记为 $Q_0 Q_1 Q_2$！做题第一秒必须先在草稿纸上写下：<strong>“高位在前还是低位在前”</strong>，全题统一口径。</li>
+            <li><strong>混淆点 1（读图看表）</strong>：Mealy 状态图箭头上的 $0/1$，斜杠<strong>左边是输入 $X$，右边是输出 $Y$</strong>；圆圈里的 $01$ 才是<strong>现态 <span class="sym-ref" data-sym="Q_n">$Q_1^n Q_0^n$</span></strong>。Moore 状态图圆圈里的 $01/1$，斜杠左边是现态，右边是输出。</li>
+            <li><strong>混淆点 2（填卡诺图变量顺序）</strong>：如果有 2 个触发器 $Q_1, Q_0$ 和 1 个外部输入 $X$，那么它们合起来一共构成 3 变量函数（8 个最小项）。在画次态卡诺图 <span class="sym-ref" data-sym="Q_n+1">$Q_1^{n+1}$</span> 时，必须看清行和列分别代表谁！如果行是 $X$（0, 1），列是 $Q_1^n Q_0^n$（00, 01, 11, 10），千万别把格雷码的 <code>11</code> 和 <code>10</code> 写反，也别把 $X$ 的 0/1 行抄错到状态位上。</li>
+            <li><strong>混淆点 3（高低位顺序）</strong>：题目若写现态为 $Q_2 Q_1 Q_0$，则左边 $Q_2$ 是最高位（<span class="sym-ref" data-sym="MSB">MSB</span>），右边 $Q_0$ 是最低位（<span class="sym-ref" data-sym="LSB">LSB</span>）；但有些教材/习题（如作业 8.2 移位寄存器）会按自左向右移位记为 $Q_0 Q_1 Q_2$！做题第一秒必须先在草稿纸上写下：<strong>“高位在前还是低位在前”</strong>，全题统一口径。</li>
           </ul>
         </div>
 
@@ -356,18 +663,254 @@
           </svg>
           <figcaption>图 10-2k：原创对比图——Mealy 状态机转 Moore 状态机的“状态拆分法”（以“11”序列检测器为例，S1 裂变为 S1a/0 与 S1b/1）</figcaption>
         </figure>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mealy拆态转Moore逐边重定向操作对照图">
+            <defs>
+              <marker id="lec10-add-09" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">拆态逐边对照：入边决定“拆成几个分身”，出边由分身原样复制</text>
+            <!-- 左：Mealy 入边冲突 -->
+            <rect x="20" y="38" width="320" height="138" rx="8" fill="none" stroke="#2563eb" stroke-width="1.6" />
+            <text x="180" y="58" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">原 Mealy：状态 S1 收到两种输出入边</text>
+            <line x1="50" y1="84" x2="155" y2="104" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-add-09)" />
+            <text x="95" y="82" text-anchor="middle" fill="#2563eb" font-size="11">1 / Y=0</text>
+            <line x1="50" y1="138" x2="155" y2="118" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-add-09)" />
+            <text x="95" y="148" text-anchor="middle" fill="#dc2626" font-size="11">0 / Y=1</text>
+            <circle cx="190" cy="111" r="28" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="190" y="115" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">S1</text>
+            <line x1="218" y1="111" x2="310" y2="111" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-add-09)" />
+            <text x="266" y="100" text-anchor="middle" fill="currentColor" font-size="10">出边去向不变</text>
+
+            <!-- 右：Moore 拆成双分身 -->
+            <rect x="370" y="38" width="350" height="138" rx="8" fill="none" stroke="#059669" stroke-width="1.6" />
+            <text x="545" y="58" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">转 Moore：拆成 S1a/0 与 S1b/1</text>
+            <line x1="395" y1="88" x2="485" y2="88" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-add-09)" />
+            <text x="438" y="78" text-anchor="middle" fill="#2563eb" font-size="11">X=1</text>
+            <circle cx="525" cy="88" r="24" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+            <text x="525" y="92" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">S1a / 0</text>
+
+            <line x1="395" y1="142" x2="485" y2="142" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-add-09)" />
+            <text x="438" y="132" text-anchor="middle" fill="#dc2626" font-size="11">X=0</text>
+            <circle cx="525" cy="142" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+            <text x="525" y="146" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">S1b / 1</text>
+
+            <line x1="549" y1="88" x2="675" y2="104" stroke="#059669" stroke-width="1.5" marker-end="url(#lec10-add-09)" />
+            <line x1="549" y1="142" x2="675" y2="122" stroke="#059669" stroke-width="1.5" marker-end="url(#lec10-add-09)" />
+            <text x="635" y="158" text-anchor="middle" fill="#065f46" font-size="10">两分身出边完全克隆</text>
+          </svg>
+          <figcaption>图 10-2k：Mealy 拆态转 Moore 逐边对照——入边有几个不同输出就拆几个分身，出边全部克隆原状态</figcaption>
+        </figure>
+
+        <div class="anim-card" data-anim-mode="stepper"
+             data-captions='["第1步：检查 Mealy 状态 S1 的入边，发现同时存在输出 /0（来自 S0）与输出 /1（自环）两种冲突输出。","第2步：将冲突状态 S1 裂变为两个 Moore 分身：S1a/0（承接所有 /0 入边）和 S1b/1（承接所有 /1 入边）。","第3步：重连入边，把原 1/0 入边指向 S1a/0，把原 1/1 入边改指向 S1b/1。","第4步：克隆出边！S1a 与 S1b 完全复制原 S1 的出边规律（收到 0 回 S0，收到 1 去 S1b）。"]'>
+          <div class="box-title">🔀 交互动画 2：Mealy 转 Moore 状态拆分法 4 步步进</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="640" height="200" rx="8" fill="#f8fafc" />
+              <g data-step="1" data-cumulative="1">
+                <rect x="20" y="25" width="180" height="150" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+                <text x="110" y="46" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">原 Mealy 状态 S1</text>
+                <circle cx="110" cy="110" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+                <text x="110" y="115" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">S1</text>
+                <line x1="30" y1="88" x2="86" y2="100" stroke="#059669" stroke-width="1.8" />
+                <text x="54" y="84" fill="#059669" font-size="11" font-weight="bold">1/0</text>
+                <line x1="30" y1="136" x2="86" y2="120" stroke="#dc2626" stroke-width="1.8" />
+                <text x="54" y="146" fill="#dc2626" font-size="11" font-weight="bold">1/1</text>
+              </g>
+              <g data-step="2" data-cumulative="1">
+                <line x1="205" y1="100" x2="245" y2="100" stroke="#2563eb" stroke-width="2.2" />
+                <text x="225" y="90" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">拆态</text>
+                <circle cx="310" cy="64" r="24" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+                <text x="310" y="68" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">S1a / 0</text>
+                <circle cx="310" cy="142" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+                <text x="310" y="146" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">S1b / 1</text>
+              </g>
+              <g data-step="3" data-cumulative="1">
+                <line x1="255" y1="64" x2="285" y2="64" stroke="#059669" stroke-width="2" />
+                <text x="268" y="54" text-anchor="middle" fill="#059669" font-size="10">入边(/0)</text>
+                <line x1="255" y1="142" x2="285" y2="142" stroke="#dc2626" stroke-width="2" />
+                <text x="268" y="160" text-anchor="middle" fill="#dc2626" font-size="10">入边(/1)</text>
+              </g>
+              <g data-step="4">
+                <rect x="385" y="25" width="235" height="150" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+                <text x="502" y="50" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">出边完全继承原 S1</text>
+                <line x1="335" y1="64" x2="430" y2="88" stroke="#059669" stroke-width="1.8" />
+                <line x1="335" y1="142" x2="430" y2="116" stroke="#dc2626" stroke-width="1.8" />
+                <text x="502" y="88" text-anchor="middle" fill="#1e293b" font-size="11">X=0 → 均跳回 S0/0</text>
+                <text x="502" y="116" text-anchor="middle" fill="#1e293b" font-size="11">X=1 → 均跳往 S1b/1</text>
+                <text x="502" y="148" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">完成 Moore 化，输出彻底无毛刺!</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
 
         <h3 id="sec-1-4">1.4 必须死记硬背的触发器特性方程（考场不给功能表！）</h3>
         <p>老师明确宣布：<strong>“最重要的是 JK 触发器！大家要刻意记住 JK 触发器！考试不会给功能表！”</strong> 在第 10 讲的分析和设计中，下面两个核心特性方程就是你的“底层公理”，必须条件反射式写出来：</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JK触发器四种工作模式与特性方程速记卡">
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">JK 触发器“四象限功能速记”：特性方程 Q^(n+1) = J·¬Qn + ¬K·Qn</text>
+            <rect x="20" y="38" width="165" height="108" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.6" />
+            <text x="102" y="64" text-anchor="middle" fill="#374151" font-size="13" font-weight="bold">J = 0, K = 0</text>
+            <text x="102" y="92" text-anchor="middle" fill="#111827" font-size="14" font-weight="bold">保持 Qn</text>
+            <text x="102" y="122" text-anchor="middle" fill="#6b7280" font-size="11">不置位也不复位</text>
+
+            <rect x="198" y="38" width="165" height="108" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="280" y="64" text-anchor="middle" fill="#991b1b" font-size="13" font-weight="bold">J = 0, K = 1</text>
+            <text x="280" y="92" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="bold">置 0（清零）</text>
+            <text x="280" y="122" text-anchor="middle" fill="#991b1b" font-size="11">Kill 端有效 → 0</text>
+
+            <rect x="376" y="38" width="165" height="108" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+            <text x="458" y="64" text-anchor="middle" fill="#065f46" font-size="13" font-weight="bold">J = 1, K = 0</text>
+            <text x="458" y="92" text-anchor="middle" fill="#059669" font-size="14" font-weight="bold">置 1（置位）</text>
+            <text x="458" y="122" text-anchor="middle" fill="#065f46" font-size="11">Jump 端有效 → 1</text>
+
+            <rect x="554" y="38" width="166" height="108" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+            <text x="637" y="64" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="bold">J = 1, K = 1</text>
+            <text x="637" y="92" text-anchor="middle" fill="#2563eb" font-size="14" font-weight="bold">翻转 ¬Qn</text>
+            <text x="637" y="122" text-anchor="middle" fill="#1e40af" font-size="11">变身 T' 触发器二分频</text>
+          </svg>
+          <figcaption>图 10-2l：JK 触发器 4 种输入组合与对应次态动作（考场最常考 1,1 翻转与 0,1 清零）</figcaption>
+        </figure>
+
         <div class="formula-block">
           $$\text{D 触发器：} Q^{n+1} = D \qquad\qquad \text{JK 触发器：} Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$$
         </div>
         <p>顺手带上另外两个常用派生关系：若把 JK 触发器的 $J$ 和 $K$ 接在一起作为输入 $T$，令 $J = K = T$，代入得 $Q^{n+1} = T\overline{Q^n} + \overline{T}Q^n = T \oplus Q^n$（<strong>T 触发器</strong>：$T=0$ 保持，$T=1$ 翻转）；若直接连高电平 $J=K=1$，则 $Q^{n+1} = \overline{Q^n}$（每来一个时钟翻转一次，即<strong>T' 触发器 / 二分频器</strong>）。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JK触发器派生为T触发器和D触发器的硬件接线图">
+            <!-- 左：JK -> T -->
+            <rect x="20" y="18" width="335" height="130" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.6" />
+            <text x="187" y="40" text-anchor="middle" fill="#7c3aed" font-size="13" font-weight="bold">JK → T 触发器（J = K = T）</text>
+            <rect x="155" y="54" width="90" height="76" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8" />
+            <text x="172" y="76" fill="#5b21b6" font-size="12" font-weight="bold">J</text>
+            <text x="172" y="116" fill="#5b21b6" font-size="12" font-weight="bold">K</text>
+            <text x="228" y="96" fill="#5b21b6" font-size="12" font-weight="bold">Q</text>
+            <polyline points="65,92 120,92 120,72 155,72" fill="none" stroke="#7c3aed" stroke-width="2" />
+            <polyline points="120,92 120,112 155,112" fill="none" stroke="#7c3aed" stroke-width="2" />
+            <circle cx="120" cy="92" r="3" fill="#7c3aed" />
+            <text x="52" y="96" text-anchor="middle" fill="#5b21b6" font-size="13" font-weight="bold">T</text>
+            <line x1="245" y1="92" x2="310" y2="92" stroke="#7c3aed" stroke-width="2" />
+            <text x="310" y="80" text-anchor="middle" fill="#5b21b6" font-size="11">Q^(n+1)=T⊕Qn</text>
+
+            <!-- 右：JK -> D -->
+            <rect x="385" y="18" width="335" height="130" rx="8" fill="none" stroke="#059669" stroke-width="1.6" />
+            <text x="552" y="40" text-anchor="middle" fill="#059669" font-size="13" font-weight="bold">JK → D 触发器（J = D, K = ¬D）</text>
+            <rect x="530" y="54" width="90" height="76" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+            <text x="547" y="76" fill="#065f46" font-size="12" font-weight="bold">J</text>
+            <text x="547" y="116" fill="#065f46" font-size="12" font-weight="bold">K</text>
+            <text x="603" y="96" fill="#065f46" font-size="12" font-weight="bold">Q</text>
+            <line x1="425" y1="72" x2="530" y2="72" stroke="#059669" stroke-width="2" />
+            <text x="412" y="76" text-anchor="middle" fill="#065f46" font-size="13" font-weight="bold">D</text>
+            <polyline points="455,72 455,112 480,112" fill="none" stroke="#059669" stroke-width="2" />
+            <circle cx="455" cy="72" r="3" fill="#059669" />
+            <polygon points="480,102 480,122 500,112" fill="#ffffff" stroke="#059669" stroke-width="1.8" />
+            <circle cx="504" cy="112" r="3.5" fill="#ffffff" stroke="#059669" stroke-width="1.8" />
+            <line x1="508" y1="112" x2="530" y2="112" stroke="#059669" stroke-width="2" />
+            <line x1="620" y1="92" x2="680" y2="92" stroke="#059669" stroke-width="2" />
+            <text x="678" y="80" text-anchor="middle" fill="#065f46" font-size="11">Q^(n+1)=D</text>
+          </svg>
+          <figcaption>图 10-2m：用 JK 触发器直接接成 T 触发器与 D 触发器的标准硬件连线（分析题遇到直接秒认）</figcaption>
+        </figure>
+
 
         <!-- ==================== 第二节 ==================== -->
         <h2 id="sec-2">2. 同步时序逻辑电路分析 6 步 SOP <span class="exam-tag badge-high">必考</span></h2>
 
         <p>所谓“分析”，就是<strong>给你一张画好的逻辑电路图，让你反推出它到底能干什么</strong>（是几进制计数器？还是可逆计数器？能不能自启动？）。只要电路里所有触发器的时钟端都连在同一个 $CLK$ 上，就无脑套用下面的 <strong>6 步标准作业程序（SOP）</strong>，一步都不要跳：</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同步时序分析6步数据流逐级推进图">
+            <defs>
+              <marker id="lec10-add-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">同步分析每一步的“输入原材料”与“输出交付物”</text>
+            <rect x="18" y="42" width="105" height="96" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="70" y="64" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold">① 判类型</text>
+            <text x="70" y="86" text-anchor="middle" fill="currentColor" font-size="10">共CLK? 同步</text>
+            <text x="70" y="106" text-anchor="middle" fill="currentColor" font-size="10">Y含X? Mealy</text>
+
+            <line x1="125" y1="90" x2="140" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-add-12)" />
+
+            <rect x="142" y="42" width="105" height="96" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="194" y="64" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold">② 写驱动式</text>
+            <text x="194" y="86" text-anchor="middle" fill="currentColor" font-size="10">读门电路写出</text>
+            <text x="194" y="106" text-anchor="middle" fill="currentColor" font-size="10">J, K / D 与 Y</text>
+
+            <line x1="249" y1="90" x2="264" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-add-12)" />
+
+            <rect x="266" y="42" width="105" height="96" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+            <text x="318" y="64" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">③ 代入特性式</text>
+            <text x="318" y="86" text-anchor="middle" fill="currentColor" font-size="10">消去 J, K / D</text>
+            <text x="318" y="106" text-anchor="middle" fill="currentColor" font-size="10">得 Q^(n+1)</text>
+
+            <line x1="373" y1="90" x2="388" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-add-12)" />
+
+            <rect x="390" y="42" width="105" height="96" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+            <text x="442" y="64" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">④ 穷举状态表</text>
+            <text x="442" y="86" text-anchor="middle" fill="currentColor" font-size="10">2^n 个全列</text>
+            <text x="442" y="106" text-anchor="middle" fill="currentColor" font-size="10">严禁漏无效态</text>
+
+            <line x1="497" y1="90" x2="512" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-add-12)" />
+
+            <rect x="514" y="42" width="100" height="96" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+            <text x="564" y="64" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">⑤ 画状态图</text>
+            <text x="564" y="86" text-anchor="middle" fill="currentColor" font-size="10">圆圈连箭头</text>
+            <text x="564" y="106" text-anchor="middle" fill="currentColor" font-size="10">找主循环环长</text>
+
+            <line x1="616" y1="90" x2="631" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#lec10-add-12)" />
+
+            <rect x="633" y="42" width="90" height="96" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+            <text x="678" y="64" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">⑥ 下结论</text>
+            <text x="678" y="86" text-anchor="middle" fill="#dc2626" font-size="10">几进制?</text>
+            <text x="678" y="106" text-anchor="middle" fill="#dc2626" font-size="10">能自启动?</text>
+          </svg>
+          <figcaption>图 10-3a：同步时序分析 6 步 SOP 逐级数据流（第 4 步必须穷举所有 2^n 个状态才能在第 6 步判自启动）</figcaption>
+        </figure>
+
+        <div class="anim-card" data-anim-mode="stepper"
+             data-captions='["第1步：先看时钟端，确认所有触发器共用同一个 CLK，判定为同步时序电路（再看输出 Y 是否含 X 判 Mealy/Moore）。","第2步：从电路图读出各触发器的驱动方程（J, K 或 D）以及输出方程 Y。","第3步：将驱动方程代入对应触发器的特性方程（如 Q* = J·Q&#39; + K&#39;·Q），消去中间变量得到次态方程。","第4步：穷举全部 2^n 个现态（含无效态），逐行算出次态与输出，列出完整状态转换表。","第5步：根据状态转换表画出状态转换图，找出有效主循环的环长（即模数 M）。","第6步：检查所有无效状态能否在有限拍内进入主循环，给出“几进制 + 能否自启动”最终结论。"]'>
+          <div class="box-title">🧭 交互动画 3：同步时序分析 6 步 SOP 逐级推进</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 660 155" width="100%" height="155" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="660" height="155" rx="8" fill="#f8fafc" />
+              <g data-step="1" data-cumulative="1">
+                <rect x="14" y="28" width="92" height="96" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+                <text x="60" y="56" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold">① 判类型</text>
+                <text x="60" y="84" text-anchor="middle" fill="#1e293b" font-size="10" data-sym="CLK">共 CLK 同步</text>
+              </g>
+              <g data-step="2" data-cumulative="1">
+                <rect x="120" y="28" width="92" height="96" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" />
+                <text x="166" y="56" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold">② 驱动式</text>
+                <text x="166" y="84" text-anchor="middle" fill="#1e293b" font-size="10" data-sym="J">读 J, K / D</text>
+              </g>
+              <g data-step="3" data-cumulative="1">
+                <rect x="226" y="28" width="92" height="96" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+                <text x="272" y="56" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">③ 次态式</text>
+                <text x="272" y="84" text-anchor="middle" fill="#1e293b" font-size="10" data-sym="Q_n+1">代入特性方程</text>
+              </g>
+              <g data-step="4" data-cumulative="1">
+                <rect x="332" y="28" width="92" height="96" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+                <text x="378" y="56" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">④ 状态表</text>
+                <text x="378" y="84" text-anchor="middle" fill="#1e293b" font-size="10" data-sym="c_state">穷举 2^n 态</text>
+              </g>
+              <g data-step="5" data-cumulative="1">
+                <rect x="438" y="28" width="92" height="96" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+                <text x="484" y="56" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">⑤ 状态图</text>
+                <text x="484" y="84" text-anchor="middle" fill="#1e293b" font-size="10" data-sym="n_state">找主循环环长</text>
+              </g>
+              <g data-step="6">
+                <rect x="544" y="28" width="102" height="96" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+                <text x="595" y="56" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">⑥ 下结论</text>
+                <text x="595" y="84" text-anchor="middle" fill="#dc2626" font-size="10">模数+自启动</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
 
         <div class="intuition-box">
           <div class="box-title">📋 同步时序分析 6 步 SOP</div>
@@ -435,6 +978,38 @@
             <li>对 $\mathrm{FF}_2$：$Q_2^{n+1} = Q_1^n \overline{Q_2^n} + \overline{(\overline{Q_1^n})} Q_2^n = Q_1^n(\overline{Q_2^n} + Q_2^n) = Q_1^n$。</li>
           </ul>
           <p>你看！原来这三个看似复杂的 JK 触发器，因为 $K_i = \overline{J_i}$，实际上被接成了三个等价的 D 触发器（即 3 位扭环形移位寄存器，也称约翰逊计数器结构）！</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 155" width="100%" height="155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例1三个JK触发器等效为三位扭环形移位寄存器结构图">
+            <defs>
+              <marker id="lec10-add-13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">识别本质：K_i = ¬J_i 等效为 D 触发器 → 三级首尾反相串联的“扭环形计数器”</text>
+            <rect x="90" y="45" width="110" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="145" y="72" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">FF2 (D=¬Q0)</text>
+            <text x="145" y="90" text-anchor="middle" fill="#6b7280" font-size="10">Q2^(n+1)=¬Q0^n</text>
+
+            <line x1="200" y1="74" x2="305" y2="74" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-add-13)" />
+            <text x="252" y="64" text-anchor="middle" fill="#2563eb" font-size="11">Q2</text>
+
+            <rect x="310" y="45" width="110" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="365" y="72" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">FF1 (D=Q2)</text>
+            <text x="365" y="90" text-anchor="middle" fill="#6b7280" font-size="10">Q1^(n+1)=Q2^n</text>
+
+            <line x1="420" y1="74" x2="525" y2="74" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-add-13)" />
+            <text x="472" y="64" text-anchor="middle" fill="#2563eb" font-size="11">Q1</text>
+
+            <rect x="530" y="45" width="110" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="585" y="72" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">FF0 (D=Q1)</text>
+            <text x="585" y="90" text-anchor="middle" fill="#6b7280" font-size="10">Q0^(n+1)=Q1^n</text>
+
+            <polyline points="640,86 680,86 680,132 50,132 50,74 86,74" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#lec10-add-13)" />
+            <text x="370" y="146" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">反相输出 ¬Q0 反馈回 FF2（扭环反相反馈 → 模 2n = 6 计数）</text>
+          </svg>
+          <figcaption>图 10-3b：例 1 电路等价简化图——3 个 JK 触发器通过 K=¬J 接成了 3 位扭环形（Johnson）计数器</figcaption>
+        </figure>
+
           <p><strong>第 4 步（列状态转换表）：</strong>3 个触发器共有 $2^3 = 8$ 个状态（按 $Q_2 Q_1 Q_0$ 排列）。逐行代入 $Q_2^{n+1}=Q_1^n$、$Q_1^{n+1}=Q_0^n$、$Q_0^{n+1}=\overline{Q_2^n}$，并计算 $Y$（仅当 $Q_2 Q_1 Q_0 = 100$ 时 $Q_2 \overline{Q_1}\overline{Q_0}=1$，此时 $Y=0$，其余全为 $1$）：</p>
           <table class="kmap-table">
             <thead>
@@ -534,6 +1109,35 @@
         </figure>
 
         <h3 id="sec-2-1">2.1 手绘时序波形图三步法（以六进制计数器为例）</h3>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 145" width="100%" height="145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="考场手绘时序波形图三步SOP流程图">
+            <defs>
+              <marker id="lec10-add-15" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <rect x="20" y="22" width="210" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="125" y="48" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="bold">第 1 步：画垂直虚线</text>
+            <text x="125" y="74" text-anchor="middle" fill="currentColor" font-size="11">找准有效沿（↑ 或 ↓）</text>
+            <text x="125" y="96" text-anchor="middle" fill="#2563eb" font-size="11">用虚线把每拍切分成格子</text>
+
+            <line x1="234" y1="72" x2="262" y2="72" stroke="currentColor" stroke-width="2" marker-end="url(#lec10-add-15)" />
+
+            <rect x="266" y="22" width="210" height="100" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+            <text x="371" y="48" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">第 2 步：格子上方填状态</text>
+            <text x="371" y="74" text-anchor="middle" fill="currentColor" font-size="11">从初态（常为 000）出发</text>
+            <text x="371" y="96" text-anchor="middle" fill="#d97706" font-size="11">逐拍查状态表写 Q2Q1Q0</text>
+
+            <line x1="480" y1="72" x2="508" y2="72" stroke="currentColor" stroke-width="2" marker-end="url(#lec10-add-15)" />
+
+            <rect x="512" y="22" width="208" height="100" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+            <text x="616" y="48" text-anchor="middle" fill="#065f46" font-size="13" font-weight="bold">第 3 步：逐位描高低电平</text>
+            <text x="616" y="74" text-anchor="middle" fill="currentColor" font-size="11">按 1 高 0 低连成方波</text>
+            <text x="616" y="96" text-anchor="middle" fill="#059669" font-size="11">最后补画输出端 Y 的电平</text>
+          </svg>
+          <figcaption>图 10-3d：手绘时序波形图三步法——先切格子、再填二进制码、最后描高低方波，绝不画错半拍</figcaption>
+        </figure>
+
         <p>很多大题的最后一问会要求：“设初态为 $000$，画出连续 7 个 $CLK$ 脉冲作用下的 $Q_2, Q_1, Q_0$ 和输出 $Y$ 的波形图。” 零基础同学画波形最容易在“到底是在上升沿变还是下降沿变”、“刚上电那半拍怎么画”这两个地方丢分。请严格按以下三步画图：</p>
         <ol>
           <li><strong>先用虚线标出所有有效时钟沿</strong>：先看触发器符号上的时钟端。如果时钟端只有小三角 <code>&gt;</code> 没有小圆圈 $\circ$，就是<strong>上升沿（↑）有效</strong>，用铅笔从每个 $CLK$ 的上升沿向下画一条贯通所有波形的竖直虚线；如果有小圆圈，就从下降沿向下画竖直虚线。<strong>切记：在同步时序电路中，所有触发器状态 $Q_i$ 的跳变只能发生在这条虚线上！</strong></li>
@@ -617,6 +1221,48 @@
             </tbody>
           </table>
           <p><strong>第 5~6 步（结论与自启动）：</strong>当 $X=0$ 时，电路按 $00 \to 01 \to 10 \to 11 \to 00$ 作<strong>两位二进制加法计数</strong>，$Y$ 是进位信号；当 $X=1$ 时，电路按 $00 \to 11 \to 10 \to 01 \to 00$ 作<strong>两位二进制减法计数</strong>，$Y$ 是借位信号。所以这是一个<strong>模 4 同步可逆（加/减）计数器</strong>。全部 4 个状态都在有效循环内，不存在无效状态，因此<strong>可自启动</strong>。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例2双向计数器X=0顺时针加法与X=1逆时针减法双流向分离图">
+            <defs>
+              <marker id="lec10-add-14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <!-- 左：X=0 加法 -->
+            <rect x="20" y="16" width="340" height="134" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="190" y="38" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">当控制端 X = 0：模 4 加法序列</text>
+            <circle cx="65" cy="92" r="22" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="65" y="96" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">00</text>
+            <line x1="88" y1="92" x2="122" y2="92" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-add-14)" />
+            <circle cx="148" cy="92" r="22" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="148" y="96" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">01</text>
+            <line x1="171" y1="92" x2="205" y2="92" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-add-14)" />
+            <circle cx="231" cy="92" r="22" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="231" y="96" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">10</text>
+            <line x1="254" y1="92" x2="288" y2="92" stroke="#2563eb" stroke-width="1.8" marker-end="url(#lec10-add-14)" />
+            <circle cx="314" cy="92" r="22" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="314" y="96" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">11</text>
+            <path d="M 314 116 Q 190 144 65 116" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#lec10-add-14)" />
+
+            <!-- 右：X=1 减法 -->
+            <rect x="380" y="16" width="340" height="134" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="550" y="38" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">当控制端 X = 1：模 4 减法序列</text>
+            <circle cx="425" cy="92" r="22" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+            <text x="425" y="96" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">00</text>
+            <line x1="448" y1="92" x2="482" y2="92" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-add-14)" />
+            <circle cx="508" cy="92" r="22" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+            <text x="508" y="96" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">11</text>
+            <line x1="531" y1="92" x2="565" y2="92" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-add-14)" />
+            <circle cx="591" cy="92" r="22" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+            <text x="591" y="96" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">10</text>
+            <line x1="614" y1="92" x2="648" y2="92" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-add-14)" />
+            <circle cx="674" cy="92" r="22" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+            <text x="674" y="96" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">01</text>
+            <path d="M 674 116 Q 550 144 425 116" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#lec10-add-14)" />
+          </svg>
+          <figcaption>图 10-3c：拆解含输入变量 X 的状态图诀窍——按 X=0 与 X=1 拆成两条独立单向环，功能一目了然</figcaption>
+        </figure>
+
           <figure class="figure-card">
             <svg viewBox="0 0 740 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="例2 Mealy型模4可逆计数器状态转换图（X=0加法与X=1减法）">
               <defs>
@@ -679,7 +1325,7 @@
         <h2 id="sec-3">3. 异步时序逻辑电路分析特别法则 <span class="exam-tag badge-trap">易错</span></h2>
 
         <h3 id="sec-3-1">3.1 为什么同步 6 步 SOP 不能直接硬套异步电路？</h3>
-        <p>在同步时序电路里，所有触发器的时钟端 $CP$ 连在同一根线 $CLK$ 上，所以每来一个 $CLK$ 有效沿，<strong>所有触发器必须同时翻转</strong>。但异步时序电路完全不同：各个触发器的时钟端接在不同的地方！常见的情况有两种：一种是<strong>级联纹波时钟</strong>（例如 $\mathrm{FF}_0$ 的输出 $Q_0$ 或 $\overline{Q_0}$ 连到了 $\mathrm{FF}_1$ 的时钟端 $CP_1$）；另一种是<strong>门控时钟</strong>（时钟信号和某个状态信号先经过与门再送进 $CP_i$）。</p>
+        <p>在同步时序电路里，所有触发器的时钟端 <span class="sym-ref" data-sym="CP">$CP$</span> 连在同一根线 <span class="sym-ref" data-sym="CLK">$CLK$</span> 上，所以每来一个 $CLK$ 有效沿，<strong>所有触发器必须同时翻转</strong>。但异步时序电路完全不同：各个触发器的时钟端接在不同的地方！常见的情况有两种：一种是<strong>级联纹波时钟</strong>（例如 $\mathrm{FF}_0$ 的输出 $Q_0$ 或 $\overline{Q_0}$ 连到了 $\mathrm{FF}_1$ 的时钟端 $CP_1$）；另一种是<strong>门控时钟</strong>（时钟信号和某个状态信号先经过与门再送进 $CP_i$）。</p>
         <p>如果你不看时钟，直接把异步电路的驱动方程代入特性方程同时算次态，就会算得一塌糊涂——因为在外部主时钟 $CLK$ 来临的瞬间，<strong>只有接到 $CLK$ 的那个触发器收到了有效沿，而另一个触发器可能根本没收到有效沿，它必须老老实实“保持原状态不变”！</strong></p>
 
         <div class="intuition-box">
@@ -725,6 +1371,58 @@
           </svg>
           <figcaption>图 10-5a：原创波形图——异步时序电路时钟逐沿传递与传输延迟 t_pd 逐级累积过程（仅下降沿触发次级翻转）</figcaption>
         </figure>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="异步计数器时钟逐级滞后传播时间轴与伪状态窗口图">
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">异步三级级联纹波传播时间轴：CLK → Q0 → Q1 → Q2 逐级向右滞后 Δt</text>
+            <text x="45" y="56" fill="currentColor" font-size="11" font-weight="bold">CLK</text>
+            <polyline points="85,62 150,62 150,40 240,40 240,62 690,62" fill="none" stroke="currentColor" stroke-width="1.8" />
+            <line x1="150" y1="36" x2="150" y2="178" stroke="#2563eb" stroke-dasharray="3 3" />
+
+            <text x="45" y="94" fill="#2563eb" font-size="11" font-weight="bold">Q0</text>
+            <polyline points="85,78 178,78 178,100 690,100" fill="none" stroke="#2563eb" stroke-width="2" />
+            <line x1="178" y1="74" x2="178" y2="178" stroke="#d97706" stroke-dasharray="3 3" />
+            <text x="164" y="74" text-anchor="middle" fill="#2563eb" font-size="9">Δt</text>
+
+            <text x="45" y="132" fill="#d97706" font-size="11" font-weight="bold">Q1</text>
+            <polyline points="85,116 206,116 206,138 690,138" fill="none" stroke="#d97706" stroke-width="2" />
+            <line x1="206" y1="112" x2="206" y2="178" stroke="#dc2626" stroke-dasharray="3 3" />
+            <text x="192" y="112" text-anchor="middle" fill="#d97706" font-size="9">Δt</text>
+
+            <text x="45" y="170" fill="#dc2626" font-size="11" font-weight="bold">Q2</text>
+            <polyline points="85,154 234,154 234,176 690,176" fill="none" stroke="#dc2626" stroke-width="2" />
+            <text x="220" y="150" text-anchor="middle" fill="#dc2626" font-size="9">Δt</text>
+
+            <rect x="150" y="182" width="84" height="16" rx="3" fill="#fee2e2" stroke="#dc2626" />
+            <text x="192" y="194" text-anchor="middle" fill="#dc2626" font-size="9" font-weight="bold">3Δt 伪状态窗口</text>
+            <text x="470" y="194" text-anchor="middle" fill="#6b7280" font-size="11">高速时钟下译码输出会出现毛刺！</text>
+          </svg>
+          <figcaption>图 10-4b：异步级联逐级滞后时间轴——每多一级触发器多滞后一个传输延迟 Δt，限制了最高工作频率</figcaption>
+        </figure>
+
+        <div class="anim-card" data-anim-mode="waveform" data-cursor-x="150,185,220,255,360"
+             data-captions='["t = 0：主时钟 CLK 有效沿到达，但所有触发器尚未翻转。","t = t_pd：第1级 FF0 率先翻转（Q0 产生下降沿），开始驱动 FF1。","t = 2·t_pd：第2级 FF1 才响应 Q0 下降沿并翻转，此时出现短暂伪状态！","t = 3·t_pd：第3级 FF2 终于翻转到位，3·t_pd 的纹波假态窗口结束。","稳定区：所有输出稳定，可见异步级联位数越多，最高工作频率 f_max 越低。"]'>
+          <div class="box-title">⏱️ 交互动画 4：异步时钟逐级滞后 t_pd 扫频演示</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="640" height="195" rx="8" fill="#f8fafc" />
+              <text x="320" y="20" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="bold">异步级联纹波延迟扫频：CLK → Q0 → Q1 → Q2 逐级向右滞后 t_pd</text>
+              <text x="26" y="54" fill="#1e293b" font-size="11" font-weight="bold" data-sym="CLK">CLK</text>
+              <polyline points="80,60 150,60 150,38 280,38 280,60 590,60" fill="none" stroke="#1e293b" stroke-width="2" />
+              <text x="26" y="92" fill="#2563eb" font-size="11" font-weight="bold" data-sym="Q">Q0</text>
+              <polyline points="80,76 185,76 185,98 590,98" fill="none" stroke="#2563eb" stroke-width="2" />
+              <text x="167" y="72" text-anchor="middle" fill="#2563eb" font-size="10" data-sym="t_pd">t_pd</text>
+              <text x="26" y="130" fill="#d97706" font-size="11" font-weight="bold">Q1</text>
+              <polyline points="80,114 220,114 220,136 590,136" fill="none" stroke="#d97706" stroke-width="2" />
+              <text x="202" y="110" text-anchor="middle" fill="#d97706" font-size="10">2t_pd</text>
+              <text x="26" y="168" fill="#dc2626" font-size="11" font-weight="bold">Q2</text>
+              <polyline points="80,152 255,152 255,174 590,174" fill="none" stroke="#dc2626" stroke-width="2" />
+              <rect x="150" y="176" width="105" height="14" rx="2" fill="#fee2e2" stroke="#dc2626" />
+              <text x="415" y="187" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">红色窗口为 3·t_pd 纹波假态区（易出译码毛刺）</text>
+              <line class="wave-cursor" x1="150" y1="26" x2="150" y2="188" />
+            </svg>
+          </div>
+        </div>
+
 
         <figure class="figure-card">
           <svg viewBox="0 0 740 245" width="100%" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2位异步二进制加法计数器电路与时钟有效沿级联波形图">
@@ -794,6 +1492,38 @@
           </svg>
           <figcaption>图 10-5：异步时序电路分析特别法则——先判定每个触发器 $CP_i$ 何时来有效沿，再算状态翻转</figcaption>
         </figure>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="异步时序电路每个触发器是否翻转的有效沿判定决策树">
+            <defs>
+              <marker id="lec10-add-17" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">异步分析防错核心：逐个触发器先问“我的 CP_i 端来没来有效沿？”</text>
+            <rect x="24" y="54" width="175" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="111" y="80" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">1. 看清 CP_i 接法</text>
+            <text x="111" y="102" text-anchor="middle" fill="currentColor" font-size="10">有小圆圈=↓有效，无=↑有效</text>
+
+            <line x1="201" y1="87" x2="245" y2="87" stroke="currentColor" stroke-width="2" marker-end="url(#lec10-add-17)" />
+
+            <rect x="249" y="54" width="195" height="66" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+            <text x="346" y="80" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">2. 查前级输出跳变</text>
+            <text x="346" y="102" text-anchor="middle" fill="currentColor" font-size="10">0→1(↑) 还是 1→0(↓) 还是不变?</text>
+
+            <line x1="446" y1="72" x2="505" y2="56" stroke="#059669" stroke-width="1.8" marker-end="url(#lec10-add-17)" />
+            <line x1="446" y1="102" x2="505" y2="118" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-add-17)" />
+
+            <rect x="510" y="34" width="205" height="46" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+            <text x="612" y="54" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">命中有效沿 → 代入特性方程</text>
+            <text x="612" y="70" text-anchor="middle" fill="#065f46" font-size="10">算出新次态 Q_i^(n+1)</text>
+
+            <rect x="510" y="96" width="205" height="46" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="612" y="116" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">未命中有效沿 → 强制保持</text>
+            <text x="612" y="132" text-anchor="middle" fill="#991b1b" font-size="10">Q_i^(n+1) = Q_i^n（哪怕 J=K=1）</text>
+          </svg>
+          <figcaption>图 10-4d：异步时序分析决策树——没有收到有效时钟沿的触发器，一律保持原状态不变</figcaption>
+        </figure>
+
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 3：异步时序电路分析——别被“同个输入”骗了的异步模 3 计数器</div>
@@ -869,6 +1599,32 @@
             <tr><td><strong>典型代表器件</strong></td><td>74LS161、74LS163、74LS194</td><td>74LS90 / 74LS290（内部 2 分频 + 5 分频异步级联）</td></tr>
           </tbody>
         </table>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同步时序与异步时序核心特征四维对比图">
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">考前 10 秒速记：同步（74LS161）vs 异步（74LS90）四大本质区别</text>
+            <rect x="20" y="38" width="168" height="108" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+            <text x="104" y="60" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">① 时钟接入</text>
+            <text x="104" y="88" text-anchor="middle" fill="#2563eb" font-size="11">同步：全共线 CLK</text>
+            <text x="104" y="114" text-anchor="middle" fill="#dc2626" font-size="11">异步：前级 Q 接后级 CP</text>
+
+            <rect x="198" y="38" width="168" height="108" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <text x="282" y="60" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">② 翻转时刻</text>
+            <text x="282" y="88" text-anchor="middle" fill="#2563eb" font-size="11">同步：齐步同时翻</text>
+            <text x="282" y="114" text-anchor="middle" fill="#dc2626" font-size="11">异步：纹波逐级滞后翻</text>
+
+            <rect x="376" y="38" width="168" height="108" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+            <text x="460" y="60" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">③ 工作速度</text>
+            <text x="460" y="88" text-anchor="middle" fill="#2563eb" font-size="11">同步：快（单级延迟）</text>
+            <text x="460" y="114" text-anchor="middle" fill="#dc2626" font-size="11">异步：慢（延迟累加）</text>
+
+            <rect x="554" y="38" width="166" height="108" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="637" y="60" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="bold">④ 分析铁律</text>
+            <text x="637" y="88" text-anchor="middle" fill="#2563eb" font-size="11">同步：方程直接联立</text>
+            <text x="637" y="114" text-anchor="middle" fill="#dc2626" font-size="11">异步：先判有效沿再算</text>
+          </svg>
+          <figcaption>图 10-5：同步时序与异步时序四维考前速记卡片</figcaption>
+        </figure>
+
 
         <!-- ==================== 第四节 ==================== -->
         <h2 id="sec-4">4. 同步时序逻辑电路设计 7 步 SOP <span class="exam-tag badge-high">压轴必考</span></h2>
@@ -934,16 +1690,91 @@
           <figcaption>图 10-6：同步时序分析 6 步 SOP 与设计 7 步 SOP 全景流程图（红框为阅卷最高频扣分点）</figcaption>
         </figure>
 
+        <div class="anim-card" data-anim-mode="stepper"
+             data-captions='["第1步（逻辑抽象）：把文字描述翻译成状态转换图，标清每个状态的输入/输出。","第2步（状态化简）：合并等价状态（同输入下同输出且次态等价），精简状态数。","第3步（状态编码）：由 2^(n-1) < M <= 2^n 确定触发器位数 n，分配二进制编码。","第4步（状态表与卡诺图）：列出真值表/状态表，画出次态与输出卡诺图（无效态填 ×）。","第5步（求激励方程）：结合所选触发器（D 或 JK）写出最简驱动方程与输出方程。","第6步（自启动检验）：把所有无效编码代入次态方程，确保无死循环（否则改 × 重圈）。","第7步（画逻辑电路图）：按最简驱动方程与输出方程连线，标明 CLK 与输入输出端。"]'>
+          <div class="box-title">🛠️ 交互动画 5：同步时序设计 7 步 SOP 全流程导览</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 680 150" width="100%" height="150" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="680" height="150" rx="8" fill="#f8fafc" />
+              <g data-step="1" data-cumulative="1">
+                <rect x="12" y="28" width="84" height="92" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+                <text x="54" y="58" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">1. 逻辑抽象</text>
+                <text x="54" y="88" text-anchor="middle" fill="#1e293b" font-size="10">原始状态图</text>
+              </g>
+              <g data-step="2" data-cumulative="1">
+                <rect x="108" y="28" width="84" height="92" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+                <text x="150" y="58" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">2. 状态化简</text>
+                <text x="150" y="88" text-anchor="middle" fill="#1e293b" font-size="10">合并等价态</text>
+              </g>
+              <g data-step="3" data-cumulative="1">
+                <rect x="204" y="28" width="84" height="92" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+                <text x="246" y="58" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold">3. 状态编码</text>
+                <text x="246" y="88" text-anchor="middle" fill="#1e293b" font-size="10">定触发器数</text>
+              </g>
+              <g data-step="4" data-cumulative="1">
+                <rect x="300" y="28" width="84" height="92" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+                <text x="342" y="58" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold">4. 列状态表</text>
+                <text x="342" y="88" text-anchor="middle" fill="#1e293b" font-size="10">填次态/输出</text>
+              </g>
+              <g data-step="5" data-cumulative="1">
+                <rect x="396" y="28" width="84" height="92" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+                <text x="438" y="58" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">5. 激励方程</text>
+                <text x="438" y="88" text-anchor="middle" fill="#1e293b" font-size="10" data-sym="J">求 J,K / D</text>
+              </g>
+              <g data-step="6" data-cumulative="1">
+                <rect x="492" y="28" width="84" height="92" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+                <text x="534" y="58" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">6. 自启动</text>
+                <text x="534" y="88" text-anchor="middle" fill="#dc2626" font-size="10">死循环改 ×</text>
+              </g>
+              <g data-step="7">
+                <rect x="588" y="28" width="80" height="92" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+                <text x="628" y="58" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">7. 画电路</text>
+                <text x="628" y="88" text-anchor="middle" fill="#059669" font-size="10" data-sym="CLK">连门与CLK</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
         <h3 id="sec-4-1">4.1 同步时序设计 7 步 SOP 逐step拆解</h3>
         <ol>
           <li><strong>第 1 步：逻辑抽象，画原始状态图</strong>。把题干的文字需求翻译成有限个抽象状态 $S_0, S_1, \dots$。明确输入是什么、输出是什么，确定采用 Mealy 型还是 Moore 型。然后拿一串具体的测试输入（例如 <code>011011110</code>）人肉走一遍，确保每个状态的每条箭头都画对。</li>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同步时序设计第1步逻辑抽象画原始状态图步进示意图">
+            <defs>
+              <marker id="lec10-add-19" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">设计第 1 步（逻辑抽象）三步走：先建有效主链，再补回退箭头，最后拿序列试跑</text>
+            <rect x="20" y="42" width="210" height="100" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="125" y="66" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">① 设状态记“进度”</text>
+            <text x="125" y="90" text-anchor="middle" fill="currentColor" font-size="11">S0(0个) → S1(1个) → S2(2个)</text>
+            <text x="125" y="112" text-anchor="middle" fill="#2563eb" font-size="10">按“已匹配的前缀长度”命名</text>
+
+            <line x1="234" y1="92" x2="262" y2="92" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-add-19)" />
+
+            <rect x="266" y="42" width="210" height="100" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+            <text x="371" y="66" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">② 补全每个状态 0/1 出边</text>
+            <text x="371" y="90" text-anchor="middle" fill="currentColor" font-size="11">单输入 X 必须各有 2 条出边</text>
+            <text x="371" y="112" text-anchor="middle" fill="#d97706" font-size="10">一条前进，一条打断/回退</text>
+
+            <line x1="480" y1="92" x2="508" y2="92" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-add-19)" />
+
+            <rect x="512" y="42" width="208" height="100" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+            <text x="616" y="66" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">③ 测试序列人肉校验</text>
+            <text x="616" y="90" text-anchor="middle" fill="currentColor" font-size="11">输入 011011110 走一遍</text>
+            <text x="616" y="112" text-anchor="middle" fill="#059669" font-size="10">核对每一拍的输出 Y 是否正确</text>
+          </svg>
+          <figcaption>图 10-6c：逻辑抽象画原始状态图步进法——确保每个状态的 2^k 条出边完备无漏</figcaption>
+        </figure>
+
           <li><strong>第 2 步：状态化简（合并等价状态）</strong>。两个状态 $S_i$ 和 $S_j$ 被称为<strong>等价状态</strong>，当且仅当：在<strong>所有相同的输入</strong>下，它们产生<strong>完全相同的输出</strong>，并且跳转到的<strong>次态也相同（或等价）</strong>。等价状态留一个就行，合并掉多余状态可以减少触发器数量或增加无关项，极大化简电路。</li>
           <li><strong>第 3 步：状态编码（状态分配）</strong>。如果有 $M$ 个有效状态，需要触发器的个数 $n$ 满足 $2^{n-1} \lt M \le 2^n$。例如 3 个或 4 个状态需要 2 个触发器；5~8 个状态需要 3 个触发器。如果 $M \lt 2^n$，多出来的 $2^n - M$ 个编码就是<strong>无效状态（约束项 / 无关项 $\times$）</strong>。</li>
           <li><strong>第 4 步：画状态转换表与次态卡诺图、输出卡诺图</strong>。把有效状态的次态和输出填进卡诺图，无效状态对应的格子里先全部填上无关项 <code>×</code>。</li>
           <li><strong>第 5 步：求触发器驱动（激励）方程——两种方法任选！</strong>
             <ul>
-              <li><strong>方法 A（代数拼凑法 / PPT 演示法）</strong>：先用次态卡诺图化简出最简的次态方程 $Q_i^{n+1}$，然后强行把表达式整理成目标触发器的特性方程格式！例如用 JK 触发器时，目标格式是 $Q_i^{n+1} = (\text{某个式子})\cdot\overline{Q_i^n} + \overline{(\text{另一个式子})}\cdot Q_i^n$。只要整理出这个样子，$\overline{Q_i^n}$ 前面的系数就是 $J_i$，$Q_i^n$ 前面的系数<strong>取反</strong>就是 $K_i$！（注意：有时为了凑出 $\overline{Q_i^n}$ 和 $Q_i^n$ 两项，需要利用 $A = A(Q_i^n + \overline{Q_i^n})$ 进行拆项，或者把同时包含 $Q_i^n$ 和 $\overline{Q_i^n}$ 的项拆开）。</li>
-              <li><strong>方法 B（激励表填卡诺图神技——最稳零出错！）</strong>：直接查表填 $J_i, K_i$ 卡诺图！对于 D 触发器，因为 $D_i = Q_i^{n+1}$，所以 $D_i$ 的卡诺图就是次态 $Q_i^{n+1}$ 的卡诺图，直接圈完事！对于 JK 触发器，背熟下面这张 4 行 <strong>JK 激励表</strong>：
+              <li><strong>方法 A（代数拼凑法 / PPT 演示法）</strong>：先用次态卡诺图化简出最简的次态方程 $Q_i^{n+1}$，然后强行把表达式整理成目标触发器的特性方程格式！例如用 <span class="sym-ref" data-sym="J">JK</span> 触发器时，目标格式是 $Q_i^{n+1} = (\text{某个式子})\cdot\overline{Q_i^n} + \overline{(\text{另一个式子})}\cdot Q_i^n$。只要整理出这个样子，$\overline{Q_i^n}$ 前面的系数就是 <span class="sym-ref" data-sym="J">$J_i$</span>，$Q_i^n$ 前面的系数<strong>取反</strong>就是 <span class="sym-ref" data-sym="K">$K_i$</span>！（注意：有时为了凑出 $\overline{Q_i^n}$ 和 $Q_i^n$ 两项，需要利用 $A = A(Q_i^n + \overline{Q_i^n})$ 进行拆项，或者把同时包含 $Q_i^n$ 和 $\overline{Q_i^n}$ 的项拆开）。</li>
+              <li><strong>方法 B（激励表填卡诺图神技——最稳零出错！）</strong>：直接查表填 $J_i, K_i$ 卡诺图！对于 <span class="sym-ref" data-sym="D">D</span> 触发器，因为 $D_i = Q_i^{n+1}$，所以 $D_i$ 的卡诺图就是次态 $Q_i^{n+1}$ 的卡诺图，直接圈完事！对于 JK 触发器，背熟下面这张 4 行 <strong>JK 激励表</strong>：
                 <ul>
                   <li>$0 \to 0$：只需 $J=0, K=\times$（简记 $0\times$）；</li>
                   <li>$0 \to 1$：只需 $J=1, K=\times$（简记 $1\times$）；</li>
@@ -955,7 +1786,7 @@
             </ul>
           </li>
           <li><strong>第 6 步：逐个无效状态检验自启动</strong>（如果存在无效状态，必做！详见第 5 节）。</li>
-          <li><strong>第 7 步：画逻辑电路图</strong>。按最简驱动方程与输出方程画出触发器与门电路连接，标清 $CLK$、$Q_i$、输入 $X$、输出 $Y$。</li>
+          <li><strong>第 7 步：画逻辑电路图</strong>。按最简驱动方程与输出方程画出触发器与门电路连接，标清 <span class="sym-ref" data-sym="CLK">$CLK$</span>、<span class="sym-ref" data-sym="Q">$Q_i$</span>、输入 $X$、输出 $Y$。</li>
         </ol>
 
         <figure class="figure-card">
@@ -998,11 +1829,201 @@
           <figcaption>图 10-6b：原创图解——JK 触发器次态卡诺图“分半速写”驱动方程法（Qn=0 半区圈 1 得 J，Qn=1 半区圈 0 得 K）</figcaption>
         </figure>
 
+        <div class="anim-card" data-anim-mode="stepper"
+             data-captions='["第1步：准备次态 Q^(n+1) 卡诺图，按现态 Qn=0（左半区）与 Qn=1（右半区）一刀切开。","第2步（填 J 卡诺图）：在 Qn=0 左半区直接照抄次态 Q^(n+1) 的 0/1；Qn=1 右半区全部填无关项 ×！","第3步（填 K 卡诺图）：在 Qn=1 右半区照抄次态的取反（即原图 0 变 1、1 变 0）；Qn=0 左半区全部填 ×！","第4步（分别画圈化简）：J 图在左半区圈 1（借右半区 × 放大），K 图在右半区圈 1（借左半区 × 放大），直接得最简 J、K 方程！"]'>
+          <div class="box-title">✂️ 交互动画 6：JK 激励卡诺图“分半填充”4 步速写法</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 660 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="660" height="190" rx="8" fill="#f8fafc" />
+              <g data-step="1" data-cumulative="1">
+                <rect x="20" y="26" width="180" height="140" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.5" />
+                <text x="110" y="46" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="bold">次态 Q^(n+1) 卡诺图</text>
+                <rect x="35" y="60" width="75" height="90" fill="#dbeafe" stroke="#2563eb" />
+                <text x="72" y="102" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold" data-sym="Q_n">Qn=0 区</text>
+                <rect x="110" y="60" width="75" height="90" fill="#fee2e2" stroke="#dc2626" />
+                <text x="147" y="102" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">Qn=1 区</text>
+              </g>
+              <g data-step="2" data-cumulative="1">
+                <rect x="230" y="26" width="190" height="140" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+                <text x="325" y="46" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold" data-sym="J">J 激励卡诺图</text>
+                <rect x="248" y="60" width="77" height="90" fill="#dbeafe" stroke="#2563eb" />
+                <text x="286" y="102" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold">抄原值</text>
+                <rect x="325" y="60" width="77" height="90" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2" />
+                <text x="363" y="102" text-anchor="middle" fill="#64748b" font-size="13" font-weight="bold">全 ×</text>
+              </g>
+              <g data-step="3" data-cumulative="1">
+                <rect x="448" y="26" width="190" height="140" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+                <text x="543" y="46" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold" data-sym="K">K 激励卡诺图</text>
+                <rect x="466" y="60" width="77" height="90" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="3 2" />
+                <text x="504" y="102" text-anchor="middle" fill="#64748b" font-size="13" font-weight="bold">全 ×</text>
+                <rect x="543" y="60" width="77" height="90" fill="#fee2e2" stroke="#dc2626" />
+                <text x="581" y="102" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">取反填</text>
+              </g>
+              <g data-step="4">
+                <rect x="254" y="68" width="140" height="36" rx="10" fill="none" stroke="#2563eb" stroke-width="2.4" />
+                <rect x="472" y="106" width="140" height="36" rx="10" fill="none" stroke="#dc2626" stroke-width="2.4" />
+                <text x="330" y="182" text-anchor="middle" fill="#059669" font-size="11" font-weight="bold">圈 1 时可任意借用对侧的 × 放大包围圈!</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="D触发器、T触发器与JK触发器激励表反推卡诺图对照速查表">
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">三大触发器激励表速查：给定现态 Qn → 次态 Q^(n+1)，卡诺图该填什么？</text>
+            <!-- 表头 -->
+            <rect x="24" y="38" width="692" height="32" rx="4" fill="#1e40af" />
+            <text x="110" y="59" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">状态跳变 Qn → Q^(n+1)</text>
+            <text x="275" y="59" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">D 触发器 (D=Q^n+1)</text>
+            <text x="445" y="59" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">T 触发器 (翻=1,保=0)</text>
+            <text x="615" y="59" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">JK 触发器 (J, K)</text>
+
+            <!-- 行1: 0->0 -->
+            <rect x="24" y="70" width="692" height="28" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="110" y="89" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">0 → 0（保持 0）</text>
+            <text x="275" y="89" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">0</text>
+            <text x="445" y="89" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">0</text>
+            <text x="615" y="89" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">0 , ×</text>
+
+            <!-- 行2: 0->1 -->
+            <rect x="24" y="98" width="692" height="28" fill="#ffffff" stroke="#cbd5e1" />
+            <text x="110" y="117" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">0 → 1（跳变 1）</text>
+            <text x="275" y="117" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">1</text>
+            <text x="445" y="117" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">1</text>
+            <text x="615" y="117" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">1 , ×</text>
+
+            <!-- 行3: 1->0 -->
+            <rect x="24" y="126" width="692" height="28" fill="#f8fafc" stroke="#cbd5e1" />
+            <text x="110" y="145" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1 → 0（跳变 0）</text>
+            <text x="275" y="145" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">0</text>
+            <text x="445" y="145" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">1</text>
+            <text x="615" y="145" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">× , 1</text>
+
+            <!-- 行4: 1->1 -->
+            <rect x="24" y="154" width="692" height="28" fill="#ffffff" stroke="#cbd5e1" />
+            <text x="110" y="173" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">1 → 1（保持 1）</text>
+            <text x="275" y="173" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">1</text>
+            <text x="445" y="173" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="bold">0</text>
+            <text x="615" y="173" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">× , 0</text>
+          </svg>
+          <figcaption>图 10-6d：D / T / JK 三种触发器激励表横向对比（D 最省事、T 看异同、JK 自带大量 × 无关项最省门）</figcaption>
+        </figure>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="求JK驱动方程的代数拼凑法与激励表填图法对比">
+            <!-- 上：方法A -->
+            <rect x="20" y="18" width="700" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <text x="105" y="52" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">方法 A（代数拼凑）</text>
+            <text x="350" y="42" text-anchor="middle" fill="currentColor" font-size="11">先圈次态 Q^(n+1) → 强行拆项凑 J·¬Qn + ¬K·Qn</text>
+            <text x="350" y="62" text-anchor="middle" fill="#dc2626" font-size="10">缺点：容易漏掉隐藏无关项，写出的 J/K 未必最简</text>
+            <text x="635" y="52" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">适用：式子极简时</text>
+
+            <!-- 下：方法B -->
+            <rect x="20" y="92" width="700" height="60" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+            <text x="105" y="126" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">方法 B（激励表填图）</text>
+            <text x="350" y="116" text-anchor="middle" fill="currentColor" font-size="11">直接填 J 与 K 两张卡诺图 → 天然带半区 × 化简</text>
+            <text x="350" y="136" text-anchor="middle" fill="#059669" font-size="10">优点：考场零失误，圈出来直接是最简与或式！</text>
+            <text x="635" y="126" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">考场强烈推荐 ★</text>
+          </svg>
+          <figcaption>图 10-6e：求解 JK 激励方程的两条路线对比——方法 B 直接填图化简天然最简</figcaption>
+        </figure>
+
+
+
         <h3 id="sec-4-2">4.2 零基础必看的三大设计细节：状态化简、状态编码与画图规范</h3>
         <p>很多同学按 7 步 SOP 做题时，公式全对，却在“状态化简”、“状态编码”和“画逻辑图”这三个工程细节上被扣步骤分。下面把这三件事一次讲透：</p>
         <p><strong>1. 状态化简的“找同款”心法</strong>：为什么要化简状态？因为状态数越少，所需的触发器就越少，或者留出来的无关项 <code>×</code> 就越多，门电路成本直线下降。判断两个状态 $S_a$ 和 $S_b$ 能不能合并，只看两条死标准：第一，无论输入 $X$ 取什么值，两者的<strong>输出 $Y$ 必须完全一样</strong>；第二，在相同输入 $X$ 下，两者跳转到的<strong>次态必须完全相同（或本身就是一对正在合并的等价状态）</strong>。如果两条都满足，就删掉 $S_b$，把原本所有指向 $S_b$ 的箭头全部改指 $S_a$。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="状态化简等价状态判定两步决策树">
+            <defs>
+              <marker id="lec10-add-22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">状态 Sa 与 Sb 能否合并？——等价状态两道安检门</text>
+            <rect x="24" y="54" width="175" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="111" y="80" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">第 1 关：比输出 Y</text>
+            <text x="111" y="100" text-anchor="middle" fill="currentColor" font-size="10">所有输入下 Y 完全相同?</text>
+
+            <line x1="201" y1="85" x2="255" y2="64" stroke="#059669" stroke-width="1.8" marker-end="url(#lec10-add-22)" />
+            <text x="228" y="64" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">是</text>
+            <line x1="201" y1="100" x2="255" y2="128" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-add-22)" />
+            <text x="228" y="128" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">否</text>
+
+            <rect x="260" y="36" width="195" height="54" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+            <text x="357" y="58" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">第 2 关：比次态</text>
+            <text x="357" y="76" text-anchor="middle" fill="currentColor" font-size="10">次态相同或互为等价对?</text>
+
+            <rect x="260" y="106" width="195" height="42" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="357" y="131" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">直接判不等价 (隐含表打 ×)</text>
+
+            <line x1="457" y1="63" x2="515" y2="63" stroke="#059669" stroke-width="2" marker-end="url(#lec10-add-22)" />
+            <text x="486" y="53" text-anchor="middle" fill="#059669" font-size="10" font-weight="bold">通过</text>
+
+            <rect x="520" y="36" width="198" height="54" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+            <text x="619" y="58" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">等价！合并为一个态</text>
+            <text x="619" y="76" text-anchor="middle" fill="#065f46" font-size="10">删去 Sb，入边全改指 Sa</text>
+          </svg>
+          <figcaption>图 10-7a：等价状态判断树——必须“同输入下输出全同”且“次态相同或等价”才可合并</figcaption>
+        </figure>
+
         <p><strong>2. 状态编码的“格雷码相邻”准则</strong>：假如有 3 个状态 $S_0, S_1, S_2$，用 2 个触发器有 4 个编码（<code>00, 01, 11, 10</code>）可供挑选。为什么 PPT 例 4（序列“111”检测器）偏偏把 $S_2$ 编成 <code>11</code> 而不是 <code>10</code>？因为相邻状态之间尽量只改变 1 个比特位（即 $00 \to 01 \to 11$ 每次只翻 1 位）！这样填进卡诺图时，<code>1</code> 和 <code>×</code> 更容易挨在一起圈成大圈，最终算出来的驱动方程往往能省掉一半的逻辑门！</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="格雷码相邻状态编码与跳跃编码在卡诺图化简省门上的对比">
+            <!-- 左：相邻分配 -->
+            <rect x="20" y="18" width="340" height="130" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+            <text x="190" y="42" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">推荐：格雷码相邻分配 (每次只翻 1 位)</text>
+            <rect x="44" y="58" width="76" height="36" rx="5" fill="#ffffff" stroke="#059669" />
+            <text x="82" y="81" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">S0 = 00</text>
+            <text x="138" y="80" text-anchor="middle" fill="#059669" font-size="14" font-weight="bold">→</text>
+            <rect x="154" y="58" width="76" height="36" rx="5" fill="#ffffff" stroke="#059669" />
+            <text x="192" y="81" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">S1 = 01</text>
+            <text x="248" y="80" text-anchor="middle" fill="#059669" font-size="14" font-weight="bold">→</text>
+            <rect x="264" y="58" width="76" height="36" rx="5" fill="#ffffff" stroke="#059669" />
+            <text x="302" y="81" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">S2 = 11</text>
+            <text x="190" y="124" text-anchor="middle" fill="#065f46" font-size="11">卡诺图上 1 与 × 相邻成大圈 → 门电路最少</text>
+
+            <!-- 右：跳跃分配 -->
+            <rect x="380" y="18" width="340" height="130" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+            <text x="550" y="42" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">慎用：跳跃编码 (两位同时翻转)</text>
+            <rect x="404" y="58" width="76" height="36" rx="5" fill="#ffffff" stroke="#dc2626" />
+            <text x="442" y="81" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">S0 = 00</text>
+            <text x="498" y="80" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="bold">→</text>
+            <rect x="514" y="58" width="76" height="36" rx="5" fill="#ffffff" stroke="#dc2626" />
+            <text x="552" y="81" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">S1 = 01</text>
+            <text x="608" y="80" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="bold">→</text>
+            <rect x="624" y="58" width="76" height="36" rx="5" fill="#ffffff" stroke="#dc2626" />
+            <text x="662" y="81" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">S2 = 10</text>
+            <text x="550" y="124" text-anchor="middle" fill="#991b1b" font-size="11">01→10 两位全翻，卡诺图孤立难合并 → 多费门</text>
+          </svg>
+          <figcaption>图 10-7b：状态编码相邻分配省门原理——相邻转移尽量只改 1 比特，卡诺图自然相邻</figcaption>
+        </figure>
+
         <p><strong>3. 第 7 步画逻辑图的阅卷防扣分清单</strong>：考卷上最后画图时，务必检查四件事：① 所有触发器的时钟端 $CP$（或 $C1$）必须连到同一根标着 <code>CLK</code> 的线上，且边沿符号（有/无小圆圈）要与题目要求一致；② 触发器的 $J=K=1$ 或悬空端不能随便空着，必须明确接高电平 <code>1</code>；③ 反馈线从 $Q$ 还是 $\overline{Q}$ 引出，优先直接从触发器的 $\overline{Q}$ 端引线，可以省掉多余的非门；④ 门电路采用国标矩形符号（与门 <code>&amp;</code>、或门 <code>&ge;1</code>、异或门 <code>=1</code>、非门小圆圈），所有输入 $X$ 和输出 $Y$ 必须标清字母。</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 155" width="100%" height="155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同步时序设计第7步画逻辑电路图四项防扣分自检清单">
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">交卷前 15 秒核对：逻辑电路图四大阅卷得分点</text>
+            <rect x="20" y="38" width="166" height="98" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="103" y="64" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">① 共连 CLK 线</text>
+            <text x="103" y="90" text-anchor="middle" fill="currentColor" font-size="10">所有 FF 的 CP 端连同一</text>
+            <text x="103" y="110" text-anchor="middle" fill="currentColor" font-size="10">根 CLK，边沿符号标清</text>
+
+            <rect x="198" y="38" width="166" height="98" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+            <text x="281" y="64" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">② 悬空端接 1</text>
+            <text x="281" y="90" text-anchor="middle" fill="currentColor" font-size="10">J=1 或 K=1 必须明确</text>
+            <text x="281" y="110" text-anchor="middle" fill="currentColor" font-size="10">引线接到高电平 "1"</text>
+
+            <rect x="376" y="38" width="166" height="98" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+            <text x="459" y="64" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">③ 直引 ¬Q 省非门</text>
+            <text x="459" y="90" text-anchor="middle" fill="currentColor" font-size="10">优先从触发器 ¬Q 端</text>
+            <text x="459" y="110" text-anchor="middle" fill="currentColor" font-size="10">拉反馈线，省掉多余非门</text>
+
+            <rect x="554" y="38" width="166" height="98" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6" />
+            <text x="637" y="64" text-anchor="middle" fill="#5b21b6" font-size="12" font-weight="bold">④ 国标符号标全</text>
+            <text x="637" y="90" text-anchor="middle" fill="currentColor" font-size="10">矩形门 (&amp; / ≥1 / =1)</text>
+            <text x="637" y="110" text-anchor="middle" fill="currentColor" font-size="10">标清输入 X 与输出 Y</text>
+          </svg>
+          <figcaption>图 10-7c：第 7 步逻辑电路图考场自检清单（漏接时钟线或漏接高电平 1 是最常见的无谓扣分）</figcaption>
+        </figure>
+
 
         <h3 id="sec-4-2-1">4.2.1 进阶杀手锏：隐含表（Implication Table）状态化简手把手步进演练</h3>
         <p>遇到 3~4 个状态时，“找同款”心法一眼就能看穿；但考试一旦给出 <strong>5~7 个状态</strong>，很多状态是否等价取决于“它们的次态是否也等价”（套娃依赖），光靠肉眼极易看漏！此时必须祭出教科书标准工具——<strong>隐含表（Implication Table）</strong>，机械化三步走就能 100% 找出所有等价状态。</p>
@@ -1158,6 +2179,56 @@
           </svg>
           <figcaption>图 10-6c：原创步进图——6 状态隐含表（Implication Table）三轮打叉收敛过程与等价类合并结果</figcaption>
         </figure>
+
+        <div class="anim-card" data-anim-mode="stepper"
+             data-captions='["第1轮（输出初筛 ×1）：逐格对比输出特征，输出不同者直接打 ×1 淘汰（如 E 行/列与跨组格子）。","第2轮（填入隐含对）：同输出格子写入次态对，(A,D) 写 C-D，(A,F) 写 B-D，(B,C) 写 D-F，(D,F) 写 B-C。","第3轮（传递打叉 ×2）：检查隐含对，发现 (C,D) 与 (B,D) 在第1轮已被叉，故 (A,D) 与 (A,F) 连锁打叉 ×2！","第4轮（收敛合并 ✓）：(B,C) 与 (D,F) 相互依赖且均未被叉，收敛保留！结论：B ≡ C，D ≡ F。"]'>
+          <div class="box-title">❌ 交互动画 7：隐含表（Implication Table）逐轮打叉步进</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="640" height="205" rx="8" fill="#f8fafc" />
+              <text x="80" y="185" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">A</text>
+              <text x="135" y="185" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">B</text>
+              <text x="190" y="185" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">C</text>
+              <text x="245" y="185" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">D</text>
+              <text x="38" y="48" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">B</text>
+              <text x="38" y="84" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">C</text>
+              <text x="38" y="120" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">D</text>
+              <text x="38" y="156" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="bold">F</text>
+              <g data-step="1" data-cumulative="1">
+                <rect x="55" y="28" width="50" height="32" fill="#e2e8f0" stroke="#94a3b8" />
+                <text x="80" y="48" text-anchor="middle" fill="#64748b" font-size="12" font-weight="bold">×1</text>
+                <rect x="55" y="64" width="50" height="32" fill="#e2e8f0" stroke="#94a3b8" />
+                <text x="80" y="84" text-anchor="middle" fill="#64748b" font-size="12" font-weight="bold">×1</text>
+                <rect x="110" y="100" width="50" height="32" fill="#e2e8f0" stroke="#94a3b8" />
+                <text x="135" y="120" text-anchor="middle" fill="#64748b" font-size="12" font-weight="bold">×1</text>
+                <rect x="165" y="100" width="50" height="32" fill="#e2e8f0" stroke="#94a3b8" />
+                <text x="190" y="120" text-anchor="middle" fill="#64748b" font-size="12" font-weight="bold">×1</text>
+              </g>
+              <g data-step="2" data-cumulative="1">
+                <rect x="55" y="100" width="50" height="32" fill="#fef3c7" stroke="#d97706" />
+                <text x="80" y="120" text-anchor="middle" fill="#92400e" font-size="11">C-D</text>
+                <rect x="55" y="136" width="50" height="32" fill="#fef3c7" stroke="#d97706" />
+                <text x="80" y="156" text-anchor="middle" fill="#92400e" font-size="11">B-D</text>
+                <rect x="110" y="64" width="50" height="32" fill="#dbeafe" stroke="#2563eb" />
+                <text x="135" y="84" text-anchor="middle" fill="#1e40af" font-size="11">D-F</text>
+                <rect x="220" y="136" width="50" height="32" fill="#dbeafe" stroke="#2563eb" />
+                <text x="245" y="156" text-anchor="middle" fill="#1e40af" font-size="11">B-C</text>
+              </g>
+              <g data-step="3" data-cumulative="1">
+                <rect x="55" y="100" width="50" height="32" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+                <text x="80" y="130" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">×2</text>
+                <rect x="55" y="136" width="50" height="32" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+                <text x="80" y="166" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="bold">×2</text>
+              </g>
+              <g data-step="4">
+                <rect x="330" y="34" width="285" height="132" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+                <text x="472" y="72" text-anchor="middle" fill="#065f46" font-size="13" font-weight="bold">收敛等价对保留 ✓</text>
+                <text x="472" y="104" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">(B, C) 与 (D, F) 互相护航</text>
+                <text x="472" y="136" text-anchor="middle" fill="#1e293b" font-size="12">最终合并为 4 状态：{A, B, D, E}</text>
+              </g>
+            </svg>
+          </div>
+        </div>
 
         <div class="example-box">
           <div class="box-title">📝 经典例题 4（PPT 例 3 完整复盘）：给定 6 状态转换图，用 JK 触发器设计同步计数器</div>
@@ -1475,6 +2546,25 @@
           </svg>
           <figcaption>图 10-7：串行序列“111”检测器完整状态转换图（实线为化简后的 3 个有效态，橙色虚线为无效态 10 自启动路径）</figcaption>
         </figure>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="111序列检测器采用JK触发器与D触发器驱动方程复杂度对比图">
+            <!-- 左：JK -->
+            <rect x="20" y="18" width="340" height="130" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="190" y="42" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="bold">方案一：JK 触发器实现</text>
+            <text x="190" y="72" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">J1 = X·Q0，  K1 = ¬X</text>
+            <text x="190" y="96" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">J0 = X，     K0 = ¬X</text>
+            <text x="190" y="128" text-anchor="middle" fill="#065f46" font-size="11">仅需 1 个两输入与门 + 1 个非门（最省门）</text>
+
+            <!-- 右：D -->
+            <rect x="380" y="18" width="340" height="130" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+            <text x="550" y="42" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">方案二：D 触发器实现</text>
+            <text x="550" y="72" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">D1 = X·Q0</text>
+            <text x="550" y="96" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">D0 = X</text>
+            <text x="550" y="128" text-anchor="middle" fill="#92400e" font-size="11">更简单！无需找 K，直接 D1=X·Q0, D0=X</text>
+          </svg>
+          <figcaption>图 10-8d：同一“111”检测器在 JK 与 D 触发器下的驱动方程对比（用 D 触发器连非门都省了）</figcaption>
+        </figure>
+
 
         <h3 id="sec-4-4">4.4 考场最高频坑：重叠检测 vs 非重叠检测（以 <code>1011</code> 序列检测器为例）</h3>
         <p>做序列检测器设计题时，审题第一眼必须死盯括号里的一句话：<strong>“允许重叠检测”还是“不允许重叠检测（非重叠）”？</strong>一字之差，状态图只差一根箭头，但输出序列完全不同！我们以考场最经典的 <strong><code>1011</code> 序列检测器（Mealy 型）</strong>为例，把两种电路的状态图画在一起逐拍追踪。</p>
@@ -1574,12 +2664,120 @@
           </tbody>
         </table>
         <p>一目了然：面对 7 位序列 <code>1011011</code>，重叠检测成功捕获到<strong>两次</strong> <code>1011</code>（第 4 拍和第 7 拍均输出 <code>1</code>），而非重叠检测在第 4 拍输出 <code>1</code> 后直接归零，导致第 5~7 拍只剩下 <code>011</code>，第 7 拍只能输出 <code>0</code>！</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 165" width="100%" height="165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1011序列检测器第4拍输入1后重叠回S1与非重叠回S0对比">
+            <defs>
+              <marker id="lec10-add-26" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">一字之差的分水岭：在 S3（已收 101）再收到 X=1（输出 Y=1）后跳去哪？</text>
+            <!-- 左：重叠 -->
+            <rect x="20" y="38" width="340" height="114" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6" />
+            <text x="190" y="58" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">允许重叠：刚收到的末尾 1 可复用作下个前缀</text>
+            <circle cx="95" cy="108" r="24" fill="#ffffff" stroke="#2563eb" stroke-width="1.8" />
+            <text x="95" y="112" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">S3</text>
+            <line x1="121" y1="108" x2="242" y2="108" stroke="#2563eb" stroke-width="2" marker-end="url(#lec10-add-26)" />
+            <text x="181" y="96" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="bold">1 / Y=1</text>
+            <circle cx="272" cy="108" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+            <text x="272" y="112" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">S1</text>
+
+            <!-- 右：非重叠 -->
+            <rect x="380" y="38" width="340" height="114" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="550" y="58" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">非重叠：一旦匹配成功，历史前缀全部清零</text>
+            <circle cx="455" cy="108" r="24" fill="#ffffff" stroke="#dc2626" stroke-width="1.8" />
+            <text x="455" y="112" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">S3</text>
+            <line x1="481" y1="108" x2="602" y2="108" stroke="#dc2626" stroke-width="2" marker-end="url(#lec10-add-26)" />
+            <text x="541" y="96" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">1 / Y=1</text>
+            <circle cx="632" cy="108" r="24" fill="#fee2e2" stroke="#dc2626" stroke-width="2" />
+            <text x="632" y="112" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">S0</text>
+          </svg>
+          <figcaption>图 10-8e：1011 重叠与非重叠检测仅此一条边不同——S3 收到 1 后是回 S1（保留尾 1）还是回 S0（彻底清零）</figcaption>
+        </figure>
+
+        <div class="anim-card" data-anim-mode="fsm"
+             data-captions='["初始态 S0：尚未收到有效前缀，输出 Y=0。","第1拍输入 X=1：状态球从 S0 跳至 S1（已收 1），Y=0。","第2拍输入 X=0：状态球从 S1 跳至 S2（已收 10），Y=0。","第3拍输入 X=1：状态球从 S2 跳至 S3（已收 101），Y=0。","第4拍输入 X=1（输出 Y=1!）：重叠检测球跳回 S1 复用末尾 1；非重叠检测球必须直接复位回 S0！"]'>
+          <div class="box-title">⚽ 交互动画 8：1011 重叠 vs 非重叠状态机互动投球器</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="640" height="200" rx="8" fill="#f8fafc" />
+              <g data-fsm-state="1" data-x="75" data-y="95">
+                <circle cx="75" cy="95" r="24" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+                <text x="75" y="100" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="bold">S0</text>
+              </g>
+              <g data-fsm-state="2" data-x="205" data-y="95">
+                <circle cx="205" cy="95" r="24" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+                <text x="205" y="100" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="bold">S1</text>
+              </g>
+              <g data-fsm-state="3" data-x="335" data-y="95">
+                <circle cx="335" cy="95" r="24" fill="#ffffff" stroke="#2563eb" stroke-width="2" />
+                <text x="335" y="100" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="bold">S2</text>
+              </g>
+              <g data-fsm-state="4" data-x="465" data-y="95">
+                <circle cx="465" cy="95" r="24" fill="#d1fae5" stroke="#059669" stroke-width="2.2" />
+                <text x="465" y="100" text-anchor="middle" fill="#065f46" font-size="13" font-weight="bold">S3</text>
+              </g>
+              <g data-fsm-state="5" data-x="205" data-y="156">
+                <rect x="135" y="140" width="140" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" />
+                <text x="205" y="160" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold">重叠回 S1 / 非重叠回 S0</text>
+              </g>
+              <line x1="99" y1="95" x2="181" y2="95" stroke="#475569" stroke-width="1.8" />
+              <text x="140" y="84" text-anchor="middle" fill="#475569" font-size="11">1/0</text>
+              <line x1="229" y1="95" x2="311" y2="95" stroke="#475569" stroke-width="1.8" />
+              <text x="270" y="84" text-anchor="middle" fill="#475569" font-size="11">0/0</text>
+              <line x1="359" y1="95" x2="441" y2="95" stroke="#475569" stroke-width="1.8" />
+              <text x="400" y="84" text-anchor="middle" fill="#475569" font-size="11">1/0</text>
+              <path d="M 465,119 Q 335,165 278,156" fill="none" stroke="#059669" stroke-width="2" />
+              <text x="555" y="88" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="bold">S3 收 1/1 后分叉:</text>
+              <text x="555" y="112" text-anchor="middle" fill="#059669" font-size="11">重叠 → S1 (保留尾1)</text>
+              <text x="555" y="136" text-anchor="middle" fill="#2563eb" font-size="11">非重叠 → S0 (清零)</text>
+              <circle class="fsm-ball" cx="75" cy="95" r="10" fill="#ef4444" />
+            </svg>
+          </div>
+        </div>
+
 
         <!-- ==================== 第五节 ==================== -->
         <h2 id="sec-5">5. 压轴核心：无效状态自启动检验与“改 × 破死循环”实战 <span class="exam-tag badge-trap">致命得分点</span></h2>
 
         <h3 id="sec-5-1">5.1 为什么会出现“不能自启动”？</h3>
         <p>前面我们用卡诺图化简驱动方程时，为了省门电路，把所有无效状态（没用到的编码）都填成了<strong>无关项 <code>×</code></strong>。但请记住：当你把电路焊出来之后，芯片通电那一刹那的初始电压是随机的，触发器完全有可能随机落入某个无效状态（或者被空间电磁干扰踢进无效状态）！</p>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 175" width="100%" height="175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="无效状态挂起死循环与破环自启动状态流向对比图">
+            <defs>
+              <marker id="lec10-add-27" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <!-- 左：不能自启动 -->
+            <rect x="20" y="18" width="340" height="140" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="190" y="40" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="bold">❌ 不能自启动：无效态自成孤岛闭环</text>
+            <rect x="42" y="64" width="120" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+            <text x="102" y="102" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">有效主循环</text>
+            <circle cx="235" cy="98" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+            <text x="235" y="102" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">110</text>
+            <circle cx="315" cy="98" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+            <text x="315" y="102" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="bold">101</text>
+            <path d="M 255 86 Q 275 68 295 86" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-add-27)" />
+            <path d="M 295 110 Q 275 128 255 110" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#lec10-add-27)" />
+            <text x="275" y="144" text-anchor="middle" fill="#dc2626" font-size="10">上电落入即永不返回</text>
+
+            <!-- 右：能自启动 -->
+            <rect x="380" y="18" width="340" height="140" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6" />
+            <text x="550" y="40" text-anchor="middle" fill="#059669" font-size="12" font-weight="bold">✅ 能自启动：破环后全部汇入主循环</text>
+            <rect x="402" y="64" width="120" height="68" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+            <text x="462" y="102" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">有效主循环</text>
+            <circle cx="595" cy="98" r="22" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+            <text x="595" y="102" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">110</text>
+            <circle cx="675" cy="98" r="22" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+            <text x="675" y="102" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">101</text>
+            <line x1="653" y1="98" x2="619" y2="98" stroke="#059669" stroke-width="1.8" marker-end="url(#lec10-add-27)" />
+            <line x1="573" y1="98" x2="525" y2="98" stroke="#059669" stroke-width="2" marker-end="url(#lec10-add-27)" />
+            <text x="625" y="144" text-anchor="middle" fill="#065f46" font-size="10">最多 2 拍自动回到主循环</text>
+          </svg>
+          <figcaption>图 10-9a：无效状态“挂起死循环”与“破环自启动”宏观拓扑对比</figcaption>
+        </figure>
+
 
         <figure class="figure-card">
           <img src="../assets/ppt_img/lec10/s042_img1.png" alt="PPT第42页检查能否自启动状态图" />
@@ -1702,6 +2900,42 @@
           <figcaption>图 10-8b：原创对比图——卡诺图“改 × 破死循环”局部收缩圈选示意（将死锁态 110 的 × 强行改为 0，迫使回路入环）</figcaption>
         </figure>
 
+        <div class="anim-card" data-anim-mode="fsm"
+             data-captions='["第1拍（上电落入无效态）：电路上电意外进入无效态 110。","第2拍（改前死循环）：若贪大圈把 110 当 1，它跳到 101 后又跳回 110，永远锁死在无效环！","第3拍（改 × 破环）：把卡诺图里 110 格的 × 强行改为 0，收缩包围圈，迫使 110 跳向 000！","第4拍（成功入主环）：状态球顺着绿色救援路径 110 → 000 落入有效主循环。","第5拍（稳定运行）：此后在 000→001→010→011→100 模 5 主环内正常计数，自启动成功！"]'>
+          <div class="box-title">🚀 交互动画 9：自启动无效态投球与“改 × 破死循环”演示</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 640 195" width="100%" height="195" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="640" height="195" rx="8" fill="#f8fafc" />
+              <g data-fsm-state="1" data-x="540" data-y="115">
+                <circle cx="540" cy="115" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2" />
+                <text x="540" y="120" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">110</text>
+              </g>
+              <g data-fsm-state="2" data-x="410" data-y="115">
+                <circle cx="410" cy="115" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2" />
+                <text x="410" y="120" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">101</text>
+              </g>
+              <g data-fsm-state="3" data-x="275" data-y="65">
+                <rect x="215" y="46" width="120" height="38" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8" />
+                <text x="275" y="69" text-anchor="middle" fill="#065f46" font-size="11" font-weight="bold">改 ×→0：110→000</text>
+              </g>
+              <g data-fsm-state="4" data-x="95" data-y="115">
+                <circle cx="95" cy="115" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" />
+                <text x="95" y="120" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">000</text>
+              </g>
+              <g data-fsm-state="5" data-x="195" data-y="150">
+                <circle cx="195" cy="150" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+                <text x="195" y="155" text-anchor="middle" fill="#1e40af" font-size="12" font-weight="bold">001</text>
+              </g>
+              <line x1="516" y1="115" x2="434" y2="115" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2" />
+              <text x="475" y="142" text-anchor="middle" fill="#dc2626" font-size="10">改前死锁</text>
+              <path d="M 526,95 Q 340,25 114,96" fill="none" stroke="#059669" stroke-width="2.2" />
+              <line x1="118" y1="125" x2="173" y2="146" stroke="#2563eb" stroke-width="1.8" />
+              <text x="165" y="182" text-anchor="middle" fill="#1e40af" font-size="11" font-weight="bold">有效主循环 (000→001→…→100)</text>
+              <circle class="fsm-ball" cx="540" cy="115" r="10" fill="#ef4444" />
+            </svg>
+          </div>
+        </div>
+
         <figure class="figure-card">
           <svg viewBox="0 0 740 235" width="100%" height="235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="无效状态自启动检验与改x破死循环对比状态图">
             <defs>
@@ -1767,6 +3001,36 @@
           </svg>
           <figcaption>图 10-8：无效状态自启动检验与“改 × 破死循环”示意图（虚线代表无效状态的自启动入环路径）</figcaption>
         </figure>
+        <figure class="figure-card">
+          <svg viewBox="0 0 740 155" width="100%" height="155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="改x重新圈卡诺图三步破死循环标准流程">
+            <defs>
+              <marker id="lec10-add-28" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <text x="370" y="22" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">“改 × 破死循环”三步绝杀 SOP（只需动一个无效态格子的取值）</text>
+            <rect x="20" y="40" width="210" height="96" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6" />
+            <text x="125" y="66" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="bold">1. 定位死循环顶点</text>
+            <text x="125" y="90" text-anchor="middle" fill="currentColor" font-size="10">找出自成闭环的无效态</text>
+            <text x="125" y="110" text-anchor="middle" fill="#dc2626" font-size="10">选一个最易跳回有效态的点</text>
+
+            <line x1="234" y1="88" x2="262" y2="88" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-add-28)" />
+
+            <rect x="266" y="40" width="210" height="96" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />
+            <text x="371" y="66" text-anchor="middle" fill="#92400e" font-size="12" font-weight="bold">2. 卡诺图把 × 改为 0/1</text>
+            <text x="371" y="90" text-anchor="middle" fill="currentColor" font-size="10">强行指定它的次态去有效态</text>
+            <text x="371" y="110" text-anchor="middle" fill="#d97706" font-size="10">尽量挑“只改 1 个变量”的圈</text>
+
+            <line x1="480" y1="88" x2="508" y2="88" stroke="currentColor" stroke-width="1.8" marker-end="url(#lec10-add-28)" />
+
+            <rect x="512" y="40" width="208" height="96" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.6" />
+            <text x="616" y="66" text-anchor="middle" fill="#065f46" font-size="12" font-weight="bold">3. 重圈方程并全态复核</text>
+            <text x="616" y="90" text-anchor="middle" fill="currentColor" font-size="10">写出修正后的驱动方程</text>
+            <text x="616" y="110" text-anchor="middle" fill="#059669" font-size="10">确认所有无效态均汇入主循环</text>
+          </svg>
+          <figcaption>图 10-9d：改 × 重新圈卡诺图三步破局法（注意改完后要重新检查其余无效态是否也全部能自启动）</figcaption>
+        </figure>
+
 
         <h3 id="sec-5-3">5.3 互动演练：同步时序状态转移与自启动校验实验室</h3>
         <p>光看不练容易在考场算错。下面这个离线互动演练器内置了本讲最核心的 3 个典型电路（包含一个<strong>不能自启动</strong>的反例和一个<strong>可自启动</strong>的正例），你可以任意选择一个初始状态（故意挑无效态！），点击<strong>“单拍步进”</strong>或<strong>“自动追踪至闭环”</strong>，亲眼观察每个时钟沿下驱动输入、次态和输出的变化轨迹。</p>
@@ -2251,6 +3515,7 @@
   <script src="../assets/katex/auto-render.min.js"></script>
   <script src="../assets/search_index.js"></script>
   <script src="../assets/app.js"></script>
+  <script src="../assets/interactive_engine.js"></script>
   <script>
   (function () {
     var circuits = {

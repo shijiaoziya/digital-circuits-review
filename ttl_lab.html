@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTL / CMOS 半导体开关动画剧场 · 数字电路期末速通复习站</title>
+  <link rel="stylesheet" href="assets/katex/katex.min.css" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    .lab-hero {
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.08), rgba(217, 119, 6, 0.08));
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+    }
+    .lab-nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .lab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .lab-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .lab-slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0 4px;
+      padding: 8px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+    .lab-slider-row input[type="range"] {
+      flex: 1;
+      min-width: 160px;
+      accent-color: var(--accent);
+    }
+    .lab-badge-ok { color: #15803d; font-weight: 700; }
+    .lab-badge-warn { color: #d97706; font-weight: 700; }
+    .lab-badge-danger { color: #dc2626; font-weight: 700; }
+    .pin-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body data-page="ttl_lab" data-root=".">
+  <header class="site-header">
+    <div class="header-left">
+      <button type="button" class="sidebar-toggle" id="sidebar-toggle-btn" aria-label="打开导航菜单">☰</button>
+      <a class="site-brand" href="index.html">
+        <span class="brand-badge">数电速通</span>
+        <span>数字电路与数字系统 · TTL/CMOS 动画剧场</span>
+      </a>
+    </div>
+    <div class="header-right">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="global-search-input" class="search-input" placeholder="搜索知识点、芯片、Verilog..." autocomplete="off" />
+        <span class="search-kbd">/</span>
+        <div id="global-search-results" class="search-results"></div>
+      </div>
+      <button type="button" id="theme-toggle-btn" class="theme-toggle">🌙 深色</button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="layout-shell">
+    <aside class="sidebar" id="site-sidebar">
+      <div class="sidebar-progress">
+        <div class="progress-header">
+          <span>复习总进度</span>
+          <span id="progress-label">0 / 14 讲</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-section-title">全局冲刺</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-page="index" href="index.html"><span class="nav-link-main"><span class="nav-num">🏠</span><span>首页总览</span></span></a></li>
+        <li><a class="nav-link" data-page="ttl_lab" href="ttl_lab.html"><span class="nav-link-main"><span class="nav-num">⚡</span><span>TTL/CMOS 动画剧场</span></span></a></li>
+        <li><a class="nav-link" data-page="exam_guide" href="exam_guide.html"><span class="nav-link-main"><span class="nav-num">🎯</span><span>考情与防坑指南</span></span></a></li>
+        <li><a class="nav-link" data-page="exam100" href="exam100.html"><span class="nav-link-main"><span class="nav-num">💯</span><span>期末 100 题库</span></span></a></li>
+      </ul>
+
+      <div class="nav-section-title">核心讲义（14 讲）</div>
+      <ul class="nav-list">
+        <li><a class="nav-link" data-chapter="lec01" data-page="lec01" href="chapters/lec01.html"><span class="nav-link-main"><span class="nav-num">01</span><span>绪论与数制码制</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec02" data-page="lec02" href="chapters/lec02.html"><span class="nav-link-main"><span class="nav-num">02</span><span>逻辑代数与运算规则</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec03" data-page="lec03" href="chapters/lec03.html"><span class="nav-link-main"><span class="nav-num">03</span><span>逻辑函数化简与卡诺图</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec04" data-page="lec04" href="chapters/lec04.html"><span class="nav-link-main"><span class="nav-num">04</span><span>门电路与电气特性</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec05" data-page="lec05" href="chapters/lec05.html"><span class="nav-link-main"><span class="nav-num">05</span><span>组合逻辑设计及部件(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec06" data-page="lec06" href="chapters/lec06.html"><span class="nav-link-main"><span class="nav-num">06</span><span>组合逻辑部件(2)与冒险</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec07" data-page="lec07" href="chapters/lec07.html"><span class="nav-link-main"><span class="nav-num">07</span><span>Verilog HDL 基础(1)</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec08" data-page="lec08" href="chapters/lec08.html"><span class="nav-link-main"><span class="nav-num">08</span><span>锁存器与触发器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec09" data-page="lec09" href="chapters/lec09.html"><span class="nav-link-main"><span class="nav-num">09</span><span>阶段总结与综合脉络</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec10" data-page="lec10" href="chapters/lec10.html"><span class="nav-link-main"><span class="nav-num">10</span><span>时序电路分析与设计</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec11" data-page="lec11" href="chapters/lec11.html"><span class="nav-link-main"><span class="nav-num">11</span><span>寄存器与计数器</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec12" data-page="lec12" href="chapters/lec12.html"><span class="nav-link-main"><span class="nav-num">12</span><span>时序 Verilog 与 Testbench</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec13" data-page="lec13" href="chapters/lec13.html"><span class="nav-link-main"><span class="nav-num">13</span><span>波形产生与整形</span></span><span class="nav-done-dot">✓</span></a></li>
+        <li><a class="nav-link" data-chapter="lec14" data-page="lec14" href="chapters/lec14.html"><span class="nav-link-main"><span class="nav-num">14</span><span>数模(DAC)与模数(ADC)转换</span></span><span class="nav-done-dot">✓</span></a></li>
+      </ul>
+    </aside>
+
+    <main class="main-container">
+      <article class="chapter-article">
+        <header class="chapter-header">
+          <div class="chapter-kicker">交互物理剧场 · 第 04 讲旗舰伴侣</div>
+          <h1>TTL 与 CMOS 半导体开关物理动画剧场</h1>
+          <div class="chapter-meta">
+            <span class="meta-pill">5 大核心物理机制实时可调</span>
+            <span class="meta-pill">发光电流水滴动态演示</span>
+            <span class="meta-pill">点击图中任意引脚弹出物理释义</span>
+          </div>
+        </header>
+
+        <div class="lab-hero">
+          <p style="margin:0;">
+            学门电路最怕死记硬背“悬空=1、10kΩ接地=1、单NMOS传5V卡在4.3V、扇出超限爆红、线与烧管子”。下面 5 个<strong>实时物理动画实验台</strong>把看不见的电子电流变成<strong>发光水滴</strong>，配合滑块和开关，点几下就彻底看透本质！
+          </p>
+          <div class="lab-nav-pills">
+            <a class="lab-pill" href="index.html">🏠 返回首页</a>
+            <a class="lab-pill" href="chapters/lec04.html">📖 回到第 04 讲正文</a>
+            <a class="lab-pill" href="#ttl-anim-1">1. 三极管水龙头</a>
+            <a class="lab-pill" href="#ttl-anim-2">2. NMOS 4.3V 夹断</a>
+            <a class="lab-pill" href="#ttl-anim-3">3. T1 电流抢道与禁区</a>
+            <a class="lab-pill" href="#ttl-anim-4">4. 推挽与扇出爆红</a>
+            <a class="lab-pill" href="#ttl-anim-5">5. 硬连短路 vs OC 线与</a>
+          </div>
+        </div>
+
+        <!-- ==================== 动画 1：三极管 B/C/E 三极与水龙头开关 ==================== -->
+        <h2 id="sec-bjt">1. 三极管 B / C / E 三极与“水龙头开关”（截止 vs 饱和导通）</h2>
+        <div class="anim-card" id="ttl-anim-1" data-anim-mode="custom">
+          <div class="box-title">🚰 旗舰动画 ①：NPN 三极管反相器 —— 极小基极电流控制巨大主水流</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 680 280" width="680" height="280" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="680" height="280" fill="#f8fafc" rx="8"/>
+              <!-- VCC & GND -->
+              <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626" data-sym="V_CC">VCC = +5.0 V</text>
+              <line x1="340" y1="32" x2="340" y2="55" stroke="#dc2626" stroke-width="3"/>
+              <!-- RC resistor -->
+              <rect x="326" y="55" width="28" height="46" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="2" data-sym="R_C"/>
+              <text x="368" y="83" font-size="13" font-weight="700" fill="#c2410c" data-sym="R_C">RC = 1 kΩ</text>
+              <line x1="340" y1="101" x2="340" y2="132" stroke="#334155" stroke-width="3"/>
+              <!-- Output node -->
+              <circle cx="340" cy="120" r="5" fill="#1d4ed8"/>
+              <line x1="340" y1="120" x2="495" y2="120" stroke="#1d4ed8" stroke-width="2.5"/>
+              <rect x="495" y="102" width="150" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text id="a1-vo-text" x="570" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8" data-sym="V_CE">vO = 5.00 V (逻辑 1)</text>
+
+              <!-- BJT Circle -->
+              <circle cx="322" cy="168" r="38" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+              <line x1="308" y1="146" x2="308" y2="190" stroke="#0f172a" stroke-width="4"/>
+              <!-- B -->
+              <line x1="170" y1="168" x2="308" y2="168" stroke="#334155" stroke-width="3"/>
+              <rect x="195" y="154" width="46" height="28" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="2" data-sym="R_B"/>
+              <text x="218" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d" data-sym="R_B">RB</text>
+              <text x="292" y="160" font-size="13" font-weight="800" fill="#0369a1" data-sym="B">B</text>
+              <!-- C -->
+              <line x1="308" y1="156" x2="340" y2="132" stroke="#334155" stroke-width="3"/>
+              <text x="352" y="145" font-size="13" font-weight="800" fill="#dc2626" data-sym="C">C</text>
+              <!-- E -->
+              <line x1="308" y1="180" x2="340" y2="204" stroke="#334155" stroke-width="3"/>
+              <polygon points="334,199 325,197 330,190" fill="#0f172a"/>
+              <text x="352" y="200" font-size="13" font-weight="800" fill="#15803d" data-sym="E">E</text>
+              <!-- GND -->
+              <line x1="340" y1="204" x2="340" y2="238" stroke="#334155" stroke-width="3"/>
+              <line x1="322" y1="238" x2="358" y2="238" stroke="#0f172a" stroke-width="3"/>
+              <line x1="328" y1="245" x2="352" y2="245" stroke="#0f172a" stroke-width="2"/>
+              <line x1="334" y1="252" x2="346" y2="252" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="372" y="246" font-size="12" font-weight="700" fill="#475569" data-sym="GND">GND (0V)</text>
+
+              <!-- Input box -->
+              <rect x="24" y="146" width="136" height="44" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8"/>
+              <text id="a1-vin-text" x="92" y="173" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e" data-sym="u_BE">uB = 0.0 V</text>
+
+              <!-- Valve status box -->
+              <rect x="465" y="168" width="190" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text id="a1-ib-text" x="480" y="192" font-size="12" font-weight="700" fill="#0369a1" data-sym="I_B">IB = 0.00 mA (阀门关闭)</text>
+              <text id="a1-ic-text" x="480" y="214" font-size="12" font-weight="700" fill="#dc2626" data-sym="I_C">IC = 0.00 mA (主路截断)</text>
+              <text id="a1-state-text" x="480" y="233" font-size="12" font-weight="700" fill="#15803d">状态：截止区 (OFF)</text>
+
+              <!-- Flow paths (hidden/used by droplet animator) -->
+              <path id="a1-path-ib" d="M 160 168 L 308 168 L 340 204 L 340 238" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 5" opacity="0"/>
+              <path id="a1-path-ic" d="M 340 32 L 340 132 L 308 156 L 308 180 L 340 204 L 340 238" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 6" opacity="0"/>
+              <g id="a1-droplets"></g>
+            </svg>
+          </div>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn active" id="a1-btn-off">🛑 输入 0V（关水龙头/截止）</button>
+            <button type="button" class="anim-btn" id="a1-btn-on">🚰 输入 5V（拧开水龙头/饱和）</button>
+          </div>
+          <div class="lab-slider-row">
+            <label for="a1-slider"><strong>连续调节基极电压 u_B：</strong></label>
+            <input type="range" id="a1-slider" min="0" max="5" step="0.1" value="0" />
+            <span id="a1-slider-val" style="font-family:var(--font-mono);font-weight:700;">0.0 V</span>
+          </div>
+          <div class="anim-caption" id="a1-caption">
+            <strong>截止状态：</strong>当 <span class="sym-ref" data-sym="u_BE">u_BE</span> &lt; 0.7V 时，水龙头阀门紧闭（<span class="sym-ref" data-sym="I_B">I_B</span> = 0），主通道 <span class="sym-ref" data-sym="I_C">I_C</span> = 0，输出端经 <span class="sym-ref" data-sym="R_C">R_C</span> 悬在高电平 <strong>5.0V（逻辑 1）</strong>。
+          </div>
+          <div class="pin-hint">💡 提示：点击图中的 <code>B</code>、<code>C</code>、<code>E</code>、<code>RC</code>、<code>RB</code>、<code>VCC</code> 可直接查看物理含义！</div>
+        </div>
+
+        <!-- ==================== 动画 2：单 NMOS/PMOS 传输开关 ==================== -->
+        <h2 id="sec-mos">2. 单 NMOS / PMOS 传输开关：“竖放接地 vs 横放源漏互换 + 4.3V 夹断”</h2>
+        <div class="anim-card" id="ttl-anim-2" data-anim-mode="custom">
+          <div class="box-title">🔬 旗舰动画 ②：为什么单 NMOS 传 5V 会卡在 4.3V？（CMOS 互补传输门揭秘）</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 680 285" width="680" height="285" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="680" height="285" fill="#f8fafc" rx="8"/>
+              <!-- Mode title -->
+              <text id="a2-mode-title" x="340" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">单 NMOS 横放传输开关（控制端 G = 5V）</text>
+
+              <!-- Input node -->
+              <rect x="30" y="112" width="110" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+              <text id="a2-vin-lbl" x="85" y="139" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">输入 vI = 5.0V</text>
+
+              <!-- Gate control -->
+              <rect x="270" y="46" width="140" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text id="a2-vg-lbl" x="340" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">栅极 G = 5.0 V</text>
+              <line x1="340" y1="78" x2="340" y2="108" stroke="#d97706" stroke-width="2.5"/>
+
+              <!-- Horizontal MOS channel -->
+              <line x1="140" y1="134" x2="255" y2="134" stroke="#334155" stroke-width="3"/>
+              <rect x="255" y="108" width="170" height="52" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+              <rect id="a2-channel-bar" x="265" y="124" width="150" height="20" rx="4" fill="#38bdf8" opacity="0.85"/>
+              <text id="a2-mos-type" x="340" y="139" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">NMOS 导电沟道</text>
+              <line x1="425" y1="134" x2="530" y2="134" stroke="#334155" stroke-width="3"/>
+
+              <!-- Dynamic D / S role tags -->
+              <text id="a2-left-role" x="232" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">D</text>
+              <text id="a2-right-role" x="448" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">S</text>
+
+              <!-- Output Capacitor CL -->
+              <circle cx="530" cy="134" r="5" fill="#1d4ed8"/>
+              <line x1="530" y1="134" x2="530" y2="174" stroke="#334155" stroke-width="2.5"/>
+              <line x1="508" y1="174" x2="552" y2="174" stroke="#0f172a" stroke-width="3.5"/>
+              <line x1="508" y1="184" x2="552" y2="184" stroke="#0f172a" stroke-width="3.5"/>
+              <line x1="530" y1="184" x2="530" y2="216" stroke="#334155" stroke-width="2.5"/>
+              <line x1="514" y1="216" x2="546" y2="216" stroke="#0f172a" stroke-width="3"/>
+              <text x="564" y="185" font-size="13" font-weight="700" fill="#334155" data-sym="C_L">CL</text>
+
+              <!-- Voltage gauge box -->
+              <rect x="470" y="54" width="185" height="62" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text id="a2-vo-lbl" x="562" y="79" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">输出 vO = 4.30 V</text>
+              <text id="a2-ugs-lbl" x="562" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#475569" data-sym="u_GS">uGS = 5.0 - 4.3 = 0.7V (夹断!)</text>
+
+              <!-- Bottom formula bar -->
+              <rect x="40" y="226" width="390" height="42" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+              <text id="a2-rule-lbl" x="235" y="252" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">夹断原因：右侧输出充到 4.3V 时 uGS 跌至 VTN=0.7V，沟道消失！</text>
+
+              <path id="a2-flow-path" d="M 140 134 L 530 134 L 530 174" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="7 5" opacity="0.7"/>
+              <g id="a2-droplets"></g>
+            </svg>
+          </div>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn active" data-a2="nmos-5">单 NMOS 传 5V (卡死 4.3V)</button>
+            <button type="button" class="anim-btn" data-a2="nmos-0">单 NMOS 传 0V (无损 0.0V)</button>
+            <button type="button" class="anim-btn" data-a2="pmos-0">单 PMOS 传 0V (卡死 0.7V)</button>
+            <button type="button" class="anim-btn" data-a2="cmos-5">CMOS 传输门传 5V (满分 5.0V)</button>
+            <button type="button" class="anim-btn" data-a2="cmos-0">CMOS 传输门传 0V (满分 0.0V)</button>
+          </div>
+          <div class="anim-caption" id="a2-caption">
+            <strong>单 NMOS 传高电平 5V（核心大坑）：</strong>因为横向传输开关的 S 极没焊死在 GND，电流向右给 <span class="sym-ref" data-sym="C_L">C_L</span> 充电时，右侧电位低所以右侧才是源极 S！当输出升到 4.3V 时，<span class="sym-ref" data-sym="u_GS">u_GS</span> = 5.0 - 4.3 = 0.7V = <span class="sym-ref" data-sym="V_TN">V_TN</span>，沟道当场夹断，永远传不到 5V！
+          </div>
+        </div>
+
+        <!-- ==================== 动画 3：TTL 多发射极 T1 电流抢道 + 电阻滑块 ==================== -->
+        <h2 id="sec-t1">3. TTL 多发射极 T₁ “电流抢道”与下拉电阻 R 跨禁区实验</h2>
+        <div class="anim-card" id="ttl-anim-3" data-anim-mode="custom">
+          <div class="box-title">⚡ 旗舰动画 ③：多发射极 T₁ 电流流向 + 拖动接地电阻 R (0Ω → 5kΩ) 实时跨三区</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 680 300" width="680" height="300" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="680" height="300" fill="#f8fafc" rx="8"/>
+              <!-- VCC & R1 -->
+              <text x="240" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626" data-sym="V_CC">VCC = +5V</text>
+              <line x1="240" y1="32" x2="240" y2="54" stroke="#dc2626" stroke-width="3"/>
+              <rect x="226" y="54" width="28" height="44" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+              <text x="275" y="80" font-size="12" font-weight="700" fill="#c2410c">R1 = 4kΩ</text>
+              <line x1="240" y1="98" x2="240" y2="144" stroke="#334155" stroke-width="3"/>
+
+              <!-- T1 Multi-emitter BJT -->
+              <circle cx="240" cy="170" r="34" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+              <line x1="216" y1="154" x2="264" y2="154" stroke="#0f172a" stroke-width="4"/>
+              <text x="240" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1" data-sym="T1">T1 (B1)</text>
+              <!-- Emitter A (left) -->
+              <line x1="224" y1="154" x2="150" y2="195" stroke="#334155" stroke-width="3"/>
+              <line x1="150" y1="195" x2="90" y2="195" stroke="#334155" stroke-width="3"/>
+              <rect x="20" y="176" width="84" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text id="a3-va-lbl" x="62" y="199" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">A: 0V (0)</text>
+              <!-- Pull-down resistor visual -->
+              <rect id="a3-rbox" x="108" y="218" width="64" height="28" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+              <text id="a3-rbox-txt" x="140" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">R = 0 Ω</text>
+
+              <!-- Emitter B (bottom-left) -->
+              <line x1="240" y1="154" x2="240" y2="232" stroke="#334155" stroke-width="2.5"/>
+              <rect x="195" y="232" width="90" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+              <text id="a3-vb-lbl" x="240" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">B = +5V (1)</text>
+
+              <!-- Collector to T2/T5 -->
+              <line x1="256" y1="154" x2="365" y2="154" stroke="#334155" stroke-width="3"/>
+              <rect x="365" y="126" width="120" height="58" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <text x="425" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" data-sym="T2">后级 T2 / T5</text>
+              <text id="a3-t2-lbl" x="425" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">无基极电流 (截止)</text>
+
+              <!-- Output Y -->
+              <line x1="485" y1="154" x2="535" y2="154" stroke="#334155" stroke-width="3"/>
+              <rect id="a3-y-box" x="535" y="126" width="122" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+              <text id="a3-y-lbl" x="596" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#15803d">Y = 1 (3.4V)</text>
+              <text id="a3-zone-lbl" x="596" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">R ≤ Ron 关门区</text>
+
+              <!-- Current paths -->
+              <path id="a3-path-left" d="M 240 32 L 240 154 L 150 195 L 90 195" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="8 6"/>
+              <path id="a3-path-right" d="M 240 32 L 240 154 L 365 154" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 6" opacity="0"/>
+              <g id="a3-droplets"></g>
+            </svg>
+          </div>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn active" data-a3="01">A=0, B=1（电流被 A 抢走 → Y=1）</button>
+            <button type="button" class="anim-btn" data-a3="11">A=1, B=1（电流灌入 T2 → Y=0）</button>
+            <button type="button" class="anim-btn" data-a3="float">A 悬空, B=1（悬空=反偏=1 → Y=0）</button>
+          </div>
+          <div class="lab-slider-row">
+            <label for="a3-rslider"><strong>输入 A 经下拉电阻 R 接地（B=1）：</strong></label>
+            <input type="range" id="a3-rslider" min="0" max="5000" step="50" value="0" />
+            <span id="a3-rval" style="font-family:var(--font-mono);font-weight:700;">0 Ω</span>
+            <span id="a3-rzone" class="lab-badge-ok">安全低电平 (R ≤ R_on)</span>
+          </div>
+          <div class="anim-caption" id="a3-caption">
+            <strong>电流抢道成功：</strong>当 A=0V 时，VCC 经过 R1 流下的电流全部顺着 A 发射极倒流出去（<span class="sym-ref" data-sym="I_IL">I_IL</span>），<span class="sym-ref" data-sym="T2">T2</span> 抢不到一滴水，输出稳稳为 <strong>1</strong>！拖动滑块把接地电阻调大到 2.5kΩ 以上试试看！
+          </div>
+        </div>
+
+        <!-- ==================== 动画 4：推挽输出 T4/T5 + 扇出数 N 滑块 ==================== -->
+        <h2 id="sec-totem">4. 推挽输出（T₄ 拉电流 vs T₅ 灌电流）与扇出数 N 过载爆红</h2>
+        <div class="anim-card" id="ttl-anim-4" data-anim-mode="custom">
+          <div class="box-title">💪 旗舰动画 ④：上管 T₄ 推水 vs 下管 T₅ 排水 —— 拖大扇出 N＞10 看 V_OL 越线爆红！</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 680 290" width="680" height="290" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="680" height="290" fill="#f8fafc" rx="8"/>
+              <text x="190" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">VCC = +5V</text>
+              <line x1="190" y1="32" x2="190" y2="54" stroke="#dc2626" stroke-width="3"/>
+              <!-- T4 -->
+              <rect id="a4-t4-box" x="145" y="54" width="90" height="54" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+              <text x="190" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a" data-sym="T4">上管 T4</text>
+              <text id="a4-t4-st" x="190" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">截止 OFF</text>
+
+              <!-- Output Node Y -->
+              <line x1="190" y1="108" x2="190" y2="168" stroke="#334155" stroke-width="3"/>
+              <circle cx="190" cy="138" r="6" fill="#1d4ed8"/>
+              <line x1="190" y1="138" x2="380" y2="138" stroke="#1d4ed8" stroke-width="3.5"/>
+
+              <!-- T5 -->
+              <rect id="a4-t5-box" x="145" y="168" width="90" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+              <text x="190" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a" data-sym="T5">下管 T5</text>
+              <text id="a4-t5-st" x="190" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">导通 ON</text>
+              <line x1="190" y1="222" x2="190" y2="255" stroke="#334155" stroke-width="3"/>
+              <line x1="170" y1="255" x2="210" y2="255" stroke="#0f172a" stroke-width="3"/>
+              <text x="224" y="260" font-size="12" font-weight="700" fill="#475569">GND (0V)</text>
+
+              <!-- Fan-out Load Block -->
+              <rect x="380" y="88" width="270" height="118" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <text id="a4-n-lbl" x="515" y="114" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">后级负载门数量 N = 4</text>
+              <text id="a4-iol-lbl" x="515" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7" data-sym="I_OL">灌电流 IOL = 4 × 0.4 = 1.60 mA</text>
+              <text id="a4-vol-lbl" x="515" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d" data-sym="V_OL">VOL = 0.24 V (≤ 0.4V 合格)</text>
+              <text id="a4-margin-lbl" x="515" y="192" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">74LS 极限：IOL(max) = 8 mA</text>
+
+              <!-- Flow paths -->
+              <path id="a4-path-sink" d="M 380 138 L 190 138 L 190 255" fill="none" stroke="#16a34a" stroke-width="4" stroke-dasharray="8 6"/>
+              <path id="a4-path-src" d="M 190 32 L 190 138 L 380 138" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 6" opacity="0"/>
+              <g id="a4-droplets"></g>
+            </svg>
+          </div>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn active" id="a4-btn-0">输出 Y = 0（下管 T5 灌电流）</button>
+            <button type="button" class="anim-btn" id="a4-btn-1">输出 Y = 1（上管 T4 拉电流）</button>
+          </div>
+          <div class="lab-slider-row">
+            <label for="a4-nslider"><strong>拖动所带后级门电路数量 N：</strong></label>
+            <input type="range" id="a4-nslider" min="1" max="24" step="1" value="4" />
+            <span id="a4-nval" style="font-family:var(--font-mono);font-weight:700;">N = 4</span>
+          </div>
+          <div class="anim-caption" id="a4-caption">
+            <strong>正常灌电流：</strong>输出 0 时，4 个后级门的输入低电平电流倒灌入下管 <span class="sym-ref" data-sym="T5">T5</span>，总电流 1.6 mA 远低于 8 mA 上限，<span class="sym-ref" data-sym="V_OL">V_OL</span> 保持在 0.24V（安全低于 0.4V）！试着把 N 拖到 11 以上！
+          </div>
+        </div>
+
+        <!-- ==================== 动画 5：普通 TTL 硬连短路 vs OC 门线与 ==================== -->
+        <h2 id="sec-oc">5. 普通 TTL 硬连短路爆红 vs OC 门 + 上拉电阻 R_L 完美线与</h2>
+        <div class="anim-card" id="ttl-anim-5" data-anim-mode="custom">
+          <div class="box-title">🔥 旗舰动画 ⑤：为什么普通 TTL 绝对禁止输出端直接并联？（OC 门线与救场）</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 680 295" width="680" height="295" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="680" height="295" fill="#f8fafc" rx="8"/>
+              <!-- Gate 1 -->
+              <rect x="40" y="42" width="160" height="92" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <text x="120" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">门 G1 输出级</text>
+              <text id="a5-g1-st" x="120" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">欲输出 1 (T4 导通)</text>
+              <text x="120" y="116" text-anchor="middle" font-size="11.5" fill="#64748b">连向 VCC (+5V)</text>
+
+              <!-- Gate 2 -->
+              <rect x="40" y="172" width="160" height="92" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <text x="120" y="194" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">门 G2 输出级</text>
+              <text id="a5-g2-st" x="120" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">欲输出 0 (T5 导通)</text>
+              <text x="120" y="246" text-anchor="middle" font-size="11.5" fill="#64748b">连向 GND (0V)</text>
+
+              <!-- Junction -->
+              <line x1="200" y1="88" x2="310" y2="88" stroke="#334155" stroke-width="3"/>
+              <line x1="200" y1="218" x2="310" y2="218" stroke="#334155" stroke-width="3"/>
+              <line x1="310" y1="88" x2="310" y2="218" stroke="#334155" stroke-width="3.5"/>
+              <circle cx="310" cy="153" r="6" fill="#dc2626"/>
+              <line x1="310" y1="153" x2="430" y2="153" stroke="#334155" stroke-width="3.5"/>
+
+              <!-- Pull-up RL (shown in OC mode) -->
+              <g id="a5-rl-group" opacity="0.2">
+                <text x="370" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">VCC (+5V)</text>
+                <line x1="370" y1="32" x2="370" y2="60" stroke="#dc2626" stroke-width="3"/>
+                <rect x="356" y="60" width="28" height="46" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="2" data-sym="R_L"/>
+                <text id="a5-rl-lbl" x="404" y="88" font-size="12" font-weight="700" fill="#c2410c" data-sym="R_L">RL = 1kΩ</text>
+                <line x1="370" y1="106" x2="370" y2="153" stroke="#334155" stroke-width="2.5"/>
+              </g>
+
+              <!-- Result Box -->
+              <rect id="a5-res-box" x="430" y="102" width="224" height="102" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+              <text id="a5-res-title" x="542" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">💥 短路大电流爆红！</text>
+              <text id="a5-res-sub1" x="542" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">VCC → G1上管 → G2下管 → GND</text>
+              <text id="a5-res-sub2" x="542" y="182" text-anchor="middle" font-size="12" fill="#7f1d1d">输出电平不定，芯片过热烧毁！</text>
+
+              <path id="a5-short-path" d="M 200 88 L 310 88 L 310 218 L 200 218" fill="none" stroke="#dc2626" stroke-width="5" stroke-dasharray="8 6"/>
+              <path id="a5-oc-path" d="M 370 32 L 370 153 L 310 153 L 310 218 L 200 218" fill="none" stroke="#16a34a" stroke-width="4" stroke-dasharray="8 6" opacity="0"/>
+              <g id="a5-droplets"></g>
+            </svg>
+          </div>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn active" data-a5="ttl-short">❌ 普通推挽 TTL 硬连（G1=1, G2=0 短路）</button>
+            <button type="button" class="anim-btn" data-a5="oc-0">✅ OC 门 + RL 线与（G1=1, G2=0 → Y=0）</button>
+            <button type="button" class="anim-btn" data-a5="oc-1">✅ OC 门 + RL 线与（G1=1, G2=1 → Y=1）</button>
+          </div>
+          <div class="anim-caption" id="a5-caption">
+            <strong>普通 TTL 禁止线与：</strong>门 G1 的上管 <span class="sym-ref" data-sym="T4">T4</span> 想把总线拉到 5V，门 G2 的下管 <span class="sym-ref" data-sym="T5">T5</span> 想把总线拉到 0V，电源通过两只导通的三极管<strong>直接对地短路</strong>，瞬间产生几十毫安大电流烧毁芯片！换成 <span class="sym-ref" data-sym="OC">OC</span> 门砍掉上管 T4 并外接 <span class="sym-ref" data-sym="R_L">R_L</span> 即可安全线与！
+          </div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/katex/auto-render.min.js"></script>
+  <script src="assets/search_index.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/interactive_engine.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* Lightweight SVG Path Droplet Animator */
+      var activePaths = [];
+      function spawnDroplets(groupEl, pathEl, count, color) {
+        if (!groupEl || !pathEl) return;
+        groupEl.innerHTML = "";
+        var totalLen = pathEl.getTotalLength ? pathEl.getTotalLength() : 100;
+        var items = [];
+        for (var i = 0; i < count; i++) {
+          var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("r", "5.5");
+          c.setAttribute("fill", color);
+          c.setAttribute("stroke", "#ffffff");
+          c.setAttribute("stroke-width", "1.5");
+          groupEl.appendChild(c);
+          items.push({ el: c, offset: i / count });
+        }
+        activePaths.push({ path: pathEl, len: totalLen, items: items, speed: 0.0045 });
+      }
+
+      var tickPhase = 0;
+      function animLoop() {
+        tickPhase = (tickPhase + 1) % 100000;
+        for (var i = 0; i < activePaths.length; i++) {
+          var entry = activePaths[i];
+          if (!entry.path || entry.path.getAttribute("opacity") === "0") {
+            entry.items.forEach(function (it) { it.el.setAttribute("opacity", "0"); });
+            continue;
+          }
+          for (var j = 0; j < entry.items.length; j++) {
+            var it = entry.items[j];
+            it.el.setAttribute("opacity", "1");
+            var t = (it.offset + tickPhase * entry.speed) % 1;
+            var pt = entry.path.getPointAtLength(t * entry.len);
+            it.el.setAttribute("cx", pt.x.toFixed(1));
+            it.el.setAttribute("cy", pt.y.toFixed(1));
+          }
+        }
+        window.requestAnimationFrame(animLoop);
+      }
+      window.requestAnimationFrame(animLoop);
+
+      /* ---------- Anim 1: BJT Water Tap ---------- */
+      var a1Slider = document.getElementById("a1-slider");
+      var a1Val = document.getElementById("a1-slider-val");
+      var a1BtnOff = document.getElementById("a1-btn-off");
+      var a1BtnOn = document.getElementById("a1-btn-on");
+      var a1Drops = document.getElementById("a1-droplets");
+      var a1PathIb = document.getElementById("a1-path-ib");
+      var a1PathIc = document.getElementById("a1-path-ic");
+
+      function updateA1(ub) {
+        a1Val.textContent = ub.toFixed(1) + " V";
+        document.getElementById("a1-vin-text").textContent = "uB = " + ub.toFixed(1) + " V";
+        a1BtnOff.classList.toggle("active", ub < 0.7);
+        a1BtnOn.classList.toggle("active", ub >= 2.0);
+
+        if (ub < 0.7) {
+          document.getElementById("a1-ib-text").textContent = "IB = 0.00 mA (阀门关闭)";
+          document.getElementById("a1-ic-text").textContent = "IC = 0.00 mA (主路截断)";
+          document.getElementById("a1-state-text").textContent = "状态：截止区 (OFF)";
+          document.getElementById("a1-vo-text").textContent = "vO = 5.00 V (逻辑 1)";
+          a1PathIb.setAttribute("opacity", "0");
+          a1PathIc.setAttribute("opacity", "0");
+          document.getElementById("a1-caption").innerHTML = "<strong>截止状态：</strong>u_B = " + ub.toFixed(1) + "V &lt; 0.7V，阀门关闭，没有基极电流 I_B，主路 I_C = 0，输出稳在高电平 5.0V（逻辑 1）。";
+        } else {
+          var ib = (ub - 0.7) / 10.0;
+          var ic = Math.min(4.8, ib * 50);
+          var vo = Math.max(0.2, 5.0 - ic * 1.0);
+          var sat = vo <= 0.25;
+          document.getElementById("a1-ib-text").textContent = "IB = " + ib.toFixed(2) + " mA (拧开阀门)";
+          document.getElementById("a1-ic-text").textContent = "IC = " + ic.toFixed(2) + " mA (大水流倾泻)";
+          document.getElementById("a1-state-text").textContent = sat ? "状态：饱和导通 (ON)" : "状态：过渡放大区";
+          document.getElementById("a1-vo-text").textContent = "vO = " + vo.toFixed(2) + (sat ? " V (逻辑 0)" : " V (过渡)");
+          a1PathIb.setAttribute("opacity", "0.85");
+          a1PathIc.setAttribute("opacity", "0.9");
+          document.getElementById("a1-caption").innerHTML = sat
+            ? "<strong>饱和导通：</strong>仅用 " + ib.toFixed(2) + " mA 微弱基极电流就彻底拧开主阀门，4.80 mA 巨大集电极电流直奔 GND，把输出电压拉低到 0.20 V（硬低电平 0）！"
+            : "<strong>正在开启：</strong>u_B 刚越过 0.7V，阀门开了一半，继续调高 u_B 就能彻底饱和到 0.2V！";
+        }
+      }
+      spawnDroplets(a1Drops, a1PathIc, 5, "#ef4444");
+      a1Slider.addEventListener("input", function () { updateA1(parseFloat(a1Slider.value)); });
+      a1BtnOff.addEventListener("click", function () { a1Slider.value = 0; updateA1(0); });
+      a1BtnOn.addEventListener("click", function () { a1Slider.value = 5; updateA1(5); });
+      updateA1(0);
+
+      /* ---------- Anim 2: NMOS/PMOS 4.3V Pinch-off ---------- */
+      var a2Modes = {
+        "nmos-5": {
+          title: "单 NMOS 横放传输开关（G = 5V，输入 5V）",
+          vin: "输入 vI = 5.0V", vg: "栅极 G = 5.0 V", type: "NMOS 导电沟道 (夹断!)",
+          left: "D (5V)", right: "S (4.3V)", vo: "输出 vO = 4.30 V", ugs: "uGS = 5.0 - 4.3 = 0.7V (夹断!)",
+          rule: "夹断原因：右侧电位低所以是 S，升到 4.3V 时 uGS=0.7V=VTN 沟道消失！",
+          barW: 70, barColor: "#f87171", flowOp: "0.35",
+          cap: "<strong>单 NMOS 传 5V 卡在 4.3V：</strong>因为没有接地，谁电位低谁是源极 S！随着电容充电到 4.3V，u_GS 缩水到 0.7V 阈值以下，开关提前断开！"
+        },
+        "nmos-0": {
+          title: "单 NMOS 横放传输开关（G = 5V，输入 0V）",
+          vin: "输入 vI = 0.0V", vg: "栅极 G = 5.0 V", type: "NMOS 满幅沟道 (畅通)",
+          left: "S (0V)", right: "D (→0V)", vo: "输出 vO = 0.00 V", ugs: "uGS = 5.0 - 0.0 = 5.0V (全开!)",
+          rule: "无损原因：左侧输入 0V 电位最低，左侧就是 S，uGS 始终满格 5V！",
+          barW: 150, barColor: "#38bdf8", flowOp: "0.9",
+          cap: "<strong>单 NMOS 传 0V 满分通过：</strong>左边是 0V，所以左边自动当 S 极！u_GS 恒定等于 5V，沟道粗壮畅通，电容直接放完电到 0.00V！"
+        },
+        "pmos-0": {
+          title: "单 PMOS 横放传输开关（G = 0V，输入 0V）",
+          vin: "输入 vI = 0.0V", vg: "栅极 G = 0.0 V", type: "PMOS 导电沟道 (夹断!)",
+          left: "D (0V)", right: "S (0.7V)", vo: "输出 vO = 0.70 V", ugs: "uSG = 0.7 - 0.0 = 0.7V (夹断!)",
+          rule: "对偶陷阱：PMOS 谁电位高谁是 S，传 0V 时降到 |VTP|=0.7V 就夹断！",
+          barW: 70, barColor: "#fb923c", flowOp: "0.35",
+          cap: "<strong>单 PMOS 传 0V 卡在 0.7V：</strong>PMOS 与 NMOS 刚好对偶，传 5V 满分无损，传 0V 降到 0.7V 时因 |u_GS| ≤ |V_TP| 提前夹断！"
+        },
+        "cmos-5": {
+          title: "CMOS 并联传输门（NMOS + PMOS 互补传 5V）",
+          vin: "输入 vI = 5.0V", vg: "GN=5V, GP=0V", type: "PMOS 接力顶满 5.0V！",
+          left: "PMOS S=5V", right: "D→5.0V", vo: "输出 vO = 5.00 V", ugs: "PMOS 全程导通，无阈值损失！",
+          rule: "互补完美：NMOS 在 4.3V 熄火后，并联的 PMOS 全程接力直冲 5.00V！",
+          barW: 150, barColor: "#22c55e", flowOp: "0.95",
+          cap: "<strong>CMOS 传输门传 5V 满分：</strong>NMOS 传到 4.3V 夹断不要紧，并联的 PMOS 传高电平完全不掉压，稳稳充到 5.00 V！"
+        },
+        "cmos-0": {
+          title: "CMOS 并联传输门（NMOS + PMOS 互补传 0V）",
+          vin: "输入 vI = 0.0V", vg: "GN=5V, GP=0V", type: "NMOS 接力拉到 0.0V！",
+          left: "NMOS S=0V", right: "D→0.0V", vo: "输出 vO = 0.00 V", ugs: "NMOS 全程导通，直降 0.00V！",
+          rule: "互补完美：PMOS 在 0.7V 熄火后，并联的 NMOS 接力放光电荷到 0.00V！",
+          barW: 150, barColor: "#22c55e", flowOp: "0.95",
+          cap: "<strong>CMOS 传输门传 0V 满分：</strong>PMOS 降到 0.7V 夹断后，并联的 NMOS 接力拉到 0.00V，实现 0V~5V 全摆幅无损传输！"
+        }
+      };
+      var a2Path = document.getElementById("a2-flow-path");
+      spawnDroplets(document.getElementById("a2-droplets"), a2Path, 4, "#0284c7");
+
+      function setA2(key) {
+        var m = a2Modes[key];
+        if (!m) return;
+        document.getElementById("a2-mode-title").textContent = m.title;
+        document.getElementById("a2-vin-lbl").textContent = m.vin;
+        document.getElementById("a2-vg-lbl").textContent = m.vg;
+        document.getElementById("a2-mos-type").textContent = m.type;
+        document.getElementById("a2-left-role").textContent = m.left;
+        document.getElementById("a2-right-role").textContent = m.right;
+        document.getElementById("a2-vo-lbl").textContent = m.vo;
+        document.getElementById("a2-ugs-lbl").textContent = m.ugs;
+        document.getElementById("a2-rule-lbl").textContent = m.rule;
+        var bar = document.getElementById("a2-channel-bar");
+        bar.setAttribute("width", String(m.barW));
+        bar.setAttribute("fill", m.barColor);
+        a2Path.setAttribute("opacity", m.flowOp);
+        document.getElementById("a2-caption").innerHTML = m.cap;
+      }
+      document.querySelectorAll("[data-a2]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[data-a2]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          setA2(b.getAttribute("data-a2"));
+        });
+      });
+
+      /* ---------- Anim 3: T1 Current Steering + R Slider ---------- */
+      var a3RSlider = document.getElementById("a3-rslider");
+      var a3PathL = document.getElementById("a3-path-left");
+      var a3PathR = document.getElementById("a3-path-right");
+      spawnDroplets(document.getElementById("a3-droplets"), a3PathL, 4, "#0284c7");
+      spawnDroplets(document.getElementById("a3-droplets"), a3PathR, 4, "#ef4444");
+
+      function updateA3ByR(r) {
+        document.getElementById("a3-rval").textContent = r + " Ω";
+        document.getElementById("a3-rbox-txt").textContent = "R = " + r + " Ω";
+        var zoneEl = document.getElementById("a3-rzone");
+        var yBox = document.getElementById("a3-y-box");
+        if (r <= 500) {
+          var va = (r * 0.0004).toFixed(2);
+          document.getElementById("a3-va-lbl").textContent = "A: " + va + "V (0)";
+          document.getElementById("a3-t2-lbl").textContent = "无基极电流 (截止)";
+          document.getElementById("a3-y-lbl").textContent = "Y = 1 (3.4V)";
+          document.getElementById("a3-zone-lbl").textContent = "R ≤ Ron 关门区";
+          zoneEl.className = "lab-badge-ok";
+          zoneEl.textContent = "安全低电平 (R ≤ R_on=500Ω)";
+          yBox.setAttribute("fill", "#dcfce7");
+          yBox.setAttribute("stroke", "#15803d");
+          a3PathL.setAttribute("opacity", "0.9");
+          a3PathR.setAttribute("opacity", "0");
+          document.getElementById("a3-caption").innerHTML = "<strong>关门区 (R ≤ 500Ω)：</strong>电阻很小，I_IL 在电阻上产生的压降只有 " + va + "V，A 端牢牢抢走所有电流，T2 截止，输出 <strong>Y = 1</strong>。";
+        } else if (r < 2500) {
+          var vaMid = (0.6 + (r - 500) * 0.0007).toFixed(2);
+          document.getElementById("a3-va-lbl").textContent = "A: " + vaMid + "V (?)";
+          document.getElementById("a3-t2-lbl").textContent = "微导通 (不稳定!)";
+          document.getElementById("a3-y-lbl").textContent = "Y = 不定区!";
+          document.getElementById("a3-zone-lbl").textContent = "⚠️ 落入禁区";
+          zoneEl.className = "lab-badge-warn";
+          zoneEl.textContent = "⚠️ 禁区！电压落在 0.8V~2.0V";
+          yBox.setAttribute("fill", "#fef3c7");
+          yBox.setAttribute("stroke", "#d97706");
+          a3PathL.setAttribute("opacity", "0.5");
+          a3PathR.setAttribute("opacity", "0.5");
+          document.getElementById("a3-caption").innerHTML = "<strong>危险禁区 (500Ω &lt; R &lt; 2.5kΩ)：</strong>电阻把 A 点电位抬到了 " + vaMid + "V，卡在 0.8V~2.0V 之间的逻辑悬崖！输出完全不可预测，工程中严禁这样接！";
+        } else {
+          document.getElementById("a3-va-lbl").textContent = "A: ≥2.1V (1)";
+          document.getElementById("a3-t2-lbl").textContent = "强电流灌入 (饱和)";
+          document.getElementById("a3-y-lbl").textContent = "Y = 0 (0.2V)";
+          document.getElementById("a3-zone-lbl").textContent = "R ≥ Roff 开门区";
+          zoneEl.className = "lab-badge-danger";
+          zoneEl.textContent = "等效高电平 1 (R ≥ R_off=2.5kΩ)";
+          yBox.setAttribute("fill", "#fee2e2");
+          yBox.setAttribute("stroke", "#dc2626");
+          a3PathL.setAttribute("opacity", "0");
+          a3PathR.setAttribute("opacity", "0.95");
+          document.getElementById("a3-caption").innerHTML = "<strong>开门区 (R ≥ 2.5kΩ)：</strong>考场大坑！虽然接了地，但大电阻把 A 点电压顶到 2.1V 以上，T1 发射结反偏，电流被迫倒向右侧 T2/T5，输出翻转成 <strong>Y = 0</strong>！";
+        }
+      }
+      a3RSlider.addEventListener("input", function () { updateA3ByR(parseInt(a3RSlider.value, 10)); });
+      document.querySelectorAll("[data-a3]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[data-a3]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          var v = b.getAttribute("data-a3");
+          if (v === "01") { a3RSlider.value = 0; updateA3ByR(0); }
+          else if (v === "11") { a3RSlider.value = 5000; updateA3ByR(5000); document.getElementById("a3-va-lbl").textContent = "A: +5V (1)"; }
+          else { a3RSlider.value = 5000; updateA3ByR(5000); document.getElementById("a3-va-lbl").textContent = "A: 悬空 (=1)"; document.getElementById("a3-rbox-txt").textContent = "悬空 ∞ Ω"; }
+        });
+      });
+
+      /* ---------- Anim 4: Totem-Pole + Fan-out N Slider ---------- */
+      var a4Mode = 0;
+      var a4NSlider = document.getElementById("a4-nslider");
+      var a4Btn0 = document.getElementById("a4-btn-0");
+      var a4Btn1 = document.getElementById("a4-btn-1");
+      var a4PathSink = document.getElementById("a4-path-sink");
+      var a4PathSrc = document.getElementById("a4-path-src");
+      spawnDroplets(document.getElementById("a4-droplets"), a4PathSink, 5, "#16a34a");
+
+      function updateA4() {
+        var n = parseInt(a4NSlider.value, 10);
+        document.getElementById("a4-nval").textContent = "N = " + n;
+        document.getElementById("a4-n-lbl").textContent = "后级负载门数量 N = " + n;
+        if (a4Mode === 0) {
+          a4PathSink.setAttribute("opacity", "0.9");
+          a4PathSrc.setAttribute("opacity", "0");
+          var iol = n * 0.4;
+          var vol = 0.14 + n * 0.025;
+          document.getElementById("a4-iol-lbl").textContent = "灌电流 IOL = " + n + " × 0.4 = " + iol.toFixed(1) + " mA";
+          var volEl = document.getElementById("a4-vol-lbl");
+          if (n <= 10) {
+            volEl.setAttribute("fill", "#15803d");
+            volEl.textContent = "VOL = " + vol.toFixed(2) + " V (≤ 0.4V 合格)";
+            document.getElementById("a4-caption").innerHTML = "<strong>扇出安全 (N=" + n + " ≤ 10)：</strong>总灌电流 " + iol.toFixed(1) + " mA 在下管承受范围内，V_OL = " + vol.toFixed(2) + " V ≤ 0.4V，后级能可靠识别为逻辑 0。";
+          } else {
+            volEl.setAttribute("fill", "#dc2626");
+            volEl.textContent = "🚨 VOL = " + vol.toFixed(2) + " V (> 0.4V 爆红!)";
+            document.getElementById("a4-caption").innerHTML = "<strong style='color:#dc2626;'>🚨 扇出过载爆红 (N=" + n + " &gt; 10)！</strong>灌进下管 T5 的电流太大，把输出低电平抬高到 " + vol.toFixed(2) + " V（越过 0.4V 合格线），抗干扰容限暴跌甚至逻辑出错！";
+          }
+        } else {
+          a4PathSink.setAttribute("opacity", "0");
+          a4PathSrc.setAttribute("opacity", "0.9");
+          var ioh = n * 20;
+          var voh = Math.max(2.0, 3.5 - n * 0.04);
+          document.getElementById("a4-iol-lbl").textContent = "拉电流 IOH = " + n + " × 20μA = " + ioh + " μA";
+          document.getElementById("a4-vol-lbl").setAttribute("fill", "#1d4ed8");
+          document.getElementById("a4-vol-lbl").textContent = "VOH = " + voh.toFixed(2) + " V (≥ 2.4V 合格)";
+          document.getElementById("a4-caption").innerHTML = "<strong>上管拉电流 (Y=1)：</strong>T4 导通向后级推出电流，74LS 高电平输入漏流极小（20μA/门），因此高电平扇出一般足够，瓶颈主要在低电平灌电流！";
+        }
+      }
+      a4Btn0.addEventListener("click", function () {
+        a4Mode = 0; a4Btn0.classList.add("active"); a4Btn1.classList.remove("active");
+        document.getElementById("a4-t4-st").textContent = "截止 OFF";
+        document.getElementById("a4-t5-st").textContent = "导通 ON";
+        updateA4();
+      });
+      a4Btn1.addEventListener("click", function () {
+        a4Mode = 1; a4Btn1.classList.add("active"); a4Btn0.classList.remove("active");
+        document.getElementById("a4-t4-st").textContent = "导通 ON";
+        document.getElementById("a4-t5-st").textContent = "截止 OFF";
+        updateA4();
+      });
+      a4NSlider.addEventListener("input", updateA4);
+      updateA4();
+
+      /* ---------- Anim 5: TTL Short vs OC Wired-AND ---------- */
+      var a5Short = document.getElementById("a5-short-path");
+      var a5Oc = document.getElementById("a5-oc-path");
+      spawnDroplets(document.getElementById("a5-droplets"), a5Short, 5, "#dc2626");
+
+      document.querySelectorAll("[data-a5]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[data-a5]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          var mode = b.getAttribute("data-a5");
+          var rlGrp = document.getElementById("a5-rl-group");
+          var resBox = document.getElementById("a5-res-box");
+          if (mode === "ttl-short") {
+            rlGrp.setAttribute("opacity", "0.2");
+            a5Short.setAttribute("opacity", "1");
+            a5Oc.setAttribute("opacity", "0");
+            resBox.setAttribute("fill", "#fef2f2");
+            resBox.setAttribute("stroke", "#dc2626");
+            document.getElementById("a5-g1-st").textContent = "欲输出 1 (T4 导通)";
+            document.getElementById("a5-g2-st").textContent = "欲输出 0 (T5 导通)";
+            document.getElementById("a5-res-title").textContent = "💥 短路大电流爆红！";
+            document.getElementById("a5-res-title").setAttribute("fill", "#dc2626");
+            document.getElementById("a5-res-sub1").textContent = "VCC → G1上管 → G2下管 → GND";
+            document.getElementById("a5-res-sub2").textContent = "输出电平不定，芯片过热烧毁！";
+            document.getElementById("a5-caption").innerHTML = "<strong>普通 TTL 硬连短路：</strong>G1 上管接通 5V，G2 下管接通 0V，两管直接把电源短路，电流爆表烧毁！";
+          } else if (mode === "oc-0") {
+            rlGrp.setAttribute("opacity", "1");
+            a5Short.setAttribute("opacity", "0");
+            a5Oc.setAttribute("opacity", "0.95");
+            resBox.setAttribute("fill", "#dcfce7");
+            resBox.setAttribute("stroke", "#15803d");
+            document.getElementById("a5-g1-st").textContent = "OC 截止 (高阻态)";
+            document.getElementById("a5-g2-st").textContent = "OC 导通 (拉低至0V)";
+            document.getElementById("a5-res-title").textContent = "✅ 安全线与：Y = 0";
+            document.getElementById("a5-res-title").setAttribute("fill", "#15803d");
+            document.getElementById("a5-res-sub1").textContent = "RL 限流保护：I ≈ 4.7mA";
+            document.getElementById("a5-res-sub2").textContent = "任一门为 0，总线稳稳变 0！";
+            document.getElementById("a5-caption").innerHTML = "<strong>OC 门安全线与 (Y=0)：</strong>因为砍掉了上管 T4，上拉电阻 R_L 把电流安全限制在 4.7mA，G2 下管轻松把总线拉到 0V！";
+          } else {
+            rlGrp.setAttribute("opacity", "1");
+            a5Short.setAttribute("opacity", "0");
+            a5Oc.setAttribute("opacity", "0");
+            resBox.setAttribute("fill", "#eff6ff");
+            resBox.setAttribute("stroke", "#1d4ed8");
+            document.getElementById("a5-g1-st").textContent = "OC 截止 (高阻态)";
+            document.getElementById("a5-g2-st").textContent = "OC 截止 (高阻态)";
+            document.getElementById("a5-res-title").textContent = "✅ 安全线与：Y = 1";
+            document.getElementById("a5-res-title").setAttribute("fill", "#1d4ed8");
+            document.getElementById("a5-res-sub1").textContent = "两个下管全截止";
+            document.getElementById("a5-res-sub2").textContent = "总线由上拉电阻 RL 拉高至 +5V！";
+            document.getElementById("a5-caption").innerHTML = "<strong>OC 门安全线与 (Y=1)：</strong>只有当所有 OC 门都输出 1（全部截止）时，上拉电阻 R_L 才把输出端稳稳拉回高电平，完美实现 Y = G1 · G2！";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

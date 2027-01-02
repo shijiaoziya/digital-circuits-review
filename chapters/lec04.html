@@ -7,6 +7,33 @@
 <title>第 04 讲：门电路与电气特性 · 数字电路期末速通复习站</title>
 <link href="../assets/katex/katex.min.css" rel="stylesheet"/>
 <link href="../assets/style.css" rel="stylesheet"/>
+  <style>
+    .lab-slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0 4px;
+      padding: 8px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+    .lab-slider-row input[type="range"] {
+      flex: 1;
+      min-width: 160px;
+      accent-color: var(--accent);
+    }
+    .lab-badge-ok { color: #15803d; font-weight: 700; }
+    .lab-badge-warn { color: #d97706; font-weight: 700; }
+    .lab-badge-danger { color: #dc2626; font-weight: 700; }
+    .pin-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+  </style>
 </head>
 <body data-chapter="lec04" data-page="lec04" data-root="..">
 <!-- 顶部导航栏 -->
@@ -81,13 +108,13 @@
 <div class="box-title">🎯 考前减负与重点导航（来自期末复习录音第一手情报）</div>
 <p>在正式进入第 4 讲之前，先把主讲老师在考前复习课上划定的“考与不考”边界记在最前面，帮你把力气精准砸在得分点上：</p>
 <ul>
-<li><strong>明确不考或弱化的内容</strong>：考场<strong>不考</strong>门电路内部复杂的晶体管级电流/电压推导，也<strong>不考</strong>繁琐的噪声容限具体数值计算。</li>
+<li><strong>明确不考或弱化的内容</strong>：考场<strong>不考</strong>门电路内部复杂的晶体管级电流/电压推导，也<strong>不考</strong>繁琐的<span class="sym-ref" data-sym="V_NH">噪声容限</span>具体数值计算。</li>
 <li><strong>明确必考的核心内容</strong>：
               <ol>
-<li><strong>外部特性三要素概念</strong>：理解噪声容限（高低电平标准为什么留出安全裕量以对抗温度漂移与器件离散性）、扇出系数（驱动能力）、平均传输延迟（$t_{pd}$）。</li>
+<li><strong>外部特性三要素概念</strong>：理解<span class="sym-ref" data-sym="V_NH">噪声容限</span>（高低电平标准为什么留出安全裕量以对抗温度漂移与器件离散性）、<span class="sym-ref" data-sym="N_fanout">扇出系数</span>（驱动能力）、平均传输延迟（$t_{pd}$）。</li>
 <li><strong>CMOS 门电路识图与衬底/体端</strong>：给你一张由 PMOS 和 NMOS 组成的电路图，能迅速判断它是<strong>与非门</strong>还是<strong>或非门</strong>，并知道衬底/体端该接哪里。</li>
-<li><strong>OC/OD 门与上拉电阻</strong>：看到 OC 门（特别是总线线与或后续讲义中七段译码器驱动数码管时），必须反应出<strong>外接上拉电阻</strong>及其阻值计算逻辑。</li>
-<li><strong>多余输入端处理与三态门</strong>：TTL 与 CMOS 门电路悬空、接电阻接地时的电平判定（<code>hw04</code> 整套作业的核心）。</li>
+<li><strong>OC/OD 门与<span class="sym-ref" data-sym="R_L">上拉电阻</span></strong>：看到 OC 门（特别是总线线与或后续讲义中七段译码器驱动数码管时），必须反应出<strong>外接<span class="sym-ref" data-sym="R_L">上拉电阻</span></strong>及其阻值计算逻辑。</li>
+<li><strong>多余输入端处理与<span class="sym-ref" data-sym="EN">三态门</span></strong>：TTL 与 CMOS 门电路悬空、接电阻接地时的电平判定（<code>hw04</code> 整套作业的核心）。</li>
 </ol>
 </li>
 </ul>
@@ -106,7 +133,7 @@
 </div>
 <p>利用二极管的单向导电性，我们很容易就能搭出最原始的<strong>分立元件与门</strong>和<strong>或门</strong>。假设电路电源为 $+5\text{ V}$，输入端 $u_{i1}$、$u_{i2}$ 接入两个开关信号（高电平 $3.4\text{ V}$ 或低电平 $0.3\text{ V}$）：</p>
 <ul>
-<li><strong>二极管与门（共阴极接法 or 阳极共接输出）</strong>：把两个二极管的正极（阳极）连在一起作为输出端 $u_o$，通过一个上拉电阻 $R$ 接到 $+5\text{ V}$，两个二极管的负极（阴极）分别接输入 $u_{i1}$ 和 $u_{i2}$。只要 $u_{i1}$ 或 $u_{i2}$ 中<strong>任意一个为低电平（$0.3\text{ V}$）</strong>，对应二极管就会正向导通，把输出端 $u_o$ 强行“钳位”在 $0.3\text{ V} + 0.7\text{ V} = 1.0\text{ V}$ 左右的较低电平；只有当 $u_{i1}$ 和 $u_{i2}$ <strong>全为高电平（$3.4\text{ V}$）</strong>时，输出才处于高电平（最高被拉至 $3.4\text{ V} + 0.7\text{ V} = 4.1\text{ V}$）。这就实现了“任 $0$ 则 $0$，全 $1$ 则 $1$”的与逻辑。</li>
+<li><strong>二极管与门（共阴极接法 or 阳极共接输出）</strong>：把两个二极管的正极（阳极）连在一起作为输出端 $u_o$，通过一个<span class="sym-ref" data-sym="R_L">上拉电阻</span> $R$ 接到 $+5\text{ V}$，两个二极管的负极（阴极）分别接输入 $u_{i1}$ 和 $u_{i2}$。只要 $u_{i1}$ 或 $u_{i2}$ 中<strong>任意一个为低电平（$0.3\text{ V}$）</strong>，对应二极管就会正向导通，把输出端 $u_o$ 强行“钳位”在 $0.3\text{ V} + 0.7\text{ V} = 1.0\text{ V}$ 左右的较低电平；只有当 $u_{i1}$ 和 $u_{i2}$ <strong>全为高电平（$3.4\text{ V}$）</strong>时，输出才处于高电平（最高被拉至 $3.4\text{ V} + 0.7\text{ V} = 4.1\text{ V}$）。这就实现了“任 $0$ 则 $0$，全 $1$ 则 $1$”的与逻辑。</li>
 <li><strong>二极管或门</strong>：把两个二极管的负极连在一起作为输出端 $u_o$，通过下拉电阻接地，正极分别接输入。只要任一输入为高电平，对应二极管导通，输出就被拉高；全为低电平时输出才为低电平。</li>
 <li><strong>三极管非门（反相器）</strong>：仅靠二极管无法完成“反相（非）”运算，因为二极管没有电压反相和功率放大能力。用一只 NPN 三极管，发射极接地，集电极经电阻 $R_C$ 接 $+V_{CC}$ 作为输出。当输入高电平，三极管饱和导通，输出被拉低至 $0.3\text{ V}$（逻辑 $0$）；当输入低电平，三极管截止，输出经 $R_C$ 被拉高至 $+V_{CC}$（逻辑 $1$）。</li>
 </ul>
@@ -219,8 +246,146 @@
 </svg>
 <figcaption>图 4-1b：二极管或门电流路径（高电平跌落 $0.7\text{ V}$）与三极管截止/饱和开关两极端工作区对照</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="PN结单向导电物理机制与二极管钳位保护电路图" height="205" role="img" viewbox="0 0 700 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="205" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">PN 结单向导电物理机制（耗尽层宽窄变化）与二极管钳位保护</text>
+<rect fill="#ecfdf5" height="154" rx="6" stroke="#10b981" stroke-width="1.4" width="212" x="16" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="122" y="56">正向偏置（导通 · 压降0.7V）</text>
+<rect fill="#dbeafe" height="44" stroke="#2563eb" stroke-width="1.5" width="74" x="36" y="76"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="73" y="102">P 区 (+)</text>
+<rect fill="#fef3c7" height="44" stroke="#d97706" stroke-width="1.5" width="12" x="110" y="76"></rect>
+<rect fill="#fee2e2" height="44" stroke="#dc2626" stroke-width="1.5" width="74" x="122" y="76"></rect>
+<text fill="#b91c1c" font-size="12" font-weight="bold" text-anchor="middle" x="159" y="102">N 区 (-)</text>
+<line stroke="#059669" stroke-width="2.2" x1="56" x2="178" y1="138" y2="138"></line>
+<polygon fill="#059669" points="178,138 168,133 168,143"></polygon>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="122" y="156">外电场削弱内建电场</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="122" y="174">耗尽层变窄，大电流通过</text>
+<rect fill="#fef2f2" height="154" rx="6" stroke="#ef4444" stroke-width="1.4" width="212" x="244" y="36"></rect>
+<text fill="#b91c1c" font-size="12" font-weight="bold" text-anchor="middle" x="350" y="56">反向偏置（截止 · 近似开路）</text>
+<rect fill="#dbeafe" height="44" stroke="#2563eb" stroke-width="1.5" width="54" x="264" y="76"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="291" y="102">P (-)</text>
+<rect fill="#fef3c7" height="44" stroke="#d97706" stroke-width="1.5" width="52" x="318" y="76"></rect>
+<rect fill="#fee2e2" height="44" stroke="#dc2626" stroke-width="1.5" width="54" x="370" y="76"></rect>
+<text fill="#b91c1c" font-size="12" font-weight="bold" text-anchor="middle" x="397" y="102">N (+)</text>
+<text fill="#92400e" font-size="10" font-weight="bold" text-anchor="middle" x="344" y="102">宽耗尽层</text>
+<text fill="#b91c1c" font-size="10.5" font-weight="bold" text-anchor="middle" x="350" y="156">外电场增强内建电场</text>
+<text fill="#7f1d1d" font-size="10" text-anchor="middle" x="350" y="174">耗尽层拉宽，电流 ≈ 0</text>
+<rect fill="#eff6ff" height="154" rx="6" stroke="#3b82f6" stroke-width="1.4" width="212" x="472" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="578" y="56">二极管钳位保护（吸负过冲）</text>
+<line stroke="#334155" stroke-width="2" x1="490" x2="664" y1="98" y2="98"></line>
+<circle cx="578" cy="98" fill="#2563eb" r="3.5"></circle>
+<line stroke="#334155" stroke-width="1.8" x1="578" x2="578" y1="98" y2="148"></line>
+<polygon fill="#dbeafe" points="568,132 588,132 578,114" stroke="#2563eb" stroke-width="1.8"></polygon>
+<line stroke="#2563eb" stroke-width="2" x1="568" x2="588" y1="114" y2="114"></line>
+<line stroke="#334155" stroke-width="2" x1="566" x2="590" y1="148" y2="148"></line>
+<text fill="#0f172a" font-size="10.5" font-weight="bold" x="494" y="88">负脉冲 -3V</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="578" y="166">负过冲 &lt; -0.7V 时 D 导通</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="578" y="181">强行钳位在 -0.7V 保芯片</text>
+</svg>
+<figcaption>图 4-1c：PN 结正偏/反偏耗尽层物理变化与输入端二极管钳位吸收负向过冲机理图</figcaption>
+</figure>
+<figure class="figure-card">
+<svg aria-label="分立二极管与门三级级联电平恶化雪崩图" height="190" role="img" viewbox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="190" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">分立二极管与门多级级联：为什么“每次抬高 0.7V”会导致逻辑雪崩？</text>
+<rect fill="#ecfdf5" height="58" rx="6" stroke="#10b981" stroke-width="1.5" width="110" x="28" y="64"></rect>
+<text fill="#047857" font-size="11.5" font-weight="bold" text-anchor="middle" x="83" y="86">初始输入 0</text>
+<text fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle" x="83" y="108">0.3 V</text>
+<line stroke="#334155" stroke-width="2" x1="138" x2="180" y1="93" y2="93"></line>
+<polygon fill="#334155" points="180,93 171,88 171,98"></polygon>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="159" y="84">+0.7V</text>
+<rect fill="#eff6ff" height="58" rx="6" stroke="#3b82f6" stroke-width="1.5" width="115" x="182" y="64"></rect>
+<text fill="#1d4ed8" font-size="11.5" font-weight="bold" text-anchor="middle" x="239" y="86">第 1 级输出</text>
+<text fill="#1e40af" font-size="12" font-weight="bold" text-anchor="middle" x="239" y="108">1.0 V</text>
+<line stroke="#334155" stroke-width="2" x1="297" x2="339" y1="93" y2="93"></line>
+<polygon fill="#334155" points="339,93 330,88 330,98"></polygon>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="318" y="84">+0.7V</text>
+<rect fill="#fef3c7" height="58" rx="6" stroke="#f59e0b" stroke-width="1.5" width="115" x="341" y="64"></rect>
+<text fill="#b45309" font-size="11.5" font-weight="bold" text-anchor="middle" x="398" y="86">第 2 级输出</text>
+<text fill="#92400e" font-size="12" font-weight="bold" text-anchor="middle" x="398" y="108">1.7 V (濒危!)</text>
+<line stroke="#334155" stroke-width="2" x1="456" x2="498" y1="93" y2="93"></line>
+<polygon fill="#334155" points="498,93 489,88 489,98"></polygon>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="477" y="84">+0.7V</text>
+<rect fill="#fef2f2" height="58" rx="6" stroke="#ef4444" stroke-width="1.8" width="150" x="500" y="64"></rect>
+<text fill="#b91c1c" font-size="11.5" font-weight="bold" text-anchor="middle" x="575" y="86">第 3 级输出</text>
+<text fill="#dc2626" font-size="12" font-weight="bold" text-anchor="middle" x="575" y="108">2.4 V → 误判为 1!</text>
+<text fill="#475569" font-size="11" text-anchor="middle" x="350" y="160">结论：无有源晶体管再生放大，分立二极管门最多串 1~2 级就彻底失去 0/1 区分度！</text>
+</svg>
+<figcaption>图 4-1d：分立二极管与门多级级联电平恶化雪崩图（$0.3\text{ V} \to 1.0\text{ V} \to 1.7\text{ V} \to 2.4\text{ V}$ 越界误判）</figcaption>
+</figure>
 <p>为什么现代数字系统不用分立的二极管、三极管自己焊门电路呢？原因有三点：第一，<strong>电平衰减</strong>——每经过一级二极管与门，低电平就会被二极管压降抬高 $0.7\text{ V}$，三级串联之后低电平就变成 $2.1\text{ V}$，系统已经分不清是 $0$ 还是 $1$ 了；第二，<strong>带负载能力很差</strong>，输出电阻大，稍微多接几个后级电路，电压就被拖垮；第三，<strong>体积大、功耗高、抗干扰弱</strong>。</p>
 <p>于是人们把成千上万个元件和连线做到同一块硅片上，这就是<strong>数字集成电路</strong>。按芯片内部包含门电路的数量，规模从小到大分为：<strong>SSI</strong>（小规模，$100$ 个门以下，如基本逻辑门）、<strong>MSI</strong>（中规模，几百个门，如译码器、计数器）、<strong>LSI</strong>（大规模，几千个门）和 <strong>VLSI</strong>（超大规模，一万个门以上，如 CPU）。在集成门电路家族中，如今站在舞台绝对中心的是两大家族：以双极型三极管为核心、速度快的 <strong>TTL</strong>（Transistor-Transistor Logic），以及以场效应管为核心、功耗极低、集成度极高的 <strong>CMOS</strong>（Complementary MOS）。</p>
+<div class="anim-card" id="ttl-anim-1" data-anim-mode="custom">
+          <div class="box-title">🚰 旗舰动画 ①：NPN 三极管反相器 —— 极小基极电流控制巨大主水流</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 680 280" width="680" height="280" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="680" height="280" fill="#f8fafc" rx="8"/>
+              <!-- VCC & GND -->
+              <text x="340" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626" data-sym="V_CC">VCC = +5.0 V</text>
+              <line x1="340" y1="32" x2="340" y2="55" stroke="#dc2626" stroke-width="3"/>
+              <!-- RC resistor -->
+              <rect x="326" y="55" width="28" height="46" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="2" data-sym="R_C"/>
+              <text x="368" y="83" font-size="13" font-weight="700" fill="#c2410c" data-sym="R_C">RC = 1 kΩ</text>
+              <line x1="340" y1="101" x2="340" y2="132" stroke="#334155" stroke-width="3"/>
+              <!-- Output node -->
+              <circle cx="340" cy="120" r="5" fill="#1d4ed8"/>
+              <line x1="340" y1="120" x2="495" y2="120" stroke="#1d4ed8" stroke-width="2.5"/>
+              <rect x="495" y="102" width="150" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text id="a1-vo-text" x="570" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8" data-sym="V_CE">vO = 5.00 V (逻辑 1)</text>
+
+              <!-- BJT Circle -->
+              <circle cx="322" cy="168" r="38" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+              <line x1="308" y1="146" x2="308" y2="190" stroke="#0f172a" stroke-width="4"/>
+              <!-- B -->
+              <line x1="170" y1="168" x2="308" y2="168" stroke="#334155" stroke-width="3"/>
+              <rect x="195" y="154" width="46" height="28" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="2" data-sym="R_B"/>
+              <text x="218" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d" data-sym="R_B">RB</text>
+              <text x="292" y="160" font-size="13" font-weight="800" fill="#0369a1" data-sym="B">B</text>
+              <!-- C -->
+              <line x1="308" y1="156" x2="340" y2="132" stroke="#334155" stroke-width="3"/>
+              <text x="352" y="145" font-size="13" font-weight="800" fill="#dc2626" data-sym="C">C</text>
+              <!-- E -->
+              <line x1="308" y1="180" x2="340" y2="204" stroke="#334155" stroke-width="3"/>
+              <polygon points="334,199 325,197 330,190" fill="#0f172a"/>
+              <text x="352" y="200" font-size="13" font-weight="800" fill="#15803d" data-sym="E">E</text>
+              <!-- GND -->
+              <line x1="340" y1="204" x2="340" y2="238" stroke="#334155" stroke-width="3"/>
+              <line x1="322" y1="238" x2="358" y2="238" stroke="#0f172a" stroke-width="3"/>
+              <line x1="328" y1="245" x2="352" y2="245" stroke="#0f172a" stroke-width="2"/>
+              <line x1="334" y1="252" x2="346" y2="252" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="372" y="246" font-size="12" font-weight="700" fill="#475569" data-sym="GND">GND (0V)</text>
+
+              <!-- Input box -->
+              <rect x="24" y="146" width="136" height="44" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8"/>
+              <text id="a1-vin-text" x="92" y="173" text-anchor="middle" font-size="14" font-weight="700" fill="#854d0e" data-sym="u_BE">uB = 0.0 V</text>
+
+              <!-- Valve status box -->
+              <rect x="465" y="168" width="190" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+              <text id="a1-ib-text" x="480" y="192" font-size="12" font-weight="700" fill="#0369a1" data-sym="I_B">IB = 0.00 mA (阀门关闭)</text>
+              <text id="a1-ic-text" x="480" y="214" font-size="12" font-weight="700" fill="#dc2626" data-sym="I_C">IC = 0.00 mA (主路截断)</text>
+              <text id="a1-state-text" x="480" y="233" font-size="12" font-weight="700" fill="#15803d">状态：截止区 (OFF)</text>
+
+              <!-- Flow paths (hidden/used by droplet animator) -->
+              <path id="a1-path-ib" d="M 160 168 L 308 168 L 340 204 L 340 238" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 5" opacity="0"/>
+              <path id="a1-path-ic" d="M 340 32 L 340 132 L 308 156 L 308 180 L 340 204 L 340 238" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 6" opacity="0"/>
+              <g id="a1-droplets"></g>
+            </svg>
+          </div>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn active" id="a1-btn-off">🛑 输入 0V（关水龙头/截止）</button>
+            <button type="button" class="anim-btn" id="a1-btn-on">🚰 输入 5V（拧开水龙头/饱和）</button>
+          </div>
+          <div class="lab-slider-row">
+            <label for="a1-slider"><strong>连续调节基极电压 u_B：</strong></label>
+            <input type="range" id="a1-slider" min="0" max="5" step="0.1" value="0" />
+            <span id="a1-slider-val" style="font-family:var(--font-mono);font-weight:700;">0.0 V</span>
+          </div>
+          <div class="anim-caption" id="a1-caption">
+            <strong>截止状态：</strong>当 <span class="sym-ref" data-sym="u_BE">u_BE</span> &lt; 0.7V 时，水龙头阀门紧闭（<span class="sym-ref" data-sym="I_B">I_B</span> = 0），主通道 <span class="sym-ref" data-sym="I_C">I_C</span> = 0，输出端经 <span class="sym-ref" data-sym="R_C">R_C</span> 悬在高电平 <strong>5.0V（逻辑 1）</strong>。
+          </div>
+          <div class="pin-hint">💡 提示：点击图中的 <code>B</code>、<code>C</code>、<code>E</code>、<code>RC</code>、<code>RB</code>、<code><span class="sym-ref" data-sym="V_CC">VCC</span></code> 可直接查看物理含义！</div>
+        </div>
 <!-- 小节 2 -->
 <h2 id="sec-2">2. MOS 管“水龙头开关”直觉与 CMOS 反相器</h2>
 <p>目前考试和现代芯片设计中最核心的底层器件是 <strong>CMOS 门电路</strong>。很多同学一看到 MOS 管那几条横横竖竖的符号就发怵，其实只要记住一个生活类比，你一辈子都不会忘。</p>
@@ -228,7 +393,7 @@
 <div class="box-title">💡 直觉原理：把 MOS 管当成“水龙头开关”</div>
 <p>每个增强型 MOS 管都有三个核心引脚：<strong>栅极 $G$</strong>（Gate，水龙头阀门旋钮）、<strong>源极 $S$</strong>（Source，水流进来的源头）和<strong>漏极 $D$</strong>（Drain，水排出去的漏口）。栅极与沟道之间隔着一层极薄的二氧化硅绝缘层，因此<strong>正常直流情况下，栅极几乎不取任何电流（输入电阻接近无穷大）</strong>，它是纯粹靠电压信号来控制开关的“电压控制元件”。</p>
 <ul>
-<li><strong>NMOS 管（“高电平导通”开关）</strong>：符号上栅极没有小圆圈（箭头朝里，表示电流或衬底方向）。记住口诀：<strong>“N 管高通低断”</strong>——当栅极 $G$ 相对于源极 $S$ 的电压 $u_{GS} \gt U_{GS(th)}$（即输入逻辑 <code>1</code>）时，沟道接通；输入逻辑 <code>0</code> 时，开关彻底断开。NMOS 擅长把信号稳稳地拉向低电平 <code>0</code>（GND），因此通常放在电路下半部分，构成<strong>下拉网络</strong>。</li>
+<li><strong>NMOS 管（“高电平导通”开关）</strong>：符号上栅极没有小圆圈（箭头朝里，表示电流或衬底方向）。记住口诀：<strong>“N 管高通低断”</strong>——当栅极 $G$ 相对于源极 $S$ 的电压 $u_{GS} \gt U_{GS(th)}$（即输入逻辑 <code>1</code>）时，沟道接通；输入逻辑 <code>0</code> 时，开关彻底断开。NMOS 擅长把信号稳稳地拉向低电平 <code>0</code>（<span class="sym-ref" data-sym="GND">GND</span>），因此通常放在电路下半部分，构成<strong>下拉网络</strong>。</li>
 <li><strong>PMOS 管（“低电平导通”开关）</strong>：符号上栅极带有一个<strong>小圆圈</strong>（代表低电平有效，就像门电路输入端的小圆圈一样！）。记住口诀：<strong>“P 管低通高断”</strong>——当栅极输入逻辑 <code>0</code>（即 $u_{GS}$ 为负且绝对值大于阈值）时，沟道接通；输入逻辑 <code>1</code> 时，开关彻底断开。PMOS 擅长把信号稳稳地拉向高电平 <code>1</code>（$+V_{DD}$），因此通常放在电路上半部分，构成<strong>上拉网络</strong>。</li>
 </ul>
 </div>
@@ -276,6 +441,43 @@
 </svg>
 <figcaption>图 4-2b：NMOS 与 PMOS “水龙头开关”物理模型及衬底体端防正偏连接铁律对照</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="NMOS与PMOS沟道形成物理截面图" height="215" role="img" viewbox="0 0 700 215" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="215" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">NMOS 与 PMOS 沟道形成物理截面图（栅压电场感应出导电反型层）</text>
+<!-- 左：NMOS 截面 -->
+<rect fill="#eff6ff" height="162" rx="6" stroke="#3b82f6" stroke-width="1.4" width="322" x="18" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="179" y="55">NMOS：G=+5V 吸来电子，形成 N 型电子沟道</text>
+<rect fill="#dbeafe" height="66" stroke="#64748b" width="260" x="49" y="102"></rect>
+<text fill="#1e3a8a" font-size="11" text-anchor="middle" x="179" y="156">P 型硅衬底 (多数载流子为空穴)</text>
+<rect fill="#ef4444" height="24" stroke="#991b1b" width="56" x="59" y="102"></rect>
+<text fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" x="87" y="118">N+ 源</text>
+<rect fill="#ef4444" height="24" stroke="#991b1b" width="56" x="243" y="102"></rect>
+<text fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" x="271" y="118">N+ 漏</text>
+<rect fill="#10b981" height="12" width="128" x="115" y="102"></rect>
+<text fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle" x="179" y="111">电子反型沟道 (e-)</text>
+<rect fill="#fef3c7" height="10" stroke="#d97706" width="144" x="107" y="92"></rect>
+<rect fill="#334155" height="12" width="144" x="107" y="80"></rect>
+<text fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle" x="179" y="74">栅极 G (+5V) · 下方为 SiO2 绝缘层</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="179" y="186">G=0V 时无电子沟道(断开)；G=5V 时电子架桥(导通)</text>
+<!-- 右：PMOS 截面 -->
+<rect fill="#fef3c7" height="162" rx="6" stroke="#f59e0b" stroke-width="1.4" width="322" x="360" y="36"></rect>
+<text fill="#b45309" font-size="12" font-weight="bold" text-anchor="middle" x="521" y="55">PMOS：G=0V 吸来空穴，形成 P 型空穴沟道</text>
+<rect fill="#fee2e2" height="66" stroke="#64748b" width="260" x="391" y="102"></rect>
+<text fill="#991b1b" font-size="11" text-anchor="middle" x="521" y="156">N 型硅阱 (多数载流子为电子)</text>
+<rect fill="#2563eb" height="24" stroke="#1e40af" width="56" x="401" y="102"></rect>
+<text fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" x="429" y="118">P+ 源</text>
+<rect fill="#2563eb" height="24" stroke="#1e40af" width="56" x="585" y="102"></rect>
+<text fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" x="613" y="118">P+ 漏</text>
+<rect fill="#f59e0b" height="12" width="128" x="457" y="102"></rect>
+<text fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle" x="521" y="111">空穴反型沟道 (h+)</text>
+<rect fill="#e2e8f0" height="10" stroke="#64748b" width="144" x="449" y="92"></rect>
+<rect fill="#334155" height="12" width="144" x="449" y="80"></rect>
+<text fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle" x="521" y="74">栅极 G (0V, 相对 S 为 -5V)</text>
+<text fill="#92400e" font-size="10" text-anchor="middle" x="521" y="186">G=5V 时无空穴沟道(断开)；G=0V 时空穴架桥(导通)</text>
+</svg>
+<figcaption>图 4-2c：NMOS 电子反型沟道与 PMOS 空穴反型沟道形成物理截面图（SiO2 绝缘层隔绝直流栅流）</figcaption>
+</figure>
 <h3>2.1 极其关键的第四个端：衬底 / 体端（Bulk/Body）怎么接？</h3>
 <p>除了 $G$、$S$、$D$ 三个端之外，MOS 管其实还有第四个隐藏端子——<strong>衬底（Substrate / Body，常记为 $B$）</strong>。为什么老师考前特意叮嘱“要看懂 CMOS 门电路的体端接法”？因为衬底和源区、漏区之间天然存在寄生的 PN 结二极管。如果衬底接错电位，导致寄生 PN 结正向导通，电源和地之间就会产生巨大短路电流，瞬间烧毁芯片！</p>
 <p>为了保证寄生 PN 结永远处于反向偏置（或零偏）的绝缘安全状态，CMOS 电路的衬底接法有一条死命令：</p>
@@ -288,11 +490,73 @@
 <img alt="CMOS反相器芯片物理剖面结构图" src="../assets/ppt_img/lec04/s042_img1.png"/>
 <figcaption>图 4-3：CMOS 反相器物理剖面图——注意左侧 n 阱接 $V_{DD}$、右侧 p 衬底接 $\text{GND}$ 的体端接触（来源：第 4 讲 PPT 第 42 页）</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="MOS管衬底寄生PN结反偏隔离与正偏烧毁对比图" height="190" role="img" viewbox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="190" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">为什么衬底体端必须接死电源轨？寄生 PN 结“反偏绝缘 vs 正偏烧毁”对照</text>
+<rect fill="#ecfdf5" height="138" rx="6" stroke="#10b981" stroke-width="1.4" width="322" x="18" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="179" y="56">正确接法：寄生 PN 结永远反偏（安全隔离）</text>
+<circle cx="110" cy="102" fill="#ffffff" r="24" stroke="#059669" stroke-width="1.8"></circle>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="110" y="106">NMOS</text>
+<line stroke="#334155" stroke-width="1.8" x1="134" x2="180" y1="102" y2="102"></line>
+<polygon fill="#d1fae5" points="180,92 180,112 162,102" stroke="#059669" stroke-width="1.6"></polygon>
+<line stroke="#059669" stroke-width="2" x1="162" x2="162" y1="92" y2="112"></line>
+<line stroke="#334155" stroke-width="1.8" x1="180" x2="215" y1="102" y2="102"></line>
+<text fill="#065f46" font-size="10.5" font-weight="bold" x="220" y="106">B=GND (0V)</text>
+<text fill="#047857" font-size="10" text-anchor="middle" x="179" y="142">B(0V) ≤ S/D(0~5V) ⇒ 寄生二极管反偏截止</text>
+<text fill="#047857" font-size="10" text-anchor="middle" x="179" y="160">同理：PMOS 衬底接 +VDD ≥ S/D ⇒ 反偏安全</text>
+<rect fill="#fef2f2" height="138" rx="6" stroke="#ef4444" stroke-width="1.4" width="322" x="360" y="36"></rect>
+<text fill="#b91c1c" font-size="12" font-weight="bold" text-anchor="middle" x="521" y="56">错误接法：寄生 PN 结正偏导通（短路烧毁!）</text>
+<circle cx="452" cy="102" fill="#ffffff" r="24" stroke="#dc2626" stroke-width="1.8"></circle>
+<text fill="#b91c1c" font-size="10.5" font-weight="bold" text-anchor="middle" x="452" y="106">NMOS</text>
+<line stroke="#dc2626" stroke-width="2" x1="476" x2="522" y1="102" y2="102"></line>
+<polygon fill="#fee2e2" points="522,92 522,112 504,102" stroke="#dc2626" stroke-width="1.6"></polygon>
+<line stroke="#dc2626" stroke-width="2" x1="504" x2="504" y1="92" y2="112"></line>
+<line stroke="#dc2626" stroke-width="2" x1="522" x2="557" y1="102" y2="102"></line>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" x="562" y="106">误接 +5V!</text>
+<text fill="#991b1b" font-size="10" text-anchor="middle" x="521" y="142">B(+5V) &gt; S(0V) ⇒ 寄生 PN 结正向导通!</text>
+<text fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle" x="521" y="160">产生大短路电流 / 触发闩锁效应烧毁芯片</text>
+</svg>
+<figcaption>图 4-2d：MOS 管衬底（体端）寄生 PN 结反偏安全隔离与正偏短路烧毁机理对照图</figcaption>
+</figure>
 <h3>2.2 CMOS 反相器：互补对称的完美配合</h3>
+<div class="anim-card" data-anim-mode="circuit" data-captions='["输入 A=0V：上管 PMOS 导通，下管 NMOS 截止，输出 Y 通过 PMOS 稳稳拉到 +VDD (逻辑 1)，静态无直通电流！","输入 A=+VDD：上管 PMOS 截止，下管 NMOS 导通，输出 Y 通过 NMOS 放光电荷到 GND (逻辑 0)，同样零静态功耗！"]'>
+  <div class="box-title">🔋 交互动画：CMOS 反相器互补开关（永远一通一断）</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 640 215" width="640" height="215" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="640" height="215" fill="#f8fafc" rx="8"/>
+      <text x="230" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626" data-sym="V_DD">+VDD (5V)</text>
+      <rect x="175" y="42" width="110" height="44" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+      <text x="230" y="69" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857" data-sym="V_TP">上拉 PMOS</text>
+      <rect x="175" y="128" width="110" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="230" y="155" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8" data-sym="V_TN">下拉 NMOS</text>
+      <text x="230" y="198" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" data-sym="GND">GND (0V)</text>
+      <circle cx="230" cy="107" r="5" fill="#0f172a"/>
+      <line x1="230" y1="107" x2="340" y2="107" stroke="#0f172a" stroke-width="2.5"/>
+      <g data-step="1">
+        <path class="flow-wire" d="M 230 30 L 230 107 L 340 107" fill="none" stroke="#10b981" stroke-width="4"/>
+        <rect x="360" y="34" width="245" height="66" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+        <text x="482" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">A = 0V → PMOS 通 / NMOS 断</text>
+        <text x="482" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">输出 Y = +VDD (逻辑 1)</text>
+      </g>
+      <g data-step="2">
+        <path class="flow-wire" d="M 340 107 L 230 107 L 230 182" fill="none" stroke="#2563eb" stroke-width="4"/>
+        <rect x="360" y="114" width="245" height="66" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="482" y="140" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">A = 5V → PMOS 断 / NMOS 通</text>
+        <text x="482" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">输出 Y = 0V (逻辑 0)</text>
+      </g>
+    </svg>
+  </div>
+  <div class="anim-controls">
+    <button type="button" class="anim-btn" data-circuit-switch="1">输入 A = 0 (输出 1)</button>
+    <button type="button" class="anim-btn" data-circuit-switch="2">输入 A = 1 (输出 0)</button>
+  </div>
+</div>
+
 <p>把一个 PMOS 管（$T_2$，上拉管，源极 $S_2$ 接 $+V_{DD}$）和一个 NMOS 管（$T_1$，下拉管，源极 $S_1$ 接 $\text{GND}$）的栅极连在一起作为输入 $A$，漏极连在一起作为输出 $Y$，就构成了最基础的 <strong>CMOS 反相器（非门）</strong>，如图 4-4 所示。</p>
 <ul>
-<li><strong>当输入 $A = 0$（低电平 $0\text{ V}$）时</strong>：上管 PMOS（低电平导通）<strong>导通</strong>，下管 NMOS（高电平导通）<strong>截止</strong>。输出 $Y$ 通过导通的 PMOS 连到 $+V_{DD}$，而通往 $\text{GND}$ 的路完全断开，因此输出 $Y = 1$（接近 $V_{DD}$）。</li>
-<li><strong>当输入 $A = 1$（高电平 $+V_{DD}$）时</strong>：上管 PMOS <strong>截止</strong>，下管 NMOS <strong>导通</strong>。输出 $Y$ 通往 $+V_{DD}$ 的路断开，通过导通的 NMOS 连到 $\text{GND}$，因此输出 $Y = 0$（接近 $0\text{ V}$）。</li>
+<li><strong>当输入 $A = 0$（低电平 $0\text{ V}$）时</strong>：上管 PMOS（低电平导通）<strong>导通</strong>，<span class="sym-ref" data-sym="T5">下管</span> NMOS（高电平导通）<strong>截止</strong>。输出 $Y$ 通过导通的 PMOS 连到 $+V_{DD}$，而通往 $\text{GND}$ 的路完全断开，因此输出 $Y = 1$（接近 $V_{DD}$）。</li>
+<li><strong>当输入 $A = 1$（高电平 $+V_{DD}$）时</strong>：上管 PMOS <strong>截止</strong>，<span class="sym-ref" data-sym="T5">下管</span> NMOS <strong>导通</strong>。输出 $Y$ 通往 $+V_{DD}$ 的路断开，通过导通的 NMOS 连到 $\text{GND}$，因此输出 $Y = 0$（接近 $0\text{ V}$）。</li>
 </ul>
 <figure class="figure-card">
 <img alt="CMOS反相器上下拉网络结构图" src="../assets/ppt_img/lec04/s042_img3.png"/>
@@ -302,12 +566,114 @@
 <img alt="PPT 第 41 页 CMOS 非门低电平输入导通原理" src="../assets/ppt_img/lec04/s041_img1.png"/>
 <figcaption>图 4-4a：PPT 原图（第 41 页）——CMOS 非门在输入 $u_i=0\text{ V}$ 时，$u_{GS1}=0$ 使 NMOS 管 $T_1$ 截止、PMOS 管 $T_2$ 导通输出高电平</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="CMOS反相器A=0与A=1互补通断电流路径图" height="205" role="img" viewbox="0 0 700 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="205" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">CMOS 反相器双态互补开关路径：永远“一通一断”，静态绝无直通！</text>
+<!-- 左：A=0 -->
+<rect fill="#eff6ff" height="154" rx="6" stroke="#3b82f6" stroke-width="1.4" width="322" x="18" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="179" y="55">输入 A = 0 (0V)：PMOS 导通上拉，NMOS 截止</text>
+<text fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle" x="145" y="75">+VDD</text>
+<line stroke="#059669" stroke-width="2.5" x1="145" x2="145" y1="79" y2="112"></line>
+<rect fill="#d1fae5" height="24" rx="4" stroke="#059669" stroke-width="1.8" width="74" x="108" y="84"></rect>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="145" y="100">PMOS 通</text>
+<line stroke="#059669" stroke-width="2.5" x1="145" x2="215" y1="114" y2="114"></line>
+<circle cx="145" cy="114" fill="#059669" r="3.5"></circle>
+<text fill="#047857" font-size="11.5" font-weight="bold" x="222" y="118">Y = 1 (+VDD)</text>
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="2" x1="145" x2="145" y1="114" y2="165"></line>
+<rect fill="#f1f5f9" height="24" rx="4" stroke="#94a3b8" stroke-width="1.4" width="74" x="108" y="128"></rect>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="145" y="144">NMOS 断</text>
+<text fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle" x="145" y="178">GND (无电流)</text>
+<!-- 右：A=1 -->
+<rect fill="#ecfdf5" height="154" rx="6" stroke="#10b981" stroke-width="1.4" width="322" x="360" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="521" y="55">输入 A = 1 (+VDD)：PMOS 截止，NMOS 导通下拉</text>
+<text fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle" x="487" y="75">+VDD</text>
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="2" x1="487" x2="487" y1="79" y2="112"></line>
+<rect fill="#f1f5f9" height="24" rx="4" stroke="#94a3b8" stroke-width="1.4" width="74" x="450" y="84"></rect>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="487" y="100">PMOS 断</text>
+<line stroke="#2563eb" stroke-width="2.5" x1="487" x2="557" y1="114" y2="114"></line>
+<circle cx="487" cy="114" fill="#2563eb" r="3.5"></circle>
+<text fill="#1d4ed8" font-size="11.5" font-weight="bold" x="564" y="118">Y = 0 (0V)</text>
+<line stroke="#2563eb" stroke-width="2.5" x1="487" x2="487" y1="114" y2="165"></line>
+<rect fill="#dbeafe" height="24" rx="4" stroke="#2563eb" stroke-width="1.8" width="74" x="450" y="128"></rect>
+<text fill="#1d4ed8" font-size="10.5" font-weight="bold" text-anchor="middle" x="487" y="144">NMOS 通</text>
+<text fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle" x="487" y="178">GND (下拉到0V)</text>
+</svg>
+<figcaption>图 4-4b：CMOS 反相器 $A=0$（上拉导通）与 $A=1$（下拉导通）互补通断电流路径图</figcaption>
+</figure>
 <h3>2.3 CMOS 反相器的静态功耗与动态功耗</h3>
+<div class="anim-card" data-anim-mode="stepper" data-captions='["第1步：静态稳态时，PMOS 与 NMOS 永远一通一断，静态功耗接近 0！","第2步：上升沿翻转瞬间，PMOS 导通向负载电容 CL 充电，消耗能量 0.5·CL·VDD²。","第3步：经过中间过渡区 (VTN < ui < VDD-|VTP|) 时，双管短暂同时导通产生瞬间穿通电流！","第4步：下降沿 NMOS 导通把 CL 电荷放光入地，总动态功耗 Pd = CL·VDD²·f！"]'>
+  <div class="box-title">⚡ 交互动画：CMOS 动态功耗瞬态电流与 C_L 充放电步进</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 640 200" width="640" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="640" height="200" fill="#f8fafc" rx="8"/>
+      <text x="320" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">为什么高频降压能大幅省电？P_d = C_L · V_DD² · f</text>
+      <g data-step="1" data-cumulative>
+        <rect x="28" y="48" width="135" height="110" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+        <text x="95" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857">① 静态保持</text>
+        <text x="95" y="112" text-anchor="middle" font-size="11.5" fill="#065f46">直通电流 = 0</text>
+        <text x="95" y="136" text-anchor="middle" font-size="11.5" fill="#065f46">几乎零功耗</text>
+      </g>
+      <g data-step="2" data-cumulative>
+        <rect x="178" y="48" width="135" height="110" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+        <text x="245" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8" data-sym="C_L">② 给 CL 充电</text>
+        <text x="245" y="112" text-anchor="middle" font-size="11.5" fill="#1e40af">0 → 1 跳变</text>
+        <text x="245" y="136" text-anchor="middle" font-size="11.5" fill="#1e40af">从 VDD 取电</text>
+      </g>
+      <g data-step="3" data-cumulative>
+        <rect x="328" y="48" width="135" height="110" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.8"/>
+        <text x="395" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">③ 瞬间穿通</text>
+        <text x="395" y="112" text-anchor="middle" font-size="11.5" fill="#7f1d1d">双管短暂同通</text>
+        <text x="395" y="136" text-anchor="middle" font-size="11.5" fill="#7f1d1d">形成尖峰电流</text>
+      </g>
+      <g data-step="4">
+        <rect x="478" y="48" width="135" height="110" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <text x="545" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">④ 放电总公式</text>
+        <text x="545" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">Pd = CL·VDD²·f</text>
+        <text x="545" y="136" text-anchor="middle" font-size="11" fill="#92400e">频率越快越费电</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
 <p>为什么你的手机处理器能塞进上百亿个晶体管而不立刻烫化？秘密就在 CMOS 的<strong>互补对称</strong>结构里：</p>
 <ol>
 <li><strong>静态功耗极低（接近于零）</strong>：当输入稳定在 $0$ 或 $1$ 时，上拉管和下拉管<strong>永远是一个导通、另一个截止</strong>。从电源 $+V_{DD}$ 到地 $\text{GND}$ 之间永远没有直通的电流路径！因此静态时只有微安甚至纳安级的反向漏电流，静态功耗几乎为零。</li>
-<li><strong>动态功耗（只有在信号翻转时才耗电）</strong>：当输入电压从 $0$ 跳变到 $1$（或 $1$ 跳变到 $0$）的瞬间，在电压经过中间过渡区（$U_{GS(th)} \lt u_i \lt V_{DD} - |U_{GS(th)}|$）时，PMOS 和 NMOS 会<strong>短暂地同时导通</strong>，形成一个瞬间短路电流脉冲；更重要的是，输出端每次从 $0$ 变成 $1$ 都要给后级电路的寄生负载电容 $C_L$ 充电，变成 $0$ 时再把电放掉，这部分充放电动态功耗公式为 $P_d = C_L V_{DD}^2 f$（其中 $f$ 为翻转频率）。这也就解释了为什么 CPU 频率越飙越高、功耗就呈线性上升，而降压能大幅省电（平方关系）。</li>
+<li><strong>动态功耗（只有在信号翻转时才耗电）</strong>：当输入电压从 $0$ 跳变到 $1$（或 $1$ 跳变到 $0$）的瞬间，在电压经过中间过渡区（$U_{GS(th)} \lt u_i \lt V_{DD} - |U_{GS(th)}|$）时，PMOS 和 NMOS 会<strong>短暂地同时导通</strong>，形成一个瞬间短路电流脉冲；更重要的是，输出端每次从 $0$ 变成 $1$ 都要给后级电路的寄生<span class="sym-ref" data-sym="C_L">负载电容</span> $C_L$ 充电，变成 $0$ 时再把电放掉，这部分充放电动态功耗公式为 $P_d = C_L V_{DD}^2 f$（其中 $f$ 为翻转频率）。这也就解释了为什么 CPU 频率越飙越高、功耗就呈线性上升，而降压能大幅省电（平方关系）。</li>
 </ol>
+<figure class="figure-card">
+<svg aria-label="CMOS反相器翻转瞬间直通短路电流与CL充放电动态功耗通路图" height="205" role="img" viewbox="0 0 700 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="205" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">CMOS 动态功耗两大来源：翻转瞬间直通短路电流 + 负载电容 CL 充放电</text>
+<rect fill="#fef2f2" height="154" rx="6" stroke="#ef4444" stroke-width="1.4" width="322" x="18" y="36"></rect>
+<text fill="#b91c1c" font-size="12" font-weight="bold" text-anchor="middle" x="179" y="55">① 翻转瞬间 (VTN &lt; ui &lt; VDD-|VTP|)：直通脉冲</text>
+<text fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle" x="115" y="75">+VDD</text>
+<rect fill="#fee2e2" height="22" rx="4" stroke="#dc2626" stroke-width="1.6" width="84" x="73" y="84"></rect>
+<text fill="#b91c1c" font-size="10" font-weight="bold" text-anchor="middle" x="115" y="99">PMOS 微通</text>
+<rect fill="#fee2e2" height="22" rx="4" stroke="#dc2626" stroke-width="1.6" width="84" x="73" y="128"></rect>
+<text fill="#b91c1c" font-size="10" font-weight="bold" text-anchor="middle" x="115" y="143">NMOS 微通</text>
+<line stroke="#dc2626" stroke-width="3" x1="115" x2="115" y1="106" y2="128"></line>
+<line stroke="#dc2626" stroke-width="2.5" x1="115" x2="115" y1="150" y2="166"></line>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" x="174" y="114">ISC 直通电流脉冲</text>
+<text fill="#7f1d1d" font-size="10" x="174" y="132">仅在跳变沿存在</text>
+<text fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle" x="115" y="178">GND</text>
+<rect fill="#eff6ff" height="154" rx="6" stroke="#3b82f6" stroke-width="1.4" width="322" x="360" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="521" y="55">② 主力功耗：负载电容 CL 充放电 (Pd = CL·VDD²·f)</text>
+<text fill="#dc2626" font-size="11" font-weight="bold" x="415" y="80">+VDD</text>
+<line stroke="#059669" stroke-width="2.4" x1="430" x2="430" y1="84" y2="114"></line>
+<line stroke="#059669" stroke-width="2.4" x1="430" x2="515" y1="114" y2="114"></line>
+<polygon fill="#059669" points="515,114 505,109 505,119"></polygon>
+<text fill="#047857" font-size="10.5" font-weight="bold" x="444" y="106">充电电流 (0→1)</text>
+<circle cx="530" cy="114" fill="#2563eb" r="4"></circle>
+<line stroke="#334155" stroke-width="2" x1="530" x2="530" y1="114" y2="134"></line>
+<line stroke="#2563eb" stroke-width="2.5" x1="514" x2="546" y1="134" y2="134"></line>
+<line stroke="#2563eb" stroke-width="2.5" x1="514" x2="546" y1="140" y2="140"></line>
+<line stroke="#334155" stroke-width="2" x1="530" x2="530" y1="140" y2="160"></line>
+<text fill="#1d4ed8" font-size="11" font-weight="bold" x="554" y="141">CL (后级栅电容)</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="521" y="176">降压 (VDD²) 比降频 (f) 省电更显著！</text>
+</svg>
+<figcaption>图 4-4c：CMOS 反相器动态功耗两大机制——翻转瞬间直通短路脉冲 $I_{SC}$ 与<span class="sym-ref" data-sym="C_L">负载电容</span> $C_L$ 充放电通路</figcaption>
+</figure>
 <!-- 小节 3 -->
 <h2 id="sec-3">3. CMOS 与非门、或非门与传输门：识图与逐组合推导 <span class="exam-tag badge-high">高频必考</span></h2>
 <p>老师在考前复习课上明确点名：考试时<strong>会直接给出一张由 PMOS 和 NMOS 组成的 CMOS 门电路图，让你判断它是与非门还是或非门，并能看懂体端/衬底怎么接</strong>。只要掌握了“上拉/下拉对偶规律”，无论图上画多少个管子，你都能在 5 秒钟内一眼秒杀。</p>
@@ -320,6 +686,52 @@
 </ul>
 </div>
 <h3>3.1 CMOS 二输入与非门（NAND）逐组合推导与体端接法</h3>
+<div class="anim-card" data-anim-mode="circuit" data-captions='["AB=00：两个并联 PMOS 全导通、两个串联 NMOS 全截止 → 输出 F=1！","AB=01：PMOS T1 导通拉高，NMOS T2 截止阻断下拉 → 输出 F=1！","AB=10：PMOS T3 导通拉高，NMOS T4 截止阻断下拉 → 输出 F=1！","AB=11：两个 PMOS 全截止，两个串联 NMOS 全导通 → 输出 F=0！"]'>
+  <div class="box-title">🧩 交互动画：CMOS 与非门 (NAND) 4 态导通点击实验</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 640 205" width="640" height="205" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="640" height="205" fill="#f8fafc" rx="8"/>
+      <text x="320" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">上拉并联 PMOS（见 0 就通） vs 下拉串联 NMOS（全 1 才通）</text>
+      <rect x="45" y="46" width="230" height="62" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+      <text x="160" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">上拉网络：PMOS T1 // PMOS T3</text>
+      <text x="160" y="94" text-anchor="middle" font-size="11.5" fill="#065f46">并联：只要 A=0 或 B=0 就拉高</text>
+      <rect x="45" y="122" width="230" height="62" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="160" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">下拉网络：NMOS T2 + NMOS T4</text>
+      <text x="160" y="170" text-anchor="middle" font-size="11.5" fill="#1e40af">串联：必须 A=1 且 B=1 才下拉</text>
+      <g data-step="1">
+        <path class="flow-wire" d="M 275 77 L 330 77" fill="none" stroke="#10b981" stroke-width="3.5"/>
+        <rect x="335" y="40" width="136" height="68" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="403" y="68" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">AB=00 → F=1</text>
+        <text x="403" y="92" text-anchor="middle" font-size="11" fill="#166534">T1,T3 双通上拉</text>
+      </g>
+      <g data-step="2">
+        <path class="flow-wire" d="M 275 77 L 480 77" fill="none" stroke="#10b981" stroke-width="3.5"/>
+        <rect x="485" y="40" width="136" height="68" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="553" y="68" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">AB=01 → F=1</text>
+        <text x="553" y="92" text-anchor="middle" font-size="11" fill="#166534">T1 通, T2 断</text>
+      </g>
+      <g data-step="3">
+        <path class="flow-wire" d="M 275 77 L 330 154" fill="none" stroke="#10b981" stroke-width="3.5"/>
+        <rect x="335" y="120" width="136" height="68" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="403" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">AB=10 → F=1</text>
+        <text x="403" y="172" text-anchor="middle" font-size="11" fill="#166534">T3 通, T4 断</text>
+      </g>
+      <g data-step="4">
+        <path class="flow-wire" d="M 275 153 L 480 153" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+        <rect x="485" y="120" width="136" height="68" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <text x="553" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">AB=11 → F=0</text>
+        <text x="553" y="172" text-anchor="middle" font-size="11" fill="#1e40af">T2,T4 串联下拉</text>
+      </g>
+    </svg>
+  </div>
+  <div class="anim-controls">
+    <button type="button" class="anim-btn" data-circuit-switch="1">AB = 00</button>
+    <button type="button" class="anim-btn" data-circuit-switch="2">AB = 01</button>
+    <button type="button" class="anim-btn" data-circuit-switch="3">AB = 10</button>
+    <button type="button" class="anim-btn" data-circuit-switch="4">AB = 11</button>
+  </div>
+</div>
+
 <p>先看图 4-5 左侧的 <strong>CMOS 二输入与非门</strong>（对应 PPT 第 43 页）：</p>
 <ul>
 <li><strong>上拉网络（PMOS）</strong>：两个 PMOS 管 $T_1$（栅极接 $A$）和 $T_3$（栅极接 $B$）<strong>并联</strong>在 $+V_{DD}$ 和输出端 $F$ 之间。即 $S_1, S_3$ 共接 $+V_{DD}$，$D_1, D_3$ 共接输出 $F$。</li>
@@ -358,6 +770,66 @@
 </li>
 </ol>
 <p>把四种情况汇总起来：只有全 $1$ 时输出 $0$，其余情况输出 $1$，完美实现了二输入与非逻辑 $F = \overline{A \cdot B}$。</p>
+<figure class="figure-card">
+<svg aria-label="CMOS二输入与非门00/01/10/11四态逐态通断电流路径图" height="225" role="img" viewbox="0 0 700 225" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="225" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">CMOS 与非门（上并下串）00 / 01 / 10 / 11 四态逐态通断电流路径</text>
+<!-- 00 -->
+<rect fill="#ecfdf5" height="174" rx="6" stroke="#10b981" stroke-width="1.4" width="158" x="14" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="93" y="55">(A,B) = (0,0) → F=1</text>
+<rect fill="#d1fae5" height="24" rx="3" stroke="#059669" width="60" x="26" y="70"></rect>
+<text fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle" x="56" y="86">T1 通</text>
+<rect fill="#d1fae5" height="24" rx="3" stroke="#059669" width="60" x="100" y="70"></rect>
+<text fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle" x="130" y="86">T3 通</text>
+<line stroke="#059669" stroke-width="2" x1="56" x2="130" y1="106" y2="106"></line>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="93" y="122">上拉双通路 → +VDD</text>
+<rect fill="#f1f5f9" height="22" rx="3" stroke="#94a3b8" width="90" x="48" y="134"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="93" y="149">T2 断 / T4 断</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="93" y="192">下拉全断，F = 1</text>
+<!-- 01 -->
+<rect fill="#ecfdf5" height="174" rx="6" stroke="#10b981" stroke-width="1.4" width="158" x="184" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="263" y="55">(A,B) = (0,1) → F=1</text>
+<rect fill="#d1fae5" height="24" rx="3" stroke="#059669" width="60" x="196" y="70"></rect>
+<text fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle" x="226" y="86">T1 通</text>
+<rect fill="#f1f5f9" height="24" rx="3" stroke="#94a3b8" width="60" x="270" y="70"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="300" y="86">T3 断</text>
+<line stroke="#059669" stroke-width="2" x1="226" x2="300" y1="106" y2="106"></line>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="263" y="122">T1 单路拉高 → +VDD</text>
+<rect fill="#f1f5f9" height="22" rx="3" stroke="#94a3b8" width="90" x="218" y="134"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="263" y="149">T2 断</text>
+<rect fill="#dbeafe" height="22" rx="3" stroke="#2563eb" width="90" x="218" y="160"></rect>
+<text fill="#1d4ed8" font-size="10" text-anchor="middle" x="263" y="175">T4 通 (被T2卡断)</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="263" y="198">串联缺一不可，F = 1</text>
+<!-- 10 -->
+<rect fill="#ecfdf5" height="174" rx="6" stroke="#10b981" stroke-width="1.4" width="158" x="354" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="433" y="55">(A,B) = (1,0) → F=1</text>
+<rect fill="#f1f5f9" height="24" rx="3" stroke="#94a3b8" width="60" x="366" y="70"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="396" y="86">T1 断</text>
+<rect fill="#d1fae5" height="24" rx="3" stroke="#059669" width="60" x="440" y="70"></rect>
+<text fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle" x="470" y="86">T3 通</text>
+<line stroke="#059669" stroke-width="2" x1="396" x2="470" y1="106" y2="106"></line>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="433" y="122">T3 单路拉高 → +VDD</text>
+<rect fill="#dbeafe" height="22" rx="3" stroke="#2563eb" width="90" x="388" y="134"></rect>
+<text fill="#1d4ed8" font-size="10" text-anchor="middle" x="433" y="149">T2 通</text>
+<rect fill="#f1f5f9" height="22" rx="3" stroke="#94a3b8" width="90" x="388" y="160"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="433" y="175">T4 断 (被T4卡断)</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="433" y="198">串联缺一不可，F = 1</text>
+<!-- 11 -->
+<rect fill="#eff6ff" height="174" rx="6" stroke="#2563eb" stroke-width="1.6" width="158" x="524" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="603" y="55">(A,B) = (1,1) → F=0</text>
+<rect fill="#f1f5f9" height="24" rx="3" stroke="#94a3b8" width="60" x="536" y="70"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="566" y="86">T1 断</text>
+<rect fill="#f1f5f9" height="24" rx="3" stroke="#94a3b8" width="60" x="610" y="70"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="640" y="86">T3 断</text>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="603" y="122">上拉全断</text>
+<rect fill="#dbeafe" height="22" rx="3" stroke="#2563eb" stroke-width="1.5" width="90" x="558" y="134"></rect>
+<text fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle" x="603" y="149">T2 通 (串联)</text>
+<rect fill="#dbeafe" height="22" rx="3" stroke="#2563eb" stroke-width="1.5" width="90" x="558" y="160"></rect>
+<text fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle" x="603" y="175">T4 通 (串联)</text>
+<text fill="#1d4ed8" font-size="10.5" font-weight="bold" text-anchor="middle" x="603" y="198">全通下拉接地 → F=0</text>
+</svg>
+<figcaption>图 4-5c：CMOS 二输入与非门 $(00/01/10/11)$ 四态逐态通断电流路径图</figcaption>
+</figure>
 <h3>3.2 CMOS 二输入或非门（NOR）逐组合推导与体端接法</h3>
 <p>再看图 4-5 右侧的 <strong>CMOS 二输入或非门</strong>（对应 PPT 第 44 页）：</p>
 <ul>
@@ -391,6 +863,65 @@
 </li>
 </ol>
 <p>汇总：全 $0$ 出 $1$，任 $1$ 出 $0$，严格满足或非逻辑 $F = \overline{A + B}$。</p>
+<figure class="figure-card">
+<svg aria-label="CMOS二输入或非门00/01/10/11四态逐态通断电流路径图" height="225" role="img" viewbox="0 0 700 225" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="225" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">CMOS 或非门（上串下并）00 / 01 / 10 / 11 四态逐态通断电流路径</text>
+<!-- 00 -->
+<rect fill="#ecfdf5" height="174" rx="6" stroke="#10b981" stroke-width="1.6" width="158" x="14" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="93" y="55">(A,B) = (0,0) → F=1</text>
+<rect fill="#d1fae5" height="22" rx="3" stroke="#059669" stroke-width="1.5" width="90" x="48" y="68"></rect>
+<text fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle" x="93" y="83">T1 通 (串联)</text>
+<rect fill="#d1fae5" height="22" rx="3" stroke="#059669" stroke-width="1.5" width="90" x="48" y="94"></rect>
+<text fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle" x="93" y="109">T2 通 (串联)</text>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="93" y="132">全通上拉 → +VDD</text>
+<rect fill="#f1f5f9" height="24" rx="3" stroke="#94a3b8" width="60" x="26" y="146"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="56" y="162">T3 断</text>
+<rect fill="#f1f5f9" height="24" rx="3" stroke="#94a3b8" width="60" x="100" y="146"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="130" y="162">T4 断</text>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="93" y="196">下拉全断 → F=1</text>
+<!-- 01 -->
+<rect fill="#eff6ff" height="174" rx="6" stroke="#2563eb" stroke-width="1.4" width="158" x="184" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="263" y="55">(A,B) = (0,1) → F=0</text>
+<rect fill="#d1fae5" height="22" rx="3" stroke="#059669" width="90" x="218" y="68"></rect>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="263" y="83">T1 通</text>
+<rect fill="#f1f5f9" height="22" rx="3" stroke="#94a3b8" width="90" x="218" y="94"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="263" y="109">T2 断 (串联切断)</text>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="263" y="132">上拉不通</text>
+<rect fill="#f1f5f9" height="24" rx="3" stroke="#94a3b8" width="60" x="196" y="146"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="226" y="162">T3 断</text>
+<rect fill="#dbeafe" height="24" rx="3" stroke="#2563eb" stroke-width="1.5" width="60" x="270" y="146"></rect>
+<text fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle" x="300" y="162">T4 通</text>
+<text fill="#1d4ed8" font-size="10.5" font-weight="bold" text-anchor="middle" x="263" y="196">T4 单路接地 → F=0</text>
+<!-- 10 -->
+<rect fill="#eff6ff" height="174" rx="6" stroke="#2563eb" stroke-width="1.4" width="158" x="354" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="433" y="55">(A,B) = (1,0) → F=0</text>
+<rect fill="#f1f5f9" height="22" rx="3" stroke="#94a3b8" width="90" x="388" y="68"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="433" y="83">T1 断 (串联切断)</text>
+<rect fill="#d1fae5" height="22" rx="3" stroke="#059669" width="90" x="388" y="94"></rect>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="433" y="109">T2 通</text>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="433" y="132">上拉不通</text>
+<rect fill="#dbeafe" height="24" rx="3" stroke="#2563eb" stroke-width="1.5" width="60" x="366" y="146"></rect>
+<text fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle" x="396" y="162">T3 通</text>
+<rect fill="#f1f5f9" height="24" rx="3" stroke="#94a3b8" width="60" x="440" y="146"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="470" y="162">T4 断</text>
+<text fill="#1d4ed8" font-size="10.5" font-weight="bold" text-anchor="middle" x="433" y="196">T3 单路接地 → F=0</text>
+<!-- 11 -->
+<rect fill="#eff6ff" height="174" rx="6" stroke="#2563eb" stroke-width="1.6" width="158" x="524" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="603" y="55">(A,B) = (1,1) → F=0</text>
+<rect fill="#f1f5f9" height="22" rx="3" stroke="#94a3b8" width="90" x="558" y="68"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="603" y="83">T1 断</text>
+<rect fill="#f1f5f9" height="22" rx="3" stroke="#94a3b8" width="90" x="558" y="94"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="603" y="109">T2 断</text>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="603" y="132">上拉全断</text>
+<rect fill="#dbeafe" height="24" rx="3" stroke="#2563eb" stroke-width="1.5" width="60" x="536" y="146"></rect>
+<text fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle" x="566" y="162">T3 通</text>
+<rect fill="#dbeafe" height="24" rx="3" stroke="#2563eb" stroke-width="1.5" width="60" x="610" y="146"></rect>
+<text fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle" x="640" y="162">T4 通</text>
+<text fill="#1d4ed8" font-size="10.5" font-weight="bold" text-anchor="middle" x="603" y="196">双路并联接地 → F=0</text>
+</svg>
+<figcaption>图 4-5d：CMOS 二输入或非门 $(00/01/10/11)$ 四态逐态通断电流路径图</figcaption>
+</figure>
 <figure class="figure-card">
 <svg aria-label="CMOS二输入与非门与或非门电路对比图" height="320" role="img" viewbox="0 0 700 320" width="100%" xmlns="http://www.w3.org/2000/svg">
 <!-- 左右外框 -->
@@ -569,8 +1100,264 @@
 </svg>
 </figure></div>
 <h3>3.3 CMOS 传输门（TG）：完美的双向电子开关</h3>
-<p>在刚才的反相器、与非门里，MOS 管都是单向做“上拉”或“下拉”的。如果我们想要一个像家里墙壁开关一样的<strong>双向通道开关</strong>——信号既能从左往右传，也能从右往左传，而且无论传 <code>0</code> 还是传 <code>1</code> 都不损失电压，怎么办？</p>
-<p>先思考一个问题：为什么只用 <strong>1 个 NMOS 管</strong>做串联传输开关不行？假设控制端接 $1$（$5\text{ V}$）让它导通，当输入端传低电平 $0\text{ V}$ 时，没问题，能完整输出 $0\text{ V}$；但当输入端传高电平 $5\text{ V}$ 时，随着输出端电压升高，源极电压升到 $V_{DD} - V_{TN}$（约 $4.3\text{ V}$）时，$u_{GS}$ 就小于开启阈值 $V_{TN}$ 了，管子提前截止！所以<strong>NMOS 擅长传低电平，传高电平会损失一个阈值电压</strong>；反过来，<strong>PMOS 擅长传高电平，传低电平会抬高一个 $|V_{TP}|$</strong>。</p>
+<div class="anim-card" id="ttl-anim-2" data-anim-mode="custom">
+          <div class="box-title">🔬 旗舰动画 ②：为什么单 NMOS 传 5V 会卡在 4.3V？（CMOS 互补传输门揭秘）</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 680 285" width="680" height="285" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="680" height="285" fill="#f8fafc" rx="8"/>
+              <!-- Mode title -->
+              <text id="a2-mode-title" x="340" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">单 NMOS 横放传输开关（控制端 G = 5V）</text>
+
+              <!-- Input node -->
+              <rect x="30" y="112" width="110" height="44" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+              <text id="a2-vin-lbl" x="85" y="139" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">输入 vI = 5.0V</text>
+
+              <!-- Gate control -->
+              <rect x="270" y="46" width="140" height="32" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+              <text id="a2-vg-lbl" x="340" y="67" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">栅极 G = 5.0 V</text>
+              <line x1="340" y1="78" x2="340" y2="108" stroke="#d97706" stroke-width="2.5"/>
+
+              <!-- Horizontal MOS channel -->
+              <line x1="140" y1="134" x2="255" y2="134" stroke="#334155" stroke-width="3"/>
+              <rect x="255" y="108" width="170" height="52" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+              <rect id="a2-channel-bar" x="265" y="124" width="150" height="20" rx="4" fill="#38bdf8" opacity="0.85"/>
+              <text id="a2-mos-type" x="340" y="139" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">NMOS 导电沟道</text>
+              <line x1="425" y1="134" x2="530" y2="134" stroke="#334155" stroke-width="3"/>
+
+              <!-- Dynamic D / S role tags -->
+              <text id="a2-left-role" x="232" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">D</text>
+              <text id="a2-right-role" x="448" y="122" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">S</text>
+
+              <!-- Output Capacitor CL -->
+              <circle cx="530" cy="134" r="5" fill="#1d4ed8"/>
+              <line x1="530" y1="134" x2="530" y2="174" stroke="#334155" stroke-width="2.5"/>
+              <line x1="508" y1="174" x2="552" y2="174" stroke="#0f172a" stroke-width="3.5"/>
+              <line x1="508" y1="184" x2="552" y2="184" stroke="#0f172a" stroke-width="3.5"/>
+              <line x1="530" y1="184" x2="530" y2="216" stroke="#334155" stroke-width="2.5"/>
+              <line x1="514" y1="216" x2="546" y2="216" stroke="#0f172a" stroke-width="3"/>
+              <text x="564" y="185" font-size="13" font-weight="700" fill="#334155" data-sym="C_L">CL</text>
+
+              <!-- Voltage gauge box -->
+              <rect x="470" y="54" width="185" height="62" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text id="a2-vo-lbl" x="562" y="79" text-anchor="middle" font-size="14" font-weight="800" fill="#dc2626">输出 vO = 4.30 V</text>
+              <text id="a2-ugs-lbl" x="562" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#475569" data-sym="u_GS">uGS = 5.0 - 4.3 = 0.7V (夹断!)</text>
+
+              <!-- Bottom formula bar -->
+              <rect x="40" y="226" width="390" height="42" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+              <text id="a2-rule-lbl" x="235" y="252" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">夹断原因：右侧输出充到 4.3V 时 uGS 跌至 VTN=0.7V，沟道消失！</text>
+
+              <path id="a2-flow-path" d="M 140 134 L 530 134 L 530 174" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="7 5" opacity="0.7"/>
+              <g id="a2-droplets"></g>
+            </svg>
+          </div>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn active" data-a2="nmos-5">单 NMOS 传 5V (卡死 4.3V)</button>
+            <button type="button" class="anim-btn" data-a2="nmos-0">单 NMOS 传 0V (无损 0.0V)</button>
+            <button type="button" class="anim-btn" data-a2="pmos-0">单 PMOS 传 0V (卡死 0.7V)</button>
+            <button type="button" class="anim-btn" data-a2="cmos-5">CMOS 传输门传 5V (满分 5.0V)</button>
+            <button type="button" class="anim-btn" data-a2="cmos-0">CMOS 传输门传 0V (满分 0.0V)</button>
+          </div>
+          <div class="anim-caption" id="a2-caption">
+            <strong>单 NMOS 传高电平 5V（核心大坑）：</strong>因为横向传输开关的 S 极没焊死在 <span class="sym-ref" data-sym="GND">GND</span>，电流向右给 <span class="sym-ref" data-sym="C_L">C_L</span> 充电时，右侧电位低所以右侧才是源极 S！当输出升到 4.3V 时，<span class="sym-ref" data-sym="u_GS">u_GS</span> = 5.0 - 4.3 = 0.7V = <span class="sym-ref" data-sym="V_TN">V_TN</span>，沟道当场夹断，永远传不到 5V！
+          </div>
+        </div>
+<div class="anim-card" data-anim-mode="circuit" data-captions='["控制端 S=0：上方传输门 TG1 导通、TG2 断开，输出 Y 直接无损等于 D0！","控制端 S=1：上方传输门 TG1 断开、TG2 导通，输出 Y 直接无损等于 D1！"]'>
+  <div class="box-title">🔀 交互动画：CMOS 传输门 (TG) 构成 2 选 1 数据选择器</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 640 195" width="640" height="195" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="640" height="195" fill="#f8fafc" rx="8"/>
+      <text x="320" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">双向无损电子开关：选通哪路，信号就原封不动透传过去</text>
+      <rect x="45" y="50" width="85" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+      <text x="87" y="73" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">输入 D0</text>
+      <rect x="45" y="122" width="85" height="36" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+      <text x="87" y="145" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">输入 D1</text>
+      <rect x="200" y="48" width="120" height="40" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <text x="260" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">传输门 TG1</text>
+      <rect x="200" y="120" width="120" height="40" rx="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <text x="260" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">传输门 TG2</text>
+      <g data-step="1">
+        <path class="flow-wire" d="M 130 68 L 200 68 L 320 68 L 440 68" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+        <rect x="445" y="40" width="160" height="56" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <text x="525" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#1d4ed8">S = 0 选通</text>
+        <text x="525" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">输出 Y = D0</text>
+      </g>
+      <g data-step="2">
+        <path class="flow-wire" d="M 130 140 L 200 140 L 320 140 L 440 140" fill="none" stroke="#10b981" stroke-width="3.5"/>
+        <rect x="445" y="112" width="160" height="56" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+        <text x="525" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">S = 1 选通</text>
+        <text x="525" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">输出 Y = D1</text>
+      </g>
+    </svg>
+  </div>
+  <div class="anim-controls">
+    <button type="button" class="anim-btn" data-circuit-switch="1">选择 S = 0 (输出 D0)</button>
+    <button type="button" class="anim-btn" data-circuit-switch="2">选择 S = 1 (输出 D1)</button>
+  </div>
+</div>
+
+<p>在前面的反相器、与非门里，MOS 管都是“竖着放”做上拉或下拉的。如果我们想要一个像家里墙壁开关一样的<strong>双向通道开关</strong>——信号既能从左往右传，也能从右往左传，而且无论传 <code>0</code>（$0\text{ V}$）还是传 <code>1</code>（$5\text{ V}$）都不损失电压，怎么办？很多同学第一次学到这里都会卡在一个最核心的困惑上：<strong>“平时 NMOS 的源极不是接地（$0\text{ V}$）吗？为什么在传输开关里源极不是 $0\text{ V}$，传 $5\text{ V}$ 还会卡在 $4.3\text{ V}$？”</strong></p>
+<div class="intuition-box">
+<div class="box-title">💡 零基础物理破案：为什么横放传输开关的源极 $S$ 不是 $0\text{ V}$？</div>
+<p>要彻底打通这个物理图像，只需要记住两条铁律：</p>
+<ol>
+<li><strong>MOS 管在芯片内部是完全左右对称的，出厂时并没有把哪一端刻死成“源极 $S$”！</strong>在竖放的反相器里，之所以总说 NMOS 源极是 $0\text{ V}$，是因为电路设计者<strong>用导线把它的下端焊死在了 $\text{GND}$（$0\text{ V}$）上</strong>；而在横放的串联传输开关里，左右两端都只接信号线和负载电容，<strong>没有任何一端接地</strong>！</li>
+<li><strong>谁是源极 $S$，完全由两端谁的电位更低/更高动态决定：</strong>
+<ul>
+<li>对于 <strong>NMOS</strong>（靠负电子导电）：电子永远从电位更低的一端流向电位更高的一端，所以<strong>左、右两端谁电位低，谁就是 NMOS 的源极 $S$</strong>！</li>
+<li>对于 <strong>PMOS</strong>（靠正空穴导电）：空穴永远从电位更高的一端流向电位更低的一端，所以<strong>左、右两端谁电位高，谁就是 PMOS 的源极 $S$</strong>！</li>
+</ul>
+</li>
+</ol>
+</div>
+<figure class="figure-card">
+<svg aria-label="竖放反相器与横放传输开关源极定义物理对比图" height="235" role="img" viewbox="0 0 700 235" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="235" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="23">图 A：竖放反相器（源极焊死接地=0V）vs 横放传输开关（左右对称，谁电位低谁是 NMOS 源极）</text>
+<!-- 左：竖放反相器 -->
+<rect fill="#eff6ff" height="186" rx="8" stroke="#3b82f6" stroke-width="1.5" width="320" x="16" y="36"></rect>
+<text fill="#1d4ed8" font-size="12.5" font-weight="bold" text-anchor="middle" x="176" y="56">① 竖放反相器：源极 S 被焊死在 GND=0V</text>
+<line stroke="#1e293b" stroke-width="2" x1="75" x2="115" y1="115" y2="115"></line>
+<text fill="#0f172a" font-size="11.5" font-weight="bold" x="36" y="119">G=5V</text>
+<line stroke="#1d4ed8" stroke-width="3" x1="115" x2="115" y1="90" y2="140"></line>
+<line stroke="#1d4ed8" stroke-dasharray="5,3" stroke-width="2" x1="123" x2="123" y1="90" y2="140"></line>
+<polyline fill="none" points="123,96 155,96 155,74" stroke="#1e293b" stroke-width="2"></polyline>
+<polyline fill="none" points="123,134 155,134 155,162" stroke="#1e293b" stroke-width="2"></polyline>
+<circle cx="155" cy="74" fill="#1e293b" r="3"></circle>
+<text fill="#1e293b" font-size="11" font-weight="bold" x="164" y="78">D (输出 Y)</text>
+<text fill="#dc2626" font-size="11.5" font-weight="bold" x="164" y="142">S 固定 = 0V</text>
+<line stroke="#0f172a" stroke-width="2.2" x1="138" x2="172" y1="162" y2="162"></line>
+<line stroke="#0f172a" stroke-width="1.6" x1="145" x2="165" y1="168" y2="168"></line>
+<line stroke="#0f172a" stroke-width="1.4" x1="150" x2="160" y1="174" y2="174"></line>
+<rect fill="#ffffff" height="34" rx="5" stroke="#93c5fd" width="286" x="33" y="182"></rect>
+<text fill="#1e40af" font-size="11" font-weight="bold" text-anchor="middle" x="176" y="203">uGS = uG - 0V = 5V 恒定 → 永远彻底导通！</text>
+<!-- 右：横放传输开关 -->
+<rect fill="#fef3c7" height="186" rx="8" stroke="#f59e0b" stroke-width="1.5" width="332" x="352" y="36"></rect>
+<text fill="#b45309" font-size="12.5" font-weight="bold" text-anchor="middle" x="518" y="56">② 横放传输开关：左右对称无接地，S 动态认主！</text>
+<line stroke="#1e293b" stroke-width="2" x1="400" x2="465" y1="122" y2="122"></line>
+<line stroke="#1e293b" stroke-width="2" x1="571" x2="636" y1="122" y2="122"></line>
+<polyline fill="none" points="465,122 480,122 480,104 556,104 556,122 571,122" stroke="#b45309" stroke-width="2.2"></polyline>
+<line stroke="#b45309" stroke-width="3" x1="485" x2="551" y1="96" y2="96"></line>
+<line stroke="#1e293b" stroke-width="2" x1="518" x2="518" y1="96" y2="74"></line>
+<text fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle" x="518" y="70">G = C (5V)</text>
+<circle cx="400" cy="122" fill="#ffffff" r="4" stroke="#1e293b" stroke-width="1.8"></circle>
+<circle cx="636" cy="122" fill="#ffffff" r="4" stroke="#1e293b" stroke-width="1.8"></circle>
+<text fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle" x="400" y="142">左端 vI</text>
+<text fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle" x="636" y="142">右端 vO (接CL)</text>
+<text fill="#b45309" font-size="10.5" font-weight="bold" text-anchor="middle" x="518" y="140">无固定 S/D！</text>
+<rect fill="#ffffff" height="50" rx="5" stroke="#fcd34d" width="302" x="367" y="160"></rect>
+<text fill="#92400e" font-size="10.5" font-weight="bold" text-anchor="middle" x="518" y="179">NMOS 铁律：谁电位低，谁就是源极 S！</text>
+<text fill="#334155" font-size="10.5" text-anchor="middle" x="518" y="198">PMOS 铁律：谁电位高，谁就是源极 S！</text>
+</svg>
+<figcaption>图 4-6a：竖放反相器（源极焊死接地=0V）与横放传输开关（无接地、源极由电位高低动态决定）物理对比图</figcaption>
+</figure>
+<p>理解了“谁电位低谁是 NMOS 源极”，再看<strong>只用 1 个 NMOS 管</strong>做串联传输开关（栅极加控制信号 $C = 5\text{ V}$，阈值 $V_{TN} = 0.7\text{ V}$，右端接负载电容 $C_L$），为什么会出现一好一坏的奇特现象：</p>
+<ul>
+<li><strong>传低电平 $0\text{ V}$ 时（左端 $v_I = 0\text{ V}$，右端电容初始 $v_O = 5\text{ V}$）</strong>：左端 $0\text{ V}$ 比右端电位低，所以<strong>左端是源极 $S = 0\text{ V}$</strong>！于是栅源电压 $u_{GS} = V_G - V_S = 5\text{ V} - 0\text{ V} = 5\text{ V}$ <strong>自始至终保持满格</strong>，NMOS 一直处于深导通状态，把右端电容里的电荷一路抽干到 <strong>$0.00\text{ V}$</strong>（无损传 <code>0</code>）。</li>
+<li><strong>传高电平 $5\text{ V}$ 时（左端 $v_I = 5\text{ V}$，右端电容初始 $v_O = 0\text{ V}$）</strong>：这一次，右端输出电压 $v_O$ 始终比左端 $5\text{ V}$ 低，所以<strong>右端输出端 $v_O$ 才是源极 $S$</strong>！随着电流给电容充电，$v_O$（也就是 $V_S$）不断往上升，栅源电压 $u_{GS} = 5\text{ V} - v_O$ 就越来越小：当 $v_O$ 刚充到 $V_{DD} - V_{TN} = 5 - 0.7 = 4.3\text{ V}$ 时，$u_{GS}$ 跌到 $0.7\text{ V} = V_{TN}$，沟道瞬间夹断，NMOS <strong>提前截止</strong>！所以单 NMOS 传高电平永远卡在 $4.3\text{ V}$，损失一个阈值电压。</li>
+</ul>
+<figure class="figure-card">
+<svg aria-label="单NMOS传0V与传5V逐时刻电压演化电路图" height="245" role="img" viewbox="0 0 700 245" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="245" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="23">图 B：单 NMOS 传 0V（S=0V 无损到底）vs 传 5V（S=vO 随充电升高，4.3V 提前截止）</text>
+<!-- 左：传 0V -->
+<rect fill="#ecfdf5" height="196" rx="8" stroke="#10b981" stroke-width="1.5" width="326" x="16" y="36"></rect>
+<text fill="#047857" font-size="12.5" font-weight="bold" text-anchor="middle" x="179" y="56">① 传 0V：左端低 → S 死守 0V，uGS=5V 到底！</text>
+<text fill="#059669" font-size="11.5" font-weight="bold" text-anchor="middle" x="56" y="102">vI = 0V</text>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="56" y="118">(S = 0V)</text>
+<line stroke="#059669" stroke-width="2.2" x1="84" x2="128" y1="108" y2="108"></line>
+<polyline fill="none" points="128,108 138,108 138,94 198,94 198,108 214,108" stroke="#059669" stroke-width="2.2"></polyline>
+<line stroke="#059669" stroke-width="3" x1="142" x2="194" y1="86" y2="86"></line>
+<line stroke="#0f172a" stroke-width="1.8" x1="168" x2="168" y1="86" y2="70"></line>
+<text fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle" x="168" y="66">G=5V</text>
+<line stroke="#059669" stroke-width="2.2" x1="214" x2="262" y1="108" y2="108"></line>
+<circle cx="262" cy="108" fill="#059669" r="3.5"></circle>
+<text fill="#0f172a" font-size="11" font-weight="bold" x="272" y="105">vO</text>
+<line stroke="#334155" stroke-width="1.8" x1="262" x2="262" y1="108" y2="124"></line>
+<line stroke="#334155" stroke-width="2" x1="248" x2="276" y1="124" y2="124"></line>
+<line stroke="#334155" stroke-width="2" x1="248" x2="276" y1="130" y2="130"></line>
+<line stroke="#334155" stroke-width="1.8" x1="262" x2="262" y1="130" y2="146"></line>
+<line stroke="#334155" stroke-width="2" x1="250" x2="274" y1="146" y2="146"></line>
+<text fill="#475569" font-size="10" x="282" y="132">CL</text>
+<rect fill="#ffffff" height="62" rx="5" stroke="#6ee7b7" width="298" x="30" y="158"></rect>
+<text fill="#065f46" font-size="10.5" text-anchor="middle" x="179" y="176">t=0: vO=5.0V → uGS = 5 - 0 = 5.0V (强导通放电)</text>
+<text fill="#065f46" font-size="10.5" text-anchor="middle" x="179" y="194">t=1: vO=2.0V → uGS = 5 - 0 = 5.0V (依然强导通)</text>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="179" y="212">终态: vO = 0.00V（无损输出 0V！）</text>
+<!-- 右：传 5V -->
+<rect fill="#fef2f2" height="196" rx="8" stroke="#ef4444" stroke-width="1.5" width="326" x="358" y="36"></rect>
+<text fill="#b91c1c" font-size="12.5" font-weight="bold" text-anchor="middle" x="521" y="56">② 传 5V：右端低 → S=vO 升到 4.3V 截断！</text>
+<text fill="#dc2626" font-size="11.5" font-weight="bold" text-anchor="middle" x="398" y="102">vI = 5V</text>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="398" y="118">(D = 5V)</text>
+<line stroke="#dc2626" stroke-width="2.2" x1="426" x2="470" y1="108" y2="108"></line>
+<polyline fill="none" points="470,108 480,108 480,94 540,94 540,108 556,108" stroke="#dc2626" stroke-width="2.2"></polyline>
+<line stroke="#dc2626" stroke-width="3" x1="484" x2="536" y1="86" y2="86"></line>
+<line stroke="#0f172a" stroke-width="1.8" x1="510" x2="510" y1="86" y2="70"></line>
+<text fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle" x="510" y="66">G=5V</text>
+<line stroke="#dc2626" stroke-width="2.2" x1="556" x2="604" y1="108" y2="108"></line>
+<circle cx="604" cy="108" fill="#dc2626" r="3.5"></circle>
+<text fill="#dc2626" font-size="11" font-weight="bold" x="614" y="104">S = vO</text>
+<line stroke="#334155" stroke-width="1.8" x1="604" x2="604" y1="108" y2="124"></line>
+<line stroke="#334155" stroke-width="2" x1="590" x2="618" y1="124" y2="124"></line>
+<line stroke="#334155" stroke-width="2" x1="590" x2="618" y1="130" y2="130"></line>
+<line stroke="#334155" stroke-width="1.8" x1="604" x2="604" y1="130" y2="146"></line>
+<line stroke="#334155" stroke-width="2" x1="592" x2="616" y1="146" y2="146"></line>
+<text fill="#475569" font-size="10" x="624" y="132">CL</text>
+<rect fill="#ffffff" height="62" rx="5" stroke="#fca5a5" width="298" x="372" y="158"></rect>
+<text fill="#7f1d1d" font-size="10.5" text-anchor="middle" x="521" y="176">t=0: vO=0.0V → uGS = 5 - 0 = 5.0V (开始充电)</text>
+<text fill="#7f1d1d" font-size="10.5" text-anchor="middle" x="521" y="194">t=1: vO=2.5V → uGS = 5 - 2.5 = 2.5V (变慢)</text>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="521" y="212">终态: vO=4.3V → uGS=0.7V=VTN (提前截止!)</text>
+</svg>
+<figcaption>图 4-6b1：单 NMOS 传 0V（$S=0\text{ V}$ 全程强导通）与传 5V（$S=v_O$ 升压自灭、卡死在 $4.3\text{ V}$）逐时刻电压演化图</figcaption>
+</figure>
+<p>反过来，如果只用 <strong>1 个 PMOS 管</strong>（栅极加 $\overline{C}=0\text{ V}$，$|V_{TP}|=0.7\text{ V}$）：传 $5\text{ V}$ 时高电位端是源极 $S=5\text{ V}$，$|u_{GS}|=5\text{ V}$ 恒定，能无损输出 $5.00\text{ V}$；但传 $0\text{ V}$ 时，右端 $v_O$ 电位更高成为源极 $S=v_O$，当电容放电到 $v_O = 0.7\text{ V}$ 时，$|u_{GS}| = |0 - 0.7| = 0.7\text{ V} = |V_{TP}|$，PMOS 也会提前截止，最低只能放成 $0.7\text{ V}$！</p>
+<figure class="figure-card">
+<svg aria-label="单PMOS传输局限与CMOS并联互补无损传输图" height="225" role="img" viewbox="0 0 700 225" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="225" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="23">图 C：单 PMOS（传 5V 完美，传 0V 卡在 0.7V）与 CMOS 互补合体全幅值无损传输</text>
+<!-- 左：单 PMOS 传 5V -->
+<rect fill="#ecfdf5" height="176" rx="8" stroke="#10b981" stroke-width="1.4" width="212" x="16" y="36"></rect>
+<text fill="#047857" font-size="11.5" font-weight="bold" text-anchor="middle" x="122" y="56">单 PMOS 传 5V：完美!</text>
+<line stroke="#059669" stroke-width="2" x1="36" x2="86" y1="98" y2="98"></line>
+<polyline fill="none" points="86,98 94,98 94,86 150,86 150,98 158,98" stroke="#059669" stroke-width="2"></polyline>
+<line stroke="#059669" stroke-width="3" x1="98" x2="146" y1="78" y2="78"></line>
+<circle cx="122" cy="72" fill="#ffffff" r="4" stroke="#059669" stroke-width="1.8"></circle>
+<line stroke="#059669" stroke-width="2" x1="158" x2="206" y1="98" y2="98"></line>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="60" y="116">S=5V</text>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="186" y="116">vO→5.0V</text>
+<rect fill="#ffffff" height="62" rx="4" stroke="#6ee7b7" width="188" x="28" y="134"></rect>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="122" y="152">G=0V, 左端高→S=5V</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="122" y="169">|uGS| = 5V 恒定不变</text>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="122" y="187">输出直达 5.00V</text>
+<!-- 中：单 PMOS 传 0V -->
+<rect fill="#fef2f2" height="176" rx="8" stroke="#ef4444" stroke-width="1.4" width="212" x="244" y="36"></rect>
+<text fill="#b91c1c" font-size="11.5" font-weight="bold" text-anchor="middle" x="350" y="56">单 PMOS 传 0V：卡在 0.7V!</text>
+<line stroke="#dc2626" stroke-width="2" x1="264" x2="314" y1="98" y2="98"></line>
+<polyline fill="none" points="314,98 322,98 322,86 378,86 378,98 386,98" stroke="#dc2626" stroke-width="2"></polyline>
+<line stroke="#dc2626" stroke-width="3" x1="326" x2="374" y1="78" y2="78"></line>
+<circle cx="350" cy="72" fill="#ffffff" r="4" stroke="#dc2626" stroke-width="1.8"></circle>
+<line stroke="#dc2626" stroke-width="2" x1="386" x2="434" y1="98" y2="98"></line>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="288" y="116">vI=0V</text>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="412" y="116">S=vO=0.7V</text>
+<rect fill="#ffffff" height="62" rx="4" stroke="#fca5a5" width="188" x="256" y="134"></rect>
+<text fill="#7f1d1d" font-size="10" text-anchor="middle" x="350" y="152">G=0V, 右端高→S=vO</text>
+<text fill="#7f1d1d" font-size="10" text-anchor="middle" x="350" y="169">降至 0.7V 时 |uGS|=0.7V</text>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="350" y="187">提前截止，降不下去!</text>
+<!-- 右：CMOS 并联互补 -->
+<rect fill="#eff6ff" height="176" rx="8" stroke="#2563eb" stroke-width="1.6" width="212" x="472" y="36"></rect>
+<text fill="#1d4ed8" font-size="11.5" font-weight="bold" text-anchor="middle" x="578" y="56">CMOS 传输门：合体无损!</text>
+<line stroke="#1e293b" stroke-width="2" x1="488" x2="516" y1="100" y2="100"></line>
+<line stroke="#1e293b" stroke-width="1.8" x1="516" x2="516" y1="78" y2="122"></line>
+<line stroke="#2563eb" stroke-width="2" x1="516" x2="640" y1="78" y2="78"></line>
+<text fill="#2563eb" font-size="10" font-weight="bold" text-anchor="middle" x="578" y="72">PMOS 负责传高 (→5.0V)</text>
+<line stroke="#059669" stroke-width="2" x1="516" x2="640" y1="122" y2="122"></line>
+<text fill="#059669" font-size="10" font-weight="bold" text-anchor="middle" x="578" y="138">NMOS 负责传低 (→0.0V)</text>
+<line stroke="#1e293b" stroke-width="1.8" x1="640" x2="640" y1="78" y2="122"></line>
+<line stroke="#1e293b" stroke-width="2" x1="640" x2="668" y1="100" y2="100"></line>
+<rect fill="#ffffff" height="50" rx="4" stroke="#93c5fd" width="188" x="484" y="148"></rect>
+<text fill="#1e40af" font-size="10.5" font-weight="bold" text-anchor="middle" x="578" y="167">0V ~ 5V 全幅值接力导通</text>
+<text fill="#334155" font-size="10" text-anchor="middle" x="578" y="185">取长补短，双向零压降损耗</text>
+</svg>
+<figcaption>图 4-6c：单 PMOS 传高不传低（卡在 $0.7\text{ V}$）与 CMOS 传输门并联互补合体全幅值无损传输图</figcaption>
+</figure>
 <p>既然各有短板，那就把它们<strong>一正一反并联在一起</strong>！这就是 <strong>CMOS 传输门（Transmission Gate，简称 TG）</strong>，例如教材表 49 页列出的经典芯片 <strong>CD4016</strong>（四路双向开关）：</p>
 <ul>
 <li>把一个 NMOS 管和一个 PMOS 管的漏极、源极对应并联，一端作为输入/输出端 $A$，另一端作为输出/输入端 $B$。</li>
@@ -664,10 +1451,38 @@
 </figure>
 <!-- 小节 4 -->
 <h2 id="sec-4">4. TTL 与非门基本原理与输入 / 输出伏安特性</h2>
+<div class="anim-card" data-anim-mode="stepper" data-captions='["第1步：正常输入 0V~5V 时，输入端保护二极管均处于反偏截止状态，完全不影响正常信号。","第2步：遭遇 -2V 负向干扰尖峰时，下钳位二极管 D_clamp 瞬间正向导通，把输入电位牢牢钳位在 -0.7V，保护 T1 发射结不被击穿！","第3步：遭遇 +7V 过压尖峰时，上钳位二极管导通将电压泄放到 +5V 电源，保护后级晶体管安全！"]'>
+  <div class="box-title">🛡️ 交互动画：门电路输入端二极管钳位保护机制</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 640 195" width="640" height="195" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="640" height="195" fill="#f8fafc" rx="8"/>
+      <text x="320" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">为什么 TTL / CMOS 输入引脚能扛住轻度静电与振铃负尖峰？</text>
+      <g data-step="1" data-cumulative>
+        <rect x="35" y="50" width="175" height="112" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+        <text x="122" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#047857">① 正常信号 0~5V</text>
+        <text x="122" y="112" text-anchor="middle" font-size="11.5" fill="#065f46">钳位二极管全截止</text>
+        <text x="122" y="136" text-anchor="middle" font-size="11.5" fill="#065f46">信号原样直通</text>
+      </g>
+      <g data-step="2" data-cumulative>
+        <rect x="232" y="50" width="175" height="112" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+        <text x="319" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">② 负尖峰 -2.0V</text>
+        <text x="319" y="112" text-anchor="middle" font-size="11.5" fill="#1e40af">对地钳位管导通</text>
+        <text x="319" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">电压被锁在 -0.7V!</text>
+      </g>
+      <g data-step="3">
+        <rect x="430" y="50" width="175" height="112" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="517" y="84" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">③ 过压尖峰 +7V</text>
+        <text x="517" y="112" text-anchor="middle" font-size="11.5" fill="#92400e">接 VCC 管导通泄放</text>
+        <text x="517" y="136" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">钳位在 +5.7V 安全!</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
 <p>讲完了现代主力 CMOS，我们再来看看经典的双极型家族——<strong>74 系列 TTL 与非门</strong>（如 7400、74LS00）。虽然老师在考前明确说明<strong>不考内部复杂晶体管级定量推导</strong>，但你必须听懂它的输入级和输出级在干什么，因为后面的<strong>悬空等于几、电阻接地怎么算、为什么不能线与</strong>，全部是从这里长出来的。</p>
 <figure class="figure-card">
 <img alt="标准74系列TTL与非门内部电路图" src="../assets/ppt_img/lec04/s003_img2.png"/>
-<figcaption>图 4-7：74 系列标准 TTL 与非门内部电路（输入多发射极三极管 $T_1$ + 倒相级 $T_2$ + 图腾柱输出级 $T_3, D_3, T_4$）（来源：第 4 讲 PPT 第 3 页）</figcaption>
+<figcaption>图 4-7：74 系列标准 TTL 与非门内部电路（输入<span class="sym-ref" data-sym="T1">多发射极</span>三极管 $T_1$ + 倒相级 $T_2$ + 图腾柱输出级 $T_3, D_3, T_4$）（来源：第 4 讲 PPT 第 3 页）</figcaption>
 </figure>
 <figure class="figure-card">
 <img alt="PPT 第 34 页 74LS 系列肖特基钳位 TTL 与非门内部电路" src="../assets/ppt_img/lec04/s034_img1.png"/>
@@ -675,15 +1490,46 @@
 </figure>
 <p>对照图 4-7，标准 TTL 与非门从左到右分为三部分：</p>
 <ol>
-<li><strong>输入级（多发射极三极管 $T_1$ + 保护二极管 $D_1, D_2$）</strong>：$T_1$ 是一个在同一个基区做多个发射极的特殊 NPN 三极管，每个发射极就是一个逻辑输入端 $A, B$。$D_1, D_2$ 用来吸收负向过冲干扰脉冲，保护输入端。</li>
+<li><strong>输入级（<span class="sym-ref" data-sym="T1">多发射极</span>三极管 $T_1$ + 保护二极管 $D_1, D_2$）</strong>：$T_1$ 是一个在同一个基区做多个发射极的特殊 NPN 三极管，每个发射极就是一个逻辑输入端 $A, B$。$D_1, D_2$ 用来吸收负向过冲干扰脉冲，保护输入端。</li>
 <li><strong>中间倒相级（$T_2$）</strong>：把信号反相并放大，同时产生一对反相控制信号，去分别驱动输出级的上管和下管。</li>
-<li><strong>输出级（图腾柱 / 推挽输出 $T_3, D_3, T_4$）</strong>：下管 $T_4$ 负责把输出拉到低电平（$0.3\text{ V}$）；上管 $T_3$ 和二极管 $D_3$、限流电阻 $R_4$ 负责把输出推到高电平（$3.4\text{ V}$）。二者一上一下像“图腾柱”一样叠在一起，工作时永远一个通一个断，既保证了强驱动能力，又避免了直通。</li>
+<li><strong>输出级（图腾柱 / <span class="sym-ref" data-sym="T4">推挽</span>输出 $T_3, D_3, T_4$）</strong>：下管 $T_4$ 负责把输出拉到低电平（$0.3\text{ V}$）；上管 $T_3$ 和二极管 $D_3$、限流电阻 $R_4$ 负责把输出推到高电平（$3.4\text{ V}$）。二者一上一下像“图腾柱”一样叠在一起，工作时永远一个通一个断，既保证了强驱动能力，又避免了直通。</li>
 </ol>
 <p>它的工作逻辑非常干净——<strong>“任 0 则 1，全 1 则 0”</strong>：</p>
 <ul>
 <li><strong>只要有任一输入端为低电平 <code>0</code>（$0.3\text{ V}$）</strong>：对应发射极正偏导通，把 $T_1$ 的基极 $B_1$ 电位死死钳位在 $0.3\text{ V} + 0.7\text{ V} = 1.0\text{ V}$。而要让后面的 $T_1$ 集电结、$T_2$ 发射结、$T_4$ 发射结三个 PN 结同时导通，至少需要 $0.7 \times 3 = 2.1\text{ V}$！$1.0\text{ V} \lt 2.1\text{ V}$，所以 $T_2$ 和下管 $T_4$ 统统截止；电源经过 $R_2$ 驱动上管 $T_3$ 和 $D_3$ 导通，输出高电平 $U_{OH} \approx 5 - 0.7 - 0.7 \approx 3.4\text{ V}$（逻辑 <code>1</code>）。</li>
 <li><strong>只有所有输入端全为高电平 <code>1</code>（$3.4\text{ V}$）</strong>：$T_1$ 的发射结全部反偏（等效断开），电源电流从 $R_1$ 直接经 $T_1$ 正偏的集电结灌入 $T_2$ 基极（这就是所谓“倒置工作状态”），$B_1$ 电位被钳位在 $2.1\text{ V}$，$T_2$ 和下管 $T_4$ 饱和导通，把输出拉到低电平 $U_{OL} \approx 0.3\text{ V}$（逻辑 <code>0</code>），同时上管 $T_3$ 截止。</li>
 </ul>
+<figure class="figure-card">
+<svg aria-label="TTL图腾柱输出级T3 D3 T4高电平推挽上拉与低电平饱和下拉通路图" height="205" role="img" viewbox="0 0 700 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="205" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">TTL 图腾柱（推挽）输出级：上拉管 T3/D3 与下拉管 T4 互补工作物理通路</text>
+<rect fill="#ecfdf5" height="154" rx="6" stroke="#10b981" stroke-width="1.4" width="322" x="18" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="179" y="55">输出高电平 (任一输入=0)：T3+D3 导通推高</text>
+<text fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle" x="145" y="75">+5V</text>
+<rect fill="#d1fae5" height="22" rx="4" stroke="#059669" stroke-width="1.6" width="90" x="100" y="82"></rect>
+<text fill="#047857" font-size="10" font-weight="bold" text-anchor="middle" x="145" y="97">T3+D3 通 (拉高)</text>
+<line stroke="#059669" stroke-width="2.4" x1="145" x2="215" y1="114" y2="114"></line>
+<circle cx="145" cy="114" fill="#059669" r="3.5"></circle>
+<text fill="#047857" font-size="11" font-weight="bold" x="222" y="118">UOH ≈ 3.4V</text>
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="2" x1="145" x2="145" y1="114" y2="162"></line>
+<rect fill="#f1f5f9" height="22" rx="4" stroke="#94a3b8" width="90" x="100" y="128"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="145" y="143">T4 截止</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="179" y="178">5V - UBE3 - UD3 ≈ 3.4V（D3 确保 T3 彻底截止）</text>
+<rect fill="#eff6ff" height="154" rx="6" stroke="#3b82f6" stroke-width="1.4" width="322" x="360" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="521" y="55">输出低电平 (全输入=1)：T4 饱和下拉</text>
+<text fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle" x="487" y="75">+5V</text>
+<rect fill="#f1f5f9" height="22" rx="4" stroke="#94a3b8" width="90" x="442" y="82"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="487" y="97">T3+D3 截止</text>
+<line stroke="#2563eb" stroke-width="2.4" x1="487" x2="557" y1="114" y2="114"></line>
+<circle cx="487" cy="114" fill="#2563eb" r="3.5"></circle>
+<text fill="#1d4ed8" font-size="11" font-weight="bold" x="564" y="118">UOL ≈ 0.3V</text>
+<line stroke="#2563eb" stroke-width="2.4" x1="487" x2="487" y1="114" y2="162"></line>
+<rect fill="#dbeafe" height="22" rx="4" stroke="#2563eb" stroke-width="1.6" width="90" x="442" y="128"></rect>
+<text fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle" x="487" y="143">T4 饱和导通</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="521" y="178">强力吞入后级灌电流 IOL，拉低至 UCES ≈ 0.3V</text>
+</svg>
+<figcaption>图 4-7e：TTL 图腾柱输出级（$T_3, D_3, T_4$）高电平<span class="sym-ref" data-sym="T4">推挽</span>上拉与低电平饱和下拉物理通路图</figcaption>
+</figure>
 <h3>4.1 TTL 输入特性核心结论：为什么悬空=1？接电阻接地怎么判？</h3>
 <p>理解了输入级 $T_1$ 的结构，就能立刻明白 <strong>TTL 门电路输入端伏安特性</strong>的三个核心考点（也是作业 <code>hw04</code> 习题 4.7 的全部理论基石）：</p>
 <ol>
@@ -691,7 +1537,7 @@
 <li><strong>输入端接低电平（$0.3\text{ V}$）</strong>：此时电源 $+5\text{ V}$ 通过 $R_1$（约 $4\text{ k}\Omega$）和发射结往外“吐”出电流，称为低电平输入电流 $I_{iL}$（方向从门电路流出，因此数据手册常标为负值，如标准 74 系列 $-1.0\text{ mA}$，74LS 系列 $-0.4\text{ mA}$）。</li>
 <li><strong>输入端经电阻 $R$ 接地（必考临界电阻！）</strong>：假如输入端不是直接接地，而是串联一个电阻 $R$ 再接地，那电流从 $+5\text{ V} \to R_1 \to B_1 E_1 \to R \to \text{GND}$ 就会在电阻 $R$ 上产生压降 $u_i = I_{iL} \cdot R$！
             <ul>
-<li>如果 $R$ 很小，压降很小，$u_i$ 保持在低电平区。74 系列的<strong>关门电阻 $R_{off} \approx 700\ \Omega$</strong>，为了留出安全裕量，工程与教材规定：<strong>当 $R \le 500\ \Omega$ 时，输入端等效为低电平 <code>0</code></strong>；</li>
+<li>如果 $R$ 很小，压降很小，$u_i$ 保持在低电平区。74 系列的<strong><span class="sym-ref" data-sym="R_off">关门电阻</span> $R_{off} \approx 700\ \Omega$</strong>，为了留出安全裕量，工程与教材规定：<strong>当 $R \le 500\ \Omega$ 时，输入端等效为低电平 <code>0</code></strong>；</li>
 <li>如果 $R$ 很大，电阻上的压降会把 $u_i$ 抬高到开门电平以上，教材规定：<strong>当 $R \ge 2.5\text{ k}\Omega$ 时，输入端等效为高电平 <code>1</code>！</strong></li>
 </ul>
 </li>
@@ -733,6 +1579,40 @@
 <figcaption>图 4-7b：TTL 多发射极 $T_1$ 输入级电流流向对比——高电平微弱流入 $I_{iH}$ 与低电平大电流倒灌流出 $I_{iL}$</figcaption>
 </figure>
 <figure class="figure-card">
+<svg aria-label="TTL多发射极T1在接低接高悬空接电阻四种工况的电流通路全景图" height="215" role="img" viewbox="0 0 700 215" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="215" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">TTL 多发射极 T1 四大输入工况电流通路全景（接低 / 接高 / 悬空 / 接电阻接地）</text>
+<rect fill="#fef2f2" height="162" rx="6" stroke="#ef4444" stroke-width="1.4" width="158" x="14" y="36"></rect>
+<text fill="#b91c1c" font-size="11.5" font-weight="bold" text-anchor="middle" x="93" y="55">① 接低电平 (0.3V)</text>
+<line stroke="#dc2626" stroke-width="2.2" x1="93" x2="93" y1="70" y2="115"></line>
+<polygon fill="#dc2626" points="93,115 88,105 98,105"></polygon>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="93" y="132">外吐 IiL ≈ -1.0mA</text>
+<text fill="#7f1d1d" font-size="10" text-anchor="middle" x="93" y="154">B1 钳在 1.0V，T2 断</text>
+<text fill="#b91c1c" font-size="11" font-weight="bold" text-anchor="middle" x="93" y="180">识别为逻辑 0</text>
+<rect fill="#ecfdf5" height="162" rx="6" stroke="#10b981" stroke-width="1.4" width="158" x="184" y="36"></rect>
+<text fill="#047857" font-size="11.5" font-weight="bold" text-anchor="middle" x="263" y="55">② 接高电平 (3.4V)</text>
+<line stroke="#059669" stroke-width="2.2" x1="263" x2="263" y1="115" y2="70"></line>
+<polygon fill="#059669" points="263,70 258,80 268,80"></polygon>
+<text fill="#059669" font-size="10.5" font-weight="bold" text-anchor="middle" x="263" y="132">微吸 IiH ≈ 40μA</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="263" y="154">发射结反偏，T1 倒置</text>
+<text fill="#047857" font-size="11" font-weight="bold" text-anchor="middle" x="263" y="180">识别为逻辑 1</text>
+<rect fill="#eff6ff" height="162" rx="6" stroke="#3b82f6" stroke-width="1.4" width="158" x="354" y="36"></rect>
+<text fill="#1d4ed8" font-size="11.5" font-weight="bold" text-anchor="middle" x="433" y="55">③ 直接悬空 (开路)</text>
+<line stroke="#64748b" stroke-dasharray="4,3" stroke-width="2" x1="433" x2="433" y1="74" y2="112"></line>
+<text fill="#1d4ed8" font-size="10.5" font-weight="bold" text-anchor="middle" x="433" y="132">电流 = 0 (无出路)</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="433" y="154">等价发射结反偏截止</text>
+<text fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle" x="433" y="180">逻辑等效于 1</text>
+<rect fill="#fef3c7" height="162" rx="6" stroke="#f59e0b" stroke-width="1.4" width="158" x="524" y="36"></rect>
+<text fill="#b45309" font-size="11.5" font-weight="bold" text-anchor="middle" x="603" y="55">④ 经电阻 R 接地</text>
+<rect fill="#ffffff" height="28" stroke="#d97706" stroke-width="1.6" width="20" x="593" y="76"></rect>
+<text fill="#92400e" font-size="10.5" font-weight="bold" text-anchor="middle" x="603" y="124">ui = |IiL| · R</text>
+<text fill="#78350f" font-size="10" text-anchor="middle" x="603" y="148">R ≤ 500Ω → 0</text>
+<text fill="#78350f" font-size="10" text-anchor="middle" x="603" y="166">R ≥ 2.5kΩ → 1</text>
+<text fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle" x="603" y="184">中间区严禁使用</text>
+</svg>
+<figcaption>图 4-7f：TTL 多发射极 $T_1$ 在接低、接高、悬空与经电阻接地四种工况下的电流通路全景对比</figcaption>
+</figure>
+<figure class="figure-card">
 <img alt="PPT 第 27 页 TTL 输入端接高电平特性" src="../assets/ppt_img/lec04/s027_img1.png"/>
 <figcaption>图 4-7c：PPT 原图（第 27 页）——TTL 输入端接高电平 $u_i=3.4\text{ V}$ 时，$T_1$ 基极电位被钳位在 $2.1\text{ V}$，高电平输入电流 $I_{iH}\approx 40\ \mu\text{A}$</figcaption>
 </figure>
@@ -748,7 +1628,71 @@
 <li><strong>74HC 系列 CMOS 门</strong>：MOS 管栅极是二氧化硅绝缘层，输入电流几乎为 $0$，<strong>无论串联多大的电阻（$10\ \Omega$、$5\text{ k}\Omega$ 还是 $10\text{ k}\Omega$）接地，电阻上都没有压降</strong>，输入电位永远等于 $0\text{ V}$，即永远是<strong>低电平 <code>0</code></strong>！</li>
 </ul>
 </div>
-<h3>4.2 TTL 输入端接电阻专题：开门电阻 $R_{\text{on}}$ 与关门电阻 $R_{\text{off}}$</h3>
+<h3>4.2 TTL 输入端接电阻专题：<span class="sym-ref" data-sym="R_on">开门电阻</span> $R_{\text{on}}$ 与<span class="sym-ref" data-sym="R_off">关门电阻</span> $R_{\text{off}}$</h3>
+<div class="anim-card" id="ttl-anim-3" data-anim-mode="custom">
+          <div class="box-title">⚡ 旗舰动画 ③：多发射极 T₁ 电流流向 + 拖动接地电阻 R (0Ω → 5kΩ) 实时跨三区</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 680 300" width="680" height="300" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="680" height="300" fill="#f8fafc" rx="8"/>
+              <!-- VCC & R1 -->
+              <text x="240" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626" data-sym="V_CC">VCC = +5V</text>
+              <line x1="240" y1="32" x2="240" y2="54" stroke="#dc2626" stroke-width="3"/>
+              <rect x="226" y="54" width="28" height="44" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+              <text x="275" y="80" font-size="12" font-weight="700" fill="#c2410c">R1 = 4kΩ</text>
+              <line x1="240" y1="98" x2="240" y2="144" stroke="#334155" stroke-width="3"/>
+
+              <!-- T1 Multi-emitter BJT -->
+              <circle cx="240" cy="170" r="34" fill="#ffffff" stroke="#334155" stroke-width="2.2"/>
+              <line x1="216" y1="154" x2="264" y2="154" stroke="#0f172a" stroke-width="4"/>
+              <text x="240" y="140" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1" data-sym="T1">T1 (B1)</text>
+              <!-- Emitter A (left) -->
+              <line x1="224" y1="154" x2="150" y2="195" stroke="#334155" stroke-width="3"/>
+              <line x1="150" y1="195" x2="90" y2="195" stroke="#334155" stroke-width="3"/>
+              <rect x="20" y="176" width="84" height="36" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+              <text id="a3-va-lbl" x="62" y="199" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">A: 0V (0)</text>
+              <!-- Pull-down resistor visual -->
+              <rect id="a3-rbox" x="108" y="218" width="64" height="28" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/>
+              <text id="a3-rbox-txt" x="140" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">R = 0 Ω</text>
+
+              <!-- Emitter B (bottom-left) -->
+              <line x1="240" y1="154" x2="240" y2="232" stroke="#334155" stroke-width="2.5"/>
+              <rect x="195" y="232" width="90" height="32" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+              <text id="a3-vb-lbl" x="240" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">B = +5V (1)</text>
+
+              <!-- Collector to T2/T5 -->
+              <line x1="256" y1="154" x2="365" y2="154" stroke="#334155" stroke-width="3"/>
+              <rect x="365" y="126" width="120" height="58" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <text x="425" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a" data-sym="T2">后级 T2 / T5</text>
+              <text id="a3-t2-lbl" x="425" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">无基极电流 (截止)</text>
+
+              <!-- Output Y -->
+              <line x1="485" y1="154" x2="535" y2="154" stroke="#334155" stroke-width="3"/>
+              <rect id="a3-y-box" x="535" y="126" width="122" height="58" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+              <text id="a3-y-lbl" x="596" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="#15803d">Y = 1 (3.4V)</text>
+              <text id="a3-zone-lbl" x="596" y="172" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">R ≤ Ron 关门区</text>
+
+              <!-- Current paths -->
+              <path id="a3-path-left" d="M 240 32 L 240 154 L 150 195 L 90 195" fill="none" stroke="#0284c7" stroke-width="4" stroke-dasharray="8 6"/>
+              <path id="a3-path-right" d="M 240 32 L 240 154 L 365 154" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 6" opacity="0"/>
+              <g id="a3-droplets"></g>
+            </svg>
+          </div>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn active" data-a3="01">A=0, B=1（电流被 A 抢走 → Y=1）</button>
+            <button type="button" class="anim-btn" data-a3="11">A=1, B=1（电流灌入 T2 → Y=0）</button>
+            <button type="button" class="anim-btn" data-a3="float">A 悬空, B=1（悬空=反偏=1 → Y=0）</button>
+          </div>
+          <div class="lab-slider-row">
+            <label for="a3-rslider"><strong>输入 A 经下拉电阻 R 接地（B=1）：</strong></label>
+            <input type="range" id="a3-rslider" min="0" max="5000" step="50" value="0" />
+            <span id="a3-rval" style="font-family:var(--font-mono);font-weight:700;">0 Ω</span>
+            <span id="a3-rzone" class="lab-badge-ok">安全低电平 (R ≤ R_on)</span>
+          </div>
+          <div class="anim-caption" id="a3-caption">
+            <strong>电流抢道成功：</strong>当 A=0V 时，<span class="sym-ref" data-sym="V_CC">VCC</span> 经过 R1 流下的电流全部顺着 A 发射极倒流出去（<span class="sym-ref" data-sym="I_IL">I_IL</span>），<span class="sym-ref" data-sym="T2">T2</span> 抢不到一滴水，输出稳稳为 <strong>1</strong>！拖动滑块把接地电阻调大到 2.5kΩ 以上试试看！
+          </div>
+        </div>
+
 <p>为什么一个简简单单的下拉接地电阻 $R$，在 TTL 门电路里却会随阻值大小演变成“小阻为 <code>0</code>、大阻为 <code>1</code>、中间直接禁区”的奇特现象？要想在考场上彻底不背错，必须把它的<strong>基极电流通路</strong>看穿。</p>
 <p>当 TTL 与非门的一个输入端 $A$ 经过外接电阻 $R$ 接地（GND）时，门电路内部的 $+V_{CC}$（$+5\text{ V}$）会沿着这样一条完整的通路往外吐电流：<strong>$+V_{CC} \to$ 内部基极电阻 $R_1$（约 $4\text{ k}\Omega$）$\to$ 多发射极三极管 $T_1$ 的发射结（正偏压降约 $0.7\text{ V}$）$\to$ 输入端 $A \to$ 外接电阻 $R \to \text{GND}$</strong>。此时流经外接电阻 $R$ 的电流就是低电平输入电流 $|I_{iL}|$，从而在输入端 $A$ 上抬起一个对地电压：</p>
 <div class="formula-block">$$u_i = |I_{iL}| \cdot R \approx \frac{R}{R_1 + R}(V_{CC} - U_{BE1})$$</div>
@@ -762,7 +1706,7 @@
 <li><strong>$R_{\text{on}} &lt; R &lt; R_{\text{off}}$（不确定区 / 过渡禁区，严禁使用！）：</strong>当电阻落在这个中间区间（如 $500\ \Omega \sim 2.5\text{ k}\Omega$ 之间，典型如 $1\text{ k}\Omega$）时，输入电位 $u_i$ 刚好卡在高低电平之间的无效过渡带（约 $0.8\text{ V} \sim 2.0\text{ V}$），门电路可能工作在放大区产生自激振荡，或者受芯片批次和温度漂移影响随机跳变，<strong>工程设计与考场解题均严禁使用！</strong></li>
 <li><strong>$R \ge R_{\text{off}}$（稳高区，输入稳定为 <code>1</code>）：</strong>$R_{\text{off}}$ 为保证稳高的最小电阻阈值（74 / 74LS 系列工程安全界限取 $R_{\text{off}} = 2.5\text{ k}\Omega$）。只要 $R \ge R_{\text{off}}$，输入端电位被充分抬高至 $u_i \ge U_{IH(\min)}$，等效于悬空输入高电平 <code>1</code>。</li>
 </ol>
-<p><em>（名词对照提示：不同版本的数电教材对“开门/关门”的命名视角略有差异——例如部分教材从后级 $T_2, T_4$ 截止/导通角度，将使后级截止的约 $700\ \Omega$ 称作关门电阻、将抬高至开门电平的约 $2.5\text{ k}\Omega$ 称作开门电阻；但无论教材怎么起名，物理规律与数字界限完全一致：<strong>小电阻 $\le 500\ \Omega$ 稳低为 <code>0</code>，大电阻 $\ge 2.5\text{ k}\Omega$ 稳高为 <code>1</code>，中间区严禁使用</strong>。）</em></p>
+<p><em>（名词对照提示：不同版本的数电教材对“开门/关门”的命名视角略有差异——例如部分教材从后级 $T_2, T_4$ 截止/导通角度，将使后级截止的约 $700\ \Omega$ 称作关门电阻、将抬高至开门电平的约 $2.5\text{ k}\Omega$ 称作<span class="sym-ref" data-sym="R_on">开门电阻</span>；但无论教材怎么起名，物理规律与数字界限完全一致：<strong>小电阻 $\le 500\ \Omega$ 稳低为 <code>0</code>，大电阻 $\ge 2.5\text{ k}\Omega$ 稳高为 <code>1</code>，中间区严禁使用</strong>。）</em></p>
 <figure class="figure-card">
 <svg aria-label="TTL输入端基极电流通路与三大阻值区间示意图" height="230" role="img" viewbox="0 0 680 230" width="100%" xmlns="http://www.w3.org/2000/svg">
 <rect fill="#ffffff" height="230" rx="8" width="680" x="0" y="0"></rect>
@@ -856,8 +1800,29 @@
 </figure></div>
 <!-- 小节 5 -->
 <h2 id="sec-5">5. 门电路的外部特性“三要素” <span class="exam-tag badge-high">高频必考</span></h2>
-<p>在工程设计中，我们绝大多数时候并不关心芯片内部有几个三极管，而是把它当成一个“黑盒子”，只关心它对外表现出的接口性能。主讲老师在考前复习课中特别强调：<strong>门电路的重点就是外部特性三要素——噪声容限、扇出系数、平均传输延迟时间</strong>。</p>
+<p>在工程设计中，我们绝大多数时候并不关心芯片内部有几个三极管，而是把它当成一个“黑盒子”，只关心它对外表现出的接口性能。主讲老师在考前复习课中特别强调：<strong>门电路的重点就是外部特性三要素——噪声容限、<span class="sym-ref" data-sym="N_fanout">扇出系数</span>、平均传输延迟时间</strong>。</p>
 <h3>5.1 要素一：电压传输特性与噪声容限（$V_{NH}, V_{NL}$）</h3>
+<div class="anim-card" data-anim-mode="waveform" data-cursor-x="95,185,260,335,425" data-captions='["vI = 0V：PMOS 全开、NMOS 截止，输出稳定在 V_OH = +5.0V（合格高电平）。","vI = V_IL(max)：刚进入转折边缘，V_NL 噪声容限就是这段安全缓冲宽度！","vI = V_th = 0.5·VDD = 2.5V：反相器正中心翻转阈值点，上下管同时导通，斜率最陡！","vI = V_IH(min)：已稳定翻转为低电平，V_NH 保证输入带点噪声也不会误判！","vI = 5V：NMOS 全开、PMOS 截止，输出稳定在 V_OL = 0.0V。"]'>
+  <div class="box-title">📈 交互动画：CMOS 电压传输特性 (VTC) 扫频与噪声容限游标</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 640 210" width="640" height="210" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="640" height="210" fill="#f8fafc" rx="8"/>
+      <line x1="70" y1="30" x2="70" y2="175" stroke="#334155" stroke-width="2"/>
+      <line x1="70" y1="175" x2="540" y2="175" stroke="#334155" stroke-width="2"/>
+      <text x="45" y="42" font-size="11.5" font-weight="700" fill="#dc2626" data-sym="V_OH">VOH</text>
+      <text x="45" y="175" font-size="11.5" font-weight="700" fill="#15803d" data-sym="V_OL">VOL</text>
+      <text x="185" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8" data-sym="V_IL">VIL</text>
+      <text x="260" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626" data-sym="V_th">Vth</text>
+      <text x="335" y="194" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8" data-sym="V_IH">VIH</text>
+      <path d="M 70 42 L 185 44 C 235 46, 250 105, 260 105 C 270 105, 285 166, 335 168 L 490 170" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+      <line class="wave-cursor" x1="95" y1="25" x2="95" y2="180" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <rect x="450" y="34" width="168" height="72" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="534" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857" data-sym="V_NH">VNH = VOH - VIH</text>
+      <text x="534" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8" data-sym="V_NL">VNL = VIL - VOL</text>
+    </svg>
+  </div>
+</div>
+
 <p>为什么芯片手册要同时规定四个看似啰嗦的电压阈值：$U_{OH(\min)}$、$U_{OL(\max)}$、$U_{IH(\min)}$、$U_{IL(\max)}$？老师在课堂上专门点出过原因：<strong>因为实际芯片工作时环境温度会变化，而且同一批次生产出来的器件参数也存在离散性</strong>，不可能要求所有芯片输出绝对精确的 $5\text{ V}$ 和 $0\text{ V}$。</p>
 <div class="intuition-box">
 <div class="box-title">💡 直觉原理：什么是“噪声容限”？就是两级门之间的“安全缓冲带”</div>
@@ -866,7 +1831,7 @@
 <li><strong>高电平安全缓冲带（$V_{NH}$）</strong>：我（前级）保证输出的高电平<strong>至少</strong>有 $U_{OH(\min)}$（例如 74LS 系列为 $2.7\text{ V}$）；而你（后级）只要输入电压<strong>不低于</strong> $U_{IH(\min)}$（74LS 系列为 $2.0\text{ V}$）就一定认作高电平 <code>1</code>。这中间多出来的电压裕量，就是允许被负向噪声拉低的最大幅度，称为<strong>高电平噪声容限</strong>：
               $$V_{NH} = U_{OH(\min)} - U_{IH(\min)}$$
             </li>
-<li><strong>低电平安全缓冲带（$V_{NL}$）</strong>：我（前级）保证输出的低电平<strong>最高</strong>不超过 $U_{OL(\max)}$（74LS 系列为 $0.5\text{ V}$）；而你（后级）只要输入电压<strong>不超过</strong> $U_{IL(\max)}$（74LS 系列为 $0.8\text{ V}$）就一定认作低电平 <code>0</code>。这中间留出的裕量，就是允许被正向噪声抬高的最大幅度，称为<strong>低电平噪声容限</strong>：
+<li><strong>低电平安全缓冲带（$V_{NL}$）</strong>：我（前级）保证输出的低电平<strong>最高</strong>不超过 $U_{OL(\max)}$（74LS 系列为 $0.5\text{ V}$）；而你（后级）只要输入电压<strong>不超过</strong> $U_{IL(\max)}$（74LS 系列为 $0.8\text{ V}$）就一定认作低电平 <code>0</code>。这中间留出的裕量，就是允许被正向噪声抬高的最大幅度，称为<strong><span class="sym-ref" data-sym="V_NL">低电平噪声容限</span></strong>：
               $$V_{NL} = U_{IL(\max)} - U_{OL(\max)}$$
             </li>
 </ul>
@@ -967,7 +1932,78 @@
 </svg>
 <figcaption>图 4-8b：CMOS 反相器电压传输特性曲线（转折极其陡峭，$U_{TH}=V_{DD}/2$）与 $1.45\text{ V}$ 超宽噪声容限标尺对比</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="TTL与CMOS噪声容限抗干扰波形演示图" height="190" role="img" viewbox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="190" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">噪声容限实战演示：只要干扰毛刺幅度不超 VNH / VNL，后级门就能完美滤波不误判</text>
+<line stroke="#334155" stroke-width="1.6" x1="65" x2="660" y1="152" y2="152"></line>
+<line stroke="#334155" stroke-width="1.6" x1="65" x2="65" y1="44" y2="152"></line>
+<text fill="#0f172a" font-size="11" x="665" y="156">t</text>
+<text fill="#0f172a" font-size="11" x="45" y="48">V</text>
+<rect fill="#dcfce7" fill-opacity="0.55" height="24" width="590" x="68" y="54"></rect>
+<text fill="#166534" font-size="10" font-weight="bold" x="76" y="70">安全高电平容限带 VNH (UOHmin ~ UIHmin)</text>
+<rect fill="#dbeafe" fill-opacity="0.55" height="24" width="590" x="68" y="122"></rect>
+<text fill="#1e40af" font-size="10" font-weight="bold" x="76" y="138">安全低电平容限带 VNL (UILmax ~ UOLmax)</text>
+<polyline fill="none" points="70,64 160,64 175,74 190,64 260,64 275,138 350,138 365,126 380,138 480,138 495,64 640,64" stroke="#2563eb" stroke-width="2.4"></polyline>
+<text fill="#059669" font-size="10.5" font-weight="bold" x="210" y="50">负向噪声毛刺未跌破 UIH(min) → 仍判 1</text>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" x="388" y="114">正向噪声毛刺未冲破 UIL(max) → 仍判 0</text>
+<text fill="#475569" font-size="10.5" text-anchor="middle" x="350" y="174">抗干扰能力 = min(VNH, VNL)：CMOS (≥1.45V) 远强于 TTL (0.3~0.4V)</text>
+</svg>
+<figcaption>图 4-8d：带电磁噪声毛刺的传输波形在安全缓冲带 $V_{NH}/V_{NL}$ 内被正确识别的抗干扰机理图</figcaption>
+</figure>
 <h3>5.2 要素二：扇出系数（$N_O$）——驱动能力手算</h3>
+<div class="anim-card" id="ttl-anim-4" data-anim-mode="custom">
+          <div class="box-title">💪 旗舰动画 ④：上管 T₄ 推水 vs 下管 T₅ 排水 —— 拖大扇出 N＞10 看 V_OL 越线爆红！</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 680 290" width="680" height="290" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="680" height="290" fill="#f8fafc" rx="8"/>
+              <text x="190" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">VCC = +5V</text>
+              <line x1="190" y1="32" x2="190" y2="54" stroke="#dc2626" stroke-width="3"/>
+              <!-- T4 -->
+              <rect id="a4-t4-box" x="145" y="54" width="90" height="54" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+              <text x="190" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a" data-sym="T4">上管 T4</text>
+              <text id="a4-t4-st" x="190" y="98" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">截止 OFF</text>
+
+              <!-- Output Node Y -->
+              <line x1="190" y1="108" x2="190" y2="168" stroke="#334155" stroke-width="3"/>
+              <circle cx="190" cy="138" r="6" fill="#1d4ed8"/>
+              <line x1="190" y1="138" x2="380" y2="138" stroke="#1d4ed8" stroke-width="3.5"/>
+
+              <!-- T5 -->
+              <rect id="a4-t5-box" x="145" y="168" width="90" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+              <text x="190" y="192" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a" data-sym="T5">下管 T5</text>
+              <text id="a4-t5-st" x="190" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">导通 ON</text>
+              <line x1="190" y1="222" x2="190" y2="255" stroke="#334155" stroke-width="3"/>
+              <line x1="170" y1="255" x2="210" y2="255" stroke="#0f172a" stroke-width="3"/>
+              <text x="224" y="260" font-size="12" font-weight="700" fill="#475569">GND (0V)</text>
+
+              <!-- Fan-out Load Block -->
+              <rect x="380" y="88" width="270" height="118" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <text id="a4-n-lbl" x="515" y="114" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">后级负载门数量 N = 4</text>
+              <text id="a4-iol-lbl" x="515" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7" data-sym="I_OL">灌电流 IOL = 4 × 0.4 = 1.60 mA</text>
+              <text id="a4-vol-lbl" x="515" y="168" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d" data-sym="V_OL">VOL = 0.24 V (≤ 0.4V 合格)</text>
+              <text id="a4-margin-lbl" x="515" y="192" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">74LS 极限：IOL(max) = 8 mA</text>
+
+              <!-- Flow paths -->
+              <path id="a4-path-sink" d="M 380 138 L 190 138 L 190 255" fill="none" stroke="#16a34a" stroke-width="4" stroke-dasharray="8 6"/>
+              <path id="a4-path-src" d="M 190 32 L 190 138 L 380 138" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 6" opacity="0"/>
+              <g id="a4-droplets"></g>
+            </svg>
+          </div>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn active" id="a4-btn-0">输出 Y = 0（下管 T5 <span class="sym-ref" data-sym="I_OL">灌电流</span>）</button>
+            <button type="button" class="anim-btn" id="a4-btn-1">输出 Y = 1（上管 T4 <span class="sym-ref" data-sym="I_OH">拉电流</span>）</button>
+          </div>
+          <div class="lab-slider-row">
+            <label for="a4-nslider"><strong>拖动所带后级门电路数量 N：</strong></label>
+            <input type="range" id="a4-nslider" min="1" max="24" step="1" value="4" />
+            <span id="a4-nval" style="font-family:var(--font-mono);font-weight:700;">N = 4</span>
+          </div>
+          <div class="anim-caption" id="a4-caption">
+            <strong>正常<span class="sym-ref" data-sym="I_OL">灌电流</span>：</strong>输出 0 时，4 个后级门的输入低电平电流倒灌入下管 <span class="sym-ref" data-sym="T5">T5</span>，总电流 1.6 mA 远低于 8 mA 上限，<span class="sym-ref" data-sym="V_OL">V_OL</span> 保持在 0.24V（安全低于 0.4V）！试着把 N 拖到 11 以上！
+          </div>
+        </div>
+
 <p>一个门电路的输出端后面，最多能同时挂接多少个同类负载门而不会把输出电平拖垮？这个最大负载数目就叫做<strong>扇出系数（Fan-out，记作 $N$ 或 $N_O$）</strong>。</p>
 <p>计算扇出系数最容易踩的坑是“只算低电平不看高电平，或者只算高电平不看低电平”。一个门既要能输出高电平，也要能输出低电平，因此<strong>必须同时检验两种状态下的电流负载能力，然后取两者的较小值（向下取整）</strong>：</p>
 <div class="formula-block">
@@ -975,12 +2011,70 @@
         </div>
 <figure class="figure-card">
 <img alt="PPT 第 30 页扇出系数高低电平驱动能力双约束不等式" src="../assets/ppt_img/lec04/s030_img1.png"/>
-<figcaption>图 4-8c：PPT 原图（第 30 页）——计算扇出系数 $n$ 必须同时满足低电平灌电流与高电平拉电流双约束不等式组</figcaption>
+<figcaption>图 4-8c：PPT 原图（第 30 页）——计算扇出系数 $n$ 必须同时满足低电平灌电流与高电平<span class="sym-ref" data-sym="I_OH">拉电流</span>双约束不等式组</figcaption>
 </figure>
 <ul>
 <li><strong>输出高电平（拉电流负载）</strong>：前级门向外“吐”出拉电流 $I_{OH}$，平均分给 $N_{OH}$ 个后级负载门的输入端，每个负载门“喝”走高电平输入电流 $I_{IH}$。总拉电流不能超过前级允许的最大值 $|I_{OH(\max)}|$。</li>
 <li><strong>输出低电平（灌电流负载）</strong>：每个后级负载门的输入端会向外“吐”出低电平输入电流 $|I_{IL}|$，全部倒灌进前级门的下管 $T_4$ 里，形成灌电流 $I_{OL}$。总灌电流不能超过前级允许的最大值 $I_{OL(\max)}$，否则 $T_4$ 会退出深饱和导致低电平抬高失效。</li>
 </ul>
+<figure class="figure-card">
+<svg aria-label="拉电流Source与灌电流Sink物理方向对比图" height="190" role="img" viewbox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="190" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">拉电流（Source，输出=1 往外供水）vs 灌电流（Sink，输出=0 往里排水）方向对比</text>
+<rect fill="#ecfdf5" height="138" rx="6" stroke="#10b981" stroke-width="1.4" width="322" x="18" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="179" y="56">拉电流负载（前级输出高电平 1）</text>
+<rect fill="#ffffff" height="44" rx="4" stroke="#059669" stroke-width="1.6" width="76" x="38" y="82"></rect>
+<text fill="#047857" font-size="11" font-weight="bold" text-anchor="middle" x="76" y="108">前级 G0</text>
+<line stroke="#059669" stroke-width="2.6" x1="114" x2="216" y1="104" y2="104"></line>
+<polygon fill="#059669" points="216,104 205,99 205,109"></polygon>
+<text fill="#059669" font-size="11" font-weight="bold" text-anchor="middle" x="165" y="95">IOH (往外吐)</text>
+<rect fill="#ffffff" height="44" rx="4" stroke="#334155" stroke-width="1.6" width="94" x="220" y="82"></rect>
+<text fill="#334155" font-size="10.5" font-weight="bold" text-anchor="middle" x="267" y="100">后级负载们</text>
+<text fill="#047857" font-size="10" text-anchor="middle" x="267" y="116">吸取 NOH·IIH</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="179" y="156">手册 IOH 常标负值（规定流出门外为负）</text>
+<rect fill="#eff6ff" height="138" rx="6" stroke="#3b82f6" stroke-width="1.4" width="322" x="360" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="521" y="56">灌电流负载（前级输出低电平 0）</text>
+<rect fill="#ffffff" height="44" rx="4" stroke="#2563eb" stroke-width="1.6" width="76" x="380" y="82"></rect>
+<text fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle" x="418" y="108">前级 G0</text>
+<line stroke="#dc2626" stroke-width="2.6" x1="558" x2="458" y1="104" y2="104"></line>
+<polygon fill="#dc2626" points="458,104 469,99 469,109"></polygon>
+<text fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle" x="508" y="95">IOL (倒灌进来)</text>
+<rect fill="#ffffff" height="44" rx="4" stroke="#334155" stroke-width="1.6" width="94" x="562" y="82"></rect>
+<text fill="#334155" font-size="10.5" font-weight="bold" text-anchor="middle" x="609" y="100">后级负载们</text>
+<text fill="#dc2626" font-size="10" text-anchor="middle" x="609" y="116">吐出 NOL·|IIL|</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="521" y="156">全部灌入前级下管 T4，不得超过 IOL(max)</text>
+</svg>
+<figcaption>图 4-8e：拉电流 $I_{OH}$（高电平向外供流）与灌电流 $I_{OL}$（低电平倒灌回下管）物理方向对比图</figcaption>
+</figure>
+<figure class="figure-card">
+<svg aria-label="扇出系数多负载并联电流叠加与电平拖垮临界图" height="190" role="img" viewbox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="190" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">扇出系数物理极限：多负载并联导致低电平灌电流叠加，超载将抬高 UOL！</text>
+<rect fill="#eff6ff" height="58" rx="6" stroke="#2563eb" stroke-width="1.8" width="96" x="34" y="68"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="82" y="92">前级驱动门</text>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="82" y="112">极限 IOL(max)</text>
+<line stroke="#dc2626" stroke-width="2.6" x1="250" x2="132" y1="97" y2="97"></line>
+<polygon fill="#dc2626" points="132,97 143,92 143,102"></polygon>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="191" y="88">总灌电流 = m·|IIL|</text>
+<line stroke="#334155" stroke-width="2" x1="250" x2="250" y1="54" y2="142"></line>
+<line stroke="#334155" stroke-width="1.6" x1="250" x2="296" y1="54" y2="54"></line>
+<line stroke="#334155" stroke-width="1.6" x1="250" x2="296" y1="97" y2="97"></line>
+<line stroke="#334155" stroke-width="1.6" x1="250" x2="296" y1="142" y2="142"></line>
+<rect fill="#f8fafc" height="28" rx="4" stroke="#64748b" width="92" x="296" y="40"></rect>
+<text fill="#334155" font-size="10.5" text-anchor="middle" x="342" y="58">负载 1 (|IIL|)</text>
+<rect fill="#f8fafc" height="28" rx="4" stroke="#64748b" width="92" x="296" y="83"></rect>
+<text fill="#334155" font-size="10.5" text-anchor="middle" x="342" y="101">负载 2 (|IIL|)</text>
+<rect fill="#f8fafc" height="28" rx="4" stroke="#64748b" width="92" x="296" y="128"></rect>
+<text fill="#334155" font-size="10.5" text-anchor="middle" x="342" y="146">负载 m (|IIL|)</text>
+<rect fill="#fef2f2" height="114" rx="6" stroke="#ef4444" stroke-width="1.4" width="268" x="412" y="42"></rect>
+<text fill="#b91c1c" font-size="11.5" font-weight="bold" text-anchor="middle" x="546" y="64">若挂接太多负载 (m &gt; NO)：</text>
+<text fill="#7f1d1d" font-size="10.5" text-anchor="middle" x="546" y="88">1. T4 被迫退出深饱和区</text>
+<text fill="#7f1d1d" font-size="10.5" text-anchor="middle" x="546" y="108">2. UOL 从 0.3V 抬升超过 0.8V</text>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="546" y="130">3. 全部后级门误判为高电平 1！</text>
+<text fill="#334155" font-size="10.5" text-anchor="middle" x="350" y="176">铁律：扇出系数 NO = min(NOH, NOL)，必须同时卡住高低电平双上限</text>
+</svg>
+<figcaption>图 4-8f：多负载并联导致低电平灌电流叠加及超过扇出系数 $N_O$ 后 $U_{OL}$ 抬高失效机理图</figcaption>
+</figure>
 <div class="example-box">
 <div class="box-title">📝 经典例题 2：74 系列与 74LS 系列扇出系数手算对比</div>
 <p><strong>题目：</strong>查阅 PPT 第 35 页的 TTL 系列参数对比表，已知：</p>
@@ -1057,11 +2151,116 @@
           </li>
 </ul>
 <p>TTL 电路的 $t_{pd}$ 典型值在 $3 \sim 10\text{ ns}$ 左右（例如标准 74 系列约 $9\text{ ns}$，74LS 约 $9.5\text{ ns}$，高速 74S 仅 $3\text{ ns}$，74ALS 约 $4\text{ ns}$）。<strong>$t_{pd}$ 直接决定了数字电路能够稳定工作的最高时钟频率</strong>——延迟越小，芯片跑得越快。</p>
+<figure class="figure-card">
+<svg aria-label="门电路传输延迟时间tPHL与tPLH波形标尺图" height="205" role="img" viewbox="0 0 700 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="205" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">平均传输延迟时间标尺图：从输入 50% 幅度到输出 50% 幅度的时间差</text>
+<text fill="#1d4ed8" font-size="11.5" font-weight="bold" x="28" y="72">输入 ui</text>
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1" x1="80" x2="640" y1="68" y2="68"></line>
+<text fill="#64748b" font-size="10" x="646" y="72">50%</text>
+<polyline fill="none" points="80,88 180,88 210,48 400,48 430,88 630,88" stroke="#2563eb" stroke-width="2.4"></polyline>
+<text fill="#047857" font-size="11.5" font-weight="bold" x="28" y="142">输出 uo</text>
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="1" x1="80" x2="640" y1="138" y2="138"></line>
+<text fill="#64748b" font-size="10" x="646" y="142">50%</text>
+<polyline fill="none" points="80,118 220,118 250,158 450,158 480,118 630,118" stroke="#059669" stroke-width="2.4"></polyline>
+<line stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.4" x1="195" x2="195" y1="68" y2="174"></line>
+<line stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.4" x1="235" x2="235" y1="138" y2="174"></line>
+<line stroke="#dc2626" stroke-width="2" x1="195" x2="235" y1="170" y2="170"></line>
+<text fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle" x="215" y="188">tPHL</text>
+<line stroke="#7c3aed" stroke-dasharray="3,2" stroke-width="1.4" x1="415" x2="415" y1="68" y2="174"></line>
+<line stroke="#7c3aed" stroke-dasharray="3,2" stroke-width="1.4" x1="465" x2="465" y1="138" y2="174"></line>
+<line stroke="#7c3aed" stroke-width="2" x1="415" x2="465" y1="170" y2="170"></line>
+<text fill="#7c3aed" font-size="11" font-weight="bold" text-anchor="middle" x="440" y="188">tPLH</text>
+<text fill="#334155" font-size="11" font-weight="bold" text-anchor="middle" x="565" y="186">tpd = (tPHL + tPLH) / 2</text>
+</svg>
+<figcaption>图 4-8g：反相器传输延迟时间 $t_{PHL}$（高到低）与 $t_{PLH}$（低到高）波形 50% 标尺图</figcaption>
+</figure>
 <!-- 小节 6 -->
-<h2 id="sec-6">6. 特种门电路：OC/OD 门（线与及上拉电阻）与三态门（TS） <span class="exam-tag badge-high">高频必考</span></h2>
+<h2 id="sec-6">6. 特种门电路：OC/OD 门（线与及上拉电阻）与<span class="sym-ref" data-sym="EN">三态门</span>（TS） <span class="exam-tag badge-high">高频必考</span></h2>
 <p>普通门电路（无论是 TTL 的图腾柱输出，还是 CMOS 的互补推挽输出）都有一个共同的死规矩：<strong>输出端绝对不允许直接连在一起（并联）！</strong>为什么？假设门 $G_1$ 输出高电平（上管导通），门 $G_2$ 输出低电平（下管导通），如果你把两根输出线拧在一起，就会在 $+V_{CC} \to G_1\text{ 上管} \to G_2\text{ 下管} \to \text{GND}$ 之间形成一条几乎没有电阻的<strong>电源对地短路通道</strong>，瞬间产生巨大电流，轻则输出变成不伦不类的中间无效电平，重则直接烧毁芯片！</p>
 <p>但在实际系统（比如多芯片共享一根中断信号线、或用译码器驱动共阳极数码管、或做总线通信）中，我们偏偏就需要把多个门的输出挂在同一根线上。为此，工程师发明了两种特种门电路：<strong>OC/OD 门</strong>和<strong>三态门（TS）</strong>。</p>
-<h3>6.1 OC 门（集电极开路）与 OD 门（漏极开路）及其“线与”原理</h3>
+<figure class="figure-card">
+<svg aria-label="普通图腾柱输出门直接并联短路烧毁事故机理图" height="190" role="img" viewbox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="190" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">为什么普通门（图腾柱 / 推挽）输出端绝对禁止直接并联？</text>
+<rect fill="#fef2f2" height="138" rx="6" stroke="#ef4444" stroke-width="1.5" width="430" x="20" y="36"></rect>
+<text fill="#b91c1c" font-size="12" font-weight="bold" text-anchor="middle" x="235" y="56">G1 输出 1 (上管导通) + G2 输出 0 (下管导通) → 电源直通对地短路！</text>
+<text fill="#dc2626" font-size="11" font-weight="bold" text-anchor="middle" x="120" y="76">+VCC (+5V)</text>
+<rect fill="#d1fae5" height="22" rx="4" stroke="#059669" stroke-width="1.6" width="84" x="78" y="82"></rect>
+<text fill="#047857" font-size="10" font-weight="bold" text-anchor="middle" x="120" y="97">G1 上管导通</text>
+<line stroke="#dc2626" stroke-width="3" x1="120" x2="120" y1="104" y2="122"></line>
+<line stroke="#dc2626" stroke-width="3" x1="120" x2="320" y1="122" y2="122"></line>
+<polygon fill="#dc2626" points="230,122 218,117 218,127"></polygon>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="220" y="113">巨大短路电流!</text>
+<rect fill="#dbeafe" height="22" rx="4" stroke="#2563eb" stroke-width="1.6" width="84" x="278" y="128"></rect>
+<text fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle" x="320" y="143">G2 下管导通</text>
+<line stroke="#dc2626" stroke-width="3" x1="320" x2="320" y1="122" y2="128"></line>
+<line stroke="#dc2626" stroke-width="3" x1="320" x2="320" y1="150" y2="162"></line>
+<text fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle" x="320" y="172">GND</text>
+<rect fill="#f8fafc" height="138" rx="6" stroke="#cbd5e1" stroke-width="1.4" width="212" x="470" y="36"></rect>
+<text fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle" x="576" y="60">两大合法并联解法</text>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="576" y="92">1. OC/OD 门（砍掉上管）</text>
+<text fill="#334155" font-size="10" text-anchor="middle" x="576" y="110">只保留下拉管 + 外接上拉 RL</text>
+<text fill="#1d4ed8" font-size="10.5" font-weight="bold" text-anchor="middle" x="576" y="138">2. 三态门（分时高阻 Z）</text>
+<text fill="#334155" font-size="10" text-anchor="middle" x="576" y="156">任一时刻最多只有 1 个门选通</text>
+</svg>
+<figcaption>图 4-9e：普通图腾柱/推挽输出门直接并联导致的电源对地短路烧毁机理与两大合法解法</figcaption>
+</figure>
+<h3>6.1 OC 门（<span class="sym-ref" data-sym="OC">集电极开路</span>）与 OD 门（<span class="sym-ref" data-sym="OD">漏极开路</span>）及其“线与”原理</h3>
+<div class="anim-card" id="ttl-anim-5" data-anim-mode="custom">
+          <div class="box-title">🔥 旗舰动画 ⑤：为什么普通 TTL 绝对禁止输出端直接并联？（OC 门线与救场）</div>
+          <div class="anim-stage">
+            <svg viewBox="0 0 680 295" width="680" height="295" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="680" height="295" fill="#f8fafc" rx="8"/>
+              <!-- Gate 1 -->
+              <rect x="40" y="42" width="160" height="92" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <text x="120" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">门 G1 输出级</text>
+              <text id="a5-g1-st" x="120" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">欲输出 1 (T4 导通)</text>
+              <text x="120" y="116" text-anchor="middle" font-size="11.5" fill="#64748b">连向 VCC (+5V)</text>
+
+              <!-- Gate 2 -->
+              <rect x="40" y="172" width="160" height="92" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+              <text x="120" y="194" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">门 G2 输出级</text>
+              <text id="a5-g2-st" x="120" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">欲输出 0 (T5 导通)</text>
+              <text x="120" y="246" text-anchor="middle" font-size="11.5" fill="#64748b">连向 GND (0V)</text>
+
+              <!-- Junction -->
+              <line x1="200" y1="88" x2="310" y2="88" stroke="#334155" stroke-width="3"/>
+              <line x1="200" y1="218" x2="310" y2="218" stroke="#334155" stroke-width="3"/>
+              <line x1="310" y1="88" x2="310" y2="218" stroke="#334155" stroke-width="3.5"/>
+              <circle cx="310" cy="153" r="6" fill="#dc2626"/>
+              <line x1="310" y1="153" x2="430" y2="153" stroke="#334155" stroke-width="3.5"/>
+
+              <!-- Pull-up RL (shown in OC mode) -->
+              <g id="a5-rl-group" opacity="0.2">
+                <text x="370" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">VCC (+5V)</text>
+                <line x1="370" y1="32" x2="370" y2="60" stroke="#dc2626" stroke-width="3"/>
+                <rect x="356" y="60" width="28" height="46" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="2" data-sym="R_L"/>
+                <text id="a5-rl-lbl" x="404" y="88" font-size="12" font-weight="700" fill="#c2410c" data-sym="R_L">RL = 1kΩ</text>
+                <line x1="370" y1="106" x2="370" y2="153" stroke="#334155" stroke-width="2.5"/>
+              </g>
+
+              <!-- Result Box -->
+              <rect id="a5-res-box" x="430" y="102" width="224" height="102" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+              <text id="a5-res-title" x="542" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">💥 短路大电流爆红！</text>
+              <text id="a5-res-sub1" x="542" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">VCC → G1上管 → G2下管 → GND</text>
+              <text id="a5-res-sub2" x="542" y="182" text-anchor="middle" font-size="12" fill="#7f1d1d">输出电平不定，芯片过热烧毁！</text>
+
+              <path id="a5-short-path" d="M 200 88 L 310 88 L 310 218 L 200 218" fill="none" stroke="#dc2626" stroke-width="5" stroke-dasharray="8 6"/>
+              <path id="a5-oc-path" d="M 370 32 L 370 153 L 310 153 L 310 218 L 200 218" fill="none" stroke="#16a34a" stroke-width="4" stroke-dasharray="8 6" opacity="0"/>
+              <g id="a5-droplets"></g>
+            </svg>
+          </div>
+          <div class="anim-controls">
+            <button type="button" class="anim-btn active" data-a5="ttl-short">❌ 普通推挽 TTL 硬连（G1=1, G2=0 短路）</button>
+            <button type="button" class="anim-btn" data-a5="oc-0">✅ OC 门 + RL 线与（G1=1, G2=0 → Y=0）</button>
+            <button type="button" class="anim-btn" data-a5="oc-1">✅ OC 门 + RL 线与（G1=1, G2=1 → Y=1）</button>
+          </div>
+          <div class="anim-caption" id="a5-caption">
+            <strong>普通 TTL 禁止线与：</strong>门 G1 的上管 <span class="sym-ref" data-sym="T4">T4</span> 想把总线拉到 5V，门 G2 的下管 <span class="sym-ref" data-sym="T5">T5</span> 想把总线拉到 0V，电源通过两只导通的三极管<strong>直接对地短路</strong>，瞬间产生几十毫安大电流烧毁芯片！换成 <span class="sym-ref" data-sym="OC">OC</span> 门砍掉上管 T4 并外接 <span class="sym-ref" data-sym="R_L">R_L</span> 即可安全线与！
+          </div>
+        </div>
+
 <p>解决冲突的思路非常干脆：既然冲突是“一个门往上拉、另一个门往下拽”引起的，那我干脆把输出级的上拉管（TTL 的 $T_3, D_3, R_4$ 或 CMOS 的 PMOS 上拉网络）<strong>直接砍掉不要了</strong>！只留下一个下管（TTL 的 NPN 管 $T_4$ 集电极悬空引出，叫 <strong>OC 门，Open Collector</strong>；CMOS 的 NMOS 管漏极悬空引出，叫 <strong>OD 门，Open Drain</strong>）。</p>
 <p>因为没有内部上拉管，OC/OD 门自己只有“往下拽（输出低电平）”和“松手不管（截止）”两种能力，<strong>自己根本产生不了高电平</strong>！所以使用 OC/OD 门时，<strong>必须在外部通过一个上拉电阻 $R_L$ 接到正电源 $+V_{CC}$</strong>（这正是老师考前反复提醒的：看到 OC 门，第一反应就是必须外接上拉电阻！）。</p>
 <p>把多个 OC/OD 门的输出端直接并联，并共用一个上拉电阻 $R_L$ 接到 $+V_{CC}$，就实现了合法的<strong>“线与（Wired-AND）”</strong>功能：</p>
@@ -1072,6 +2271,35 @@
 <p>例如两个二输入 OC 与非门输出并联，各自先算出 $\overline{AB}$ 和 $\overline{CD}$，线与后得到：
           $$Y = \overline{AB} \cdot \overline{CD} = \overline{AB + CD}$$
           用一个公共电阻就省掉了一级额外的与门/与非门！除此之外，OC/OD 门还有另外两大实用场景：<strong>驱动大电流负载</strong>（如直接驱动继电器线圈、指示灯或数码管段码）和<strong>电平转换</strong>（把上拉电阻接到不同的电源 $+V'_{CC}$，如用 $5\text{ V}$ 逻辑去输出 $12\text{ V}$ 或 $3.3\text{ V}$ 高电平）。</p>
+<figure class="figure-card">
+<svg aria-label="OC和OD门大电流驱动LED与跨电压电平转换应用电路图" height="190" role="img" viewbox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="190" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">OC / OD 门除了“线与”外的两大实战神技：大电流驱动 与 跨电压电平转换</text>
+<rect fill="#ecfdf5" height="138" rx="6" stroke="#10b981" stroke-width="1.4" width="322" x="18" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="179" y="56">① 驱动大电流负载（LED / 继电器）</text>
+<rect fill="#ffffff" height="36" rx="4" stroke="#059669" stroke-width="1.6" width="66" x="42" y="102"></rect>
+<text fill="#047857" font-size="11" font-weight="bold" text-anchor="middle" x="75" y="124">OC 门 ◇</text>
+<line stroke="#334155" stroke-width="2" x1="108" x2="180" y1="120" y2="120"></line>
+<line stroke="#dc2626" stroke-width="2" x1="180" x2="180" y1="74" y2="120"></line>
+<text fill="#dc2626" font-size="11" font-weight="bold" x="190" y="80">+12V / +5V</text>
+<polygon fill="#fef3c7" points="170,92 190,92 180,108" stroke="#d97706" stroke-width="1.6"></polygon>
+<line stroke="#d97706" stroke-width="2" x1="170" x2="190" y1="108" y2="108"></line>
+<text fill="#b45309" font-size="10.5" font-weight="bold" x="198" y="104">LED / 继电器线圈</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="179" y="158">输出=0 时下管饱和吞电流点亮；输出=1 时截止熄灭</text>
+<rect fill="#eff6ff" height="138" rx="6" stroke="#3b82f6" stroke-width="1.4" width="322" x="360" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="521" y="56">② 跨电压电平转换（例如 5V 逻辑 → 12V 输出）</text>
+<rect fill="#ffffff" height="36" rx="4" stroke="#2563eb" stroke-width="1.6" width="76" x="382" y="102"></rect>
+<text fill="#1d4ed8" font-size="11" font-weight="bold" text-anchor="middle" x="420" y="124">5V OC ◇</text>
+<line stroke="#334155" stroke-width="2" x1="458" x2="585" y1="120" y2="120"></line>
+<circle cx="520" cy="120" fill="#2563eb" r="3.5"></circle>
+<line stroke="#dc2626" stroke-width="1.8" x1="520" x2="520" y1="74" y2="120"></line>
+<rect fill="#fef3c7" height="22" stroke="#d97706" stroke-width="1.5" width="16" x="512" y="84"></rect>
+<text fill="#dc2626" font-size="11" font-weight="bold" x="536" y="80">+12V (V'CC)</text>
+<text fill="#1d4ed8" font-size="11" font-weight="bold" x="592" y="124">Y: 0V/12V</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="521" y="158">上拉电阻改接 +12V，即输出 12V 高电平（隔离不反灌）</text>
+</svg>
+<figcaption>图 4-9f：OC/OD 门大电流驱动 LED/继电器与跨电源电平转换（$5\text{ V} \to 12\text{ V}$）电路示意图</figcaption>
+</figure>
 <h3>6.2 OC 门上拉电阻 $R_L$ 取值范围（$R_{L\min} \sim R_{L\max}$）逐行推导</h3>
 <p>外接上拉电阻 $R_L$ 不能随便抓一个就焊上去：<strong>阻值太小，灌电流会烧坏 OC 门下管；阻值太大，高电平压降太大导致输出不够高（同时开关速度变慢）</strong>。下面我们把 $R_{L\min}$ 和 $R_{L\max}$ 的公式逐行推一遍，每一步都讲透物理意义。</p>
 <p>设共有 $n$ 个 OC 门输出并联线与，共同驱动后级 $m$ 个同类负载门（电源电压 $+V_{CC}$）：</p>
@@ -1257,6 +2485,44 @@
 <figcaption>图 4-9d：PPT 原图（第 46 页）——CMOS 三态非门在低电平有效使能 $\overline{E}=0$ 时，上下控制管 $T_1, T_4$ 导通而 $T_2, T_3$ 构成正常反相器</figcaption>
 </figure>
 <p>利用高阻态 $Z$，我们可以把十几个甚至几十个三态门的输出端全部并接在同一根<strong>公用数据总线（Bus）</strong>上，只要用控制信号保证<strong>任意时刻最多只有一个三态门处于选通状态</strong>，其余门全处于高阻态 $Z$（相当于从总线上“隐身断开”），就能实现分时复用总线传输数据，既高速又不会打架！</p>
+<figure class="figure-card">
+<svg aria-label="三态门TS内部等效双开关与高阻态Z断路及总线分时复用示意图" height="205" role="img" viewbox="0 0 700 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="205" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">三态门（TS 门）高阻态 Z 物理本质：上下推挽开关同时断开，从总线上彻底“隐身”</text>
+<rect fill="#ecfdf5" height="154" rx="6" stroke="#10b981" stroke-width="1.4" width="212" x="16" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="122" y="55">EN 有效：正常输出 0 / 1</text>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle" x="122" y="74">+VDD</text>
+<rect fill="#d1fae5" height="22" rx="4" stroke="#059669" width="84" x="80" y="80"></rect>
+<text fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle" x="122" y="95">上拉通 / 断</text>
+<line stroke="#059669" stroke-width="2" x1="122" x2="188" y1="112" y2="112"></line>
+<text fill="#047857" font-size="11" font-weight="bold" x="192" y="116">Y=0/1</text>
+<rect fill="#dbeafe" height="22" rx="4" stroke="#2563eb" width="84" x="80" y="124"></rect>
+<text fill="#1e40af" font-size="10" font-weight="bold" text-anchor="middle" x="122" y="139">下拉断 / 通</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="122" y="172">互补导通，强力驱动总线</text>
+<rect fill="#fef2f2" height="154" rx="6" stroke="#ef4444" stroke-width="1.4" width="212" x="244" y="36"></rect>
+<text fill="#b91c1c" font-size="12" font-weight="bold" text-anchor="middle" x="350" y="55">EN 无效：双管齐断 → 高阻 Z</text>
+<text fill="#94a3b8" font-size="10.5" font-weight="bold" text-anchor="middle" x="350" y="74">+VDD</text>
+<rect fill="#f1f5f9" height="22" rx="4" stroke="#94a3b8" stroke-dasharray="3,2" width="84" x="308" y="80"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="350" y="95">上拉强行断开</text>
+<line stroke="#94a3b8" stroke-dasharray="4,3" stroke-width="2" x1="350" x2="412" y1="112" y2="112"></line>
+<text fill="#dc2626" font-size="11" font-weight="bold" x="416" y="116">Y = Z</text>
+<rect fill="#f1f5f9" height="22" rx="4" stroke="#94a3b8" stroke-dasharray="3,2" width="84" x="308" y="124"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="350" y="139">下拉强行断开</text>
+<text fill="#991b1b" font-size="10" text-anchor="middle" x="350" y="172">接后级 TTL 输入时等效悬空=1！</text>
+<rect fill="#eff6ff" height="154" rx="6" stroke="#3b82f6" stroke-width="1.4" width="212" x="472" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="578" y="55">多门共享总线分时复用</text>
+<rect fill="#d1fae5" height="24" rx="4" stroke="#059669" width="76" x="486" y="74"></rect>
+<text fill="#047857" font-size="10" font-weight="bold" text-anchor="middle" x="524" y="90">门1: EN=1</text>
+<line stroke="#059669" stroke-width="2.2" x1="562" x2="606" y1="86" y2="86"></line>
+<rect fill="#f1f5f9" height="24" rx="4" stroke="#94a3b8" width="76" x="486" y="116"></rect>
+<text fill="#64748b" font-size="10" text-anchor="middle" x="524" y="132">门2: EN=0(Z)</text>
+<line stroke="#94a3b8" stroke-dasharray="3,2" stroke-width="1.6" x1="562" x2="606" y1="128" y2="128"></line>
+<line stroke="#0f172a" stroke-width="2.8" x1="606" x2="606" y1="68" y2="152"></line>
+<text fill="#1d4ed8" font-size="10.5" font-weight="bold" text-anchor="middle" x="644" y="112">BUS 总线</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="578" y="172">轮流发言，高速不打架！</text>
+</svg>
+<figcaption>图 4-9g：三态门（TS 门）高阻态 $Z$ 内部双管断路示意图与多门共享总线分时复用架构</figcaption>
+</figure>
 <div class="pitfall-box">
 <div class="box-title">⚠️ 防坑警示：三态门输出高阻态 $Z$ 接到后级门输入端等于几？（<code>hw04</code> 必考！）</div>
 <p>请务必区分以下两种截然不同的连接场景（这是作业 <code>hw04</code> 第 1 题 4.5 的核心考点）：</p>
@@ -1269,6 +2535,39 @@
 <h2 id="sec-7">7. 多余输入端处理、74 系列命名与 TTL / CMOS 接口兼容 <span class="exam-tag badge-trap">必考陷阱</span></h2>
 <p>实际画电路板时，芯片往往买回来是四输入与非门（比如 74LS20），但你的逻辑表达式只需要 3 个输入端，多出来的第 4 个引脚怎么处理？或者 TTL 和 CMOS 芯片混在一块板子上时怎么接？这两件事在选择题、判断题和 <code>hw04</code> 作业里几乎次次出现。</p>
 <h3>7.1 多余输入端处理全表（TTL vs CMOS 逐门对照）</h3>
+<div class="anim-card" data-anim-mode="circuit" data-captions='["TTL 与非门输入悬空：T1 发射结无通路，等价于输入逻辑 1（高电平），但抗干扰差。","TTL 输入接 10kΩ 电阻接地：10kΩ > R_off(2.5kΩ)，压降抬高到 2V 以上，依然等效为逻辑 1（大坑）！","CMOS 输入悬空：❌ 严禁！CMOS 栅极绝缘阻抗极高，悬空易受静电感应让双管同时导通发热烧毁！"]'>
+  <div class="box-title">🩺 交互动画：多余输入端三大经典接法体检诊断</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 640 195" width="640" height="195" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="640" height="195" fill="#f8fafc" rx="8"/>
+      <text x="320" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">TTL 悬空=1、接大电阻接地=1，而 CMOS 绝对禁止悬空！</text>
+      <rect x="48" y="64" width="160" height="72" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+      <text x="128" y="96" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">待测门输入端</text>
+      <text x="128" y="120" text-anchor="middle" font-size="11.5" fill="#64748b">点击下方切换接法</text>
+      <g data-step="1">
+        <path class="flow-wire" d="M 208 82 L 295 56" fill="none" stroke="#d97706" stroke-width="3"/>
+        <rect x="305" y="36" width="295" height="44" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+        <text x="452" y="62" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b45309">TTL 悬空 → 等效逻辑 1 (建议接+5V)</text>
+      </g>
+      <g data-step="2">
+        <path class="flow-wire" d="M 208 100 L 295 108" fill="none" stroke="#dc2626" stroke-width="3"/>
+        <rect x="305" y="88" width="295" height="44" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>
+        <text x="452" y="114" text-anchor="middle" font-size="12.5" font-weight="800" fill="#dc2626" data-sym="R_off">TTL 接 10kΩ 接地 → 等效 1 (大坑!)</text>
+      </g>
+      <g data-step="3">
+        <path class="flow-wire" d="M 208 118 L 295 160" fill="none" stroke="#b91c1c" stroke-width="3.5"/>
+        <rect x="305" y="140" width="295" height="44" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="452" y="166" text-anchor="middle" font-size="12.5" font-weight="800" fill="#b91c1c">💥 CMOS 悬空 → 严禁！(易烧毁)</text>
+      </g>
+    </svg>
+  </div>
+  <div class="anim-controls">
+    <button type="button" class="anim-btn" data-circuit-switch="1">TTL 悬空</button>
+    <button type="button" class="anim-btn" data-circuit-switch="2">TTL 接 10kΩ 接地</button>
+    <button type="button" class="anim-btn" data-circuit-switch="3">CMOS 悬空 (危险!)</button>
+  </div>
+</div>
+
 <p>处理多余输入端的总原则只有一句话：<strong>不能改变原有逻辑功能，也不能让芯片损坏或产生不确定电平</strong>。下表把所有常用逻辑门在 TTL 和 CMOS 下的处理办法一次性列清楚：</p>
 <div class="table-wrap">
 <table>
@@ -1308,6 +2607,61 @@
 </tbody>
 </table>
 </div>
+<figure class="figure-card">
+<svg aria-label="TTL多余输入端错接后果对比图" height="190" role="img" viewbox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="190" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">TTL 多余输入端错接后果警示：或非门悬空锁死 vs 禁区电阻自激振荡</text>
+<rect fill="#fef2f2" height="138" rx="6" stroke="#ef4444" stroke-width="1.4" width="322" x="18" y="36"></rect>
+<text fill="#b91c1c" font-size="12" font-weight="bold" text-anchor="middle" x="179" y="56">错误 ①：TTL 或非门多余端悬空 / 接高</text>
+<rect fill="#ffffff" height="52" rx="4" stroke="#dc2626" stroke-width="1.6" width="84" x="116" y="74"></rect>
+<text fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle" x="158" y="104">≥1 (NOR)</text>
+<line stroke="#334155" stroke-width="2" x1="60" x2="116" y1="86" y2="86"></line>
+<text fill="#0f172a" font-size="11" x="42" y="90">A</text>
+<line stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2" x1="60" x2="116" y1="114" y2="114"></line>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" x="28" y="118">悬空=1</text>
+<line stroke="#dc2626" stroke-width="2" x1="200" x2="255" y1="100" y2="100"></line>
+<text fill="#dc2626" font-size="11.5" font-weight="bold" x="262" y="104">Y≡0 锁死!</text>
+<text fill="#7f1d1d" font-size="10" text-anchor="middle" x="179" y="156">因为 (A + 1)' = 0，信号 A 被彻底吞掉！</text>
+<rect fill="#fef3c7" height="138" rx="6" stroke="#f59e0b" stroke-width="1.4" width="322" x="360" y="36"></rect>
+<text fill="#b45309" font-size="12" font-weight="bold" text-anchor="middle" x="521" y="56">错误 ②：TTL 接地电阻落在 500Ω~2.5kΩ 禁区</text>
+<rect fill="#ffffff" height="52" rx="4" stroke="#d97706" stroke-width="1.6" width="84" x="458" y="74"></rect>
+<text fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle" x="500" y="104">TTL 门</text>
+<line stroke="#d97706" stroke-width="2" x1="402" x2="458" y1="100" y2="100"></line>
+<text fill="#b45309" font-size="10.5" font-weight="bold" x="372" y="96">1.2kΩ 接地</text>
+<line stroke="#d97706" stroke-width="2" x1="542" x2="595" y1="100" y2="100"></line>
+<text fill="#dc2626" font-size="11" font-weight="bold" x="600" y="104">随机振荡!</text>
+<text fill="#92400e" font-size="10" text-anchor="middle" x="521" y="156">ui ≈ 1.2V 卡在放大区，温度/噪声一碰就乱跳！</text>
+</svg>
+<figcaption>图 4-11b：TTL 多余输入端错接后果对比——或非门悬空导致输出锁死为 0，中间禁区电阻导致自激振荡</figcaption>
+</figure>
+<figure class="figure-card">
+<svg aria-label="CMOS多余输入端严禁悬空与异或门严禁并联错接后果图" height="190" role="img" viewbox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="190" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">CMOS 多余端与异或门两大必考禁忌：CMOS 严禁悬空，异或门严禁并联！</text>
+<rect fill="#fef2f2" height="138" rx="6" stroke="#ef4444" stroke-width="1.4" width="322" x="18" y="36"></rect>
+<text fill="#b91c1c" font-size="12" font-weight="bold" text-anchor="middle" x="179" y="56">禁忌 ①：CMOS 输入端悬空（感应静电！）</text>
+<rect fill="#ffffff" height="48" rx="4" stroke="#dc2626" stroke-width="1.6" width="84" x="128" y="76"></rect>
+<text fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle" x="170" y="104">74HC 门</text>
+<line stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2" x1="68" x2="128" y1="100" y2="100"></line>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" x="28" y="96">悬空引脚</text>
+<text fill="#dc2626" font-size="10" x="28" y="114">(高阻天线)</text>
+<text fill="#991b1b" font-size="10" text-anchor="middle" x="179" y="148">感应浮空电压 → 上下管同时半导通发热</text>
+<text fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle" x="179" y="164">严重时静电击穿 SiO2 栅氧化层永久报废！</text>
+<rect fill="#fef3c7" height="138" rx="6" stroke="#f59e0b" stroke-width="1.4" width="322" x="360" y="36"></rect>
+<text fill="#b45309" font-size="12" font-weight="bold" text-anchor="middle" x="521" y="56">禁忌 ②：异或门 / 同或门输入端并联</text>
+<rect fill="#ffffff" height="48" rx="4" stroke="#d97706" stroke-width="1.6" width="84" x="468" y="76"></rect>
+<text fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle" x="510" y="104">=1 (XOR)</text>
+<line stroke="#334155" stroke-width="2" x1="400" x2="468" y1="88" y2="88"></line>
+<line stroke="#d97706" stroke-width="2" x1="426" x2="426" y1="88" y2="112"></line>
+<line stroke="#d97706" stroke-width="2" x1="426" x2="468" y1="112" y2="112"></line>
+<text fill="#0f172a" font-size="11" font-weight="bold" x="382" y="92">A</text>
+<line stroke="#dc2626" stroke-width="2" x1="552" x2="600" y1="100" y2="100"></line>
+<text fill="#dc2626" font-size="11" font-weight="bold" x="606" y="104">Y≡0!</text>
+<text fill="#92400e" font-size="10" text-anchor="middle" x="521" y="148">A ⊕ A = 0（同或 A ⊙ A = 1），信号彻底毁灭！</text>
+<text fill="#b45309" font-size="10" font-weight="bold" text-anchor="middle" x="521" y="164">正确：异或多余端接地(0)，同或多余端接电源(1)</text>
+</svg>
+<figcaption>图 4-11c：CMOS 多余输入端严禁悬空（防静电击穿/直通）与异或门严禁并联（防 $A \oplus A=0$）后果图</figcaption>
+</figure>
 <div class="example-box">
 <div class="box-title">📝 经典例题 4：TTL 与 CMOS 悬空及电阻接地速判</div>
 <p><strong>题目：</strong>判断下列四种接法的输出逻辑电平（高电平 <code>1</code>、低电平 <code>0</code> 或错误/高阻态）：</p>
@@ -1370,7 +2724,77 @@
 <img alt="PPT 第 3 页 74LS00 四与非门 DIP-14 芯片立体封装透视图" src="../assets/ppt_img/lec04/s003_img1.png"/>
 <figcaption>图 4-11a：PPT 原图（第 3 页）——74 系列四 2 输入与非门 14 引脚双列直插（DIP-14）实物透视图（左端缺口 Notch 旁为 1 脚）</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="74系列芯片型号命名拆解与DIP14引脚电源地定位图" height="190" role="img" viewbox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="190" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">74 系列芯片命名拆解与 DIP-14 电源/地对角分布铁律</text>
+<rect fill="#eff6ff" height="138" rx="6" stroke="#3b82f6" stroke-width="1.4" width="332" x="16" y="36"></rect>
+<text fill="#1d4ed8" font-size="12" font-weight="bold" text-anchor="middle" x="182" y="56">型号密码拆解：以 74LS00 / 74HCT04 为例</text>
+<rect fill="#dbeafe" height="36" rx="4" stroke="#2563eb" width="64" x="36" y="72"></rect>
+<text fill="#1e40af" font-size="13" font-weight="bold" text-anchor="middle" x="68" y="95">74</text>
+<rect fill="#fef3c7" height="36" rx="4" stroke="#d97706" width="96" x="112" y="72"></rect>
+<text fill="#b45309" font-size="13" font-weight="bold" text-anchor="middle" x="160" y="95">LS / HCT</text>
+<rect fill="#d1fae5" height="36" rx="4" stroke="#059669" width="96" x="220" y="72"></rect>
+<text fill="#047857" font-size="13" font-weight="bold" text-anchor="middle" x="268" y="95">00 / 04</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="68" y="128">74=民用</text>
+<text fill="#1e40af" font-size="10" text-anchor="middle" x="68" y="142">54=军用</text>
+<text fill="#92400e" font-size="10" text-anchor="middle" x="160" y="128">工艺子系列</text>
+<text fill="#92400e" font-size="10" text-anchor="middle" x="160" y="142">(HCT兼容TTL)</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="268" y="128">逻辑功能号</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="268" y="142">(00与非/04非)</text>
+<rect fill="#ecfdf5" height="138" rx="6" stroke="#10b981" stroke-width="1.4" width="322" x="362" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="523" y="56">DIP-14 逆时针数脚（面对芯片缺口朝左）</text>
+<rect fill="#334155" height="54" rx="4" width="180" x="433" y="78"></rect>
+<text fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" x="523" y="109">74LS00 (缺口在左)</text>
+<text fill="#dc2626" font-size="10.5" font-weight="bold" x="433" y="72">14: +VCC (+5V)</text>
+<text fill="#475569" font-size="10.5" x="572" y="72">8: 输出</text>
+<text fill="#475569" font-size="10.5" x="433" y="148">1: 输入</text>
+<text fill="#2563eb" font-size="10.5" font-weight="bold" x="562" y="148">7: GND (0V)</text>
+<text fill="#065f46" font-size="10" text-anchor="middle" x="523" y="166">口诀：左下 1 脚逆时针数，7 脚接地，14 脚接电源！</text>
+</svg>
+<figcaption>图 4-11d：74 系列芯片前缀/工艺/功能后缀拆解与 DIP-14 引脚电源/地对角定位图</figcaption>
+</figure>
 <h3>7.3 TTL 与 CMOS 互连的电平与电流匹配问题</h3>
+<div class="anim-card" data-anim-mode="circuit" data-captions='["TTL 驱动 CMOS：74LS 高电平仅 2.7V < 74HC 门槛 3.5V！必须外接上拉电阻把高电平拉到 3.5V+，或换用 74HCT！","CMOS 驱动 TTL：74HC 可直推 1 个 74LS；但老式 CD4000 灌电流不足 0.4mA，必须加 CD4049/CD4050 缓冲器！"]'>
+  <div class="box-title">🔌 交互动画：TTL ↔ CMOS (5V 共电源) 电平与电流接口匹配</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 640 195" width="640" height="195" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="640" height="195" fill="#f8fafc" rx="8"/>
+      <text x="320" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">TTL 驱动 CMOS 看“电压”，CMOS 驱动 TTL 看“电流”</text>
+      <g data-step="1">
+        <rect x="35" y="42" width="145" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+        <text x="107" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">74LS (TTL)</text>
+        <text x="107" y="90" text-anchor="middle" font-size="11" fill="#1e40af">VOH(min)=2.7V</text>
+        <path class="flow-wire" d="M 180 73 L 265 73" fill="none" stroke="#d97706" stroke-width="3"/>
+        <rect x="265" y="42" width="150" height="62" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+        <text x="340" y="68" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309" data-sym="R_L">加 2kΩ 上拉电阻</text>
+        <text x="340" y="90" text-anchor="middle" font-size="11" fill="#92400e">或换用 74HCT</text>
+        <path class="flow-wire" d="M 415 73 L 470 73" fill="none" stroke="#15803d" stroke-width="3"/>
+        <rect x="470" y="42" width="135" height="62" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1.8"/>
+        <text x="537" y="68" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803d">74HC (CMOS)</text>
+        <text x="537" y="90" text-anchor="middle" font-size="11" fill="#065f46">VIH(min)=3.5V</text>
+      </g>
+      <g data-step="2">
+        <rect x="35" y="118" width="145" height="62" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="1.8"/>
+        <text x="107" y="144" text-anchor="middle" font-size="12.5" font-weight="800" fill="#15803d">CD4000 CMOS</text>
+        <text x="107" y="166" text-anchor="middle" font-size="11" fill="#065f46">灌电流 &lt; 0.4mA</text>
+        <path class="flow-wire" d="M 180 149 L 265 149" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <rect x="265" y="118" width="150" height="62" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+        <text x="340" y="144" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">加 CD4049/4050</text>
+        <text x="340" y="166" text-anchor="middle" font-size="11" fill="#1e40af">大电流缓冲器</text>
+        <path class="flow-wire" d="M 415 149 L 470 149" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <rect x="470" y="118" width="135" height="62" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+        <text x="537" y="144" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1d4ed8">74LS (TTL)</text>
+        <text x="537" y="166" text-anchor="middle" font-size="11" fill="#1e40af">吞吐大电流 I_IL</text>
+      </g>
+    </svg>
+  </div>
+  <div class="anim-controls">
+    <button type="button" class="anim-btn" data-circuit-switch="1">TTL → CMOS（抬电压）</button>
+    <button type="button" class="anim-btn" data-circuit-switch="2">CMOS → TTL（扩电流）</button>
+  </div>
+</div>
+
 <p>当一块电路板上同时有 74LS（TTL）和 74HC（CMOS）芯片，且统一使用 $+5\text{ V}$ 电源时，谁驱动谁往往会出问题：</p>
 <ol>
 <li><strong>TTL（74LS）驱动 CMOS（74HC）——电平不够！</strong>
@@ -1415,6 +2839,27 @@
 <text fill="#047857" font-size="10" font-weight="bold" text-anchor="middle" x="521" y="158">方案：加 CD4049/4050 缓冲器 或 用 74HC</text>
 </svg>
 <figcaption>图 4-12：TTL 与 CMOS 互连电平与电流匹配接口图——TTL 驱 CMOS 靠上拉/74HCT，CMOS 驱 TTL 靠缓冲器</figcaption>
+</figure>
+<figure class="figure-card">
+<svg aria-label="TTL驱动CMOS电压抬升波形对比图" height="190" role="img" viewbox="0 0 700 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#ffffff" height="190" rx="8" stroke="#e2e8f0" stroke-width="1" width="700" x="0" y="0"></rect>
+<text fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle" x="350" y="22">TTL (74LS) 驱动 CMOS (74HC) 电压抬升对比：为什么必须加 2.2kΩ 上拉电阻？</text>
+<rect fill="#fef2f2" height="138" rx="6" stroke="#ef4444" stroke-width="1.4" width="322" x="18" y="36"></rect>
+<text fill="#b91c1c" font-size="12" font-weight="bold" text-anchor="middle" x="179" y="56">直接硬连（无上拉）：高电平落入禁区！</text>
+<line stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.4" x1="40" x2="318" y1="82" y2="82"></line>
+<text fill="#dc2626" font-size="10" x="44" y="77">74HC 高电平门槛 VIH(min) = 3.5V</text>
+<polyline fill="none" points="48,144 100,144 115,104 235,104 250,144 305,144" stroke="#f59e0b" stroke-width="2.5"></polyline>
+<text fill="#b45309" font-size="10.5" font-weight="bold" text-anchor="middle" x="175" y="122">74LS 最坏 VOH = 2.7V (达不到3.5V!)</text>
+<text fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle" x="179" y="162">后级 74HC 认不出逻辑 1，系统误动作！</text>
+<rect fill="#ecfdf5" height="138" rx="6" stroke="#10b981" stroke-width="1.4" width="322" x="360" y="36"></rect>
+<text fill="#047857" font-size="12" font-weight="bold" text-anchor="middle" x="521" y="56">加 +5V 上拉电阻 (2.2kΩ)：稳稳拉到 5V！</text>
+<line stroke="#059669" stroke-dasharray="4,3" stroke-width="1.4" x1="382" x2="660" y1="82" y2="82"></line>
+<text fill="#059669" font-size="10" x="386" y="77">74HC 高电平门槛 VIH(min) = 3.5V</text>
+<polyline fill="none" points="390,144 442,144 457,68 577,68 592,144 647,144" stroke="#059669" stroke-width="2.5"></polyline>
+<text fill="#047857" font-size="10.5" font-weight="bold" text-anchor="middle" x="517" y="102">上拉电阻拉满至 ≈ 5.0V (远超 3.5V!)</text>
+<text fill="#065f46" font-size="10" font-weight="bold" text-anchor="middle" x="521" y="162">74HC 栅极无直流电流，高电平被轻松拉到 +5V</text>
+</svg>
+<figcaption>图 4-12b：74LS 驱动 74HC 时加外接上拉电阻前后的输出高电平波形对比图</figcaption>
 </figure>
 <!-- 小节 8 -->
 <h2 id="sec-8">8. 互动小实验室：CMOS 通断与 OC 上拉 / 悬空诊断</h2>
@@ -1736,6 +3181,8 @@
 <script src="../assets/katex/auto-render.min.js"></script>
 <script src="../assets/search_index.js"></script>
 <script src="../assets/app.js"></script>
+<script src="../assets/interactive_engine.js"></script>
+
 <script>
     (function () {
       var tabCmos = document.getElementById("lec04-tab-cmos");
@@ -1867,6 +3314,343 @@
         });
       });
       diagOut.innerHTML = diagMap["ttl-float"];
+    })();
+  </script>
+<script>
+    (function () {
+      "use strict";
+
+      /* Lightweight SVG Path Droplet Animator */
+      var activePaths = [];
+      function spawnDroplets(groupEl, pathEl, count, color) {
+        if (!groupEl || !pathEl) return;
+        groupEl.innerHTML = "";
+        var totalLen = pathEl.getTotalLength ? pathEl.getTotalLength() : 100;
+        var items = [];
+        for (var i = 0; i < count; i++) {
+          var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("r", "5.5");
+          c.setAttribute("fill", color);
+          c.setAttribute("stroke", "#ffffff");
+          c.setAttribute("stroke-width", "1.5");
+          groupEl.appendChild(c);
+          items.push({ el: c, offset: i / count });
+        }
+        activePaths.push({ path: pathEl, len: totalLen, items: items, speed: 0.0045 });
+      }
+
+      var tickPhase = 0;
+      function animLoop() {
+        tickPhase = (tickPhase + 1) % 100000;
+        for (var i = 0; i < activePaths.length; i++) {
+          var entry = activePaths[i];
+          if (!entry.path || entry.path.getAttribute("opacity") === "0") {
+            entry.items.forEach(function (it) { it.el.setAttribute("opacity", "0"); });
+            continue;
+          }
+          for (var j = 0; j < entry.items.length; j++) {
+            var it = entry.items[j];
+            it.el.setAttribute("opacity", "1");
+            var t = (it.offset + tickPhase * entry.speed) % 1;
+            var pt = entry.path.getPointAtLength(t * entry.len);
+            it.el.setAttribute("cx", pt.x.toFixed(1));
+            it.el.setAttribute("cy", pt.y.toFixed(1));
+          }
+        }
+        window.requestAnimationFrame(animLoop);
+      }
+      window.requestAnimationFrame(animLoop);
+
+      /* ---------- Anim 1: BJT Water Tap ---------- */
+      var a1Slider = document.getElementById("a1-slider");
+      var a1Val = document.getElementById("a1-slider-val");
+      var a1BtnOff = document.getElementById("a1-btn-off");
+      var a1BtnOn = document.getElementById("a1-btn-on");
+      var a1Drops = document.getElementById("a1-droplets");
+      var a1PathIb = document.getElementById("a1-path-ib");
+      var a1PathIc = document.getElementById("a1-path-ic");
+
+      function updateA1(ub) {
+        a1Val.textContent = ub.toFixed(1) + " V";
+        document.getElementById("a1-vin-text").textContent = "uB = " + ub.toFixed(1) + " V";
+        a1BtnOff.classList.toggle("active", ub < 0.7);
+        a1BtnOn.classList.toggle("active", ub >= 2.0);
+
+        if (ub < 0.7) {
+          document.getElementById("a1-ib-text").textContent = "IB = 0.00 mA (阀门关闭)";
+          document.getElementById("a1-ic-text").textContent = "IC = 0.00 mA (主路截断)";
+          document.getElementById("a1-state-text").textContent = "状态：截止区 (OFF)";
+          document.getElementById("a1-vo-text").textContent = "vO = 5.00 V (逻辑 1)";
+          a1PathIb.setAttribute("opacity", "0");
+          a1PathIc.setAttribute("opacity", "0");
+          document.getElementById("a1-caption").innerHTML = "<strong>截止状态：</strong>u_B = " + ub.toFixed(1) + "V &lt; 0.7V，阀门关闭，没有基极电流 I_B，主路 I_C = 0，输出稳在高电平 5.0V（逻辑 1）。";
+        } else {
+          var ib = (ub - 0.7) / 10.0;
+          var ic = Math.min(4.8, ib * 50);
+          var vo = Math.max(0.2, 5.0 - ic * 1.0);
+          var sat = vo <= 0.25;
+          document.getElementById("a1-ib-text").textContent = "IB = " + ib.toFixed(2) + " mA (拧开阀门)";
+          document.getElementById("a1-ic-text").textContent = "IC = " + ic.toFixed(2) + " mA (大水流倾泻)";
+          document.getElementById("a1-state-text").textContent = sat ? "状态：饱和导通 (ON)" : "状态：过渡放大区";
+          document.getElementById("a1-vo-text").textContent = "vO = " + vo.toFixed(2) + (sat ? " V (逻辑 0)" : " V (过渡)");
+          a1PathIb.setAttribute("opacity", "0.85");
+          a1PathIc.setAttribute("opacity", "0.9");
+          document.getElementById("a1-caption").innerHTML = sat
+            ? "<strong>饱和导通：</strong>仅用 " + ib.toFixed(2) + " mA 微弱基极电流就彻底拧开主阀门，4.80 mA 巨大集电极电流直奔 GND，把输出电压拉低到 0.20 V（硬低电平 0）！"
+            : "<strong>正在开启：</strong>u_B 刚越过 0.7V，阀门开了一半，继续调高 u_B 就能彻底饱和到 0.2V！";
+        }
+      }
+      spawnDroplets(a1Drops, a1PathIc, 5, "#ef4444");
+      a1Slider.addEventListener("input", function () { updateA1(parseFloat(a1Slider.value)); });
+      a1BtnOff.addEventListener("click", function () { a1Slider.value = 0; updateA1(0); });
+      a1BtnOn.addEventListener("click", function () { a1Slider.value = 5; updateA1(5); });
+      updateA1(0);
+
+      /* ---------- Anim 2: NMOS/PMOS 4.3V Pinch-off ---------- */
+      var a2Modes = {
+        "nmos-5": {
+          title: "单 NMOS 横放传输开关（G = 5V，输入 5V）",
+          vin: "输入 vI = 5.0V", vg: "栅极 G = 5.0 V", type: "NMOS 导电沟道 (夹断!)",
+          left: "D (5V)", right: "S (4.3V)", vo: "输出 vO = 4.30 V", ugs: "uGS = 5.0 - 4.3 = 0.7V (夹断!)",
+          rule: "夹断原因：右侧电位低所以是 S，升到 4.3V 时 uGS=0.7V=VTN 沟道消失！",
+          barW: 70, barColor: "#f87171", flowOp: "0.35",
+          cap: "<strong>单 NMOS 传 5V 卡在 4.3V：</strong>因为没有接地，谁电位低谁是源极 S！随着电容充电到 4.3V，u_GS 缩水到 0.7V 阈值以下，开关提前断开！"
+        },
+        "nmos-0": {
+          title: "单 NMOS 横放传输开关（G = 5V，输入 0V）",
+          vin: "输入 vI = 0.0V", vg: "栅极 G = 5.0 V", type: "NMOS 满幅沟道 (畅通)",
+          left: "S (0V)", right: "D (→0V)", vo: "输出 vO = 0.00 V", ugs: "uGS = 5.0 - 0.0 = 5.0V (全开!)",
+          rule: "无损原因：左侧输入 0V 电位最低，左侧就是 S，uGS 始终满格 5V！",
+          barW: 150, barColor: "#38bdf8", flowOp: "0.9",
+          cap: "<strong>单 NMOS 传 0V 满分通过：</strong>左边是 0V，所以左边自动当 S 极！u_GS 恒定等于 5V，沟道粗壮畅通，电容直接放完电到 0.00V！"
+        },
+        "pmos-0": {
+          title: "单 PMOS 横放传输开关（G = 0V，输入 0V）",
+          vin: "输入 vI = 0.0V", vg: "栅极 G = 0.0 V", type: "PMOS 导电沟道 (夹断!)",
+          left: "D (0V)", right: "S (0.7V)", vo: "输出 vO = 0.70 V", ugs: "uSG = 0.7 - 0.0 = 0.7V (夹断!)",
+          rule: "对偶陷阱：PMOS 谁电位高谁是 S，传 0V 时降到 |VTP|=0.7V 就夹断！",
+          barW: 70, barColor: "#fb923c", flowOp: "0.35",
+          cap: "<strong>单 PMOS 传 0V 卡在 0.7V：</strong>PMOS 与 NMOS 刚好对偶，传 5V 满分无损，传 0V 降到 0.7V 时因 |u_GS| ≤ |V_TP| 提前夹断！"
+        },
+        "cmos-5": {
+          title: "CMOS 并联传输门（NMOS + PMOS 互补传 5V）",
+          vin: "输入 vI = 5.0V", vg: "GN=5V, GP=0V", type: "PMOS 接力顶满 5.0V！",
+          left: "PMOS S=5V", right: "D→5.0V", vo: "输出 vO = 5.00 V", ugs: "PMOS 全程导通，无阈值损失！",
+          rule: "互补完美：NMOS 在 4.3V 熄火后，并联的 PMOS 全程接力直冲 5.00V！",
+          barW: 150, barColor: "#22c55e", flowOp: "0.95",
+          cap: "<strong>CMOS 传输门传 5V 满分：</strong>NMOS 传到 4.3V 夹断不要紧，并联的 PMOS 传高电平完全不掉压，稳稳充到 5.00 V！"
+        },
+        "cmos-0": {
+          title: "CMOS 并联传输门（NMOS + PMOS 互补传 0V）",
+          vin: "输入 vI = 0.0V", vg: "GN=5V, GP=0V", type: "NMOS 接力拉到 0.0V！",
+          left: "NMOS S=0V", right: "D→0.0V", vo: "输出 vO = 0.00 V", ugs: "NMOS 全程导通，直降 0.00V！",
+          rule: "互补完美：PMOS 在 0.7V 熄火后，并联的 NMOS 接力放光电荷到 0.00V！",
+          barW: 150, barColor: "#22c55e", flowOp: "0.95",
+          cap: "<strong>CMOS 传输门传 0V 满分：</strong>PMOS 降到 0.7V 夹断后，并联的 NMOS 接力拉到 0.00V，实现 0V~5V 全摆幅无损传输！"
+        }
+      };
+      var a2Path = document.getElementById("a2-flow-path");
+      spawnDroplets(document.getElementById("a2-droplets"), a2Path, 4, "#0284c7");
+
+      function setA2(key) {
+        var m = a2Modes[key];
+        if (!m) return;
+        document.getElementById("a2-mode-title").textContent = m.title;
+        document.getElementById("a2-vin-lbl").textContent = m.vin;
+        document.getElementById("a2-vg-lbl").textContent = m.vg;
+        document.getElementById("a2-mos-type").textContent = m.type;
+        document.getElementById("a2-left-role").textContent = m.left;
+        document.getElementById("a2-right-role").textContent = m.right;
+        document.getElementById("a2-vo-lbl").textContent = m.vo;
+        document.getElementById("a2-ugs-lbl").textContent = m.ugs;
+        document.getElementById("a2-rule-lbl").textContent = m.rule;
+        var bar = document.getElementById("a2-channel-bar");
+        bar.setAttribute("width", String(m.barW));
+        bar.setAttribute("fill", m.barColor);
+        a2Path.setAttribute("opacity", m.flowOp);
+        document.getElementById("a2-caption").innerHTML = m.cap;
+      }
+      document.querySelectorAll("[data-a2]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[data-a2]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          setA2(b.getAttribute("data-a2"));
+        });
+      });
+
+      /* ---------- Anim 3: T1 Current Steering + R Slider ---------- */
+      var a3RSlider = document.getElementById("a3-rslider");
+      var a3PathL = document.getElementById("a3-path-left");
+      var a3PathR = document.getElementById("a3-path-right");
+      spawnDroplets(document.getElementById("a3-droplets"), a3PathL, 4, "#0284c7");
+      spawnDroplets(document.getElementById("a3-droplets"), a3PathR, 4, "#ef4444");
+
+      function updateA3ByR(r) {
+        document.getElementById("a3-rval").textContent = r + " Ω";
+        document.getElementById("a3-rbox-txt").textContent = "R = " + r + " Ω";
+        var zoneEl = document.getElementById("a3-rzone");
+        var yBox = document.getElementById("a3-y-box");
+        if (r <= 500) {
+          var va = (r * 0.0004).toFixed(2);
+          document.getElementById("a3-va-lbl").textContent = "A: " + va + "V (0)";
+          document.getElementById("a3-t2-lbl").textContent = "无基极电流 (截止)";
+          document.getElementById("a3-y-lbl").textContent = "Y = 1 (3.4V)";
+          document.getElementById("a3-zone-lbl").textContent = "R ≤ Ron 关门区";
+          zoneEl.className = "lab-badge-ok";
+          zoneEl.textContent = "安全低电平 (R ≤ R_on=500Ω)";
+          yBox.setAttribute("fill", "#dcfce7");
+          yBox.setAttribute("stroke", "#15803d");
+          a3PathL.setAttribute("opacity", "0.9");
+          a3PathR.setAttribute("opacity", "0");
+          document.getElementById("a3-caption").innerHTML = "<strong>关门区 (R ≤ 500Ω)：</strong>电阻很小，I_IL 在电阻上产生的压降只有 " + va + "V，A 端牢牢抢走所有电流，T2 截止，输出 <strong>Y = 1</strong>。";
+        } else if (r < 2500) {
+          var vaMid = (0.6 + (r - 500) * 0.0007).toFixed(2);
+          document.getElementById("a3-va-lbl").textContent = "A: " + vaMid + "V (?)";
+          document.getElementById("a3-t2-lbl").textContent = "微导通 (不稳定!)";
+          document.getElementById("a3-y-lbl").textContent = "Y = 不定区!";
+          document.getElementById("a3-zone-lbl").textContent = "⚠️ 落入禁区";
+          zoneEl.className = "lab-badge-warn";
+          zoneEl.textContent = "⚠️ 禁区！电压落在 0.8V~2.0V";
+          yBox.setAttribute("fill", "#fef3c7");
+          yBox.setAttribute("stroke", "#d97706");
+          a3PathL.setAttribute("opacity", "0.5");
+          a3PathR.setAttribute("opacity", "0.5");
+          document.getElementById("a3-caption").innerHTML = "<strong>危险禁区 (500Ω &lt; R &lt; 2.5kΩ)：</strong>电阻把 A 点电位抬到了 " + vaMid + "V，卡在 0.8V~2.0V 之间的逻辑悬崖！输出完全不可预测，工程中严禁这样接！";
+        } else {
+          document.getElementById("a3-va-lbl").textContent = "A: ≥2.1V (1)";
+          document.getElementById("a3-t2-lbl").textContent = "强电流灌入 (饱和)";
+          document.getElementById("a3-y-lbl").textContent = "Y = 0 (0.2V)";
+          document.getElementById("a3-zone-lbl").textContent = "R ≥ Roff 开门区";
+          zoneEl.className = "lab-badge-danger";
+          zoneEl.textContent = "等效高电平 1 (R ≥ R_off=2.5kΩ)";
+          yBox.setAttribute("fill", "#fee2e2");
+          yBox.setAttribute("stroke", "#dc2626");
+          a3PathL.setAttribute("opacity", "0");
+          a3PathR.setAttribute("opacity", "0.95");
+          document.getElementById("a3-caption").innerHTML = "<strong>开门区 (R ≥ 2.5kΩ)：</strong>考场大坑！虽然接了地，但大电阻把 A 点电压顶到 2.1V 以上，T1 发射结反偏，电流被迫倒向右侧 T2/T5，输出翻转成 <strong>Y = 0</strong>！";
+        }
+      }
+      a3RSlider.addEventListener("input", function () { updateA3ByR(parseInt(a3RSlider.value, 10)); });
+      document.querySelectorAll("[data-a3]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[data-a3]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          var v = b.getAttribute("data-a3");
+          if (v === "01") { a3RSlider.value = 0; updateA3ByR(0); }
+          else if (v === "11") { a3RSlider.value = 5000; updateA3ByR(5000); document.getElementById("a3-va-lbl").textContent = "A: +5V (1)"; }
+          else { a3RSlider.value = 5000; updateA3ByR(5000); document.getElementById("a3-va-lbl").textContent = "A: 悬空 (=1)"; document.getElementById("a3-rbox-txt").textContent = "悬空 ∞ Ω"; }
+        });
+      });
+
+      /* ---------- Anim 4: Totem-Pole + Fan-out N Slider ---------- */
+      var a4Mode = 0;
+      var a4NSlider = document.getElementById("a4-nslider");
+      var a4Btn0 = document.getElementById("a4-btn-0");
+      var a4Btn1 = document.getElementById("a4-btn-1");
+      var a4PathSink = document.getElementById("a4-path-sink");
+      var a4PathSrc = document.getElementById("a4-path-src");
+      spawnDroplets(document.getElementById("a4-droplets"), a4PathSink, 5, "#16a34a");
+
+      function updateA4() {
+        var n = parseInt(a4NSlider.value, 10);
+        document.getElementById("a4-nval").textContent = "N = " + n;
+        document.getElementById("a4-n-lbl").textContent = "后级负载门数量 N = " + n;
+        if (a4Mode === 0) {
+          a4PathSink.setAttribute("opacity", "0.9");
+          a4PathSrc.setAttribute("opacity", "0");
+          var iol = n * 0.4;
+          var vol = 0.14 + n * 0.025;
+          document.getElementById("a4-iol-lbl").textContent = "灌电流 IOL = " + n + " × 0.4 = " + iol.toFixed(1) + " mA";
+          var volEl = document.getElementById("a4-vol-lbl");
+          if (n <= 10) {
+            volEl.setAttribute("fill", "#15803d");
+            volEl.textContent = "VOL = " + vol.toFixed(2) + " V (≤ 0.4V 合格)";
+            document.getElementById("a4-caption").innerHTML = "<strong>扇出安全 (N=" + n + " ≤ 10)：</strong>总灌电流 " + iol.toFixed(1) + " mA 在下管承受范围内，V_OL = " + vol.toFixed(2) + " V ≤ 0.4V，后级能可靠识别为逻辑 0。";
+          } else {
+            volEl.setAttribute("fill", "#dc2626");
+            volEl.textContent = "🚨 VOL = " + vol.toFixed(2) + " V (> 0.4V 爆红!)";
+            document.getElementById("a4-caption").innerHTML = "<strong style='color:#dc2626;'>🚨 扇出过载爆红 (N=" + n + " &gt; 10)！</strong>灌进下管 T5 的电流太大，把输出低电平抬高到 " + vol.toFixed(2) + " V（越过 0.4V 合格线），抗干扰容限暴跌甚至逻辑出错！";
+          }
+        } else {
+          a4PathSink.setAttribute("opacity", "0");
+          a4PathSrc.setAttribute("opacity", "0.9");
+          var ioh = n * 20;
+          var voh = Math.max(2.0, 3.5 - n * 0.04);
+          document.getElementById("a4-iol-lbl").textContent = "拉电流 IOH = " + n + " × 20μA = " + ioh + " μA";
+          document.getElementById("a4-vol-lbl").setAttribute("fill", "#1d4ed8");
+          document.getElementById("a4-vol-lbl").textContent = "VOH = " + voh.toFixed(2) + " V (≥ 2.4V 合格)";
+          document.getElementById("a4-caption").innerHTML = "<strong>上管拉电流 (Y=1)：</strong>T4 导通向后级推出电流，74LS 高电平输入漏流极小（20μA/门），因此高电平扇出一般足够，瓶颈主要在低电平灌电流！";
+        }
+      }
+      a4Btn0.addEventListener("click", function () {
+        a4Mode = 0; a4Btn0.classList.add("active"); a4Btn1.classList.remove("active");
+        document.getElementById("a4-t4-st").textContent = "截止 OFF";
+        document.getElementById("a4-t5-st").textContent = "导通 ON";
+        updateA4();
+      });
+      a4Btn1.addEventListener("click", function () {
+        a4Mode = 1; a4Btn1.classList.add("active"); a4Btn0.classList.remove("active");
+        document.getElementById("a4-t4-st").textContent = "导通 ON";
+        document.getElementById("a4-t5-st").textContent = "截止 OFF";
+        updateA4();
+      });
+      a4NSlider.addEventListener("input", updateA4);
+      updateA4();
+
+      /* ---------- Anim 5: TTL Short vs OC Wired-AND ---------- */
+      var a5Short = document.getElementById("a5-short-path");
+      var a5Oc = document.getElementById("a5-oc-path");
+      spawnDroplets(document.getElementById("a5-droplets"), a5Short, 5, "#dc2626");
+
+      document.querySelectorAll("[data-a5]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[data-a5]").forEach(function (x) { x.classList.remove("active"); });
+          b.classList.add("active");
+          var mode = b.getAttribute("data-a5");
+          var rlGrp = document.getElementById("a5-rl-group");
+          var resBox = document.getElementById("a5-res-box");
+          if (mode === "ttl-short") {
+            rlGrp.setAttribute("opacity", "0.2");
+            a5Short.setAttribute("opacity", "1");
+            a5Oc.setAttribute("opacity", "0");
+            resBox.setAttribute("fill", "#fef2f2");
+            resBox.setAttribute("stroke", "#dc2626");
+            document.getElementById("a5-g1-st").textContent = "欲输出 1 (T4 导通)";
+            document.getElementById("a5-g2-st").textContent = "欲输出 0 (T5 导通)";
+            document.getElementById("a5-res-title").textContent = "💥 短路大电流爆红！";
+            document.getElementById("a5-res-title").setAttribute("fill", "#dc2626");
+            document.getElementById("a5-res-sub1").textContent = "VCC → G1上管 → G2下管 → GND";
+            document.getElementById("a5-res-sub2").textContent = "输出电平不定，芯片过热烧毁！";
+            document.getElementById("a5-caption").innerHTML = "<strong>普通 TTL 硬连短路：</strong>G1 上管接通 5V，G2 下管接通 0V，两管直接把电源短路，电流爆表烧毁！";
+          } else if (mode === "oc-0") {
+            rlGrp.setAttribute("opacity", "1");
+            a5Short.setAttribute("opacity", "0");
+            a5Oc.setAttribute("opacity", "0.95");
+            resBox.setAttribute("fill", "#dcfce7");
+            resBox.setAttribute("stroke", "#15803d");
+            document.getElementById("a5-g1-st").textContent = "OC 截止 (高阻态)";
+            document.getElementById("a5-g2-st").textContent = "OC 导通 (拉低至0V)";
+            document.getElementById("a5-res-title").textContent = "✅ 安全线与：Y = 0";
+            document.getElementById("a5-res-title").setAttribute("fill", "#15803d");
+            document.getElementById("a5-res-sub1").textContent = "RL 限流保护：I ≈ 4.7mA";
+            document.getElementById("a5-res-sub2").textContent = "任一门为 0，总线稳稳变 0！";
+            document.getElementById("a5-caption").innerHTML = "<strong>OC 门安全线与 (Y=0)：</strong>因为砍掉了上管 T4，上拉电阻 R_L 把电流安全限制在 4.7mA，G2 下管轻松把总线拉到 0V！";
+          } else {
+            rlGrp.setAttribute("opacity", "1");
+            a5Short.setAttribute("opacity", "0");
+            a5Oc.setAttribute("opacity", "0");
+            resBox.setAttribute("fill", "#eff6ff");
+            resBox.setAttribute("stroke", "#1d4ed8");
+            document.getElementById("a5-g1-st").textContent = "OC 截止 (高阻态)";
+            document.getElementById("a5-g2-st").textContent = "OC 截止 (高阻态)";
+            document.getElementById("a5-res-title").textContent = "✅ 安全线与：Y = 1";
+            document.getElementById("a5-res-title").setAttribute("fill", "#1d4ed8");
+            document.getElementById("a5-res-sub1").textContent = "两个下管全截止";
+            document.getElementById("a5-res-sub2").textContent = "总线由上拉电阻 RL 拉高至 +5V！";
+            document.getElementById("a5-caption").innerHTML = "<strong>OC 门安全线与 (Y=1)：</strong>只有当所有 OC 门都输出 1（全部截止）时，上拉电阻 R_L 才把输出端稳稳拉回高电平，完美实现 Y = G1 · G2！";
+          }
+        });
+      });
     })();
   </script>
 </body>

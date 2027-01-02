@@ -119,6 +119,66 @@
 </svg>
 <figcaption>图 8-0：两个首尾相连反相器构成的双稳态正反馈环路与两种稳态自洽机制</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="双稳态两反相器电压传输特性VTC蝴蝶结与电平追逐收敛图" height="205" role="img" viewBox="0 0 640 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="205" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">双稳态物理本质：两反相器 VTC 蝴蝶结与正反馈电平追逐</text>
+<!-- 左侧 VTC 坐标轴 -->
+<line stroke="currentColor" stroke-width="1.5" x1="55" x2="255" y1="175" y2="175"/>
+<line stroke="currentColor" stroke-width="1.5" x1="55" x2="55" y1="175" y2="35"/>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="155" y="194">V1 (Q)</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="32" y="105">V2 (Q̄)</text>
+<!-- 反相器1曲线 V2 = f(V1) -->
+<polyline fill="none" points="60,48 115,48 155,105 195,165 245,165" stroke="#2563eb" stroke-width="2.4"/>
+<!-- 反相器2反曲线 V1 = f(V2) -->
+<polyline fill="none" points="60,165 60,130 155,105 245,80 245,48" stroke="#16a34a" stroke-width="2.4"/>
+<!-- 三个交点 -->
+<circle cx="65" cy="48" fill="#16a34a" r="5"/>
+<text fill="#16a34a" font-size="11" font-weight="700" x="76" y="42">稳态B (0, 1)</text>
+<circle cx="242" cy="165" fill="#2563eb" r="5"/>
+<text fill="#2563eb" font-size="11" font-weight="700" text-anchor="end" x="234" y="156">稳态A (1, 0)</text>
+<circle cx="155" cy="105" fill="#dc2626" r="5"/>
+<text fill="#dc2626" font-size="11" font-weight="700" x="166" y="99">亚稳平衡点 M</text>
+<!-- 右侧追逐过程 -->
+<rect fill="rgba(220,38,38,0.06)" height="135" rx="8" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.4" width="330" x="285" y="40"/>
+<text fill="#dc2626" font-size="12" font-weight="700" x="302" y="62">为什么不会停在中间点 M（2.5V）？</text>
+<text fill="currentColor" font-size="11.5" x="302" y="86">1. 任意热噪声扰动使 V1 略升 +Δv (2.5V → 2.6V)</text>
+<text fill="currentColor" font-size="11.5" x="302" y="108">2. G2 高增益反相放大：V2 猛跌 (2.5V → 1.8V)</text>
+<text fill="currentColor" font-size="11.5" x="302" y="130">3. G1 再次反相放大：V1 冲向满摆幅 VDD (5V)</text>
+<text fill="#2563eb" font-size="11.5" font-weight="700" x="302" y="154">结论：正反馈像山顶滚球，极速跌入 (1,0) 或 (0,1) 稳态！</text>
+</svg>
+<figcaption>图 8-0a：双稳态反相器电压传输特性（VTC）交点与正反馈电平追逐收敛过程</figcaption>
+</figure>
+<div class="anim-card" data-anim-mode="stepper" data-captions='["第1步：两个非门 G1、G2 首尾相连，初始假设处于脆弱平衡点，微弱噪声让 G1 输入略微上升。","第2步：G1 反相放大把输出拉向 0V，这个低电平立刻送入 G2 的输入端。","第3步：G2 看到低电平后猛烈输出高电平 5V，反过来把 G1 输入死死锁在 1。","第4步：正反馈完成多米诺骨牌式锁定！外加推力可将其推翻到另一稳态并再次自锁。"]'>
+  <div class="box-title">🎯 交互动画 1：双稳态正反馈推倒多米诺动画</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 560 190" width="560" height="190" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="560" height="190" fill="#f8fafc" rx="8"/>
+      <rect x="130" y="45" width="90" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="175" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">非门 G1</text>
+      <rect x="330" y="45" width="90" height="44" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="375" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="#924e0e">非门 G2</text>
+      <line x1="220" y1="67" x2="330" y2="67" stroke="#64748b" stroke-width="2"/>
+      <path d="M 420 67 L 470 67 L 470 135 L 90 135 L 90 67 L 130 67" fill="none" stroke="#64748b" stroke-width="2"/>
+      <g data-step="1" data-cumulative>
+        <circle cx="108" cy="67" r="7" fill="#f59e0b"/>
+        <text x="108" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">扰动 +ΔV</text>
+      </g>
+      <g data-step="2" data-cumulative>
+        <line x1="220" y1="67" x2="330" y2="67" stroke="#2563eb" stroke-width="3.5"/>
+        <text x="275" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#2563eb" data-sym="Q">Q = 0 (0V)</text>
+      </g>
+      <g data-step="3" data-cumulative>
+        <path d="M 420 67 L 470 67 L 470 135 L 90 135 L 90 67 L 130 67" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+        <text x="280" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">Q̄ = 1 (5V) 反馈回 G1 死锁！</text>
+      </g>
+      <g data-step="4">
+        <rect x="200" y="96" width="160" height="28" rx="14" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+        <text x="280" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">多米诺自锁完成：稳态 (0, 1)</text>
+      </g>
+    </svg>
+  </div>
+</div>
 <p>不过，两个纯非门首尾相连有个致命缺陷：它虽然能记住 $0$ 或 $1$，但没有对外的控制引脚，上电后随机落入哪一态就再也改不了了，就像一个没有拉链的保险箱。为了能让外部信号随时“往里写 1”或“往里写 0”，我们需要把两个非门升级为两个带有外部控制端的<strong>二输入与非门</strong>或<strong>二输入或非门</strong>——这就是<strong>基本 SR 锁存器（Basic SR Latch）</strong>。</p>
 <h3>1.2 与非门构成的基本 SR 锁存器（低电平有效 $\overline{S_D}, \overline{R_D}$）</h3>
 <p>教材与本讲 PPT 首先介绍的是由两个交叉耦合的<strong>二输入与非门</strong>组成的基本 RS 触发器（更严谨的现代命名是<strong>基本 SR 锁存器</strong>）。先把每个元件的引脚和命名看清楚：</p>
@@ -144,6 +204,33 @@
 <figure class="figure-card">
 <img alt="基本SR锁存器同时撤去低电平的不定态警告" src="../assets/ppt_img/lec08/s005_img3.png"/>
 <figcaption>图 8-1a：PPT 第 5 页重点提示——当 $\overline{R_D}=0, \overline{S_D}=0$ 同时撤去时输出不确定，故必须禁用</figcaption>
+</figure>
+<figure class="figure-card">
+<svg aria-label="与非型基本SR锁存器置1置0保持不定四态信号流图" height="215" role="img" viewBox="0 0 640 215" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="215" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">与非门基本 SR 锁存器（0有效）四态内部信号流全景</text>
+<!-- 框1: 置1 -->
+<rect fill="rgba(22,163,74,0.08)" height="78" rx="6" stroke="#16a34a" stroke-width="1.5" width="290" x="20" y="34"/>
+<text fill="#16a34a" font-size="12" font-weight="700" x="32" y="54">① 置 1：S̄D=0, R̄D=1</text>
+<text fill="currentColor" font-size="11" x="32" y="75">门a见0必出1 → Q=1 → 喂给门b(1,1)出0</text>
+<text fill="#16a34a" font-size="11" font-weight="700" x="32" y="96">结果：Q = 1, Q̄ = 0（稳态锁定）</text>
+<!-- 框2: 清0 -->
+<rect fill="rgba(37,99,235,0.08)" height="78" rx="6" stroke="#2563eb" stroke-width="1.5" width="290" x="330" y="34"/>
+<text fill="#2563eb" font-size="12" font-weight="700" x="342" y="54">② 清 0：S̄D=1, R̄D=0</text>
+<text fill="currentColor" font-size="11" x="342" y="75">门b见0必出1 → Q̄=1 → 喂给门a(1,1)出0</text>
+<text fill="#2563eb" font-size="11" font-weight="700" x="342" y="96">结果：Q = 0, Q̄ = 1（稳态锁定）</text>
+<!-- 框3: 保持 -->
+<rect fill="rgba(100,116,139,0.08)" height="78" rx="6" stroke="#64748b" stroke-width="1.5" width="290" x="20" y="124"/>
+<text fill="currentColor" font-size="12" font-weight="700" x="32" y="144">③ 保持：S̄D=1, R̄D=1</text>
+<text fill="currentColor" font-size="11" x="32" y="165">输入1使两门退化为纯反相器闭环自锁</text>
+<text fill="currentColor" font-size="11" font-weight="700" x="32" y="186">结果：Qn+1 = Qn（原值不动）</text>
+<!-- 框4: 非法 -->
+<rect fill="rgba(220,38,38,0.08)" height="78" rx="6" stroke="#dc2626" stroke-width="1.5" width="290" x="330" y="124"/>
+<text fill="#dc2626" font-size="12" font-weight="700" x="342" y="144">④ 非法：S̄D=0, R̄D=0（禁止！）</text>
+<text fill="currentColor" font-size="11" x="342" y="165">a/b均见0强行输出 Q=1 且 Q̄=1（破坏互补）</text>
+<text fill="#dc2626" font-size="11" font-weight="700" x="342" y="186">同撤为1,1时发生延迟竞争，结果随机！</text>
+</svg>
+<figcaption>图 8-1b：与非门基本 SR 锁存器置 1、清 0、保持、非法四态信号流对照图</figcaption>
 </figure>
 <figure class="figure-card">
 <svg aria-label="与非门与或非门基本SR锁存器对比结构图" height="240" role="img" viewbox="0 0 640 240" width="100%" xmlns="http://www.w3.org/2000/svg">
@@ -207,6 +294,36 @@
 <img alt="基本RS触发器（锁存器）功能表" src="../assets/ppt_img/lec08/s006_img1.png"/>
 <figcaption>图 8-2：与非门基本 SR 锁存器功能表（来源：第 8 讲 PPT 第 6 页）</figcaption>
 </figure>
+<div class="anim-card" data-anim-mode="circuit" data-captions='["模式 1（S̄D=0, R̄D=1）：与非门见 0 出 1，强行将 Q 置为 1，随后 Q̄ 变为 0。","模式 2（S̄D=1, R̄D=0）：下门见 0 出 1，强行将 Q̄ 置为 1，把 Q 清 0。","模式 3（S̄D=1, R̄D=1）：两个输入门均撤回强制信号，交叉耦合环路保持原态不变！","模式 4（S̄D=0, R̄D=0）：非法状态！Q 和 Q̄ 同时被迫为 1，撤除后竞争冒险导致状态不确定。"]'>
+  <div class="box-title">⚡ 交互动画 2：与非门基本 SR 锁存器点击模拟</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 560 200" width="560" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="560" height="200" fill="#f8fafc" rx="8"/>
+      <rect x="190" y="34" width="110" height="46" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="245" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">与非门 G1</text>
+      <rect x="190" y="120" width="110" height="46" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+      <text x="245" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">与非门 G2</text>
+      <text x="72" y="50" font-size="12" font-weight="700" fill="#dc2626" data-sym="SD">S̄D</text>
+      <text x="72" y="158" font-size="12" font-weight="700" fill="#7c3aed" data-sym="RD">R̄D</text>
+      <text x="455" y="62" font-size="13" font-weight="700" fill="#0f172a" data-sym="Q">Q</text>
+      <text x="455" y="148" font-size="13" font-weight="700" fill="#0f172a">Q̄</text>
+      <path class="flow-wire" data-step="1" d="M 98 46 L 190 46 M 300 57 L 440 57" fill="none" stroke="#16a34a" stroke-width="3"/>
+      <path class="flow-wire" data-step="2" d="M 98 154 L 190 154 M 300 143 L 440 143" fill="none" stroke="#dc2626" stroke-width="3"/>
+      <path class="flow-wire" data-step="3" d="M 340 57 L 340 92 L 155 112 L 155 133 L 190 133" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+      <path class="flow-wire" data-step="4" d="M 98 46 L 190 46 M 98 154 L 190 154" fill="none" stroke="#f59e0b" stroke-width="3.5"/>
+      <g data-step="1" transform="translate(0,0)"><text x="495" y="62" font-size="12" font-weight="700" fill="#16a34a">= 1</text><text x="495" y="148" font-size="12" font-weight="700" fill="#64748b">= 0</text></g>
+      <g data-step="2" transform="translate(0,0)"><text x="495" y="62" font-size="12" font-weight="700" fill="#dc2626">= 0</text><text x="495" y="148" font-size="12" font-weight="700" fill="#16a34a">= 1</text></g>
+      <g data-step="3" transform="translate(0,0)"><text x="495" y="102" font-size="12" font-weight="700" fill="#2563eb">保持 Qⁿ</text></g>
+      <g data-step="4" transform="translate(0,0)"><text x="495" y="102" font-size="12" font-weight="700" fill="#dc2626">Q=Q̄=1 非法!</text></g>
+    </svg>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+      <button type="button" class="anim-btn active" data-circuit-switch="1">置1 (0,1)</button>
+      <button type="button" class="anim-btn" data-circuit-switch="2">清0 (1,0)</button>
+      <button type="button" class="anim-btn" data-circuit-switch="3">保持 (1,1)</button>
+      <button type="button" class="anim-btn" data-circuit-switch="4">非法 (0,0)</button>
+    </div>
+  </div>
+</div>
 <h3>1.3 或非门构成的基本 SR 锁存器（高电平有效 $S, R$）</h3>
 <p>理解了与非门版，再看<strong>或非门</strong>构成的 SR 锁存器就极其容易了。或非门的性格是<strong>“有 1 出 0，全 0 才出 1”</strong>，所以它的控制端是<strong>高电平有效（1 有效）</strong>。注意一个极易画错的细节：在或非门版里，<strong>$R$ 接在输出 $Q$ 的那扇门上，$S$ 接在输出 $\overline{Q}$ 的那扇门上</strong>（正好和与非门版上下对调！）。原因很简单：当 $R=1$ 时，我们要的是把 $Q$ 强行清 $0$，而或非门“有 1 出 0”，所以 $R$ 必须直接控制产生 $Q$ 的那扇门；同理，$S=1$ 时要把 $\overline{Q}$ 强行拉成 $0$（从而让另一扇门输出 $Q=1$），所以 $S$ 必须接在产生 $\overline{Q}$ 的那扇门上。</p>
 <ul>
@@ -219,6 +336,38 @@
 <div class="box-title">⚠️ 防坑警示：与非门 vs 或非门 SR 锁存器千万别背反</div>
 <p>考试遇到基本锁存器，第一眼先看门电路图形：看到 <code>&amp;</code> 加小圆圈（与非门），立刻反应“低电平 0 有效，禁止同为 0”；看到 <code>≥1</code> 加小圆圈（或非门），立刻反应“高电平 1 有效，禁止同为 1，且 $R$ 对 $Q$、$S$ 对 $\overline{Q}$”。</p>
 </div>
+<figure class="figure-card">
+<svg aria-label="或非型基本SR锁存器四态动作与不定态竞争波形图" height="205" role="img" viewBox="0 0 640 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="205" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="19">或非门基本 SR 锁存器（1有效）：非法态撤去竞争波形</text>
+<line stroke="rgba(148,163,184,0.35)" stroke-dasharray="3,3" stroke-width="1" x1="160" x2="160" y1="32" y2="188"/>
+<line stroke="rgba(148,163,184,0.35)" stroke-dasharray="3,3" stroke-width="1" x1="280" x2="280" y1="32" y2="188"/>
+<line stroke="rgba(148,163,184,0.35)" stroke-dasharray="3,3" stroke-width="1" x1="410" x2="410" y1="32" y2="188"/>
+<line stroke="rgba(148,163,184,0.35)" stroke-dasharray="3,3" stroke-width="1" x1="510" x2="510" y1="32" y2="188"/>
+<!-- S -->
+<text fill="#2563eb" font-size="12" font-weight="700" x="28" y="55">S</text>
+<polyline fill="none" points="65,60 160,60 160,38 280,38 280,60 410,60 410,38 510,38 510,60 610,60" stroke="#2563eb" stroke-width="2"/>
+<!-- R -->
+<text fill="#059669" font-size="12" font-weight="700" x="28" y="95">R</text>
+<polyline fill="none" points="65,100 280,100 280,78 360,78 360,100 410,100 410,78 510,78 510,100 610,100" stroke="#059669" stroke-width="2"/>
+<!-- Q -->
+<text fill="#dc2626" font-size="12" font-weight="700" x="28" y="138">Q</text>
+<polyline fill="none" points="65,142 160,142 160,120 280,120 280,142 510,142" stroke="#dc2626" stroke-width="2.2"/>
+<rect fill="rgba(220,38,38,0.12)" height="24" rx="3" stroke="#dc2626" stroke-dasharray="3,2" stroke-width="1.4" width="98" x="512" y="120"/>
+<text fill="#dc2626" font-size="11" font-weight="700" text-anchor="middle" x="561" y="136">不定态 (0或1)</text>
+<!-- Q_bar -->
+<text fill="#d97706" font-size="12" font-weight="700" x="28" y="176">Q̄</text>
+<polyline fill="none" points="65,158 160,158 160,180 280,180 280,158 410,158 410,180 510,180" stroke="#d97706" stroke-width="2.2"/>
+<rect fill="rgba(217,119,6,0.12)" height="24" rx="3" stroke="#d97706" stroke-dasharray="3,2" stroke-width="1.4" width="98" x="512" y="158"/>
+<text fill="#d97706" font-size="11" font-weight="700" text-anchor="middle" x="561" y="174">不定态 (1或0)</text>
+<!-- 阶段标注 -->
+<text fill="currentColor" font-size="10.5" text-anchor="middle" x="112" y="198">保持0</text>
+<text fill="#2563eb" font-size="10.5" text-anchor="middle" x="220" y="198">S=1置1</text>
+<text fill="#059669" font-size="10.5" text-anchor="middle" x="345" y="198">R=1清0</text>
+<text fill="#dc2626" font-size="10.5" font-weight="700" text-anchor="middle" x="460" y="198">S=R=1→Q=Q̄=0</text>
+</svg>
+<figcaption>图 8-2a：或非门基本 SR 锁存器置 1、清 0 与 S=R=1 同时撤去后的不定态竞争波形</figcaption>
+</figure>
 <div class="example-box">
 <div class="box-title">📝 经典例题 1：与非门基本 SR 锁存器的毛刺与竞争分析</div>
 <p><strong>题目：</strong>已知一个由与非门构成的基本 SR 锁存器（低电平有效，输入为 $\overline{S_D}, \overline{R_D}$），初始状态 $Q = 0$。若输入信号依次经历以下 5 个阶段，请逐段写出输出 $(Q, \overline{Q})$ 的状态：</p>
@@ -314,6 +463,31 @@
 </svg>
 <figcaption>图 8-2b：门控同步 SR 锁存器内部四与非门结构图（前级 c/d 负责时钟封锁，后级 a/b 负责锁存）</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="门控SR锁存器CP使能窗口透明传输与隔离波形图" height="200" role="img" viewBox="0 0 640 200" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="200" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="19">门控 SR 锁存器使能窗口（CP=1 透明开门 vs CP=0 关门锁存）</text>
+<!-- 使能窗口背景 -->
+<rect fill="rgba(37,99,235,0.08)" height="150" width="140" x="130" y="30"/>
+<rect fill="rgba(37,99,235,0.08)" height="150" width="140" x="390" y="30"/>
+<text fill="#2563eb" font-size="10.5" font-weight="700" text-anchor="middle" x="200" y="42">CP=1 开门窗口1</text>
+<text fill="#2563eb" font-size="10.5" font-weight="700" text-anchor="middle" x="460" y="42">CP=1 开门窗口2</text>
+<!-- CP -->
+<text fill="currentColor" font-size="12" font-weight="700" x="25" y="68">CP</text>
+<polyline fill="none" points="65,72 130,72 130,48 270,48 270,72 390,72 390,48 530,48 530,72 610,72" stroke="currentColor" stroke-width="2"/>
+<!-- S -->
+<text fill="#16a34a" font-size="12" font-weight="700" x="25" y="103">S</text>
+<polyline fill="none" points="65,108 160,108 160,86 220,86 220,108 300,108 300,86 355,86 355,108 610,108" stroke="#16a34a" stroke-width="2"/>
+<!-- R -->
+<text fill="#d97706" font-size="12" font-weight="700" x="25" y="138">R</text>
+<polyline fill="none" points="65,142 425,142 425,120 490,120 490,142 610,142" stroke="#d97706" stroke-width="2"/>
+<!-- Q -->
+<text fill="#dc2626" font-size="12" font-weight="700" x="25" y="174">Q</text>
+<polyline fill="none" points="65,178 160,178 160,154 425,154 425,178 610,178" stroke="#dc2626" stroke-width="2.4"/>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="330" y="194">CP=0 期间 S 脉冲被前级门封锁，Q 保持 1</text>
+</svg>
+<figcaption>图 8-2c：门控 SR 锁存器使能窗口波形——仅在 CP=1 期间响应 S/R，CP=0 期间屏蔽输入变化</figcaption>
+</figure>
 <div class="figure-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;">
 <figure class="figure-card">
 <img alt="门控RS触发器功能表" src="../assets/ppt_img/lec08/s009_img1.png"/>
@@ -342,6 +516,47 @@
 <img alt="RS触发器8行完整现态次态真值表" src="../assets/ppt_img/lec08/s011_img4.png"/>
 <figcaption>图 8-3c：SR 触发器 8 行完整现态 $Q^n$ 与输入 $S,R$ 决定次态 $Q^{n+1}$ 真值表（来源：PPT 第 11 页）</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="SR锁存器三变量卡诺图化简推导特性方程示意图" height="195" role="img" viewBox="0 0 640 195" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="195" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">零跳步推导：SR 锁存器次态卡诺图与最小项合并</text>
+<!-- 卡诺图外框 -->
+<line stroke="currentColor" stroke-width="1.5" x1="80" x2="120" y1="45" y2="75"/>
+<text fill="currentColor" font-size="11" font-weight="700" x="82" y="72">Qn</text>
+<text fill="currentColor" font-size="11" font-weight="700" x="108" y="55">SR</text>
+<rect fill="none" height="80" stroke="currentColor" stroke-width="1.6" width="220" x="120" y="75"/>
+<line stroke="currentColor" stroke-width="1.2" x1="120" x2="340" y1="115" y2="115"/>
+<line stroke="currentColor" stroke-width="1.2" x1="175" x2="175" y1="75" y2="155"/>
+<line stroke="currentColor" stroke-width="1.2" x1="230" x2="230" y1="75" y2="155"/>
+<line stroke="currentColor" stroke-width="1.2" x1="285" x2="285" y1="75" y2="155"/>
+<!-- 表头 -->
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="147" y="66">00</text>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="202" y="66">01</text>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="257" y="66">11</text>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="312" y="66">10</text>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="102" y="99">0</text>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="102" y="139">1</text>
+<!-- 填入值 -->
+<text fill="currentColor" font-size="14" text-anchor="middle" x="147" y="100">0</text>
+<text fill="currentColor" font-size="14" text-anchor="middle" x="202" y="100">0</text>
+<text fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle" x="257" y="100">×</text>
+<text fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" x="312" y="100">1</text>
+<text fill="#16a34a" font-size="14" font-weight="700" text-anchor="middle" x="147" y="140">1</text>
+<text fill="currentColor" font-size="14" text-anchor="middle" x="202" y="140">0</text>
+<text fill="#dc2626" font-size="14" font-weight="700" text-anchor="middle" x="257" y="140">×</text>
+<text fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" x="312" y="140">1</text>
+<!-- 合并圈 -->
+<rect fill="rgba(37,99,235,0.12)" height="72" rx="10" stroke="#2563eb" stroke-width="2" width="104" x="233" y="79"/>
+<rect fill="rgba(22,163,74,0.12)" height="32" rx="8" stroke="#16a34a" stroke-dasharray="4,3" stroke-width="2" width="48" x="124" y="119"/>
+<rect fill="rgba(22,163,74,0.12)" height="32" rx="8" stroke="#16a34a" stroke-dasharray="4,3" stroke-width="2" width="48" x="288" y="119"/>
+<!-- 右侧结论 -->
+<rect fill="rgba(37,99,235,0.06)" height="105" rx="8" stroke="#2563eb" stroke-width="1.3" width="255" x="365" y="55"/>
+<text fill="#2563eb" font-size="12" font-weight="700" x="380" y="80">蓝圈（含×无关项）：得 S</text>
+<text fill="#16a34a" font-size="12" font-weight="700" x="380" y="106">绿圈（Qn=1 且 R=0）：得 R̄·Qn</text>
+<text fill="currentColor" font-size="13" font-weight="700" x="380" y="138">Qn+1 = S + R̄·Qn  (约束 S·R=0)</text>
+</svg>
+<figcaption>图 8-3f：利用三变量卡诺图零跳步化简导出 SR 锁存器特性方程</figcaption>
+</figure>
 <h3>2.3 电平触发 D 锁存器：如何彻底消灭 $SR=1$ 非法态？</h3>
 <p>在实际写代码或搭电路时，$SR=0$ 这个约束条件实在太烦人了——万一上游电路抽风同时输出了 $S=1, R=1$ 怎么办？工程大师想出了一个天才的改法：既然 $S$ 和 $R$ 不能同时为 $1$，那我干脆只留一根数据线 $D$，让 $S = D$，同时经过一个非门让 $R = \overline{D}$！</p>
 <p>这样一来，无论 $D$ 取什么值：当 $D=1$ 时，$(S,R)=(1,0)$，强制置 $1$；当 $D=0$ 时，$(S,R)=(0,1)$，强制清 $0$。$S$ 和 $R$ 永远不可能同时为 $1$，也不可能同时为 $0$！把它代入刚才的 SR 特性方程验算一遍：</p>
@@ -359,6 +574,50 @@
 <figcaption>图 8-3e：PPT 第 15 页核心结论——$CP=0$ 保持原态，$CP=1$ 时输出紧随 $D$ 变化</figcaption>
 </figure>
 </div>
+<figure class="figure-card">
+<svg aria-label="电平触发D锁存器内部门电路与防冲突原理图" height="190" role="img" viewBox="0 0 640 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="190" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">电平触发 D 锁存器内部结构：一根非门彻底消灭 S=R=1 非法态</text>
+<!-- D 输入与反相器 -->
+<text fill="#2563eb" font-size="13" font-weight="700" x="30" y="65">D</text>
+<line stroke="#2563eb" stroke-width="2" x1="48" x2="180" y1="60" y2="60"/>
+<circle cx="80" cy="60" fill="#2563eb" r="3.5"/>
+<polyline fill="none" points="80,60 80,140 105,140" stroke="#2563eb" stroke-width="2"/>
+<polygon fill="rgba(220,38,38,0.12)" points="105,124 105,156 135,140" stroke="#dc2626" stroke-width="1.8"/>
+<circle cx="140" cy="140" fill="none" r="4" stroke="#dc2626" stroke-width="1.8"/>
+<line stroke="#dc2626" stroke-width="2" x1="144" x2="180" y1="140" y2="140"/>
+<text fill="#dc2626" font-size="11" font-weight="700" x="152" y="132">D̄</text>
+<!-- CP 输入 -->
+<text fill="currentColor" font-size="13" font-weight="700" x="30" y="105">CP</text>
+<line stroke="currentColor" stroke-width="2" x1="55" x2="160" y1="100" y2="100"/>
+<circle cx="160" cy="100" fill="currentColor" r="3.5"/>
+<polyline fill="none" points="160,100 160,76 180,76" stroke="currentColor" stroke-width="1.8"/>
+<polyline fill="none" points="160,100 160,124 180,124" stroke="currentColor" stroke-width="1.8"/>
+<!-- 前级与非门 -->
+<rect fill="rgba(37,99,235,0.08)" height="36" rx="4" stroke="#2563eb" stroke-width="1.8" width="54" x="180" y="50"/>
+<text fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" x="207" y="73">&amp;</text>
+<circle cx="239" cy="68" fill="none" r="4.5" stroke="#2563eb" stroke-width="1.8"/>
+<rect fill="rgba(220,38,38,0.08)" height="36" rx="4" stroke="#dc2626" stroke-width="1.8" width="54" x="180" y="114"/>
+<text fill="#dc2626" font-size="13" font-weight="700" text-anchor="middle" x="207" y="137">&amp;</text>
+<circle cx="239" cy="132" fill="none" r="4.5" stroke="#dc2626" stroke-width="1.8"/>
+<!-- 后级 SR 锁存器框 -->
+<line stroke="#2563eb" stroke-width="2" x1="244" x2="295" y1="68" y2="68"/>
+<line stroke="#dc2626" stroke-width="2" x1="244" x2="295" y1="132" y2="132"/>
+<rect fill="rgba(22,163,74,0.08)" height="96" rx="6" stroke="#16a34a" stroke-width="2" width="120" x="295" y="52"/>
+<text fill="#16a34a" font-size="12" font-weight="700" text-anchor="middle" x="355" y="96">基本 SR</text>
+<text fill="#16a34a" font-size="12" font-weight="700" text-anchor="middle" x="355" y="115">锁存核</text>
+<line stroke="#16a34a" stroke-width="2" x1="415" x2="455" y1="72" y2="72"/>
+<line stroke="#059669" stroke-width="2" x1="415" x2="455" y1="128" y2="128"/>
+<text fill="#16a34a" font-size="13" font-weight="700" x="462" y="77">Q</text>
+<text fill="#059669" font-size="13" font-weight="700" x="462" y="133">Q̄</text>
+<!-- 说明框 -->
+<rect fill="rgba(100,116,139,0.06)" height="96" rx="6" stroke="#64748b" stroke-width="1.2" width="135" x="490" y="52"/>
+<text fill="currentColor" font-size="11" font-weight="700" x="502" y="76">S = D, R = D̄</text>
+<text fill="currentColor" font-size="11" x="502" y="100">必为一 1 一 0</text>
+<text fill="#16a34a" font-size="11" font-weight="700" x="502" y="124">彻底消灭 S=R=1</text>
+</svg>
+<figcaption>图 8-3g：D 锁存器内部四与非门 + 反相器防冲突原理图</figcaption>
+</figure>
 <h3>2.4 电平触发的致命痛点：“透明”与“空翻”现象</h3>
 <p>加了时钟 $CP$ 之后，问题彻底解决了吗？<strong>远远没有！</strong>电平触发锁存器有一个与生俱来的阿喀琉斯之踵：<strong>在整个有效电平持续期间（比如 $CP=1$ 的整段高电平时间里），门一直是敞开的，输出 $Q$ 对输入是“透明（Transparent）”的。</strong></p>
 <p>这会引发两个灾难性的工程问题：</p>
@@ -417,6 +676,30 @@
 </svg>
 <figcaption>图 8-4：高电平有效 D 锁存器（透明跟随、易受干扰）与上升沿 D 触发器（仅沿采样）波形对比</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="电平触发与边沿触发对输入毛刺敏感度对比图" height="185" role="img" viewBox="0 0 640 185" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="185" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="19">透明期毛刺放大对比：D 锁存器透传干扰 vs 边沿触发器免疫</text>
+<rect fill="rgba(220,38,38,0.08)" height="136" width="180" x="150" y="30"/>
+<text fill="#dc2626" font-size="10.5" font-weight="700" text-anchor="middle" x="240" y="42">CP=1 高电平透明期</text>
+<line stroke="#2563eb" stroke-dasharray="3,3" stroke-width="1.5" x1="150" x2="150" y1="30" y2="170"/>
+<!-- CP -->
+<text fill="currentColor" font-size="12" font-weight="700" x="25" y="64">CP</text>
+<polyline fill="none" points="65,68 150,68 150,46 330,46 330,68 580,68" stroke="currentColor" stroke-width="2"/>
+<!-- D 含毛刺 -->
+<text fill="#2563eb" font-size="12" font-weight="700" x="25" y="99">D</text>
+<polyline fill="none" points="65,80 215,80 215,102 245,102 245,80 580,80" stroke="#2563eb" stroke-width="2"/>
+<text fill="#dc2626" font-size="10.5" font-weight="700" x="252" y="98">← 短毛刺干扰</text>
+<!-- Q_latch -->
+<text fill="#dc2626" font-size="11.5" font-weight="700" x="18" y="134">Q(锁存)</text>
+<polyline fill="none" points="65,138 150,138 150,116 215,116 215,138 245,138 245,116 580,116" stroke="#dc2626" stroke-width="2.2"/>
+<!-- Q_ff -->
+<text fill="#16a34a" font-size="11.5" font-weight="700" x="18" y="166">Q(边沿)</text>
+<polyline fill="none" points="65,170 150,170 150,148 580,148" stroke="#16a34a" stroke-width="2.2"/>
+<text fill="#16a34a" font-size="10.5" font-weight="700" x="450" y="166">完全免疫 CP=1 期间毛刺！</text>
+</svg>
+<figcaption>图 8-4a：CP=1 期间 D 输入出现窄毛刺时，电平锁存器直接透传故障，而上升沿触发器稳如泰山</figcaption>
+</figure>
 <div class="example-box">
 <div class="box-title">📝 经典例题 2：高电平有效门控 SR 锁存器波形分析</div>
 <p><strong>题目：</strong>已知高电平有效的门控 SR 锁存器初始状态 $Q^0 = 0$。在第一个时钟脉冲 $CP=1$ 期间，$(S, R)$ 先为 $(1, 0)$，接着变为 $(0, 1)$，最后变为 $(0, 0)$；在第二个时钟脉冲到来前（$CP=0$ 期间），$(S, R)$ 变成 $(1, 0)$，而在第二个 $CP=1$ 期间 $(S, R)$ 始终保持 $(0, 0)$。请问两个脉冲结束后 $Q$ 分别为多少？</p>
@@ -453,6 +736,25 @@
 <text fill="#dc2626" font-size="10" font-weight="600" text-anchor="middle" x="141.9" y="150.0">先升</text>
 <text fill="#dc2626" font-size="10" font-weight="600" text-anchor="middle" x="208.8" y="150.0">后降(空翻)</text>
 </svg></figure></div>
+<div class="anim-card" data-anim-mode="waveform" data-cursor-x="110,190,260,340,420" data-captions='["t1（CP=0）：传输门关闭，锁存器处于记忆保持区，S/R 干扰被挡在门外。","t2（CP=1 前半段）：高电平透明窗口打开！S 出现毛刺脉冲，Q 立刻跟着升为 1。","t3（CP=1 中段）：CP 还没落回 0，R 又窜入一个脉冲，Q 在同一周期内被二次拉回 0（空翻）！","t4（CP=1 末段）：若输入继续抖动，Q 就会在同一个 CP=1 期间反复多次翻转。","t5（CP=0）：时钟终于变低，空翻后的错误状态被永久锁存下来！"]'>
+  <div class="box-title">🌊 交互动画 3：电平触发“透明窗”与空翻灾难波形扫频</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 560 200" width="560" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="560" height="200" fill="#f8fafc" rx="8"/>
+      <rect x="150" y="20" width="160" height="165" fill="rgba(239,68,68,0.08)"/>
+      <text x="230" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">CP=1 透明窗口（危险区）</text>
+      <text x="55" y="64" text-anchor="end" font-size="12" font-weight="700" fill="#2563eb" data-sym="CP">CP</text>
+      <path d="M 70 68 L 150 68 L 150 44 L 310 44 L 310 68 L 490 68" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+      <text x="55" y="106" text-anchor="end" font-size="12" font-weight="700" fill="#16a34a">S</text>
+      <path d="M 70 110 L 175 110 L 175 88 L 210 88 L 210 110 L 490 110" fill="none" stroke="#16a34a" stroke-width="2"/>
+      <text x="55" y="140" text-anchor="end" font-size="12" font-weight="700" fill="#7c3aed">R</text>
+      <path d="M 70 144 L 245 144 L 245 122 L 285 122 L 285 144 L 490 144" fill="none" stroke="#7c3aed" stroke-width="2"/>
+      <text x="55" y="176" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626" data-sym="Q">Q</text>
+      <path d="M 70 180 L 175 180 L 175 158 L 245 158 L 245 180 L 490 180" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+      <line class="wave-cursor" x1="110" y1="20" x2="110" y2="188" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3"/>
+    </svg>
+  </div>
+</div>
 <!-- 小节 3 -->
 <h2 id="sec-3">3. 从主从触发到边沿触发 —— 时序约束与异步最高优先权 <span class="exam-tag badge-mid">重点</span></h2>
 <h3>3.1 主从触发器的历史过渡（老师弱化内部原理，仅作概念理解）</h3>
@@ -461,6 +763,37 @@
 <li>当 $CP = 1$ 时：<strong>前门开、后门关</strong>。主锁存器接收外部输入信号，但从锁存器被锁死，因此外部输出 $Q$ 稳如泰山，绝不会因为输入反馈而产生连续空翻。</li>
 <li>当 $CP$ 从 $1$ 跳变到 $0$（下降沿）时：<strong>前门关、后门开</strong>。主锁存器被锁死，同时把刚才存好的结果一次性放行送到从锁存器，更新最终输出 $Q$。</li>
 </ul>
+<figure class="figure-card">
+<svg aria-label="主从触发器双门交替工作时序与结构图" height="190" role="img" viewBox="0 0 640 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="190" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">主从结构双门交替机制：CP=1 主开从闭 → CP=0 主闭从开</text>
+<!-- 阶段 1 -->
+<rect fill="rgba(37,99,235,0.06)" height="135" rx="8" stroke="#2563eb" stroke-width="1.4" width="285" x="22" y="36"/>
+<text fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" x="164" y="56">阶段 ①：CP = 1（前门开、后门关）</text>
+<rect fill="rgba(22,163,74,0.14)" height="44" rx="5" stroke="#16a34a" stroke-width="1.8" width="85" x="45" y="75"/>
+<text fill="#16a34a" font-size="11.5" font-weight="700" text-anchor="middle" x="87" y="95">主锁存器</text>
+<text fill="#16a34a" font-size="10.5" text-anchor="middle" x="87" y="111">开门接收</text>
+<line stroke="#dc2626" stroke-dasharray="3,3" stroke-width="2" x1="130" x2="185" y1="97" y2="97"/>
+<text fill="#dc2626" font-size="12" font-weight="700" text-anchor="middle" x="158" y="90">× 阻断</text>
+<rect fill="rgba(100,116,139,0.12)" height="44" rx="5" stroke="#64748b" stroke-width="1.8" width="85" x="185" y="75"/>
+<text fill="currentColor" font-size="11.5" font-weight="700" text-anchor="middle" x="227" y="95">从锁存器</text>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="227" y="111">关门锁死</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="164" y="150">外部输出 Q 纹丝不动，隔离后续空翻</text>
+<!-- 阶段 2 -->
+<rect fill="rgba(22,163,74,0.06)" height="135" rx="8" stroke="#16a34a" stroke-width="1.4" width="285" x="333" y="36"/>
+<text fill="#16a34a" font-size="12" font-weight="700" text-anchor="middle" x="475" y="56">阶段 ②：CP↓ → 0（前门关、后门开）</text>
+<rect fill="rgba(100,116,139,0.12)" height="44" rx="5" stroke="#64748b" stroke-width="1.8" width="85" x="356" y="75"/>
+<text fill="currentColor" font-size="11.5" font-weight="700" text-anchor="middle" x="398" y="95">主锁存器</text>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="398" y="111">关门锁死</text>
+<line stroke="#16a34a" stroke-width="2.2" x1="441" x2="496" y1="97" y2="97"/>
+<polygon fill="#16a34a" points="496,97 487,92 487,102"/>
+<rect fill="rgba(37,99,235,0.14)" height="44" rx="5" stroke="#2563eb" stroke-width="1.8" width="85" x="496" y="75"/>
+<text fill="#2563eb" font-size="11.5" font-weight="700" text-anchor="middle" x="538" y="95">从锁存器</text>
+<text fill="#2563eb" font-size="10.5" text-anchor="middle" x="538" y="111">开门放行</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="475" y="150">主门锁存态一次性传送至最终输出 Q</text>
+</svg>
+<figcaption>图 8-4e：主从触发器“主锁从断 → 主断从传”双级气密舱交替工作机制图</figcaption>
+</figure>
 <p>主从结构确实保证了在一个时钟周期内输出最多只更新一次，但它依然有个小毛病——<strong>“一次变化现象”</strong>：在 $CP=1$ 期间，主锁存器对输入还是敞开的，如果 $J, K$（或 $S, R$）在 $CP=1$ 期间不小心受干扰变了一次，主锁存器就会把那次错误状态记住，等到下降沿一到照样送出去。因此，现代数字系统几乎全部进化到了终极形态——<strong>边沿触发器</strong>。</p>
 <div class="pitfall-box">
 <div class="box-title">⚠️ 考情减负提示（主从内部原理弱化，重点全在边沿触发）</div>
@@ -510,6 +843,50 @@
 </svg>
 <figcaption>图 8-4b：主从 JK 触发器“一次翻转”与下降沿边沿 JK 触发器抗毛刺波形对比</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="主从JK触发器一次翻转QM锁存毛刺内部机理图" height="180" role="img" viewBox="0 0 640 180" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="180" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="19">“一次翻转（1's Catching）”微观机理：主级 QM 记忆了高电平毛刺</text>
+<rect fill="rgba(220,38,38,0.07)" height="125" rx="6" stroke="#dc2626" stroke-width="1.3" width="190" x="25" y="34"/>
+<text fill="#dc2626" font-size="11.5" font-weight="700" x="38" y="54">Step 1: CP=1 初态 Q=0</text>
+<text fill="currentColor" font-size="11" x="38" y="78">此时 Q̄=1 反馈到 J 门</text>
+<text fill="currentColor" font-size="11" x="38" y="100">J 出现短脉冲 1 → 主级</text>
+<text fill="#dc2626" font-size="11" font-weight="700" x="38" y="122">立刻置位 QM = 1 ！</text>
+<line stroke="currentColor" stroke-width="1.8" x1="215" x2="238" y1="96" y2="96"/>
+<polygon fill="currentColor" points="238,96 230,92 230,100"/>
+<rect fill="rgba(217,119,6,0.07)" height="125" rx="6" stroke="#d97706" stroke-width="1.3" width="180" x="240" y="34"/>
+<text fill="#d97706" font-size="11.5" font-weight="700" x="252" y="54">Step 2: 毛刺消失 J=0</text>
+<text fill="currentColor" font-size="11" x="252" y="78">虽 J 回到 0 且 K=0，</text>
+<text fill="currentColor" font-size="11" x="252" y="100">但主级已进入保持态！</text>
+<text fill="#d97706" font-size="11" font-weight="700" x="252" y="122">QM 死死记住 1 不放！</text>
+<line stroke="currentColor" stroke-width="1.8" x1="420" x2="443" y1="96" y2="96"/>
+<polygon fill="currentColor" points="443,96 435,92 435,100"/>
+<rect fill="rgba(37,99,235,0.07)" height="125" rx="6" stroke="#2563eb" stroke-width="1.3" width="175" x="445" y="34"/>
+<text fill="#2563eb" font-size="11.5" font-weight="700" x="457" y="54">Step 3: CP 下降沿到来</text>
+<text fill="currentColor" font-size="11" x="457" y="78">从门打开，读取主级 QM=1</text>
+<text fill="currentColor" font-size="11" x="457" y="100">即使沿前 J=K=0，</text>
+<text fill="#dc2626" font-size="11" font-weight="700" x="457" y="122">Q 仍被迫翻转为 1！</text>
+</svg>
+<figcaption>图 8-4f：主从 JK 触发器内部节点 QM 捕捉 CP=1 期间毛刺导致下降沿误翻转的微观机理</figcaption>
+</figure>
+<div class="anim-card" data-anim-mode="waveform" data-cursor-x="110,185,255,340,430" data-captions='["t1（CP=0）：主触发器闭锁，从触发器保持，Q=0。","t2（CP=1 门开）：J 端窜入短暂正向毛刺，主触发器 QM 被立刻置 1！","t3（CP=1 后续）：虽然毛刺很快消失（J 回到 0），但 QM=1 已被“一次翻转”锁定，无法改回 0！","t4（CP↓ 下降沿）：从门打开，把主级锁死的 QM=1 搬到输出 Q，Q 被误翻为 1！","t5（对比结论）：若换用边沿触发器，只在 CP↓ 瞬间看 J=0,K=0，完全免疫这种毛刺！"]'>
+  <div class="box-title">🌊 交互动画 4：主从 JK 触发器“一次翻转”毛刺捕获扫频</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 560 200" width="560" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="560" height="200" fill="#f8fafc" rx="8"/>
+      <text x="55" y="54" text-anchor="end" font-size="12" font-weight="700" fill="#2563eb" data-sym="CP">CP</text>
+      <path d="M 70 58 L 145 58 L 145 34 L 340 34 L 340 58 L 500 58" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+      <text x="55" y="96" text-anchor="end" font-size="12" font-weight="700" fill="#16a34a" data-sym="J">J</text>
+      <path d="M 70 100 L 170 100 L 170 78 L 200 78 L 200 100 L 500 100" fill="none" stroke="#16a34a" stroke-width="2"/>
+      <text x="222" y="88" font-size="10" font-weight="700" fill="#16a34a">毛刺</text>
+      <text x="55" y="138" text-anchor="end" font-size="12" font-weight="700" fill="#d97706">QM</text>
+      <path d="M 70 142 L 170 142 L 170 120 L 340 120 L 340 142 L 500 142" fill="none" stroke="#d97706" stroke-width="2.2"/>
+      <text x="55" y="176" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626" data-sym="Q">Q</text>
+      <path d="M 70 180 L 340 180 L 340 158 L 500 158" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+      <line class="wave-cursor" x1="110" y1="20" x2="110" y2="188" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4,3"/>
+    </svg>
+  </div>
+</div>
 <h3>3.2 边沿触发器（Edge-Triggered Flip-Flop）与国标符号识别</h3>
 <p><strong>边沿触发器</strong>就像一台高速照相机：它只在时钟信号跳变的那一瞬间（<strong>上升沿 $\uparrow$</strong> 或 <strong>下降沿 $\downarrow$</strong>，时间窗口仅几皮秒到几纳秒）按下快门，把输入端的电平“咔嚓”拍下来送到输出端；而在其余 99.99% 的时间里（无论是 $CP=1$ 还是 $CP=0$），输入端怎么上蹿下跳都完全被无视！这就从根本上杜绝了透明窗口和空翻现象。</p>
 <p>在考场上，第一眼必须能从国标逻辑符号上认出触发器的触发方式（千万不能看错沿！）：</p>
@@ -519,12 +896,66 @@
 <li><strong>下降沿触发（Negative-Edge）：</strong>时钟端既有小圆圈又有 <code>&gt;</code>（写作 <code>○&gt;</code>），表示仅在 $CLK$ 从 $1 \to 0$ 的下降沿（$\downarrow$）瞬间采样输入并更新 $Q$。</li>
 <li><strong>电平触发锁存器（Level-Sensitive）：</strong>时钟端<strong>没有小尖角 <code>&gt;</code></strong>！只有 <code>C1</code> 表示高电平有效（$CP=1$ 期间透明），<code>○C1</code> 表示低电平有效（$CP=0$ 期间透明）。</li>
 </ul>
+<figure class="figure-card">
+<svg aria-label="边沿触发与电平触发国标图形符号识别对比图" height="175" role="img" viewBox="0 0 640 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="175" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">考场一眼辨真伪：国标触发器 vs 锁存器时钟引脚符号对比</text>
+<!-- 1. 上升沿 -->
+<rect fill="rgba(22,163,74,0.06)" height="115" rx="6" stroke="#16a34a" stroke-width="1.6" width="175" x="25" y="38"/>
+<rect fill="none" height="62" stroke="currentColor" stroke-width="1.8" width="60" x="82" y="54"/>
+<line stroke="currentColor" stroke-width="1.8" x1="55" x2="82" y1="85" y2="85"/>
+<polyline fill="none" points="82,79 92,85 82,91" stroke="#16a34a" stroke-width="2"/>
+<text fill="currentColor" font-size="11" x="96" y="89">C1</text>
+<text fill="#16a34a" font-size="11.5" font-weight="700" text-anchor="middle" x="112" y="138">上升沿触发 (有▷无圈)</text>
+<!-- 2. 下降沿 -->
+<rect fill="rgba(37,99,235,0.06)" height="115" rx="6" stroke="#2563eb" stroke-width="1.6" width="175" x="232" y="38"/>
+<rect fill="none" height="62" stroke="currentColor" stroke-width="1.8" width="60" x="292" y="54"/>
+<line stroke="currentColor" stroke-width="1.8" x1="258" x2="282" y1="85" y2="85"/>
+<circle cx="287" cy="85" fill="none" r="4.5" stroke="#2563eb" stroke-width="1.8"/>
+<polyline fill="none" points="292,79 302,85 292,91" stroke="#2563eb" stroke-width="2"/>
+<text fill="currentColor" font-size="11" x="306" y="89">C1</text>
+<text fill="#2563eb" font-size="11.5" font-weight="700" text-anchor="middle" x="320" y="138">下降沿触发 (有○又有▷)</text>
+<!-- 3. 电平锁存 -->
+<rect fill="rgba(220,38,38,0.06)" height="115" rx="6" stroke="#dc2626" stroke-width="1.6" width="175" x="440" y="38"/>
+<rect fill="none" height="62" stroke="currentColor" stroke-width="1.8" width="60" x="498" y="54"/>
+<line stroke="currentColor" stroke-width="1.8" x1="470" x2="498" y1="85" y2="85"/>
+<text fill="#dc2626" font-size="11" font-weight="700" x="504" y="89">C1</text>
+<text fill="#dc2626" font-size="11.5" font-weight="700" text-anchor="middle" x="528" y="138">电平锁存器 (无▷尖角!)</text>
+</svg>
+<figcaption>图 8-4g：上升沿触发（▷）、下降沿触发（○▷）与电平触发锁存器（无▷）国标符号识别图</figcaption>
+</figure>
+<figure class="figure-card">
+<svg aria-label="维持阻塞D触发器边沿采样瞬态锁定机制图" height="175" role="img" viewBox="0 0 640 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="175" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">边沿触发物理核心：时钟沿瞬间采样 + 维持阻塞反馈锁死</text>
+<rect fill="rgba(37,99,235,0.07)" height="105" rx="8" stroke="#2563eb" stroke-width="1.5" width="185" x="25" y="42"/>
+<text fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" x="117" y="64">① CLK=0 准备期</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="117" y="88">维持/阻塞线均释放</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="117" y="108">输出核保持旧态</text>
+<text fill="#2563eb" font-size="11" text-anchor="middle" x="117" y="128">输入级跟踪当前 D 值</text>
+<line stroke="currentColor" stroke-width="2" x1="210" x2="232" y1="95" y2="95"/>
+<polygon fill="currentColor" points="232,95 224,91 224,99"/>
+<rect fill="rgba(22,163,74,0.07)" height="105" rx="8" stroke="#16a34a" stroke-width="1.5" width="180" x="234" y="42"/>
+<text fill="#16a34a" font-size="12" font-weight="700" text-anchor="middle" x="324" y="64">② CLK↑ 上升沿瞬间</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="324" y="88">D 值打入输出锁存核</text>
+<text fill="#16a34a" font-size="11" font-weight="700" text-anchor="middle" x="324" y="108">维持线立即锁住此值</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="324" y="128">阻塞线同时封死 D 口</text>
+<line stroke="currentColor" stroke-width="2" x1="414" x2="436" y1="95" y2="95"/>
+<polygon fill="currentColor" points="436,95 428,91 428,99"/>
+<rect fill="rgba(100,116,139,0.07)" height="105" rx="8" stroke="#64748b" stroke-width="1.5" width="178" x="438" y="42"/>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="527" y="64">③ CLK=1 高电平期</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="527" y="88">D 无论怎么跳变/抖动</text>
+<text fill="#dc2626" font-size="11" font-weight="700" text-anchor="middle" x="527" y="108">均被阻塞线完全挡在门外</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="527" y="128">绝不发生透明或空翻！</text>
+</svg>
+<figcaption>图 8-4h：维持-阻塞（与 CMOS 传输门）边沿触发器在时钟上升沿瞬间采样与封锁全过程</figcaption>
+</figure>
 <h3>3.3 照相机快门的物理极限：建立时间 $t_{su}$、保持时间 $t_h$ 与传输延迟 $t_{pd}$</h3>
 <p>虽然边沿触发器只在时钟沿瞬间采样，但物理器件的晶体管充放电需要时间，它并不是数学上零宽度的理想点。为了保证快门拍出来的照片不模糊（不陷入 $0$ 和 $1$ 之间的<strong>亚稳态</strong>），输入信号必须在时钟有效沿前后满足两条铁律：</p>
 <ol>
-<li><strong>建立时间（Setup Time，$t_{su}$）：</strong>在有效时钟沿到来<strong>之前</strong>，输入数据（如 $D$、$J$、$K$）必须提前到达并保持稳定的最短时间。好比拍照按下快门前，被拍的人必须提前站好摆好姿势不能动。</li>
-<li><strong>保持时间（Hold Time，$t_h$）：</strong>在有效时钟沿到来<strong>之后</strong>，输入数据还必须继续维持不变的最短时间。好比快门按下去的瞬间，曝光还没完全结束，人不能立刻转身跑开。</li>
-<li><strong>传输延迟时间（Propagation Delay，$t_{pd}$ / $t_{CQ}$）：</strong>从有效时钟沿到达触发器开始，到输出端 $Q$ 真正稳定输出新状态为止所经过的时间延迟。</li>
+<li><strong><span class="sym-ref" data-sym="t_su">建立时间</span>（Setup Time，$t_{su}$）：</strong>在有效时钟沿到来<strong>之前</strong>，输入数据（如 <span class="sym-ref" data-sym="D">$D$</span>、<span class="sym-ref" data-sym="J">$J$</span>、<span class="sym-ref" data-sym="K">$K$</span>）必须提前到达并保持稳定的最短时间。好比拍照按下快门前，被拍的人必须提前站好摆好姿势不能动。</li>
+<li><strong><span class="sym-ref" data-sym="t_h">保持时间</span>（Hold Time，$t_h$）：</strong>在有效时钟沿到来<strong>之后</strong>，输入数据还必须继续维持不变的最短时间。好比快门按下去的瞬间，曝光还没完全结束，人不能立刻转身跑开。</li>
+<li><strong><span class="sym-ref" data-sym="t_pd">传输延迟时间</span>（Propagation Delay，$t_{pd}$ / $t_{CQ}$）：</strong>从有效时钟沿到达触发器开始，到输出端 <span class="sym-ref" data-sym="Q">$Q$</span> 真正稳定输出新状态为止所经过的时间延迟（细分包含 <span class="sym-ref" data-sym="t_PLH">上升延迟</span> 与 <span class="sym-ref" data-sym="t_PHL">下降延迟</span>）。</li>
 </ol>
 <p>在手算画波形题时，题目通常会给出“输入在时钟沿前早已稳定”或“输入在时钟沿处变化”。记住一条考场画波形的黄金法则：<strong>当输入信号正好在有效时钟沿那一刻发生跳变时，触发器采样到的是跳变“之前”（即 $t - \varepsilon$ 时刻）的旧电平！</strong>（因为旧电平满足建立时间 $t_{su}$，而新电平来不及建立）。下图直观标出了 $t_{su}$、$t_h$ 禁区窗口与输出延迟 $t_{pd}$ 的时序关系：</p>
 <figure class="figure-card">
@@ -550,7 +981,73 @@
 </svg>
 <figcaption>图 8-4c：边沿触发器建立时间 $t_{su}$、保持时间 $t_h$（采样禁区）与传输延迟 $t_{pd}$ 时序放大图</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="建立时间tsu与保持时间th违例导致亚稳态震荡波形图" height="190" role="img" viewBox="0 0 640 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="190" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="19">tsu / th 违例灾难：采样禁区跳变引发亚稳态（Metastability）震荡</text>
+<!-- 禁区阴影 -->
+<rect fill="rgba(220,38,38,0.12)" height="130" width="76" x="210" y="34"/>
+<text fill="#dc2626" font-size="10.5" font-weight="700" text-anchor="middle" x="248" y="46">违例禁区</text>
+<!-- CLK -->
+<text fill="currentColor" font-size="12" font-weight="700" x="25" y="72">CLK</text>
+<polyline fill="none" points="70,76 248,76 248,52 460,52 460,76 600,76" stroke="currentColor" stroke-width="2"/>
+<polygon fill="#2563eb" points="248,56 243,66 253,66"/>
+<!-- D 在禁区内跳变 -->
+<text fill="#2563eb" font-size="12" font-weight="700" x="25" y="112">D</text>
+<polyline fill="none" points="70,116 236,116 236,92 600,92" stroke="#2563eb" stroke-width="2"/>
+<text fill="#dc2626" font-size="10.5" font-weight="700" x="260" y="112">← D 在 tsu 窗内偷跑跳变！</text>
+<!-- Q 亚稳态震荡 -->
+<text fill="#dc2626" font-size="12" font-weight="700" x="25" y="156">Q</text>
+<polyline fill="none" points="70,164 265,164 275,144 290,152 305,142 320,154 335,144 355,150 385,150 400,134 600,134" stroke="#dc2626" stroke-width="2.2"/>
+<polyline fill="none" points="385,150 400,166 600,166" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.8"/>
+<text fill="#dc2626" font-size="10.5" font-weight="700" x="330" y="178">中间电平震荡后随机跌向 1 或 0（系统崩溃根源）</text>
+</svg>
+<figcaption>图 8-4i：当数据在 tsu+th 窗口内跳变时，输出 Q 陷入中间电平亚稳态震荡并随机收敛</figcaption>
+</figure>
+<div class="anim-card" data-anim-mode="waveform" data-cursor-x="120,210,275,330,440" data-captions='["t1（窗口外）：数据 D 提前到达并保持稳定，满足建立时间 t_su。","t2（t_su 禁区）：时钟沿前最后几纳秒！若 D 在此跳变就会触发建立时间违例。","t3（CLK↑ 快门瞬间）：边沿采样时刻，D 正在半空中跳变，触发器不知道该采 0 还是 1。","t4（t_h 保持窗）：快门刚按下，D 必须继续稳住 t_h 时间；违例则进入亚稳态震荡！","t5（t_pd 后）：正常情况下经过传输延迟 t_pd，输出 Q 稳定收敛。"]'>
+  <div class="box-title">🌊 交互动画 5：边沿触发建立时间 t_su / 保持时间 t_h 窗口扫频</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 560 190" width="560" height="190" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="560" height="190" fill="#f8fafc" rx="8"/>
+      <rect x="235" y="24" width="40" height="150" fill="rgba(245,158,11,0.18)"/>
+      <rect x="275" y="24" width="35" height="150" fill="rgba(220,38,38,0.15)"/>
+      <text x="255" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309" data-sym="t_su">t_su</text>
+      <text x="292" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626" data-sym="t_h">t_h</text>
+      <text x="55" y="72" text-anchor="end" font-size="12" font-weight="700" fill="#2563eb" data-sym="CLK">CLK</text>
+      <path d="M 70 78 L 275 78 L 275 50 L 420 50 L 420 78 L 510 78" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+      <text x="55" y="120" text-anchor="end" font-size="12" font-weight="700" fill="#16a34a" data-sym="D">D</text>
+      <path d="M 70 124 L 245 124 L 265 100 L 510 100" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+      <text x="55" y="162" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626" data-sym="Q">Q</text>
+      <polyline points="70,166 275,166 290,152 308,162 325,150 342,160 365,155 410,142 510,142" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+      <line class="wave-cursor" x1="120" y1="22" x2="120" y2="178" stroke="#0f172a" stroke-width="2.2" stroke-dasharray="4,3"/>
+    </svg>
+  </div>
+</div>
 <h3>3.3.1 同步时序系统最高工作频率 $f_{\max}$ 零跳步推导与纳秒级计算例题</h3>
+<figure class="figure-card">
+<svg aria-label="同步时序系统两级触发器之间关键路径Tmin时序预算图" height="165" role="img" viewBox="0 0 640 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="165" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="19">同步系统最高频率 fmax 决定因素：相邻两级触发器间的关键路径预算</text>
+<!-- FF1 -->
+<rect fill="rgba(37,99,235,0.10)" height="66" rx="5" stroke="#2563eb" stroke-width="1.8" width="75" x="35" y="45"/>
+<text fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" x="72" y="82">FF1</text>
+<line stroke="currentColor" stroke-width="1.8" x1="110" x2="170" y1="78" y2="78"/>
+<text fill="#2563eb" font-size="10.5" font-weight="700" text-anchor="middle" x="140" y="70">tpd</text>
+<!-- 组合逻辑云 -->
+<rect fill="rgba(217,119,6,0.12)" height="66" rx="14" stroke="#d97706" stroke-width="1.8" width="160" x="170" y="45"/>
+<text fill="#d97706" font-size="12" font-weight="700" text-anchor="middle" x="250" y="76">组合逻辑电路</text>
+<text fill="currentColor" font-size="10.5" text-anchor="middle" x="250" y="96">延迟 tcomb</text>
+<line stroke="currentColor" stroke-width="1.8" x1="330" x2="395" y1="78" y2="78"/>
+<text fill="#dc2626" font-size="10.5" font-weight="700" text-anchor="middle" x="362" y="70">tsu</text>
+<!-- FF2 -->
+<rect fill="rgba(22,163,74,0.10)" height="66" rx="5" stroke="#16a34a" stroke-width="1.8" width="75" x="395" y="45"/>
+<text fill="#16a34a" font-size="12" font-weight="700" text-anchor="middle" x="432" y="82">FF2</text>
+<!-- 底部时钟与公式 -->
+<rect fill="rgba(37,99,235,0.06)" height="32" rx="5" stroke="#2563eb" stroke-width="1.2" width="560" x="40" y="124"/>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="320" y="145">Tclk ≥ Tmin = tpd + tcomb(max) + tsu   ⇒   fmax = 1 / Tmin</text>
+</svg>
+<figcaption>图 8-4l：同步时序系统关键路径时序预算模型（Tclk 必须包住 tpd + tcomb + tsu）</figcaption>
+</figure>
 <p>理解了建立时间 $t_{su}$ 和传输延迟 $t_{pd}$，我们就直接解锁了数字系统性能分析最核心的公式——<strong>最高工作频率 $f_{\max}$</strong> 的推导。想象一场接力赛：时钟的第一个上升沿在 $t=0$ 时刻发令，第一级触发器 $FF_1$ 把新状态传给组合逻辑电路，组合逻辑算完结果后送到第二级触发器 $FF_2$ 的输入端 $D_2$，准备迎接下一个上升沿（$t=T$ 时刻）的采样。信号跑完这一趟需要经过三段路程：</p>
 <ol>
 <li><strong>第一棒（触发器发令延迟 $t_{pd}$）：</strong>时钟上升沿到达 $FF_1$ 后，$FF_1$ 内部晶体管翻转需要时间，经过 $t_{pd}$（也常记为 $t_{CQ}$）后，新信号才真正出现在输出端 $Q_1$ 上。</li>
@@ -611,10 +1108,36 @@
 <text fill="#7c3aed" font-size="10.5" font-weight="700" text-anchor="middle" x="446" y="138">20 ns</text>
 <text fill="#d97706" font-size="12" font-weight="700" text-anchor="middle" x="282" y="172">Tmin = 14 + 36 + 20 = 70 ns  ⇒  fmax = 1000 / 70 ≈ 14.29 MHz</text>
 </svg></figure></div>
+<div class="anim-card" data-anim-mode="custom" id="lec08-fmax-slider-card">
+  <div class="box-title">🎛️ 交互实验室：<span class="sym-ref" data-sym="f_max">f_max</span> 延迟预算实时滑块推演</div>
+  <div class="anim-stage" style="padding:12px 16px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;font-size:13px;">
+      <label>t_pd(FF): <b id="l8-v-tpd">14</b> ns
+        <input id="l8-s-tpd" type="range" min="4" max="30" value="14" style="width:100%;"/>
+      </label>
+      <label>t_comb(max): <b id="l8-v-tcomb">36</b> ns
+        <input id="l8-s-tcomb" type="range" min="5" max="80" value="36" style="width:100%;"/>
+      </label>
+      <label>t_su: <b id="l8-v-tsu">20</b> ns
+        <input id="l8-s-tsu" type="range" min="2" max="30" value="20" style="width:100%;"/>
+      </label>
+    </div>
+    <svg viewBox="0 0 560 95" width="560" height="95" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="560" height="95" fill="#f8fafc" rx="8"/>
+      <rect id="l8-bar-tpd" x="20" y="24" width="104" height="26" rx="4" fill="#2563eb"/>
+      <rect id="l8-bar-tcomb" x="126" y="24" width="268" height="26" rx="4" fill="#16a34a"/>
+      <rect id="l8-bar-tsu" x="396" y="24" width="144" height="26" rx="4" fill="#7c3aed"/>
+      <text x="24" y="18" font-size="11" font-weight="700" fill="#2563eb" data-sym="t_pd">t_pd(FF)</text>
+      <text x="190" y="18" font-size="11" font-weight="700" fill="#16a34a">t_comb(max)</text>
+      <text x="415" y="18" font-size="11" font-weight="700" fill="#7c3aed" data-sym="t_su">t_su</text>
+      <text id="l8-fmax-readout" x="280" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">T_min = 70 ns  |  f_max = 14.29 MHz</text>
+    </svg>
+  </div>
+</div>
 <h3>3.4 异步置位 $\overline{S_D}$ 与异步清零 $\overline{R_D}$：拥有最高优先权的“急停按钮”</h3>
-<p>在实际电路中，刚通电时触发器内部的状态是随机的（可能是 0 也可能是 1）。为了在系统开机时一键把所有计数器、寄存器归零，触发器除了受时钟控制的同步输入端（$D, J, K$）外，往往还配备了<strong>异步直接置位端</strong>（常标为 $\overline{S_D}$ 或 $\overline{PRE}$）和<strong>异步直接清零端</strong>（常标为 $\overline{R_D}$ 或 $\overline{CLR}$）。</p>
+<p>在实际电路中，刚通电时触发器内部的状态是随机的（可能是 0 也可能是 1）。为了在系统开机时一键把所有计数器、寄存器归零，触发器除了受时钟控制的同步输入端（$D, J, K$）外，往往还配备了<strong><span class="sym-ref" data-sym="SD">异步直接置位端</span></strong>（常标为 $\overline{S_D}$ 或 $\overline{PRE}$）和<strong><span class="sym-ref" data-sym="RD">异步直接清零端</span></strong>（常标为 $\overline{R_D}$ 或 <span class="sym-ref" data-sym="CLR">$\overline{CLR}$</span>）。</p>
 <ul>
-<li><strong>什么是“异步”？</strong>就是<strong>完全不看时钟 $CLK$ 的脸色！</strong>不管此时时钟是高电平、低电平，还是没来边沿，只要异步有效信号一到，输出 $Q$ <strong>立刻、马上、当场</strong>变成指定状态。</li>
+<li><strong>什么是“异步”？</strong>就是<strong>完全不看时钟 <span class="sym-ref" data-sym="CLK">$CLK$</span> 的脸色！</strong>不管此时时钟是高电平、低电平，还是没来边沿，只要异步有效信号一到，输出 <span class="sym-ref" data-sym="Q">$Q$</span> <strong>立刻、马上、当场</strong>变成指定状态。</li>
 <li><strong>优先权最高：</strong>异步端的优先级永远高于同步输入端和时钟沿。只要异步端处于有效状态，时钟沿来了也白来，触发器完全听异步端的。</li>
 <li><strong>注意有效电平（看小圆圈！）：</strong>如果引脚上方有横杠（$\overline{S_D}, \overline{R_D}$）或符号上画了小圆圈 <code>○</code>，则是<strong>低电平 0 有效</strong>（如 $\overline{R_D}=0$ 立即清零，平时不用时必须接高电平 $1$）；如果符号上<strong>没有小圆圈</strong>（如教材 7.13 题的 $R_d$），则是<strong>高电平 1 有效</strong>（$R_d=1$ 立即清零，平时不用时接 $0$）。</li>
 <li><strong>禁用状态：</strong>不能同时让异步置位和异步清零都有效（例如低有效时禁止 $\overline{S_D}=\overline{R_D}=0$），否则会导致 $Q=\overline{Q}=1$ 的冲突。</li>
@@ -638,6 +1161,62 @@
 </svg>
 <figcaption>图 8-4d：异步置位 $\overline{S_D}$ 与异步清零 $\overline{R_D}$ 抢占时钟沿波形（低电平一到立即动作，且压制期间无视时钟沿）</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="异步置位SD与异步清零RD直接插入锁存核心优先抢占电路图" height="205" role="img" viewBox="0 0 640 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="205" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">为什么异步端拥有最高优先权？—— 直接插入输出锁存核物理抢占</text>
+<!-- 同步前级 -->
+<rect fill="rgba(100,116,139,0.08)" height="115" rx="6" stroke="#64748b" stroke-width="1.5" width="120" x="30" y="50"/>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="90" y="96">同步输入级</text>
+<text fill="#64748b" font-size="10.5" text-anchor="middle" x="90" y="116">(受 CLK 门控)</text>
+<line stroke="currentColor" stroke-width="1.8" x1="150" x2="230" y1="80" y2="80"/>
+<line stroke="currentColor" stroke-width="1.8" x1="150" x2="230" y1="135" y2="135"/>
+<!-- 异步直接插入门 a -->
+<rect fill="rgba(220,38,38,0.08)" height="48" rx="5" stroke="#dc2626" stroke-width="2" width="80" x="230" y="48"/>
+<text fill="#dc2626" font-size="15" font-weight="700" text-anchor="middle" x="270" y="77">&amp;</text>
+<circle cx="315" cy="72" fill="none" r="4.5" stroke="#dc2626" stroke-width="2"/>
+<!-- 异步直接插入门 b -->
+<rect fill="rgba(37,99,235,0.08)" height="48" rx="5" stroke="#2563eb" stroke-width="2" width="80" x="230" y="118"/>
+<text fill="#2563eb" font-size="15" font-weight="700" text-anchor="middle" x="270" y="147">&amp;</text>
+<circle cx="315" cy="142" fill="none" r="4.5" stroke="#2563eb" stroke-width="2"/>
+<!-- 异步引脚 SD_bar 与 RD_bar -->
+<text fill="#dc2626" font-size="12" font-weight="700" x="155" y="42">S̄D (异步置1=0)</text>
+<polyline fill="none" points="195,46 195,60 230,60" stroke="#dc2626" stroke-width="2.2"/>
+<text fill="#2563eb" font-size="12" font-weight="700" x="155" y="190">R̄D (异步清0=0)</text>
+<polyline fill="none" points="195,176 195,155 230,155" stroke="#2563eb" stroke-width="2.2"/>
+<!-- 交叉反馈与输出 -->
+<line stroke="#dc2626" stroke-width="2" x1="320" x2="395" y1="72" y2="72"/>
+<line stroke="#2563eb" stroke-width="2" x1="320" x2="395" y1="142" y2="142"/>
+<text fill="#dc2626" font-size="13" font-weight="700" x="403" y="77">Q</text>
+<text fill="#2563eb" font-size="13" font-weight="700" x="403" y="147">Q̄</text>
+<polyline fill="none" points="355,72 355,102 212,126 212,130 230,130" stroke="#dc2626" stroke-width="1.5"/>
+<polyline fill="none" points="370,142 370,112 212,92 212,86 230,86" stroke="#2563eb" stroke-width="1.5"/>
+<!-- 右侧说明 -->
+<rect fill="rgba(220,38,38,0.06)" height="115" rx="6" stroke="#dc2626" stroke-width="1.2" width="185" x="435" y="50"/>
+<text fill="#dc2626" font-size="11.5" font-weight="700" x="448" y="74">绕开 CLK 门控！</text>
+<text fill="currentColor" font-size="11" x="448" y="98">与非门见 0 必出 1：</text>
+<text fill="currentColor" font-size="11" x="448" y="118">只要 S̄D=0，门 a 立刻</text>
+<text fill="currentColor" font-size="11" x="448" y="138">拉高 Q=1，无视时钟沿！</text>
+</svg>
+<figcaption>图 8-4j：异步置位 S̄D 与异步清零 R̄D 绕过时钟门控直接插入输出锁存核的物理抢占电路图</figcaption>
+</figure>
+<div class="anim-card" data-anim-mode="waveform" data-cursor-x="105,190,260,350,445" data-captions='["t1：异步端 S̄D=1, R̄D=1（均无效），触发器正常听从 CLK↑ 指挥。","t2（S̄D=0 急停抢占）：无需等 CLK 上升沿！Q 瞬间被强制置为 1。","t3（CLK↑ 到来时 S̄D=0 仍有效）：尽管此时 D=0，但异步端拥有最高优先权，Q 纹丝不动保持 1！","t4（R̄D=0 异步清零）：S̄D 恢复为 1 后 R̄D 变 0，同样无视时钟瞬间把 Q 清 0！","t5：S̄D=R̄D=1 后恢复正常同步采样。"]'>
+  <div class="box-title">🌊 交互动画 6：异步置位 S̄D / 异步清零 R̄D 最高优先权抢占动画</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 560 200" width="560" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="560" height="200" fill="#f8fafc" rx="8"/>
+      <text x="55" y="48" text-anchor="end" font-size="12" font-weight="700" fill="#2563eb" data-sym="CLK">CLK</text>
+      <path d="M 70 52 L 130 52 L 130 30 L 195 30 L 195 52 L 260 52 L 260 30 L 325 30 L 325 52 L 420 52 L 420 30 L 495 30" fill="none" stroke="#2563eb" stroke-width="2"/>
+      <text x="55" y="86" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626" data-sym="SD">S̄D</text>
+      <path d="M 70 68 L 175 68 L 175 90 L 290 90 L 290 68 L 495 68" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+      <text x="55" y="124" text-anchor="end" font-size="12" font-weight="700" fill="#7c3aed" data-sym="RD">R̄D</text>
+      <path d="M 70 106 L 335 106 L 335 128 L 395 128 L 395 106 L 495 106" fill="none" stroke="#7c3aed" stroke-width="2.2"/>
+      <text x="55" y="168" text-anchor="end" font-size="12" font-weight="700" fill="#16a34a" data-sym="Q">Q</text>
+      <path d="M 70 172 L 175 172 L 175 148 L 335 148 L 335 172 L 420 172 L 420 148 L 495 148" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+      <line class="wave-cursor" x1="105" y1="20" x2="105" y2="184" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4,3"/>
+    </svg>
+  </div>
+</div>
 <h3>3.5 经典工程应用：四人抢答器电路（PPT 第 23 页）</h3>
 <p>理解了边沿 D 触发器和异步清零，我们就能秒懂老师 PPT 第 23 页的<strong>四人抢答电路</strong>。它使用了一片四上升沿 D 触发器芯片 <strong>74LS175</strong>（内部有 4 个共用一个 $CLK$ 和一个低电平异步清零端 $\overline{CLR}$ 的 D 触发器）：</p>
 <ol>
@@ -645,6 +1224,39 @@
 <li><strong>开门等待抢答：</strong>4 个 $\overline{Q}$ 全部接入一个 4 输入与门，当前全为 $1$，所以与门输出 $1$，把后面的时钟控制门打开，允许抢答按钮的脉冲通过并到达芯片的 $CLK$ 引脚。同时 4 个触发器的 $D$ 输入端都接各自选手的按钮（或者常高电平配合按钮产生上升沿）。</li>
 <li><strong>第一个人按下按钮（锁定胜者，封锁其余人）：</strong>假设 2 号选手手速最快，按下了按钮，$CLK$ 收到一个上升沿，2 号触发器立刻被置为 $Q_2 = 1$（灯亮！），同时它的反相输出立刻变成 $\overline{Q_2} = 0$。这个 $0$ 送到 4 输入与门，导致与门输出瞬间变成 $0$，<strong>直接把 $CLK$ 时钟通道死死封锁！</strong>此后 1、3、4 号选手再怎么猛拍按钮，$CLK$ 再也收不到上升沿，芯片状态被永久锁定，直到主持人再次按清零开关。</li>
 </ol>
+<figure class="figure-card">
+<svg aria-label="四人抢答器D触发器互锁抢占逻辑框图" height="190" role="img" viewBox="0 0 640 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="190" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">四人抢答器核心原理：公共封锁门 + D 触发器状态锁定</text>
+<!-- 4路触发器简化表示 -->
+<rect fill="rgba(37,99,235,0.08)" height="32" rx="4" stroke="#2563eb" stroke-width="1.5" width="90" x="150" y="38"/>
+<text fill="#2563eb" font-size="11" font-weight="700" text-anchor="middle" x="195" y="58">1号 FF (Q1)</text>
+<rect fill="rgba(22,163,74,0.14)" height="32" rx="4" stroke="#16a34a" stroke-width="2" width="90" x="150" y="78"/>
+<text fill="#16a34a" font-size="11" font-weight="700" text-anchor="middle" x="195" y="98">2号 FF (Q2=1)</text>
+<rect fill="rgba(37,99,235,0.08)" height="32" rx="4" stroke="#2563eb" stroke-width="1.5" width="90" x="150" y="118"/>
+<text fill="#2563eb" font-size="11" font-weight="700" text-anchor="middle" x="195" y="138">3/4号 FF</text>
+<!-- 按钮输入 -->
+<text fill="currentColor" font-size="11" x="35" y="58">S1 按钮 →</text>
+<line stroke="currentColor" stroke-width="1.5" x1="100" x2="150" y1="54" y2="54"/>
+<text fill="#16a34a" font-size="11" font-weight="700" x="35" y="98">S2 先按下 →</text>
+<line stroke="#16a34a" stroke-width="2" x1="110" x2="150" y1="94" y2="94"/>
+<text fill="currentColor" font-size="11" x="35" y="138">S3/S4 →</text>
+<line stroke="currentColor" stroke-width="1.5" x1="95" x2="150" y1="134" y2="134"/>
+<!-- 与门封锁环路 -->
+<rect fill="rgba(220,38,38,0.08)" height="64" rx="5" stroke="#dc2626" stroke-width="1.8" width="95" x="310" y="62"/>
+<text fill="#dc2626" font-size="11.5" font-weight="700" text-anchor="middle" x="357" y="88">4输入与门</text>
+<text fill="#dc2626" font-size="10.5" text-anchor="middle" x="357" y="108">(Q̄1·Q̄2·Q̄3·Q̄4)</text>
+<line stroke="#16a34a" stroke-width="2" x1="240" x2="310" y1="94" y2="94"/>
+<text fill="#dc2626" font-size="10.5" font-weight="700" x="275" y="86">Q̄2=0</text>
+<polyline fill="none" points="357,126 357,166 195,166 195,150" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.8"/>
+<text fill="#dc2626" font-size="11" font-weight="700" text-anchor="middle" x="276" y="180">封锁信号=0：彻底锁死其余三路时钟通道</text>
+<!-- 主持人清零 -->
+<rect fill="rgba(217,119,6,0.10)" height="52" rx="5" stroke="#d97706" stroke-width="1.5" width="165" x="450" y="68"/>
+<text fill="#d97706" font-size="11.5" font-weight="700" text-anchor="middle" x="532" y="90">主持人复位按钮</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="532" y="108">接所有 FF 异步 R̄D=0</text>
+</svg>
+<figcaption>图 8-4k：四人抢答器通过反相输出 Q̄ 反馈封锁公共时钟与异步清零复位框图</figcaption>
+</figure>
 <!-- 小节 4 -->
 <h2 id="sec-4">4. 四大触发器全家桶（SR / JK 必背 / D / T / T'）与相互转换 <span class="exam-tag badge-high">必考</span></h2>
 <div class="pitfall-box">
@@ -659,6 +1271,34 @@
 <li><strong>特性方程：</strong>$Q^{n+1} = S + \overline{R}Q^n$（约束条件：$SR = 0$）。</li>
 <li><strong>状态转移图说明：</strong>状态 $0 \xrightarrow{SR=10} 1$；状态 $0 \xrightarrow{SR=00\text{或}01} 0$；状态 $1 \xrightarrow{SR=01} 0$；状态 $1 \xrightarrow{SR=00\text{或}10} 1$。</li>
 </ul>
+<figure class="figure-card">
+<svg aria-label="SR触发器状态转移双圆图" height="165" role="img" viewBox="0 0 640 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="165" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">SR 触发器状态转移图（注意必须满足约束条件 S·R = 0）</text>
+<!-- 状态0和状态1圆圈 -->
+<circle cx="210" cy="95" fill="rgba(37,99,235,0.10)" r="26" stroke="#2563eb" stroke-width="2.2"/>
+<text fill="#2563eb" font-size="18" font-weight="700" text-anchor="middle" x="210" y="101">0</text>
+<circle cx="430" cy="95" fill="rgba(22,163,74,0.10)" r="26" stroke="#16a34a" stroke-width="2.2"/>
+<text fill="#16a34a" font-size="18" font-weight="700" text-anchor="middle" x="430" y="101">1</text>
+<!-- 自环 0->0 -->
+<path d="M 188,80 C 130,45 130,145 188,110" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<polygon fill="#2563eb" points="188,110 177,108 182,118"/>
+<text fill="#2563eb" font-size="11.5" font-weight="700" text-anchor="end" x="128" y="99">SR=00 或 01</text>
+<!-- 自环 1->1 -->
+<path d="M 452,80 C 510,45 510,145 452,110" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+<polygon fill="#16a34a" points="452,110 463,108 458,118"/>
+<text fill="#16a34a" font-size="11.5" font-weight="700" text-anchor="start" x="512" y="99">SR=00 或 10</text>
+<!-- 0->1 -->
+<path d="M 234,82 Q 320,42 406,82" fill="none" stroke="#dc2626" stroke-width="2"/>
+<polygon fill="#dc2626" points="406,82 396,74 399,85"/>
+<text fill="#dc2626" font-size="11.5" font-weight="700" text-anchor="middle" x="320" y="54">SR = 10（置 1）</text>
+<!-- 1->0 -->
+<path d="M 406,108 Q 320,148 234,108" fill="none" stroke="#d97706" stroke-width="2"/>
+<polygon fill="#d97706" points="234,108 244,116 241,105"/>
+<text fill="#d97706" font-size="11.5" font-weight="700" text-anchor="middle" x="320" y="148">SR = 01（清 0）</text>
+</svg>
+<figcaption>图 8-5a：SR 触发器双圆状态转移图（0 与 1 之间仅在 10/01 时跳转，禁止 11）</figcaption>
+</figure>
 <h4>（2）JK 触发器（万能全功能触发器 —— 必背核心！）</h4>
 <p>SR 触发器唯一的遗憾是 $S=R=1$ 时会炸（不定态）。工程师在 SR 触发器的基础上做了一点巧妙改造，把 $S$ 改名 $J$、把 $R$ 改名 $K$，并把输出 $\overline{Q}$ 反馈去控制输入门 $J$、把 $Q$ 反馈去控制输入门 $K$（即 $S = J\overline{Q^n}, R = KQ^n$）。奇迹发生了：当 $J=1, K=1$ 时，$S$ 和 $R$ 一个是 $\overline{Q^n}$ 一个是 $Q^n$，正好一正一反，<strong>永远不会同时为 1</strong>！而且当 $J=K=1$ 时，触发器会精准地实现<strong>翻转（Toggle，$Q^{n+1} = \overline{Q^n}$）</strong>！把 $S=J\overline{Q^n}, R=KQ^n$ 代入 SR 特性方程并化简，就推导出 JK 触发器的特性方程：</p>
 <div class="formula-block">
@@ -675,12 +1315,71 @@
 <img alt="JK触发器功能表" src="../assets/ppt_img/lec08/s020_img1.png"/>
 <figcaption>图 8-5：JK 触发器功能表（考场必背！来源：第 8 讲 PPT 第 20 页）</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="JK触发器特性方程卡诺图化简推导图" height="190" role="img" viewBox="0 0 640 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="190" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">JK 触发器特性方程卡诺图化简：为什么没有约束条件？</text>
+<line stroke="currentColor" stroke-width="1.5" x1="80" x2="120" y1="45" y2="75"/>
+<text fill="currentColor" font-size="11" font-weight="700" x="82" y="72">Qn</text>
+<text fill="currentColor" font-size="11" font-weight="700" x="108" y="55">JK</text>
+<rect fill="none" height="80" stroke="currentColor" stroke-width="1.6" width="220" x="120" y="75"/>
+<line stroke="currentColor" stroke-width="1.2" x1="120" x2="340" y1="115" y2="115"/>
+<line stroke="currentColor" stroke-width="1.2" x1="175" x2="175" y1="75" y2="155"/>
+<line stroke="currentColor" stroke-width="1.2" x1="230" x2="230" y1="75" y2="155"/>
+<line stroke="currentColor" stroke-width="1.2" x1="285" x2="285" y1="75" y2="155"/>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="147" y="66">00</text>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="202" y="66">01</text>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="257" y="66">11</text>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="312" y="66">10</text>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="102" y="99">0</text>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="102" y="139">1</text>
+<!-- 填入值 -->
+<text fill="currentColor" font-size="14" text-anchor="middle" x="147" y="100">0</text>
+<text fill="currentColor" font-size="14" text-anchor="middle" x="202" y="100">0</text>
+<text fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" x="257" y="100">1</text>
+<text fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" x="312" y="100">1</text>
+<text fill="#16a34a" font-size="14" font-weight="700" text-anchor="middle" x="147" y="140">1</text>
+<text fill="currentColor" font-size="14" text-anchor="middle" x="202" y="140">0</text>
+<text fill="currentColor" font-size="14" text-anchor="middle" x="257" y="140">0</text>
+<text fill="#16a34a" font-size="14" font-weight="700" text-anchor="middle" x="312" y="140">1</text>
+<!-- 合并圈 -->
+<rect fill="rgba(37,99,235,0.12)" height="32" rx="8" stroke="#2563eb" stroke-width="2" width="104" x="233" y="79"/>
+<rect fill="rgba(22,163,74,0.12)" height="32" rx="8" stroke="#16a34a" stroke-dasharray="4,3" stroke-width="2" width="48" x="124" y="119"/>
+<rect fill="rgba(22,163,74,0.12)" height="32" rx="8" stroke="#16a34a" stroke-dasharray="4,3" stroke-width="2" width="48" x="288" y="119"/>
+<!-- 右侧说明 -->
+<rect fill="rgba(22,163,74,0.06)" height="105" rx="8" stroke="#16a34a" stroke-width="1.3" width="255" x="365" y="55"/>
+<text fill="#2563eb" font-size="12" font-weight="700" x="380" y="80">蓝圈 (Qn=0, J=1)：得 J·Q̄n</text>
+<text fill="#16a34a" font-size="12" font-weight="700" x="380" y="106">绿圈 (Qn=1, K=0)：得 K̄·Qn</text>
+<text fill="currentColor" font-size="13" font-weight="700" x="380" y="138">Qn+1 = J·Q̄n + K̄·Qn （无约束！）</text>
+</svg>
+<figcaption>图 8-5b：JK 触发器三变量卡诺图化简——JK=11 从非法项变成完美翻转项</figcaption>
+</figure>
 <h4>（3）D 触发器（数据 / 延迟触发器）</h4>
 <ul>
 <li><strong>功能口诀：</strong>“给啥出啥，指哪打哪”。有效沿一到，输出 $Q^{n+1}$ 直接等于输入 $D$，与原状态 $Q^n$ 无关。</li>
 <li><strong>特性方程：</strong>$Q^{n+1} = D$。</li>
 <li><strong>主要用途：</strong>寄存器存数、移位寄存器（把数据拍存并延迟一个时钟周期）、现代 FPGA/ASIC 设计中最常用的触发器。</li>
 </ul>
+<figure class="figure-card">
+<svg aria-label="D触发器一拍延迟与寄存器采样波形图" height="165" role="img" viewBox="0 0 640 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="165" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="19">D 触发器“延迟一拍”物理意义：每个上升沿拍下 D 并保持一整周期</text>
+<line stroke="rgba(148,163,184,0.4)" stroke-dasharray="3,3" stroke-width="1" x1="120" x2="120" y1="34" y2="152"/>
+<line stroke="rgba(148,163,184,0.4)" stroke-dasharray="3,3" stroke-width="1" x1="240" x2="240" y1="34" y2="152"/>
+<line stroke="rgba(148,163,184,0.4)" stroke-dasharray="3,3" stroke-width="1" x1="360" x2="360" y1="34" y2="152"/>
+<line stroke="rgba(148,163,184,0.4)" stroke-dasharray="3,3" stroke-width="1" x1="480" x2="480" y1="34" y2="152"/>
+<text fill="currentColor" font-size="12" font-weight="700" x="28" y="62">CLK</text>
+<polyline fill="none" points="65,66 120,66 120,42 180,42 180,66 240,66 240,42 300,42 300,66 360,66 360,42 420,42 420,66 480,66 480,42 540,42 540,66 600,66" stroke="currentColor" stroke-width="2"/>
+<text fill="#2563eb" font-size="12" font-weight="700" x="28" y="102">D</text>
+<polyline fill="none" points="65,106 100,106 100,82 220,82 220,106 340,106 340,82 460,82 460,106 600,106" stroke="#2563eb" stroke-width="2"/>
+<text fill="#16a34a" font-size="12" font-weight="700" x="28" y="142">Q</text>
+<polyline fill="none" points="65,146 120,146 120,122 240,122 240,146 360,146 360,122 480,122 480,146 600,146" stroke="#16a34a" stroke-width="2.4"/>
+<text fill="#16a34a" font-size="11" font-weight="700" x="148" y="138">拍1: Q=1</text>
+<text fill="#64748b" font-size="11" font-weight="700" x="268" y="138">拍2: Q=0</text>
+<text fill="#16a34a" font-size="11" font-weight="700" x="388" y="138">拍3: Q=1</text>
+</svg>
+<figcaption>图 8-5c：上升沿 D 触发器将输入数据 D 精确延迟对齐至下一个时钟周期输出</figcaption>
+</figure>
 <h4>（4）T 触发器与 $T'$ 触发器（翻转触发器 / 二分频器）</h4>
 <p>如果把 JK 触发器的 $J$ 和 $K$ 两个脚拧在一起接成同一个输入端 $T$（即令 $J = K = T$），它就变成了 <strong>T 触发器</strong>！把 $J=K=T$ 代入 JK 特性方程：</p>
 <div class="formula-block">
@@ -716,12 +1415,73 @@
 </svg>
 <figcaption>图 8-6b：$T'$ 触发器二分频与两级级联四分频波形对齐图（每来一个上升沿翻转一次）</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="T触发器T=0保持与T=1翻转控制波形图" height="165" role="img" viewBox="0 0 640 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="165" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="19">T 触发器控制端效果：T=1 来沿必翻转，T=0 来沿稳保持</text>
+<line stroke="rgba(148,163,184,0.4)" stroke-dasharray="3,3" stroke-width="1" x1="120" x2="120" y1="34" y2="152"/>
+<line stroke="rgba(148,163,184,0.4)" stroke-dasharray="3,3" stroke-width="1" x1="230" x2="230" y1="34" y2="152"/>
+<line stroke="rgba(148,163,184,0.4)" stroke-dasharray="3,3" stroke-width="1" x1="340" x2="340" y1="34" y2="152"/>
+<line stroke="rgba(148,163,184,0.4)" stroke-dasharray="3,3" stroke-width="1" x1="450" x2="450" y1="34" y2="152"/>
+<text fill="currentColor" font-size="12" font-weight="700" x="28" y="62">CLK</text>
+<polyline fill="none" points="65,66 120,66 120,42 175,42 175,66 230,66 230,42 285,42 285,66 340,66 340,42 395,42 395,66 450,66 450,42 505,42 505,66 590,66" stroke="currentColor" stroke-width="2"/>
+<text fill="#d97706" font-size="12" font-weight="700" x="28" y="102">T</text>
+<polyline fill="none" points="65,82 280,82 280,106 410,106 410,82 590,82" stroke="#d97706" stroke-width="2"/>
+<text fill="#dc2626" font-size="12" font-weight="700" x="28" y="142">Q</text>
+<polyline fill="none" points="65,146 120,146 120,122 230,122 230,146 450,146 450,122 590,122" stroke="#dc2626" stroke-width="2.4"/>
+<text fill="#dc2626" font-size="10.5" font-weight="700" x="150" y="138">T=1 翻为1</text>
+<text fill="#64748b" font-size="10.5" font-weight="700" x="345" y="138">T=0 保持0</text>
+<text fill="#dc2626" font-size="10.5" font-weight="700" x="480" y="138">T=1 翻为1</text>
+</svg>
+<figcaption>图 8-6c：受控 T 触发器波形示范（第 3 个上升沿 T=0 保持，其余上升沿 T=1 翻转）</figcaption>
+</figure>
+<div class="anim-card" data-anim-mode="waveform" data-cursor-x="110,185,260,335,410,485" data-captions='["t1：第 1 个 CLK↑ 到来，T′/JK(1,1) 触发器 Q0 翻转为 1。","t2：第 2 个 CLK↑ 到来，Q0 翻回 0；同时 Q0 的下降沿正好推动第二级 Q1 翻转为 1！","t3：第 3 个 CLK↑ 到来，Q0 翻为 1，Q1 保持 1。","t4：第 4 个 CLK↑ 到来，Q0 翻为 0，Q1 翻为 0，完成一个完整的四分频周期！","t5：可见 Q0 频率 = f_CLK / 2（二分频），Q1 频率 = f_CLK / 4（四分频）。","t6：两级级联即可构成最简 2 位异步二进制加法计数器（00→01→10→11）。"]'>
+  <div class="box-title">🌊 交互动画 7：D / JK 触发器二分频与四分频级联波形</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 560 190" width="560" height="190" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="560" height="190" fill="#f8fafc" rx="8"/>
+      <text x="55" y="52" text-anchor="end" font-size="12" font-weight="700" fill="#2563eb" data-sym="CLK">CLK</text>
+      <path d="M 70 56 L 110 56 L 110 34 L 148 34 L 148 56 L 185 56 L 185 34 L 222 34 L 222 56 L 260 56 L 260 34 L 298 34 L 298 56 L 335 56 L 335 34 L 372 34 L 372 56 L 410 56 L 410 34 L 448 34 L 448 56 L 510 56" fill="none" stroke="#2563eb" stroke-width="2"/>
+      <text x="55" y="106" text-anchor="end" font-size="12" font-weight="700" fill="#16a34a">Q0(f/2)</text>
+      <path d="M 70 110 L 110 110 L 110 84 L 185 84 L 185 110 L 260 110 L 260 84 L 335 84 L 335 110 L 410 110 L 410 84 L 485 84 L 485 110 L 510 110" fill="none" stroke="#16a34a" stroke-width="2.3"/>
+      <text x="55" y="160" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">Q1(f/4)</text>
+      <path d="M 70 164 L 185 164 L 185 138 L 335 138 L 335 164 L 485 164 L 485 138 L 510 138" fill="none" stroke="#dc2626" stroke-width="2.3"/>
+      <line class="wave-cursor" x1="110" y1="20" x2="110" y2="176" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="4,3"/>
+    </svg>
+  </div>
+</div>
+</div>
+<div class="anim-card" data-anim-mode="circuit" data-captions='["SR 触发器：Q* = S + R̄Q，约束 SR = 0（不能同时置位和清零）。","JK 触发器（必背）：Q* = JQ̄ + K̄Q，无约束，11 时翻转！","D 触发器：Q* = D，无约束，时钟沿一到直接把 D 搬到 Q。","T 触发器：Q* = T⊕Q，T=1 翻转，T=0 保持。","T′ 触发器：把 T 恒接 1，每个时钟沿必翻转，实现二分频！"]'>
+  <div class="box-title">🔀 交互动画 8：SR / JK / D / T / T′ 五大触发器单步切换</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 560 185" width="560" height="185" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="560" height="185" fill="#f8fafc" rx="8"/>
+      <rect x="200" y="34" width="140" height="110" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+      <text x="325" y="64" text-anchor="end" font-size="13" font-weight="700" fill="#0f172a" data-sym="Q">Q</text>
+      <text x="325" y="126" text-anchor="end" font-size="13" font-weight="700" fill="#64748b">Q̄</text>
+      <polygon points="200,82 214,90 200,98" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+      <line x1="140" y1="90" x2="200" y2="90" stroke="#2563eb" stroke-width="2"/>
+      <text x="128" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#2563eb" data-sym="CLK">CLK</text>
+      <g data-step="1" transform="translate(0,0)"><text x="270" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#dc2626">SR-FF</text><text x="215" y="58" font-size="12" font-weight="700" fill="#16a34a">S</text><text x="215" y="126" font-size="12" font-weight="700" fill="#7c3aed">R</text><text x="455" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Q* = S + R̄Q (SR=0)</text></g>
+      <g data-step="2" transform="translate(0,0)"><text x="270" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#2563eb">JK-FF</text><text x="215" y="58" font-size="12" font-weight="700" fill="#16a34a" data-sym="J">J</text><text x="215" y="126" font-size="12" font-weight="700" fill="#7c3aed" data-sym="K">K</text><text x="455" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Q* = JQ̄ + K̄Q</text></g>
+      <g data-step="3" transform="translate(0,0)"><text x="270" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#16a34a">D-FF</text><text x="215" y="58" font-size="12" font-weight="700" fill="#16a34a" data-sym="D">D</text><text x="455" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Q* = D</text></g>
+      <g data-step="4" transform="translate(0,0)"><text x="270" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#d97706">T-FF</text><text x="215" y="58" font-size="12" font-weight="700" fill="#d97706">T</text><text x="455" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Q* = T ⊕ Q</text></g>
+      <g data-step="5" transform="translate(0,0)"><text x="270" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="#7c3aed">T′-FF</text><text x="215" y="58" font-size="12" font-weight="700" fill="#7c3aed">T=1</text><text x="455" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Q* = Q̄ (二分频)</text></g>
+    </svg>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+      <button type="button" class="anim-btn active" data-circuit-switch="1">SR</button>
+      <button type="button" class="anim-btn" data-circuit-switch="2">JK</button>
+      <button type="button" class="anim-btn" data-circuit-switch="3">D</button>
+      <button type="button" class="anim-btn" data-circuit-switch="4">T</button>
+      <button type="button" class="anim-btn" data-circuit-switch="5">T′</button>
+    </div>
+  </div>
 </div>
 <h3>4.2 五大触发器终极对比表与状态转换图</h3>
 <p>很多初学者在学完这五种触发器之后，经常产生一个困惑：“既然 JK 触发器功能这么全，为什么实际芯片和 Verilog 里几乎清一色用 D 触发器，而考卷大题却偏偏爱考 JK 触发器？”这背后其实有非常清晰的工程与命题逻辑：</p>
 <ul>
-<li><strong>工程实战为什么偏爱 D 触发器？</strong>因为 D 触发器只有 1 根数据输入线 $D$，芯片引脚少、布线面积小、不存在约束条件，在高速数字电路和 FPGA 综合中把组合逻辑统一放在 $D$ 端前面算好、时钟沿一到直接“一拍存进寄存器”，时序分析最简单可靠。</li>
-<li><strong>考卷大题为什么偏爱 JK 触发器？</strong>因为 JK 触发器有两根控制线 $J$ 和 $K$，且同时具备保持、清 0、置 1、翻转四种能力，既能直接用它的激励表里的大量无关项 $\times$ 大幅化简组合门电路（经常比 D 触发器少用一半逻辑门），又刚好能检验学生有没有真正背熟 $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$（考场不给功能表，背错一行就会全盘皆输）。</li>
+<li><strong>工程实战为什么偏爱 D 触发器？</strong>因为 <span class="sym-ref" data-sym="D">D 触发器</span>只有 1 根数据输入线 $D$，芯片引脚少、布线面积小、不存在约束条件，在高速数字电路和 FPGA 综合中把组合逻辑统一放在 $D$ 端前面算好、<span class="sym-ref" data-sym="CLK">时钟沿</span>一到直接“一拍存进寄存器”，时序分析最简单可靠。</li>
+<li><strong>考卷大题为什么偏爱 JK 触发器？</strong>因为 <span class="sym-ref" data-sym="J">JK 触发器</span>有两根控制线 $J$ 和 <span class="sym-ref" data-sym="K">$K$</span>，且同时具备保持、清 0、置 1、翻转四种能力，既能直接用它的激励表里的大量无关项 $\times$ 大幅化简组合门电路（经常比 D 触发器少用一半逻辑门），又刚好能检验学生有没有真正背熟 <span class="sym-ref" data-sym="Q_n+1">次态方程</span> $Q^{n+1} = J\overline{Q^n} + \overline{K}Q^n$（<span class="sym-ref" data-sym="Q_n">现态</span> $Q^n$ 考场不给功能表，背错一行就会全盘皆输）。</li>
 <li><strong>做题时的防呆检查清单：</strong>拿到任何触发器题目，先看时钟符号确定沿（上升沿 <code>&gt;</code> 还是下降沿 <code>○&gt;</code> 还是电平无 <code>&gt;</code>），再看异步置位/清零端（有圈低有效还是无圈高有效），最后再把激励代入特性方程，绝对不要凭印象跳步心算！</li>
 </ul>
 <p>为了方便大家在考前最后 5 分钟速览，以及做第 10 讲“时序电路设计”时反查<strong>激励表（Excitation Table：已知要从 $Q^n$ 变到 $Q^{n+1}$，问输入端该给什么）</strong>，下面把 4 种常用触发器的核心参数全部汇总在一张表里：</p>
@@ -835,6 +1595,40 @@
 </svg>
 <figcaption>图 8-7：JK、D、T 三大触发器状态转换图对比（对照 PPT 第 40~41 页）</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="触发器驱动表激励表0到1状态跳转查询图" height="190" role="img" viewBox="0 0 640 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="190" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">时序设计必查：已知 Qn → Qn+1 跳转需求，反推激励输入（驱动表）</text>
+<!-- 表头 -->
+<rect fill="rgba(37,99,235,0.12)" height="30" rx="4" stroke="#2563eb" stroke-width="1.2" width="580" x="30" y="34"/>
+<text fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" x="105" y="54">状态跃迁 Qn → Qn+1</text>
+<text fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" x="245" y="54">D 触发器 (D)</text>
+<text fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" x="395" y="54">T 触发器 (T)</text>
+<text fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" x="535" y="54">JK 触发器 (J, K)</text>
+<!-- 4行 -->
+<rect fill="none" height="28" stroke="rgba(148,163,184,0.4)" stroke-width="1" width="580" x="30" y="64"/>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="105" y="83">0 → 0（保持0）</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="245" y="83">0</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="395" y="83">0</text>
+<text fill="#16a34a" font-size="12" font-weight="700" text-anchor="middle" x="535" y="83">0, ×</text>
+<rect fill="rgba(148,163,184,0.06)" height="28" stroke="rgba(148,163,184,0.4)" stroke-width="1" width="580" x="30" y="92"/>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="105" y="111">0 → 1（置1）</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="245" y="111">1</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="395" y="111">1</text>
+<text fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" x="535" y="111">1, ×</text>
+<rect fill="none" height="28" stroke="rgba(148,163,184,0.4)" stroke-width="1" width="580" x="30" y="120"/>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="105" y="139">1 → 0（清0）</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="245" y="139">0</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="395" y="139">1</text>
+<text fill="#d97706" font-size="12" font-weight="700" text-anchor="middle" x="535" y="139">×, 1</text>
+<rect fill="rgba(148,163,184,0.06)" height="28" stroke="rgba(148,163,184,0.4)" stroke-width="1" width="580" x="30" y="148"/>
+<text fill="currentColor" font-size="12" font-weight="700" text-anchor="middle" x="105" y="167">1 → 1（保持1）</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="245" y="167">1</text>
+<text fill="currentColor" font-size="12" text-anchor="middle" x="395" y="167">0</text>
+<text fill="#16a34a" font-size="12" font-weight="700" text-anchor="middle" x="535" y="167">×, 0</text>
+</svg>
+<figcaption>图 8-7a：D、T、JK 触发器激励（驱动）速查表——含 JK 触发器的大量无关项 × 化简红利</figcaption>
+</figure>
 <h3>4.3 触发器逻辑功能相互转换（手把手方程对比法）</h3>
 <p>考场经常出现“给你一个现成的 JK 触发器，请你加几个门电路把它变成 D 触发器”或者“用 D 触发器改造成 JK 触发器 / T 触发器”。别去死记硬背接线图，只要记住一套万能的<strong>三步方程对比法</strong>，任何转换 30 秒搞定：</p>
 <ol>
@@ -895,6 +1689,66 @@
 <text fill="currentColor" font-size="11" text-anchor="middle" x="573" y="168">D = JQ̄ + K̄Q</text>
 </svg>
 <figcaption>图 8-7b：考场高频四大触发器逻辑功能互转接线总览（方程对比法一步到位）</figcaption>
+</figure>
+<figure class="figure-card">
+<svg aria-label="用D触发器与门电路实现JK触发器的详细电路图" height="190" role="img" viewBox="0 0 640 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="190" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">方程对比法实战：D 触发器改造为 JK 触发器 (D = JQ̄ + K̄Q)</text>
+<!-- J K 输入 -->
+<text fill="#2563eb" font-size="12" font-weight="700" x="32" y="65">J</text>
+<line stroke="#2563eb" stroke-width="2" x1="48" x2="140" y1="60" y2="60"/>
+<text fill="#dc2626" font-size="12" font-weight="700" x="32" y="128">K</text>
+<line stroke="#dc2626" stroke-width="2" x1="48" x2="80" y1="123" y2="123"/>
+<!-- K 非门 -->
+<polygon fill="rgba(220,38,38,0.12)" points="80,111 80,135 104,123" stroke="#dc2626" stroke-width="1.6"/>
+<circle cx="108" cy="123" fill="none" r="3.5" stroke="#dc2626" stroke-width="1.6"/>
+<line stroke="#dc2626" stroke-width="2" x1="112" x2="140" y1="123" y2="123"/>
+<!-- 两个与门 -->
+<rect fill="rgba(37,99,235,0.08)" height="32" rx="4" stroke="#2563eb" stroke-width="1.6" width="46" x="140" y="52"/>
+<text fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" x="163" y="73">&amp;</text>
+<rect fill="rgba(220,38,38,0.08)" height="32" rx="4" stroke="#dc2626" stroke-width="1.6" width="46" x="140" y="114"/>
+<text fill="#dc2626" font-size="13" font-weight="700" text-anchor="middle" x="163" y="135">&amp;</text>
+<!-- 或门 -->
+<line stroke="#2563eb" stroke-width="1.8" x1="186" x2="230" y1="68" y2="85"/>
+<line stroke="#dc2626" stroke-width="1.8" x1="186" x2="230" y1="130" y2="113"/>
+<rect fill="rgba(22,163,74,0.08)" height="44" rx="4" stroke="#16a34a" stroke-width="1.8" width="52" x="230" y="77"/>
+<text fill="#16a34a" font-size="13" font-weight="700" text-anchor="middle" x="256" y="104">≥1</text>
+<line stroke="#16a34a" stroke-width="2" x1="282" x2="345" y1="99" y2="99"/>
+<text fill="#16a34a" font-size="11" font-weight="700" x="300" y="92">D</text>
+<!-- D触发器框 -->
+<rect fill="rgba(37,99,235,0.06)" height="88" rx="6" stroke="currentColor" stroke-width="2" width="95" x="345" y="64"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="392" y="112">D FF</text>
+<line stroke="#2563eb" stroke-width="2" x1="440" x2="500" y1="84" y2="84"/>
+<line stroke="#059669" stroke-width="2" x1="440" x2="500" y1="134" y2="134"/>
+<text fill="#2563eb" font-size="13" font-weight="700" x="508" y="89">Q</text>
+<text fill="#059669" font-size="13" font-weight="700" x="508" y="139">Q̄</text>
+<!-- 反馈线 -->
+<polyline fill="none" points="465,84 465,165 118,165 118,139 140,139" stroke="#2563eb" stroke-dasharray="4,3" stroke-width="1.6"/>
+<polyline fill="none" points="480,134 480,175 104,175 104,76 140,76" stroke="#059669" stroke-dasharray="4,3" stroke-width="1.6"/>
+</svg>
+<figcaption>图 8-7c：由特性方程 D = JQ̄ + K̄Q 直接搭出的 D 触发器转 JK 触发器电路图</figcaption>
+</figure>
+<figure class="figure-card">
+<svg aria-label="JK触发器转D与T触发器等价映射验证图" height="165" role="img" viewBox="0 0 640 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="165" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">万能 JK 触发器“降维”变身 D / T / T' 触发器代数验证</text>
+<rect fill="rgba(37,99,235,0.07)" height="105" rx="8" stroke="#2563eb" stroke-width="1.4" width="185" x="25" y="38"/>
+<text fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" x="117" y="60">① JK → D 触发器</text>
+<text fill="currentColor" font-size="11.5" text-anchor="middle" x="117" y="84">令 J = D, K = D̄</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="117" y="106">Qn+1 = D·Q̄ + D·Q = D</text>
+<text fill="#2563eb" font-size="11" font-weight="700" text-anchor="middle" x="117" y="128">只需 K 端加 1 个非门</text>
+<rect fill="rgba(22,163,74,0.07)" height="105" rx="8" stroke="#16a34a" stroke-width="1.4" width="185" x="227" y="38"/>
+<text fill="#16a34a" font-size="12" font-weight="700" text-anchor="middle" x="319" y="60">② JK → T 触发器</text>
+<text fill="currentColor" font-size="11.5" text-anchor="middle" x="319" y="84">令 J = K = T（短接）</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="319" y="106">Qn+1 = T·Q̄ + T̄·Q = T⊕Q</text>
+<text fill="#16a34a" font-size="11" font-weight="700" text-anchor="middle" x="319" y="128">0 个外部门电路！</text>
+<rect fill="rgba(217,119,6,0.07)" height="105" rx="8" stroke="#d97706" stroke-width="1.4" width="185" x="430" y="38"/>
+<text fill="#d97706" font-size="12" font-weight="700" text-anchor="middle" x="522" y="60">③ JK → T' 二分频</text>
+<text fill="currentColor" font-size="11.5" text-anchor="middle" x="522" y="84">令 J = K = 1（接高电平）</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="522" y="106">Qn+1 = Q̄n</text>
+<text fill="#d97706" font-size="11" font-weight="700" text-anchor="middle" x="522" y="128">每沿必翻，纯二分频！</text>
+</svg>
+<figcaption>图 8-7d：万能 JK 触发器通过极简接线退化为 D、T、T' 触发器的代数与电路映射</figcaption>
 </figure>
 <div class="example-box">
 <div class="box-title">📝 经典例题 3：用 D 触发器和门电路实现 JK 触发器与 T 触发器</div>
@@ -967,8 +1821,36 @@
 <li><strong>第三步：卡点采样（只看虚线左边缘 $t - \varepsilon$ 的瞬态值）</strong><br/>
           依次站在每一条垂直虚线上：先看异步端是否有效（若有效则无条件按异步端置 1 或清 0）；若异步端无效，则在虚线<strong>微微偏左一丁点</strong>的位置读取输入 $D$ 或 $(J, K)$ 或 $T$ 的高低电平，连同当前虚线左侧的现态 $Q^n$，代入对应触发器的特性方程算出次态 $Q^{n+1}$。</li>
 <li><strong>第四步：分段连线并核对互补端</strong><br/>
-          把相邻两条虚线之间的水平线段连接起来，如有必要在跳变处画上垂直跳变线；如果题目还要求画 $\overline{Q}$，直接把 $Q$ 的波形上下翻转即可（基本 SR 锁存器非法态除外）。</li>
+          把相邻两条虚线之间的水平线段连接起来，如有必要在跳变处画上垂直跳变线；如果题目还要求画 $\overline{Q}$，直接把 <span class="sym-ref" data-sym="Q">$Q$</span> 的波形上下翻转即可（基本 SR 锁存器非法态除外）。</li>
 </ol>
+<div class="anim-card" data-anim-mode="stepper" data-captions='["第1步：看清触发方式（如 CLK↓ 下降沿）和异步控制端（S̄D, R̄D 低有效）。","第2步：沿所有有效时钟沿和异步脉冲起止沿，自上而下画满垂直虚线！","第3步：在每条虚线微微偏左 t-ε 处采样现态 Qⁿ 与输入 (J,K)，代入方程算次态 Qⁿ⁺¹。","第4步：分段画出水平线，注意异步端有效时无视时钟沿立即跳变！"]'>
+  <div class="box-title">🎯 交互动画 9：考场“四步找沿画波形法”分步演示</div>
+  <div class="anim-stage">
+    <svg viewBox="0 0 560 175" width="560" height="175" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="560" height="175" fill="#f8fafc" rx="8"/>
+      <text x="55" y="48" text-anchor="end" font-size="12" font-weight="700" fill="#2563eb" data-sym="CLK">CLK↓</text>
+      <path d="M 70 52 L 130 52 L 130 30 L 190 30 L 190 52 L 260 52 L 260 30 L 320 30 L 320 52 L 390 52 L 390 30 L 450 30 L 450 52 L 510 52" fill="none" stroke="#2563eb" stroke-width="2"/>
+      <g data-step="1" data-cumulative>
+        <rect x="75" y="12" width="120" height="20" rx="4" fill="#dbeafe"/>
+        <text x="135" y="26" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">1. 认准 CLK↓ 下降沿</text>
+      </g>
+      <g data-step="2" data-cumulative>
+        <line x1="190" y1="30" x2="190" y2="150" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5"/>
+        <line x1="320" y1="30" x2="320" y2="150" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5"/>
+        <line x1="450" y1="30" x2="450" y2="150" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.5"/>
+      </g>
+      <g data-step="3" data-cumulative>
+        <circle cx="184" cy="94" r="5" fill="#d97706"/>
+        <circle cx="314" cy="94" r="5" fill="#d97706"/>
+        <text x="250" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">3. 只看虚线左侧 t-ε 采样</text>
+      </g>
+      <g data-step="4">
+        <text x="55" y="142" text-anchor="end" font-size="12" font-weight="700" fill="#16a34a" data-sym="Q">Q</text>
+        <path d="M 70 146 L 190 146 L 190 120 L 320 120 L 320 146 L 450 146 L 450 120 L 510 120" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+      </g>
+    </svg>
+  </div>
+</div>
 <figure class="figure-card">
 <svg aria-label="手把手逐沿画复杂波形示范图" height="280" role="img" viewbox="0 0 640 280" width="100%" xmlns="http://www.w3.org/2000/svg">
 <rect fill="none" height="280" width="640" x="0" y="0"></rect>
@@ -1006,6 +1888,24 @@
 </svg>
 <figcaption>图 8-8：下降沿触发 JK 触发器（含低电平异步置位 $\overline{S_D}$）逐沿画波形示范图</figcaption>
 </figure>
+<figure class="figure-card">
+<svg aria-label="时钟边沿采样瞬间看沿前不看沿后防错放大图" height="175" role="img" viewBox="0 0 640 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="175" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="19">考场最易扣分点放大：当输入信号与时钟沿对齐同时跳变时怎么读？</text>
+<rect fill="rgba(22,163,74,0.10)" height="120" width="90" x="220" y="34"/>
+<text fill="#16a34a" font-size="11" font-weight="700" text-anchor="middle" x="265" y="48">沿前 tsu 窗口</text>
+<text fill="#16a34a" font-size="11" font-weight="700" text-anchor="middle" x="265" y="64">✔ 读这里的值！</text>
+<line stroke="#dc2626" stroke-dasharray="4,3" stroke-width="2" x1="310" x2="310" y1="30" y2="162"/>
+<text fill="currentColor" font-size="12" font-weight="700" x="35" y="88">CLK</text>
+<polyline fill="none" points="85,92 310,92 310,66 560,66" stroke="currentColor" stroke-width="2.2"/>
+<text fill="#2563eb" font-size="12" font-weight="700" x="35" y="132">J (或 D)</text>
+<polyline fill="none" points="85,112 310,112 310,136 560,136" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="298" cy="112" fill="#16a34a" r="5"/>
+<text fill="#dc2626" font-size="11" font-weight="700" x="322" y="148">✘ 沿后新值 (0) 来不及影响本次采样！</text>
+<text fill="#16a34a" font-size="11" font-weight="700" text-anchor="end" x="290" y="106">沿前旧值 = 1</text>
+</svg>
+<figcaption>图 8-8a：当输入恰好在时钟有效沿处跳变时，必须读取箭头左侧（建立时间窗口内）的旧值</figcaption>
+</figure>
 <div class="example-box">
 <div class="box-title">📝 经典例题 4：对应图 8-8 的逐沿波形推理实战</div>
 <p><strong>题目：</strong>参照图 8-8，已知某<strong>下降沿触发的 JK 触发器</strong>带有低电平有效异步置位端 $\overline{S_D}$，初始状态 $Q^0 = 0$。试逐步写出其在 $C_1\downarrow$、$C_2\downarrow$、$C_3\downarrow$、$\overline{S_D}$ 负脉冲以及 $C_4\downarrow$ 后的状态变化序列。</p>
@@ -1028,7 +1928,7 @@
 <line opacity="0.75" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.2" x1="431.7" x2="431.7" y1="36.0" y2="218.0"></line>
 <text fill="#64748b" font-size="10.5" font-weight="600" text-anchor="middle" x="431.7" y="232.0">C3↓(0,0)保持</text>
 <line opacity="0.75" stroke="#dc2626" stroke-dasharray="4,3" stroke-width="1.2" x1="455.4" x2="455.4" y1="36.0" y2="218.0"></line>
-<text fill="#dc2626" font-size="10.5" font-weight="600" text-anchor="middle" x="455.4" y="232.0">S̄D=0</text>
+<text fill="#dc2626" font-size="10.5" font-weight="600" text-anchor="middle" x="455.4" y="244.0">S̄D=0</text>
 <line opacity="0.75" stroke="#2563eb" stroke-dasharray="4,3" stroke-width="1.2" x1="550.6" x2="550.6" y1="36.0" y2="218.0"></line>
 <text fill="#2563eb" font-size="10.5" font-weight="600" text-anchor="middle" x="550.6" y="232.0">C4↓(0,1)→0</text>
 <text fill="#2563eb" font-size="12" font-weight="700" text-anchor="end" x="65" y="61.0">CLK</text>
@@ -1094,6 +1994,25 @@
 <figcaption>图 8-8b：Mealy 型与 Moore 型时序逻辑电路结构框图对比（看输入是否有直连旁路）</figcaption>
 </figure>
 <figure class="figure-card">
+<svg aria-label="Mealy型异步输入毛刺直通与Moore型同步输出抗毛刺波形对比图" height="185" role="img" viewBox="0 0 640 185" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="185" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="19">Mealy vs Moore 波形对比：异步输入变化会直接穿透 Mealy 输出！</text>
+<line stroke="rgba(148,163,184,0.4)" stroke-dasharray="3,3" stroke-width="1" x1="160" x2="160" y1="34" y2="172"/>
+<line stroke="rgba(148,163,184,0.4)" stroke-dasharray="3,3" stroke-width="1" x1="360" x2="360" y1="34" y2="172"/>
+<text fill="currentColor" font-size="12" font-weight="700" x="25" y="58">CLK</text>
+<polyline fill="none" points="75,62 160,62 160,40 260,40 260,62 360,62 360,40 460,40 460,62 590,62" stroke="currentColor" stroke-width="2"/>
+<text fill="#2563eb" font-size="12" font-weight="700" x="25" y="96">IN</text>
+<polyline fill="none" points="75,100 220,100 220,78 270,78 270,100 590,100" stroke="#2563eb" stroke-width="2"/>
+<text fill="#dc2626" font-size="11.5" font-weight="700" x="15" y="132">OUT(Mealy)</text>
+<polyline fill="none" points="75,136 220,136 220,114 270,114 270,136 590,136" stroke="#dc2626" stroke-width="2.2"/>
+<text fill="#dc2626" font-size="10.5" font-weight="700" x="278" y="128">← IN 一变，Mealy 立刻出毛刺！</text>
+<text fill="#16a34a" font-size="11.5" font-weight="700" x="15" y="166">OUT(Moore)</text>
+<polyline fill="none" points="75,170 590,170" stroke="#16a34a" stroke-width="2.2"/>
+<text fill="#16a34a" font-size="10.5" font-weight="700" x="370" y="164">Moore 仅随状态变化，无视时钟沿间 IN 毛刺</text>
+</svg>
+<figcaption>图 8-10a：Mealy 型输出随输入异步跳变而可能产生毛刺，Moore 型输出严格同步于时钟沿</figcaption>
+</figure>
+<figure class="figure-card">
 <img alt="Mealy型状态转换表" src="../assets/ppt_img/lec08/s032_img1.png"/>
 <figcaption>图 8-9：Mealy 型状态转换表（格子里写“次态/输出”，输出随路径/输入变化，来源：PPT 第 32 页）</figcaption>
 </figure>
@@ -1136,6 +2055,29 @@
 <li><strong>表 $\to$ 图的对应法则：</strong>状态表上有几行现态，状态图上就画几个圆圈（状态节点）；状态表里有几个 $(现态, 输入)$ 交叉格，状态图上就一定有几条带箭头的转移线，一条不多、一条不少！</li>
 <li><strong>图 $\to$ 表与次态卡诺图的转换：</strong>把状态图中每个圆圈对应的编号（如 $00, 01, 11, 10$）列在表左侧作为现态 $Q_1^n Q_0^n$，再顺着每一条标有输入 $X=0$ 或 $X=1$ 的箭头找到箭头指向的圆圈，填进表里作为次态 $Q_1^{n+1} Q_0^{n+1}$。最后把 $Q_1^{n+1}$ 和 $Q_0^{n+1}$ 分开，各自画一张以现态 $(Q_1^n, Q_0^n)$ 和输入 $X$ 为变量的三变量卡诺图，圈出最简与或式，就得到了驱动/状态方程！</li>
 </ol>
+<figure class="figure-card">
+<svg aria-label="时序电路状态转换表到次态卡诺图化简三步法示意图" height="165" role="img" viewBox="0 0 640 165" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="165" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">表 ↔ 图 ↔ 次态卡诺图 互相转换流水线（考场必拿满分步骤）</text>
+<rect fill="rgba(37,99,235,0.08)" height="90" rx="8" stroke="#2563eb" stroke-width="1.6" width="165" x="25" y="42"/>
+<text fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" x="107" y="68">1. 状态转换表</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="107" y="90">左列：现态 Q1n Q0n</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="107" y="110">表内：次态 Q1n+1 Q0n+1</text>
+<line stroke="currentColor" stroke-width="2" x1="190" x2="225" y1="87" y2="87"/>
+<polygon fill="currentColor" points="225,87 217,83 217,91"/>
+<rect fill="rgba(22,163,74,0.08)" height="90" rx="8" stroke="#16a34a" stroke-width="1.6" width="180" x="228" y="42"/>
+<text fill="#16a34a" font-size="12" font-weight="700" text-anchor="middle" x="318" y="68">2. 拆开填入两张卡诺图</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="318" y="90">左图：只填高位 Q1n+1</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="318" y="110">右图：只填低位 Q0n+1</text>
+<line stroke="currentColor" stroke-width="2" x1="408" x2="443" y1="87" y2="87"/>
+<polygon fill="currentColor" points="443,87 435,83 435,91"/>
+<rect fill="rgba(217,119,6,0.08)" height="90" rx="8" stroke="#d97706" stroke-width="1.6" width="170" x="446" y="42"/>
+<text fill="#d97706" font-size="12" font-weight="700" text-anchor="middle" x="531" y="68">3. 圈 1 写出状态方程</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="531" y="90">注意 11 与 10 列调换！</text>
+<text fill="currentColor" font-size="11" text-anchor="middle" x="531" y="110">输出 Y 单独再画一图</text>
+</svg>
+<figcaption>图 8-11e：从状态转换表拆分为多张次态卡诺图并化简出状态方程的标准流水线</figcaption>
+</figure>
 <div class="example-box">
 <div class="box-title">📝 经典例题 5：将图 8-11 的 Moore 型状态表转换为状态方程与输出方程（PPT 第 37 页）</div>
 <p><strong>题目：</strong>已知图 8-11 所示的 Moore 型时序逻辑电路状态转换表，现态为 $Q_1^n Q_0^n$，输入为 $X$，输出为 $Y$。请写出其状态转换图画法要点，并利用卡诺图推导出最简次态方程 $Q_1^{n+1}$、$Q_0^{n+1}$ 及输出方程 $Y$。</p>
@@ -1232,6 +2174,23 @@ endmodule</code></pre>
             防坑提醒：第 7 讲和考前复习课反复强调，组合逻辑 <code>always @(*)</code> 若漏写分支会意外综合出“电平触发锁存器（Latch）”；而上述时序逻辑 <code>always @(posedge clk)</code> 才是综合出我们想要的“边沿触发器（Flip-Flop）”。
           </div>
 </div>
+<figure class="figure-card">
+<svg aria-label="Verilog时序逻辑非阻塞赋值与组合逻辑漏分支综合出Latch对比图" height="175" role="img" viewBox="0 0 640 175" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect fill="none" height="175" width="640" x="0" y="0"/>
+<text fill="currentColor" font-size="13" font-weight="700" text-anchor="middle" x="320" y="20">Verilog 综合硬件防坑：时序边沿用 &lt;= vs 组合逻辑漏分支意外生成 Latch</text>
+<rect fill="rgba(22,163,74,0.08)" height="112" rx="8" stroke="#16a34a" stroke-width="1.5" width="285" x="22" y="38"/>
+<text fill="#16a34a" font-size="12" font-weight="700" x="38" y="60">✔ 规范写法：always @(posedge clk)</text>
+<text fill="currentColor" font-size="11" x="38" y="84">使用非阻塞赋值 q &lt;= d;</text>
+<text fill="currentColor" font-size="11" x="38" y="106">综合出：纯净的边沿触发器 (DFF)</text>
+<text fill="#16a34a" font-size="11" font-weight="700" x="38" y="130">无透明期、无空翻、时序收敛极佳</text>
+<rect fill="rgba(220,38,38,0.08)" height="112" rx="8" stroke="#dc2626" stroke-width="1.5" width="285" x="333" y="38"/>
+<text fill="#dc2626" font-size="12" font-weight="700" x="349" y="60">✘ 常见 Bug：always @(*) 漏写 else</text>
+<text fill="currentColor" font-size="11" x="349" y="84">if (en) y = a; // 漏了 else y = ...;</text>
+<text fill="currentColor" font-size="11" x="349" y="106">综合器被迫保持原值 → 意外生成 Latch</text>
+<text fill="#dc2626" font-size="11" font-weight="700" x="349" y="130">导致透明毛刺与静态时序分析崩溃！</text>
+</svg>
+<figcaption>图 8-12：Verilog 时序逻辑非阻塞赋值（生成边沿 DFF）与组合逻辑漏写分支（意外生成 Latch）对比</figcaption>
+</figure>
 <h3>6.2 互动小实验室：时钟边沿触发器单步模拟器</h3>
 <p>纸上谈兵不如亲手点一点！下面这个离线交互模拟器可以让你自由切换 <strong>上升沿 D 触发器</strong>、<strong>上升沿 JK 触发器</strong>、<strong>上升沿 T 触发器</strong> 以及 <strong>高电平有效 D 锁存器</strong>。试着调节输入电平，点击“推进一个时钟沿/半周期”，观察电平触发与边沿触发在波形上的本质区别，以及异步清零 $\overline{R_D}=0$ 的瞬间霸权！</p>
 <div class="interactive-widget" id="lec08-ff-sim">
@@ -1636,6 +2595,7 @@ endmodule</code></pre>
 <script src="../assets/katex/auto-render.min.js"></script>
 <script src="../assets/search_index.js"></script>
 <script src="../assets/app.js"></script>
+<script src="../assets/interactive_engine.js"></script>
 <script>
   (function () {
     var typeSel = document.getElementById('lec08-ff-type');
@@ -1789,6 +2749,38 @@ endmodule</code></pre>
     });
     typeSel.addEventListener('change', render);
     render();
+  })();
+  (function () {
+    var sTpd = document.getElementById('l8-s-tpd');
+    var sTcomb = document.getElementById('l8-s-tcomb');
+    var sTsu = document.getElementById('l8-s-tsu');
+    if (!sTpd || !sTcomb || !sTsu) return;
+    function updateFmax() {
+      var tpd = parseInt(sTpd.value, 10);
+      var tcomb = parseInt(sTcomb.value, 10);
+      var tsu = parseInt(sTsu.value, 10);
+      var tmin = tpd + tcomb + tsu;
+      var fmax = (1000 / tmin).toFixed(2);
+      document.getElementById('l8-v-tpd').textContent = tpd;
+      document.getElementById('l8-v-tcomb').textContent = tcomb;
+      document.getElementById('l8-v-tsu').textContent = tsu;
+      var scale = 520 / tmin;
+      var w1 = Math.max(24, Math.round(tpd * scale));
+      var w2 = Math.max(24, Math.round(tcomb * scale));
+      var w3 = Math.max(24, 520 - w1 - w2);
+      var b1 = document.getElementById('l8-bar-tpd');
+      var b2 = document.getElementById('l8-bar-tcomb');
+      var b3 = document.getElementById('l8-bar-tsu');
+      b1.setAttribute('x', 20); b1.setAttribute('width', w1);
+      b2.setAttribute('x', 22 + w1); b2.setAttribute('width', w2);
+      b3.setAttribute('x', 24 + w1 + w2); b3.setAttribute('width', w3);
+      document.getElementById('l8-fmax-readout').textContent =
+        'T_min = ' + tpd + ' + ' + tcomb + ' + ' + tsu + ' = ' + tmin + ' ns  |  f_max = ' + fmax + ' MHz';
+    }
+    sTpd.addEventListener('input', updateFmax);
+    sTcomb.addEventListener('input', updateFmax);
+    sTsu.addEventListener('input', updateFmax);
+    updateFmax();
   })();
   </script>
 </body>

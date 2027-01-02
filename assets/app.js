@@ -451,6 +451,12 @@
     }
   }
 
+  /* ---------- Shared Storage Bridge ---------- */
+  window.DCReviewStore = {
+    get: storeGet,
+    set: storeSet
+  };
+
   /* ---------- Boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     initTheme();
@@ -461,5 +467,8 @@
     initLightbox();
     initVerilogBoxes();
     initMathRender();
+    if (window.DCInteractive && typeof window.DCInteractive.refresh === "function") {
+      window.DCInteractive.refresh();
+    }
   });
 })();
